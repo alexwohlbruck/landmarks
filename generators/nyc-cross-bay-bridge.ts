@@ -28,10 +28,19 @@
  * fenders' height. Piers from the deck joints in USGS NAIP, 39.6 m apart; the fenders'
  * plan from the same image. The channel piers lie halfway along the fenders, 83.5 m
  * apart, with the hinges of the middle span at +-22 m.
+ * The Rockaway end, from the state's orthophotos (orthos.its.ny.gov, 2010 to 2024), whose deck
+ * joints mark the bents: `BENTS`, spans of 20 to 25 m over the shore and 10 to 14 on the ramp from
+ * Beach Channel Drive; its abutment at the last joint, y = -379; the pier and abutment either side
+ * of the slip road to Far Rockaway, askew along it (`SKEW`). The 2014 aerial photo, its camera fitted
+ * to 17 surveyed points (19 px rms, about 1.5 m), shows the bents' feet at those joints, the pier by
+ * the sign gantry, and both southbound branches on girders to the outline's end.
  * Scaled from photos against the lamps: girders 2.45 m under the road and 3.6 at the
- * channel piers; caps 2.2 m deep at the tips and 3.8 at the wall.
- * Estimated: the walls' length and thickness; the bents under the ramps on land, set
- * clear of Beach Channel Drive; where the ramps' walls begin.
+ * channel piers; 1.1 m on the short spans (aerial, +-0.3); caps 2.2 m deep at the tips and
+ * 3.8 at the wall.
+ * Estimated: the walls' length and thickness.
+ * The promenade, way/344149636, is drawn straight through the exit ramp's pier at the sea wall
+ * (-58, -405). The pier is there, by joint and photo; the paving passes inland of it, 3 m from
+ * OSM's line. The model keeps the pier.
  * Published (https://en.wikipedia.org/wiki/Cross_Bay_Veterans_Memorial_Bridge): the
  * present bridge opened 28 May 1970; main span 275 ft (83.8 m), 55 ft of clearance.
  *
@@ -146,7 +155,8 @@ const DECKS: Record<string, Row[]> = {
     [108.87, -439.25, 100.2, -437.24, 7.18, 7.14, 7.05, 0, 0], [105.58, -449.69, 97.26, -447.45, 6.71, 6.71, 6.64, 0, 0],
     [101.81, -459.43, 94.05, -457, 6.18, 6.22, 6.22, 0, 0]],
 }
-const BENTS: Record<string, number[]> = { W1: [3.77, 7, 10.2], W2: [3.72, 6.88, 10.04, 13.23, 15.37], Wb: [1.78, 5.01, 7.86, 9.89, 11.74, 12.95], Wa: [1.56, 4.43, 7.04, 9.67, 12.09], E: [3.38, 6.22, 9.23, 11.97, 14.5, 16.78], Ea: [0.99, 2.07], Eb: [2.69, 4.1] }
+/** Places of the bents along each branch, from the deck joints in the state's orthophotos. */
+const BENTS: Record<string, number[]> = { W1: [3.77, 7, 10.2], W2: [3.72, 6.88, 10.04, 13.23, 14.52, 15.48, 16.34, 17.54], Wb: [1.78, 5.04, 7.8, 9.97, 11.79, 13.14], Wa: [1.56, 5.13, 7.2, 9.16, 11.21], E: [3.38, 6.22, 9.23, 11.97, 15.12, 16.93], Ea: [1.23], Eb: [2.03] }
 /** Street lamps on the branches: deck, place along it, and the side they stand on (1 left, -1 right). */
 const LAMPS: [string, number, number][] = [['E', 1.77, 1], ['E', 4.15, 1], ['E', 6.5, 1], ['E', 9.07, 1], ['E', 11.56, 1], ['E', 13.84, 1],
   ['E', 16, 1], ['Ea', 0.81, 1], ['Eb', 0.79, 1], ['Eb', 3.71, 1], ['Eb', 6.88, 1], ['W1', 1.04, -1], ['W1', 3.74, -1], ['W1', 6.47, -1],
@@ -197,12 +207,12 @@ const mainAt = (y: number) => { const r = DECKS.M; let i = 0; while (i < r.lengt
 
 type Side = 1 | -1
 /** A stretch of deck: concrete parapets, white girders set back under them, and what lies between the girders. */
-function viaduct(k: Kit, d: Deck, { from = 0, to = d.last, depth = (_: number): number => 2.45, extra = [] as number[], open = [] as [Side, number, number][] } = {}) {
+function viaduct(k: Kit, d: Deck, { from = 0, to = d.last, depth = (_y: number, _s: number): number => 2.45, extra = [] as number[], open = [] as [Side, number, number][] } = {}) {
   const near = (s: number, l: number[]) => l.some((q) => Math.abs(q - s) < 0.08)
   const ss = [from, ...d.stations(k.detail).filter((s) => s > from + 0.05 && s < to - 0.05 && !near(s, extra)), ...extra.filter((s) => s > from && s < to), to].sort((a, b) => a - b)
   const TOP = 0.95, EDGE = -0.4, IN = 0.5, det = k.detail
   for (let i = 0; i + 1 < ss.length; i++) {
-    const a = d.at(ss[i] + 1e-6), b = d.at(ss[i + 1] - 1e-6), da = -depth(a.p(a.w / 2)[1]), db = -depth(b.p(b.w / 2)[1])
+    const a = d.at(ss[i] + 1e-6), b = d.at(ss[i + 1] - 1e-6), da = -depth(a.p(a.w / 2)[1], ss[i] + 1e-6), db = -depth(b.p(b.w / 2)[1], ss[i + 1] - 1e-6)
     for (const [f, g] of [[0, 0.5], [0.5, 1]]) poly(k.parapet, [a.p(a.w * f, EDGE), a.p(a.w * g, EDGE), b.p(b.w * g, EDGE), b.p(b.w * f, EDGE)], UP)
     const roof = det ? -0.95 : 0
     poly(k.shade, [a.p(IN, roof || da), a.p(-IN, roof || da), b.p(-IN, roof || db), b.p(IN, roof || db)], DOWN)
@@ -230,7 +240,7 @@ function viaduct(k: Kit, d: Deck, { from = 0, to = d.last, depth = (_: number): 
     }
   }
   // The deck's cut ends.
-  for (const [s, e] of [[from, -1], [to, 1]]) { const q = d.at(Math.min(s + 1e-6, d.last - 1e-6)), z = -depth(q.p(q.w / 2)[1]); poly(k.shade, [q.p(IN, EDGE), q.p(-IN, EDGE), q.p(-IN, z), q.p(IN, z)], mul(q.along, e)) }
+  for (const [s, e] of [[from, -1], [to, 1]]) { const q = d.at(Math.min(s + 1e-6, d.last - 1e-6)), z = -depth(q.p(q.w / 2)[1], s - e * 1e-6); poly(k.shade, [q.p(IN, EDGE), q.p(-IN, EDGE), q.p(-IN, z), q.p(IN, z)], mul(q.along, e)) }
 }
 
 /** The footway on the deck's left edge, and the barrier with the lamps between it and the traffic. */
@@ -259,15 +269,29 @@ function hammerhead(k: Kit, d: Deck, s: number, t0: number, t1: number, wall: nu
   const cap = (e: number): V3[] => [at(t0, under(t0), e), at(t1, under(t1), e), at(t1, under(t1) - tip, e), at(m + wall / 2, under(m) - full, e), at(m - wall / 2, under(m) - full, e), at(t0, under(t0) - tip, e)]
   const [A, B] = [cap(-thick - 0.12), cap(thick + 0.12)]
   poly(k.stone, A, mul(q.along, -1)); poly(k.stone, B, q.along)
-  for (let i = 0; i < 6; i++) { const j = (i + 1) % 6; poly(k.stone, [A[i], A[j], B[j], B[i]], i === 0 ? UP : i === 1 ? q.across : i === 5 ? mul(q.across, -1) : [q.across[0] * (i === 2 ? 1 : i === 4 ? -1 : 0), q.across[1] * (i === 2 ? 1 : i === 4 ? -1 : 0), -1]) }
+  // Its top is hidden under the girders.
+  for (let i = 1; i < 6; i++) { const j = (i + 1) % 6; poly(k.stone, [A[i], A[j], B[j], B[i]], i === 1 ? q.across : i === 5 ? mul(q.across, -1) : [q.across[0] * (i === 2 ? 1 : i === 4 ? -1 : 0), q.across[1] * (i === 2 ? 1 : i === 4 ? -1 : 0), -1]) }
   const u: P2 = [q.across[0], q.across[1]], ring = (hx: number, hy: number): P2[] => [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].map(([x, y]) => [c[0] + u[0] * x - u[1] * y, c[1] + u[1] * x + u[0] * y])
   footed(k.stone, ring(wall / 2, thick), land, under(m) - full + 0.02, false)
   if (foot && ground === 0) footed(k.stone, ring(wall / 2 + 0.9, thick + 0.9), () => 0, nav(0.1))
 }
 
-/** A walled ramp: the parapets run on down as concrete walls to the ground. */
-function walls(k: Kit, d: Deck, from: number, to: number) {
+/** A concrete wall across the deck from place `l` on its left edge to `r` on its right, which may lie askew: an abutment, or a pier beside a road that passes under at an angle. */
+function across(k: Kit, d: Deck, l: number, r: number, depth: number, thick = 0.6) {
+  const a = d.at(Math.min(l, d.last - 1e-6)).p(0.6), b = d.at(Math.min(r, d.last - 1e-6)).p(-0.6), L = Math.hypot(b[0] - a[0], b[1] - a[1]), n: P2 = [((b[1] - a[1]) / L) * thick, (-(b[0] - a[0]) / L) * thick]
+  const c: P2[] = [[a[0] - n[0], a[1] - n[1]], [a[0] + n[0], a[1] + n[1]], [b[0] + n[0], b[1] + n[1]], [b[0] - n[0], b[1] - n[1]]], z = [a[2], a[2], b[2], b[2]].map((v) => v - depth + 0.03)
+  // Its foot on the ground at every corner, its head sloping with the deck.
+  solid(k.stone, c.map(([x, y]) => [x, y, land(x, y)] as V3), c.map(([x, y], i) => [x, y, z[i]] as V3), [false, true])
+}
+
+/** A walled ramp: the parapets run on down as concrete walls to the ground. `start` is where the walls begin, left and right, if that is before the girders end. */
+function walls(k: Kit, d: Deck, from: number, to: number, start?: [number, number]) {
   const ss = [from, ...d.stations(true).filter((s) => s > from + 0.05 && s < to - 0.05), to]
+  if (start) for (const [i, t] of [1e-6, -1e-6].entries()) {
+    // Under the girders' end, only the wall below the parapet.
+    const us = [start[i], ...d.stations(true).filter((s) => s > start[i] + 0.05 && s < from - 0.05), from]
+    for (let j = 0; j + 1 < us.length; j++) { const [a, b] = [d.at(us[j]), d.at(us[j + 1] - 1e-6)], [p, q] = [a.p(t, -0.4), b.p(t, -0.4)]; poly(k.parapet, [p, q, [q[0], q[1], land(q[0], q[1])], [p[0], p[1], land(p[0], p[1])]], mul(a.across, -Math.sign(t))) }
+  }
   for (let i = 0; i + 1 < ss.length; i++) {
     const a = d.at(ss[i] + 1e-6), b = d.at(ss[i + 1] - 1e-6), g = (v: V3): V3 => [v[0], v[1], Math.min(land(v[0], v[1]), v[2] - 0.2)]
     for (const s of [1, -1]) { const t = s * 1e-6, [p, q] = [a.p(t, 0.95), b.p(t, 0.95)]; poly(k.parapet, [p, q, g(q), g(p)], mul(a.across, -s)); poly(k.parapet, [p, q, b.p(s * 0.42, 0.95), a.p(s * 0.42, 0.95)], UP); poly(k.parapet, [a.p(s * 0.42, 0.95), b.p(s * 0.42, 0.95), b.p(s * 0.42, -0.4), a.p(s * 0.42, -0.4)], mul(a.across, s)) }
@@ -319,7 +343,12 @@ function gantry(k: Kit, d: Deck, s: number, t0: number, t1: number, panels: numb
 // ---- Build ---------------------------------------------------------------------------------
 
 /** Where each branch leaves its girders for a walled ramp; null where the deck runs on into the next. */
-const WALLED: Record<string, number | null> = { E: null, W1: null, W2: 16.6, Wa: 12.1, Wb: 12.9, Ea: 2, Eb: 4.1 }
+const WALLED: Record<string, number | null> = { E: null, W1: null, W2: 18.89, Wa: null, Wb: null, Ea: 2.04, Eb: 6.06 }
+/** The slip road to Far Rockaway passes under the northbound side at an angle, and the pier before it and the abutment after it stand along it: places on the deck's left and right edges. */
+const SKEW: [number, number][] = [[3.49, 4.01], [4.67, 5.83]]
+/** Where the short spans begin, over the shore: their girders are shallower. */
+const SHORT: Record<string, number> = { W2: 13.23, Wa: 5.13, Wb: 7.8, E: 15.12, Ea: 0, Eb: 0 }
+const SHALLOW = 1.1
 /** Where a side has no parapet: at the noses, which stand a few metres past each fork, and where the footway leaves. */
 const OPEN: Record<string, [Side, number, number][]> = { E: [[-1, 0, 0.35], [1, EXIT, EXIT + 0.55]], W2: [[-1, 0, 0.35]], W1: [[1, 0, 0.35]] }
 const PIERS = [437.4, 397.8, 357.8, 318.4, 279.5, 239.5, 199.5, 159.9, 120.1, 81.5, -84, -124.8]
@@ -327,7 +356,7 @@ const NORTH_ABUTMENT = 467
 
 function make(k: Kit) {
   const M = deck('M'), all = Object.fromEntries(Object.keys(DECKS).map((n) => [n, deck(n)]))
-  viaduct(k, M, { from: mainAt(NORTH_ABUTMENT), depth: haunch, extra: [81.5, CHANNEL, 22, -22, -CHANNEL, -84].map(mainAt) })
+  viaduct(k, M, { from: mainAt(NORTH_ABUTMENT), depth: (y) => haunch(y), extra: [81.5, CHANNEL, 22, -22, -CHANNEL, -84].map(mainAt) })
   walls(k, M, 0, mainAt(NORTH_ABUTMENT))
   footway(k, M, 0, M.last)
   // The barrier between the carriageways.
@@ -347,9 +376,13 @@ function make(k: Kit) {
   // The branches: each on its own deck, down to where its walls begin.
   for (const [n, end] of Object.entries(WALLED)) {
     const d = all[n], to = end ?? d.last
-    viaduct(k, d, { to, open: OPEN[n], extra: (OPEN[n] ?? []).flatMap(([, a, b]) => [a, b]) })
-    if (end) walls(k, d, end, d.last)
-    for (const s of BENTS[n]) if (s < to - 0.3) { const w = d.at(s).w; hammerhead(k, d, s, 0.6, w - 0.6, Math.max(3.6, w * 0.5), 2.45) }
+    const short = SHORT[n] ?? Infinity, deep = (s: number) => (s >= short ? SHALLOW : 2.45)
+    viaduct(k, d, { to, depth: (_, s) => deep(s), open: OPEN[n], extra: [...(OPEN[n] ?? []).flatMap(([, a, b]) => [a, b]), short] })
+    if (end) walls(k, d, end, d.last, n === 'Eb' ? SKEW[1] : undefined)
+    if (n === 'Eb') { across(k, d, ...SKEW[0], SHALLOW, 0.5); across(k, d, ...SKEW[1], SHALLOW, 0.3) }
+    // The southbound branches run on girders to the outline's end, where their abutments stand.
+    if (n === 'Wa' || n === 'Wb') across(k, d, d.last - 0.05, d.last - 0.05, SHALLOW, 0.5)
+    for (const s of BENTS[n]) if (s < to - 0.3) { const w = d.at(s).w; hammerhead(k, d, s, 0.6, w - 0.6, Math.max(3.6, w * 0.5), deep(s), { foot: k.detail }) }
   }
   footway(k, all.E, 0, EXIT)
 
