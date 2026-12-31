@@ -13,7 +13,12 @@
  *
  * Sources:
  * - OSM: the outline relation/5891266, whose edges the decks follow, and the
- *   roads under it, which no column or wall stands in.
+ *   ways under it.
+ * - Lidar (NOAA Digital Coast 9306, 2017 NYC Topobathy, flown May to July 2017)
+ *   and New York State orthophotos of 2020 and 2024 (orthos.its.ny.gov), for the
+ *   supports: columns where the lidar saw them beside or between decks, and the
+ *   deck's expansion joints, which stand over the bents. Both are moved 0.85 m
+ *   north, from NAD83 to the map's WGS84.
  * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), every return within 14 m of the OSM
  *   outline, heights in m NAVD88.
  *   Measured: all decks every 12 m, the lamps.
@@ -24,7 +29,11 @@
  *     https://commons.wikimedia.org/wiki/File:New_beam_support_(6192318199).jpg
  *   - the loop from the air (HAER, 1991) (Lowe, Jet, Public domain):
  *     https://commons.wikimedia.org/wiki/File:MANHATTAN_APPROACH_TO_TRIBOROUGH_LIFT_BRIDGE._EXCHANGE-TOLL_PLAZA_IN_BACKGROUND._-_Triborough_Bridge,_Passing_through_Queens,_Manhattan_and_the_Bronx,_Queens_(subdivision),_Queens_HAER_NY,41-QUE,2-25.tif
- * - Estimated: the columns' places, 16 to 20 m apart and clear of the streets;
+ * - Supports: bents at the measured joints, about 15.5 m apart on the loop and 19.5
+ *   on the northern ramp. Estimated: the columns, slid up to 5 m to stand
+ *   clear of the streets under them, and five left out that no place was free for;
+ * - Out of date: the 2024 orthophoto shows the deck north-west of the loop, over
+ *   1st Avenue, stripped to its steel frame; it is drawn whole;
  *   the height of the Harlem River Drive ramp, opened after the lidar was flown.
  */
 import { approaches, newKit, save, type BentKind, type Row } from './nyc-triborough-bridge'
@@ -72,14 +81,57 @@ const DECKS: Record<string, Row[]> = {
     [-589.2, 1556.5, -585, 1570.9, 11.1, 11.27, 11.3, 0, 0], [-601.6, 1563.8, -596.6, 1577.4, 10.94, 11.1, 11.13, 0, 0], [-612.4, 1570.2, -606.7, 1583.1, 10.76, 10.87, 10.88, 0, 0], [-624.7, 1577.5, -618.2, 1589.6, 10.33, 10.39, 10.38, 0, 0],
   ],
 }
-/** What stands under each deck: [station, columns' places across]. */
+/**
+ * What stands under each deck: a bent to a line, its columns in order across
+ * the deck, each its east, its north and the road's height over it.
+ */
 const BENTS: Record<string, [BentKind, number[][]]> = {
-  'm-fan': ['steel', [[0.8, 0.08, 0.5, 0.92], [1.77, 0.08, 0.36, 0.64, 0.92], [3.61, 0.36, 0.64, 0.92]]],
-  'm-north': ['steel', [[0.97, 0.88], [5.31, 0.12, 0.88], [7.12, 0.12, 0.88], [8.76, 0.12, 0.88], [10.24, 0.12, 0.88], [11.42, 0.12, 0.88]]],
-  'm-stub': ['steel', [[1.56, 0.12, 0.88]]],
-  'm-loop': ['steel', [[3.4, 0.08, 0.5, 0.92], [7.03, 0.08, 0.36, 0.92], [8.92, 0.08, 0.36, 0.92], [10.79, 0.29, 0.5, 0.71], [12.73, 0.08], [14.78, 0.08, 0.5, 0.92], [16.59, 0.08, 0.5, 0.92], [18.56, 0.08, 0.5, 0.92], [20.53, 0.08, 0.5, 0.92], [22.43, 0.08, 0.5, 0.92], [24.31, 0.08, 0.5, 0.92]]],
-  'm-south': ['steel', [[1.39, 0.12, 0.88], [2.31, 0.12, 0.88], [4.29, 0.12, 0.88], [5.88, 0.12, 0.88], [7.61, 0.12, 0.88]]],
-  'm-west': ['steel', [[1.68, 0.12, 0.88], [2.44, 0.12, 0.88]]],
+  'm-fan': ['steel', [
+    [-434.39, 1500.59, 17.01, -431.09, 1515.38, 16.84, -427.83, 1529.94, 16.68],
+    [-451.44, 1507.85, 16.33, -446.34, 1523.79, 16.2, -444.13, 1530.69, 16.08, -440.56, 1541.87, 15.96],
+    [-466.92, 1512.09, 15.74, -461.56, 1525.89, 15.62, -456.37, 1539.23, 15.51, -451.19, 1552.56, 15.39],
+  ]],
+  'm-north': ['steel', [
+    [-484.06, 1581.16, 14.62],
+    [-507.48, 1587.24, 14.19, -501.86, 1595.78, 14.38],
+    [-523.56, 1596.81, 13.94, -518.64, 1607.05, 13.96],
+    [-540.44, 1606.25, 13.42, -535.29, 1616.35, 13.29],
+    [-556.21, 1615.25, 12.54, -551.01, 1625.2, 12.37],
+    [-575.25, 1625.86, 11.62, -569.92, 1635.66, 11.46],
+    [-588.59, 1633.34, 10.87, -583.12, 1643.01, 10.71],
+  ]],
+  'm-stub': ['steel', [
+    [-469.09, 1572.53, 15.23, -465.08, 1574.66, 15.23],
+  ]],
+  'm-loop': ['steel', [
+    [-489.62, 1535.26, 15.27, -481.53, 1548.68, 15.27, -479.25, 1552.48, 15.27],
+    [-501.42, 1541.66, 15.57, -498.19, 1551.66, 15.63, -495.04, 1561.42, 15.7],
+    [-513.91, 1550.59, 15.91, -513.7, 1561.15, 16.13, -513.59, 1566.96, 16.35],
+    [-523.56, 1551.25, 16.3, -525.81, 1565.17, 16.43, -528.27, 1580.31, 16.56],
+    [-535.88, 1553.38, 16.83, -539.77, 1568.11, 16.88, -543.08, 1580.65, 16.94, -545.57, 1590.06, 16.99],
+    [-548.19, 1552.02, 18.58, -552.21, 1563.96, 18.56, -556.39, 1576.38, 18.53, -561.13, 1590.46, 18.5, -563.55, 1597.66, 18.48],
+    [-561.13, 1545.32, 18.93, -563.12, 1549.46, 18.88, -568.34, 1560.32, 18.75, -573.5, 1571.04, 18.63],
+    [-568.89, 1539.47, 18.85, -577.82, 1551.64, 18.78, -584.39, 1560.58, 18.71],
+    [-574.26, 1530.95, 18.6, -584.7, 1537.48, 18.81, -594.28, 1543.48, 19.03],
+    [-577.62, 1519.54, 16.85, -589.43, 1522.78, 17.07, -601.01, 1525.95, 17.28],
+    [-578.11, 1507.92, 16.29, -590.55, 1507.85, 16.5, -602.74, 1507.78, 16.7],
+    [-575.49, 1496.26, 15.69, -587.21, 1492.75, 15.9, -598.69, 1489.32, 16.1],
+    [-570.2, 1485.62, 15.11, -580.58, 1479.02, 15.32, -590.75, 1472.54, 15.53],
+    [-562.1, 1475.71, 14.59, -569.65, 1466.52, 14.75, -577.04, 1457.53, 14.91],
+    [-552.89, 1468.33, 14.21, -557.29, 1457.72, 14.23, -561.6, 1447.35, 14.25],
+  ]],
+  'm-south': ['steel', [
+    [-482.77, 1514.23, 15.15, -485.1, 1526.77, 15.01],
+    [-499.01, 1517.34, 14.52, -498, 1529.87, 14.38],
+    [-517.65, 1521.38, 13.86, -513.58, 1532.35, 13.71],
+    [-533.45, 1527.71, 13.2, -526.29, 1538.35, 13.16],
+    [-548.69, 1535.56, 12.52, -538.88, 1544.25, 12.58],
+    [-560.87, 1542.06, 11.91, -548.77, 1549.59, 12.05],
+  ]],
+  'm-west': ['steel', [
+    [-604.21, 1579.91, 11.06],
+    [-621.14, 1576.09, 10.45, -615.51, 1587.12, 10.51],
+  ]],
 }
 /** Street lamps, from the lidar: east, north, deck, height over it, the arms' direction, their reach. */
 const LAMPS: [number, number, string, number, number, number][] = [
