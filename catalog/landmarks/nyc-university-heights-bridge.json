@@ -1,0 +1,15 @@
+{
+  "id": "nyc-university-heights-bridge",
+  "name": "University Heights Bridge",
+  "model": "nyc-university-heights-bridge",
+  "lng": -73.9148612,
+  "lat": 40.8627588,
+  "bearing": 119.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7894726",
+  "replaces": [
+    "way/393646027"
+  ],
+  "place": "new-york-area"
+}
