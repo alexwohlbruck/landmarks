@@ -1,0 +1,14 @@
+{
+  "id": "rostock-kiosk-ditsch",
+  "name": "Ditsch (Rostock Hauptbahnhof)",
+  "model": "rostock-kiosk-ditsch",
+  "place": "rostock",
+  "lng": 12.1322364,
+  "lat": 54.0784294,
+  "bearing": 46,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/106746273"
+  ]
+}
