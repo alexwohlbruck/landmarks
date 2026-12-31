@@ -69,9 +69,9 @@ export function catalogInScope(root: string, catalog: Catalog, fixtures: string[
   return scope.all ? catalog : scopeCatalog(catalog, new Set([...scope.landmarks, ...fixtures]))
 }
 
-/** The catalog cut down to some landmarks, the models they place and every place. */
+/** The catalog cut down to some landmarks, the models they place, the few generic models and every place. */
 export function scopeCatalog(catalog: Catalog, landmarks: Set<string>): Catalog {
   const kept = catalog.landmarks.filter(l => landmarks.has(l.id))
   const models = new Set(kept.map(l => l.model))
-  return { ...catalog, landmarks: kept, models: catalog.models.filter(m => models.has(m.id)) }
+  return { ...catalog, landmarks: kept, models: catalog.models.filter(m => m.generic || models.has(m.id)) }
 }

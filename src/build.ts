@@ -19,6 +19,7 @@ import { readCatalog, storageProblems } from './catalog-files'
 import { buildHistory } from './history'
 import { validateCatalog } from './catalog'
 import { changedScope, scopeCatalog } from './scope'
+import { genericPage } from './generic-page'
 
 const args = process.argv.slice(2)
 const check = args.includes('--check')
@@ -99,6 +100,10 @@ writeFileSync(join(out, 'third-party-licenses.txt'), licenseFiles.map(file =>
 ).join('\n\n'))
 for (const file of ['index.html', 'viewer.html', 'style.css', 'favicon.svg', 'claude.ico', 'og-image.jpg', 'open-landmarks.json'])
   copyFileSync(join(root, 'web', file), join(out, file))
+for (const [path, bytes] of genericPage(readCatalog(root), readFileSync(join(root, 'web/generic.html'), 'utf8'), file => new Uint8Array(readFileSync(join(root, file))))) {
+  mkdirSync(dirname(join(out, path)), { recursive: true })
+  writeFileSync(join(out, path), bytes)
+}
 for (const file of ['maplibre-gl.css', 'maplibre-gl-worker.mjs'])
   copyFileSync(join(root, 'node_modules/maplibre-gl/dist', file), join(out, file))
 mkdirSync(join(out, 'fonts'), { recursive: true })
@@ -108,7 +113,7 @@ for (const [family, weights] of [['geist-sans', [400, 500, 600]], ['geist-mono',
     copyFileSync(join(root, `node_modules/@fontsource/${family}/files`, file), join(out, 'fonts', file))
   }
 const browser = await Bun.build({
-  entrypoints: [join(root, 'web/app.ts'), join(root, 'web/viewer.ts')],
+  entrypoints: [join(root, 'web/app.ts'), join(root, 'web/viewer.ts'), join(root, 'web/generic.ts')],
   outdir: out,
   target: 'browser',
   minify: true,
@@ -125,7 +130,7 @@ const script = (name: string) => basename(browser.outputs.find(output => output.
 const css = readFileSync(join(out, 'style.css'))
 const stylesheet = `style-${createHash('sha256').update(css).digest('hex').slice(0, 12)}.css`
 writeFileSync(join(out, stylesheet), css)
-for (const [page, name] of [['index.html', 'app'], ['viewer.html', 'viewer']]) {
+for (const [page, name] of [['index.html', 'app'], ['viewer.html', 'viewer'], ['generic.html', 'generic']]) {
   const html = readFileSync(join(out, page), 'utf8')
     .replace(`./${name}.js`, `./${script(name)}`)
     .replace('./style.css', `./${stylesheet}`)

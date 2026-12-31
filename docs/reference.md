@@ -27,6 +27,7 @@ every tool in `tools/`, see [`workflow.md`](workflow.md).
 | `web/model-details.ts`, `src/model-info.ts` | Metadata presentation and GLB statistics |
 | `web/theme.ts`, `night-model.ts` | Interface/map themes and transient night rendering |
 | `web/open-landmarks.json`, `upstream-places.json` | Pinned upstream metadata and explicit place associations |
+| `src/generic-page.ts` | The page of generic models and their artwork credits |
 | `src/history.ts` | Static model history generated from Git |
 | `tools/sync-sources.ts` | Explicit upstream metadata refresh |
 
@@ -93,6 +94,23 @@ Models accept the following fields in addition to geometry paths:
 - `description`, `references` (`title`, HTTP(S) `url`, optional `author` and
   `license`), and `reviewStatus` (`unreviewed`, `draft`, `reviewed`). Structural
   validation does not automatically mark a model as visually or legally reviewed.
+
+- `artwork`: pictures by others that the model shows or is drawn with, each with
+  `title`, `author`, `license` with its version, `licenseUrl`, the original's
+  `url`, and `changes`, which Creative Commons licences ask to be said. The
+  model's `license` is its own and does not cover them.
+
+### Generic models
+
+`"generic": true` with a `name` marks a model of a kind of thing, such as a
+flagpole, that maps place from their own data. It has no entry in
+`catalog/landmarks/`, and may not have one. It is in no release, so clients such as
+Barrelman never import it, and it is not on the website's map. The website lists
+it, with its makers and its `artwork`, at
+[`generic.html`](https://landmarks.barrelman.dev/generic.html).
+
+The flagpole's artwork is written by `bun tools/flag-artwork.ts` from the index of
+Barrelman's flag pictures. Run it again when they change.
 
 A complete minimal catalog example (the file paths must exist before building):
 
@@ -537,6 +555,9 @@ for domain and DNS configuration.
 - **Placements are ODbL-1.0.** Anchors and `replaces` are derived from
   OpenStreetMap, © OpenStreetMap contributors.
 - The code in `src/`, `tools/` and `generators/` is CC0-1.0 as well.
+
+Pictures in a model's `artwork` keep the licence stated there; the repository's
+CC0 dedication does not cover them.
 
 Reference photos used while modelling keep their own licences and are not
 part of this repo. Upstream OpenLandmarks assets retain their original licenses.

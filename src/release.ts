@@ -39,7 +39,7 @@ import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { DEFAULT_MIN_ZOOM, creditsFor, licenseFor, validateCatalog, type Catalog, type CatalogLandmark, type CatalogModel, type Credit, type Place, type ModelType, type Reference } from './catalog'
+import { DEFAULT_MIN_ZOOM, creditsFor, licenseFor, validateCatalog, type Artwork, type Catalog, type CatalogLandmark, type CatalogModel, type Credit, type Place, type ModelType, type Reference } from './catalog'
 import { bakeOutline, bakePlacement, glbBounds, invertedFaces, triangleCount } from './glb'
 import { metalProblems } from './metal-sky'
 import { inspectGlb, type ModelInfo } from './model-info'
@@ -107,6 +107,8 @@ export type Asset = {
   description?: string
   assistance?: string
   references?: Reference[]
+  /** Not in Open Landmarks' schema: pictures by others on the model. */
+  artwork?: Artwork[]
   reviewStatus?: string
   licenseUrl?: string
   height?: number
@@ -311,6 +313,7 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
       tags: [...(model.tags ?? [])].sort(),
       ...(model.description ? { description: model.description } : {}),
       ...(model.references ? { references: model.references } : {}),
+      ...(model.artwork?.length ? { artwork: model.artwork } : {}),
       reviewStatus: model.reviewStatus ?? 'unreviewed',
       ...(model.licenseUrl ? { licenseUrl: model.licenseUrl } : {}),
       height: round(height, 2),
