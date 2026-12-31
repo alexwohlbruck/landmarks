@@ -1,0 +1,191 @@
+{
+  "id": "leipzig-nikolaikirche",
+  "file": "models/leipzig-nikolaikirche.glb",
+  "source": "generators/leipzig-nikolaikirche.ts",
+  "detail": "models/leipzig-nikolaikirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "romanesque",
+    "gothic",
+    "renaissance",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Hieronymus Lotter",
+      "kind": "person",
+      "role": "builder of the octagonal middle tower (1555)",
+      "url": "https://de.wikipedia.org/wiki/Hieronymus_Lotter"
+    },
+    {
+      "name": "Paul Speck",
+      "kind": "person",
+      "role": "master builder, took part in the octagonal middle tower (1555)",
+      "url": "https://de.wikipedia.org/wiki/Paul_Speck_(Baumeister)"
+    },
+    {
+      "name": "Johann Michael Senckeisen",
+      "kind": "person",
+      "role": "architect of the tower keeper's lodge, its roof and lantern (1730-1734)",
+      "url": "https://de.wikipedia.org/wiki/Johann_Michael_Senckeisen"
+    }
+  ],
+  "references": [
+    {
+      "title": "Église Saint Nicolas - Leipzig (DED5) - 2025-11-24 - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Nicolas_-_Leipzig_(DED5)_-_2025-11-24_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Nicolas - Leipzig (DED5) - 2025-11-24 - 2",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Nicolas_-_Leipzig_(DED5)_-_2025-11-24_-_2.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Nicolas - Leipzig (DED5) - 2025-11-24 - 3",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Nicolas_-_Leipzig_(DED5)_-_2025-11-24_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Nicolas - Leipzig (DED5) - 2025-11-24 - 5",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Nicolas_-_Leipzig_(DED5)_-_2025-11-24_-_5.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Nicolas - Leipzig (DED5) - 2025-11-24 - 10",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Nicolas_-_Leipzig_(DED5)_-_2025-11-24_-_10.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Nicolas - Leipzig (DED5) - 2025-11-24 - 11",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Nicolas_-_Leipzig_(DED5)_-_2025-11-24_-_11.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nikolaikirche Leipzig 2009",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Leipzig_2009.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Nikolai church (Leipzig)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolai_church_(Leipzig).jpg",
+      "author": "Avi1111",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nikolaikirche Leipzig 2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Leipzig_2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Facade of Nikolaikirche Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Facade_of_Nikolaikirche_Leipzig.jpg",
+      "author": "RudolfSimon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Nikolaikirche - Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_-_Leipzig.jpg",
+      "author": "Yves Rötting",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Nikolaikirche lub 2025-03-22",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Nikolaikirche_lub_2025-03-22.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 42 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_42_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Nikolaikirchhof - Nikolaikirche 03 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Nikolaikirchhof_-_Nikolaikirche_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Nikolaikirchhof - Nikolaikirche 04 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Nikolaikirchhof_-_Nikolaikirche_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Turm-Obersektion der Nikolaikirche in Leipzig -Nordostansicht- März 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Turm-Obersektion_der_Nikolaikirche_in_Leipzig_-Nordostansicht-_M%C3%A4rz_2026.jpg",
+      "author": "Cmuelle8",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Saint Nicholas church in Leipzig (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Nicholas_church_in_Leipzig_(3).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Nicholas church in Leipzig (7)",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Nicholas_church_in_Leipzig_(7).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saint Nicholas church in Leipzig (12)",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_Nicholas_church_in_Leipzig_(12).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nikolaikirche Leipzig, Turm bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Leipzig,_Turm_bei_Nacht.jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Nikolaikirche Leipzig und Nikolaisäule bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaikirche_Leipzig_und_Nikolais%C3%A4ule_bei_Nacht.jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Nikolaikirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Nikolaikirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2, DOM1, DGM1 and orthophoto of Saxony",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "wikidata": "Q694286"
+}
