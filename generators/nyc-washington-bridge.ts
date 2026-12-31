@@ -23,6 +23,8 @@
  *   ribs' crown, 45.4 m over and 41.3 m under, and the columns' 15 ft spacing.
  * Published (Wikipedia, citing Hutton 1889 and the Landmarks Commission): spans 510 ft, six
  *   ribs 13 ft deep and 14 ft apart, columns 15 ft apart, 134 ft clear over high water.
+ * The opening over Undercliff Avenue runs from y = 234.8 to 253.2, the pavement the lidar shows
+ * between the abutments on both faces.
  * Estimated: cornice and parapet profiles, bracing sizes, the Undercliff Avenue arch's rise.
  * Drawn sparser than real: cast rings (3 to a bay, real 5), lacing, dentils. Left out: stone
  * joints, the mesh of the fence, drain pipes, signs on the gantries.
@@ -363,7 +365,7 @@ const SPRING = 33.2 + W
 const ROUND = (c: number): Opening => ({ c, r: 9.15, spring: SPRING })
 const BANKS: { a: number; b: number; arches: Opening[] }[] = [
   { a: S, b: WEST - 7, arches: [ROUND(-240.85), ROUND(-218.25), ROUND(-195.65)] },
-  { a: EAST + 9, b: N, arches: [ROUND(173.7), ROUND(196.3), ROUND(218.85), { c: 243.6, r: 9, spring: 38.6 + W, rise: 4.4 }] },
+  { a: EAST + 9, b: N, arches: [ROUND(173.7), ROUND(196.3), ROUND(218.85), { c: 244, r: 9.2, spring: 38.6 + W, rise: 4.4 }] },
 ]
 
 function masonry(k: Kit) {
