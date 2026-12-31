@@ -1,8 +1,8 @@
 {
   "landmark": "nyc-triborough-bridge-queens-viaduct",
   "datum": "NAVD88",
-  "source": "USGS 3DEP lidar, NY_NewYorkCity",
-  "zero": 8.77,
+  "source": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+  "zero": 8.76,
   "roadways": [
     {
       "kind": "path",

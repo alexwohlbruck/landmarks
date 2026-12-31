@@ -13,7 +13,12 @@
  *
  * Sources:
  * - OSM: the outline relation/5891266, whose edges the decks follow, and the
- *   roads under it, which no column or wall stands in.
+ *   ways under it.
+ * - Lidar (NOAA Digital Coast 9306, 2017 NYC Topobathy, flown May to July 2017)
+ *   and New York State orthophotos of 2020 and 2024 (orthos.its.ny.gov), for the
+ *   supports: columns where the lidar saw them beside or between decks, and the
+ *   deck's expansion joints, which stand over the bents. Both are moved 0.85 m
+ *   north, from NAD83 to the map's WGS84.
  * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), every return within 14 m of the OSM
  *   outline, heights in m NAVD88.
  *   Measured: the road's height at both edges and the middle every 12 m, the
@@ -25,13 +30,17 @@
  *     https://commons.wikimedia.org/wiki/File:Triborough_Bridge_viewed_from_Astoria_Blvd.jpg
  *   - the approach (HAER) (Lowe, Jet, Public domain):
  *     https://commons.wikimedia.org/wiki/File:TRIBOROUGH_SUSPENSION_BRIDGE,_QUEENS_APPROACH._-_Triborough_Bridge,_Passing_through_Queens,_Manhattan_and_the_Bronx,_Queens_(subdivision),_Queens_County,_NY_HAER_NY,41-QUE,2-4.tif
- * - Estimated: the columns' places, 30 m apart, as neither the lidar nor a photo
- *   shows them.
+ * - Supports: bents at the measured joints, 29.2 to 457.7 m from the anchorage
+ *   (43 m over 21st Street); outer columns seen in the lidar at seven of them.
+ *   Estimated: the bents at 370 and 429 m, halfway between joints; the middle
+ *   columns; the outer ones the lidar missed, set as the measured ones.
+ * - OSM draws the footways 688227263 and 1231388766 under the deck's edge, through
+ *   the outer columns of three measured bents; the bents stay.
  */
 import { approaches, newKit, save, type BentKind, type Row } from './nyc-triborough-bridge'
 
 /** NAVD88 height of y = 0, where the map stands the model. */
-const D0 = 8.77
+const D0 = 8.76
 /** The model's origin in the survey's frame, metres east and north of -73.9243, 40.7874. */
 const SITE = { e: 165, n: -1455, d0: D0 }
 
@@ -67,9 +76,29 @@ const DECKS: Record<string, Row[]> = {
     [312.6, -1600.5, 309.8, -1603.4, 18.01, 18.03, 18.03, 0, 1], [321.3, -1608.6, 318.5, -1611.5, 17.54, 17.55, 17.56, 0, 1], [330, -1616.7, 327.3, -1619.6, 17.11, 17.11, 17.11, 0, 1], [338.8, -1624.8, 336.1, -1627.7, 16.79, 16.79, 16.79, 0, 0],
   ],
 }
-/** What stands under each deck: [station, columns' places across]. */
+/**
+ * What stands under each deck: a bent to a line, its columns in order across
+ * the deck, each its east, its north and the road's height over it.
+ */
 const BENTS: Record<string, [BentKind, number[][]]> = {
-  'queens': ['old', [[1.28, 0.13, 0.5, 0.87], [3.83, 0.13, 0.5, 0.87], [6.21, 0.13, 0.5, 0.87], [8.25, 0.13, 0.5, 0.87], [11.31, 0.13, 0.5, 0.87], [13.7, 0.13, 0.5, 0.87], [16.25, 0.13, 0.5, 0.87], [18.68, 0.13, 0.5, 0.87], [21.19, 0.13, 0.5, 0.87], [23.74, 0.13, 0.5, 0.87], [26.29, 0.13, 0.5, 0.87], [28.68, 0.13, 0.5, 0.87], [31.23, 0.13, 0.5, 0.87], [33.78, 0.13, 0.5, 0.87], [36.17, 0.13, 0.5, 0.87], [38.59, 0.13, 0.5, 0.87]]],
+  'queens': ['old', [
+    [57.19, -1283.71, 33.19, 43.87, -1291.43, 33.15, 30.55, -1299.16, 33.11],
+    [71.82, -1309.01, 32.19, 58.71, -1316.92, 32.13, 45.59, -1324.83, 32.07],
+    [86.42, -1334.09, 31.11, 73.44, -1342.24, 31.06, 60.66, -1350.25, 31.01],
+    [107.65, -1371.37, 29.58, 95.09, -1379.72, 29.66, 82.54, -1388.08, 29.74],
+    [121.47, -1395.87, 28.57, 109.29, -1404.31, 28.75, 97.12, -1412.75, 28.92],
+    [135.74, -1419.4, 27.55, 124.45, -1427.61, 27.74, 112.74, -1436.1, 27.92],
+    [153.46, -1442.3, 26.51, 141.49, -1451.29, 26.7, 129.93, -1459.99, 26.89],
+    [170.47, -1464.15, 25.47, 158.6, -1473.45, 25.69, 147.13, -1482.45, 25.91],
+    [186.99, -1485.5, 24.49, 175.94, -1494.46, 24.73, 164.5, -1503.74, 24.97],
+    [204.27, -1504.27, 23.52, 193.22, -1513.53, 23.77, 181.8, -1523.13, 24.02],
+    [220.52, -1520.7, 22.73, 209.43, -1530.2, 22.96, 198.72, -1539.38, 23.19],
+    [234.14, -1533.41, 21.98, 223.22, -1543.05, 22.17, 212.67, -1552.37, 22.37],
+    [256.08, -1553.75, 20.85, 245.37, -1563.57, 20.96, 235.03, -1573.04, 21.06],
+    [278.41, -1574.44, 19.79, 267.91, -1584.47, 19.79, 257.41, -1594.5, 19.79],
+    [299.34, -1593.75, 18.79, 289.02, -1603.98, 18.78, 278.87, -1614.04, 18.78],
+    [319.51, -1612.36, 17.79, 309.36, -1622.77, 17.78, 299.56, -1632.82, 17.77],
+  ]],
 }
 /** Street lamps, from the lidar: east, north, deck, height over it, the arms' direction, their reach. */
 const LAMPS: [number, number, string, number, number, number][] = [
