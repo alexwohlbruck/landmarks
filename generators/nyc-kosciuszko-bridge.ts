@@ -33,11 +33,19 @@
  * https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html):
  * the eastbound deck's edges, heights and cross fall every 20 m (`EB`); its
  * legs, tops 92.7 m NAVD88, 31.2 m apart; all 56 stays, by where they meet the
- * leg and the deck (`MAIN`, `BACK`); its tower's pedestals; the piers' places in
- * Brooklyn, about 35 m apart; the abutment and the underpass in Queens. USGS's
+ * leg and the deck (`MAIN`, `BACK`); its tower's pedestals. USGS's
  * NY_NewYorkCity point cloud was flown here on 6 April 2014 by its own GPS
  * times and shows only the old bridge: none of it is used. The old bridge also
  * stands in the 2017 cloud, beside the eastbound span; none of it is used.
+ *
+ * Supports (New York State orthophotos, orthos.its.ny.gov, within about 1 m):
+ * the eastbound's piers and abutments from the girders' ends in 2016, before the
+ * deck was cast; the westbound's from its footings and piles in 2018; the walls
+ * of 54th Road and 54th Avenue from 2016 to 2022, aslant as the streets are, each
+ * street and its sidewalks in one opening. Two piers stand along 56th Road, not
+ * square to the deck. The columns' places on a pier are from park photos.
+ * A column of the westbound stands in the sidewalk of Cherry Street (y = -148)
+ * and the eastbound tower at the edge of the park's paving: both as built.
  *
  * Westbound span: newer than every public lidar survey. Its plan is from the
  * New York State orthophotos of 2020, 2022 and 2024 (orthos.its.ny.gov) and the
@@ -66,7 +74,8 @@
  * - "K-bridge south pylons jeh.jpg" and "Koscuiuszko walkway & cables jeh.jpg",
  *   Jim.henderson, CC BY-SA 4.0: leg tops, the path, its fence and lamps;
  * - "Kosciuszko Bridge July 2022.jpg", "Kosciuszko Bridge November 2022.jpg",
- *   "Under the K Bridge Park 105.jpg", Kidfly182, CC BY-SA 4.0, and "Under the
+ *   "Under the K Bridge Park 047.jpg", "... 048.jpg", "... 084.jpg", "... 099.jpg",
+ *   "... 105.jpg", "... 113.jpg", Kidfly182, CC BY-SA 4.0, and "Under the
  *   K Bridge Park 146.jpg", Kidfly182, CC BY 4.0: piers, girders, floor beams;
  * - "BklynQns Expy Kosciuszko 01.jpg", Tdorante10, CC BY-SA 4.0: stay sleeves,
  *   the floodlights on the legs;
@@ -77,9 +86,8 @@
  * can't change colour, so both are floodlit in their own: pale legs, red and
  * white stays, one of the schemes photographed. The street lamps are lit.
  *
- * Estimated besides: the piers' places on the westbound viaducts and the
- * eastbound's in Queens (one spacing, moved clear of the streets); two columns
- * a pier; girder depths; the path ramp's grade between its surveyed ends.
+ * Estimated besides: the westbound pier at y = 437 and the path ramp's own piers;
+ * girder depths; the path ramp's grade between its surveyed ends.
  * Left out: sign gantries, the median lamps, drain pipes, inspection rails.
  */
 import { Part, writeGlb, type V3 } from './mesh'
@@ -92,7 +100,7 @@ const H = (navd: number) => navd + DATUM
 
 /** A section across a deck: its left (north-west) edge and its right one, each [x, y, roadway height in NAVD88]. */
 type Row = [number, number, number, number, number, number]
-const EB: Row[] = [
+const EB_PLAIN: Row[] = [
   [-103.2, -406, 24.34, -75.5, -422.6, 24.92], [-93.2, -388.7, 24.75, -65.6, -405, 25.79], [-83.9, -372, 25.09, -55.9, -387.2, 26.57],
   [-75.1, -355, 25.39, -46.6, -369.2, 27.15], [-66.5, -337.6, 25.68, -37.9, -351, 27.53], [-59, -320.6, 25.96, -29.7, -332.5, 27.8],
   [-51.9, -302.4, 26.25, -22.1, -313.7, 28.09], [-44.7, -283.2, 26.54, -15.1, -294.8, 28.37], [-39.4, -266.5, 26.82, -9.1, -275.5, 28.66],
@@ -114,7 +122,7 @@ const EB: Row[] = [
   [-109, 635.1, 24.3, -77.7, 642.8, 23.84], [-114.1, 654.6, 24.61, -82.6, 662.4, 23.73], [-119.2, 674.1, 24.87, -87.4, 682, 23.62],
   [-122.5, 686.8, 25.12, -92.3, 701.7, 23.62],
 ]
-const WB: Row[] = [
+const WB_PLAIN: Row[] = [
   [-131.7, -389.1, 23.95, -108.3, -401.9, 24.43], [-121.8, -371.7, 23.96, -98.8, -384.8, 24.82], [-112.3, -354.9, 23.94, -89.4, -367.6, 25.16],
   [-103.4, -338.9, 24.04, -80.2, -350.3, 25.47], [-95.1, -321.6, 24.23, -71.7, -332.7, 25.76], [-87.3, -304.2, 24.53, -63.6, -314.9, 26.05],
   [-80.4, -287.3, 24.83, -56.1, -296.8, 26.34], [-74, -269.8, 25.13, -49.5, -278.3, 26.62], [-67.7, -251.2, 25.38, -43, -259.9, 26.91],
@@ -221,24 +229,55 @@ function sheet(p: Part, R: Row[], ss: number[], a: At, b: At, side: number, up: 
 /** The eight-cornered block between two sections' worth of corners. */
 function block(p: Part, bottom: V3[], top: V3[], caps = [true, true]) { loftSolid(p, [bottom, top], caps) }
 
+/** A wall or pier line crossing the decks aslant, in plan: through two points [x, y]. */
+type Line = [[number, number], [number, number]]
+const lineY = ([[xa, ya], [xb, yb]]: Line) => (x: number) => ya + ((yb - ya) * (x - xa)) / (xb - xa)
+/** The section of a deck along a line: each edge where the line crosses it. */
+function cut(R: Row[], line: Line): Row {
+  const y = lineY(line), hit = (k: 0 | 3): number => {
+    let lo = 0, hi = R.length - 1
+    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2, q = rowAt(R, m); if (q[k + 1] < y(q[k])) lo = m; else hi = m }
+    return (lo + hi) / 2
+  }
+  const [a, b] = [rowAt(R, hit(0)), rowAt(R, hit(3))]
+  return [a[0], a[1], a[2], b[3], b[4], b[5]]
+}
+/** A deck with sections along the lines set in, and the plain ones too near them left out. */
+function withCuts(R: Row[], lines: Line[]): Row[] {
+  const cuts = lines.map((l) => cut(R, l))
+  const plain = R.filter((q, i) => i === 0 || i === R.length - 1 || cuts.every((c) => { const [a, b] = [q[1] - c[1], q[4] - c[4]]; return a * b > 0 && Math.min(Math.abs(a), Math.abs(b)) > 5 }))
+  return [...plain, ...cuts].sort((a, b) => yOf(a) - yOf(b))
+}
+
+/** The walls of the two streets under the Queens approach, west and east of each (orthophotos of 2016, 2018 and 2022). */
+const EB_WALLS: Line[] = [[[-97.7, 585.6], [-64.5, 599.7]], [[-101.2, 600.4], [-70, 615.6]], [[-119.5, 662.8], [-85.9, 677.25]], [[-150, 672.4], [-88, 696]]]
+const WB_WALLS: Line[] = [[[-117.8, 577.3], [-99.5, 585.7]], [[-123, 591.2], [-103.4, 600.3]], [[-150, 653.3], [-120, 663.9]], [[-150, 672.4], [-88, 696]]]
+/** The two eastbound piers beside 56th Road, which stand along it (their girders' ends, orthophoto of 2016). */
+const EB_SKEW: Line[] = [[[-19, 254.2], [7.5, 267.2]], [[-22.5, 291.5], [2, 303]]]
+const EB = withCuts(EB_PLAIN, [...EB_SKEW, ...EB_WALLS]), WB = withCuts(WB_PLAIN, WB_WALLS)
+const middle = (R: Row[], l: Line) => yOf(cut(R, l))
+
 /** The westbound road past y = 290, where the path leaves it, and the path's own ramp. */
 const SPLIT = 290, PATH_END = 562, PATH_W = 7
 const pathOffset = piecewise([[SPLIT, PATH_W], [PATH_END, 6.3], [672, 0]])
 function inset(r: Row, d: number): Row { const p = point(r, [d, 0]); return [p[0], p[1], p[2] - DATUM, r[3], r[4], r[5]] }
 const sSplit = sAt(WB, SPLIT)
 const WB_ROAD: Row[] = [sSplit, ...WB.map((_, i) => i).filter((i) => i > sSplit + 0.2)].map((s) => { const r = rowAt(WB, s); return inset(r, Math.max(0.01, pathOffset(r[1]))) })
+/** The ramp's outer wall keeps clear of the sidewalk along Laurel Hill Boulevard, which runs at its foot. */
+const rampWall = piecewise([[478, 0], [496, 0.7]])
 const PATH: Row[] = (() => {
-  const from = rowAt(WB, sSplit)[2], end = 14.35 // the street's level where it lands (Mapterhorn)
+  const from = rowAt(WB_PLAIN, sAt(WB_PLAIN, SPLIT))[2], end = 14.35 // the street's level where it lands (Mapterhorn)
   const z = piecewise([[SPLIT, from], [SPLIT + 20, from - 0.45], [PATH_END - 20, end + 0.55], [PATH_END, end]])
-  return stations(sSplit, sAt(WB, PATH_END + 4), 1).map((s) => {
-    const r = rowAt(WB, s), q = point(r, [6.6, 0]), h = z(r[1])
-    return [r[0], r[1], h, q[0], q[1], h]
+  return stations(sAt(WB_PLAIN, SPLIT), sAt(WB_PLAIN, PATH_END + 4), 1).map((s) => {
+    const r = rowAt(WB_PLAIN, s), a = point(r, [Math.max(0.001, rampWall(r[1])), 0]), q = point(r, [6.6, 0]), h = z(r[1])
+    return [a[0], a[1], h, q[0], q[1], h]
   })
 })()
 
 const E0 = -116, E1 = 190          // the eastbound cable-stayed unit's joints
 const W0 = -68, W1 = 223           // the westbound's
-const EB_WALL = 478, WB_WALL = 476 // the abutments in Queens, where the walls begin
+const EB_WALL = 481, WB_WALL = 476 // the abutments in Queens, where the walls begin
+const EB_FILL = -404, WB_FILL = -385 // and in Brooklyn
 const first = (R: Row[]) => yOf(R[0]), last = (R: Row[]) => yOf(R[R.length - 1])
 
 type Parts = Record<'concrete' | 'shade' | 'steel' | 'red' | 'pale' | 'path' | 'lamp' | 'rail' | 'lens', Part>
@@ -302,7 +341,7 @@ function pier(P: Parts, R: Row[], y: number, detail: boolean, depth = 2.3, cols 
   else loftSolid(P.concrete, [ring(-depth - capD), ring(-depth)], [true, false])
   const n = detail ? 14 : 5, rad = w > 10 ? 1.1 : 0.85
   for (const t of cols) {
-    const c = point(r, [t * w, -depth - capD]), g = ground(c[0], c[1])
+    const c = point(r, [t * w, -depth - capD]), g = Math.min(...[-1, 1].flatMap((i) => [-1, 1].map((j) => ground(c[0] + i * rad, c[1] + j * rad))))
     const circle = (z: number): V3[] => Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * i) / n; return [c[0] + rad * Math.cos(a), c[1] + rad * Math.sin(a), z] })
     tubeOf(P.concrete, circle(g - 0.1), circle(c[2] + 0.35))
   }
@@ -322,7 +361,7 @@ function tubeOf(p: Part, a: V3[], b: V3[]) {
 function walled(P: Parts, R: Row[], y0: number, y1: number, detail: boolean, ends = [true, true]) {
   const ss = span(R, y0, y1)
   parapets(P, R, detail ? ss : span(R, y0, y1, 2), 0.3, detail)
-  const foot = (r: Row, d: number): V3 => { const p = point(r, [d, 0]); return [p[0], p[1], Math.min(p[2] - 0.3, ground(p[0], p[1]) - 0.1)] }
+  const foot = (r: Row, d: number): V3 => { const p = point(r, [d, 0]); return [p[0], p[1], Math.min(p[2] - 0.3, ground(p[0], p[1]) - 0.5)] }
   for (const s of [-1, 1]) for (let i = 1; i < ss.length; i++) {
     const [q, r] = [rowAt(R, ss[i - 1]), rowAt(R, ss[i])], d = s < 0 ? 0 : RIGHT, n = across(q)
     face(P.concrete, foot(q, d), foot(r, d), point(r, [d, -0.3]), point(q, [d, -0.3]), [n[0] * s, n[1] * s, 0])
@@ -343,6 +382,8 @@ const BACK: [number, number][] = [[13.6, 67.9], [22.7, 69.5], [31.9, 71.2], [41.
 const PLANE = 15.6 // the legs' and stays' planes from the deck's middle
 /** Half a leg's width and half its depth at its foot and its head: orthophotos at the head, lidar and the photos below. */
 const FOOT = [1.75, 3.5], HEAD = [1.6, 2.6]
+/** The legs stand a little outside their stays (lidar: 14.4 to 18 m from the middle). */
+const LEAN = 0.55
 
 type Tower = { R: Row[]; y: number; main: 1 | -1; scale: [number, number]; pedestal: number; skew: number; xc: number }
 const TOWERS: Tower[] = [
@@ -356,16 +397,17 @@ function tower(P: Parts, t: Tower, detail: boolean) {
   for (const s of [-1, 1]) {
     const x = s * PLANE, base = Math.max(...[-1, 1].flatMap((a) => [-1, 1].map((b) => ground(t.xc + x + a * 3, t.y + b * 5))))
     const foot = t.pedestal || base + 1.2
-    const [px, py] = t.pedestal ? [3.4, 5.6] : [2.7, 4.8]
+    // The eastbound's reach from 14 to 22 m out (lidar), so the park's path passes inside them.
+    const [px, py] = t.pedestal ? [4, 7] : [2.7, 4.8], pc = s * (t.pedestal ? 18 : PLANE + LEAN)
     // The pedestal, footed on the bank.
-    const ped = (z: (x: number, y: number) => number): V3[] => [[-px, -py], [px, -py], [px, py], [-px, py]].map(([a, b]) => { const q = at(x + a, t.y + b, 0); return [q[0], q[1], z(q[0], q[1])] })
+    const ped = (z: (x: number, y: number) => number): V3[] => [[-px, -py], [px, -py], [px, py], [-px, py]].map(([a, b]) => { const q = at(pc + a, t.y + b, 0); return [q[0], q[1], z(q[0], q[1])] })
     loftSolid(P.concrete, [ped((a, b) => ground(a, b) - 0.1), ped(() => foot)], [false, true])
     // The leg: tapering along the bridge, its top sloping up to the roadway's side.
     const top = H(92.7), ring = (hy: number, hx: number, z: (dx: number) => number): V3[] => {
       const c = detail ? 0.3 : 0, pts: [number, number][] = c
         ? [[-hx + c, -hy], [hx - c, -hy], [hx, -hy + c], [hx, hy - c], [hx - c, hy], [-hx + c, hy], [-hx, hy - c], [-hx, -hy + c]]
         : [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]]
-      return pts.map(([a, b]) => at(x + a, t.y + b, z(a)))
+      return pts.map(([a, b]) => at(x + s * LEAN + a, t.y + b, z(a)))
     }
     loftSolid(P.concrete, [ring(FOOT[1], FOOT[0], () => foot), ring(HEAD[1], HEAD[0], (a) => top - (a * s + HEAD[0]) * 0.55)], [false, true])
     const hy = (z: number) => lerp(FOOT[1], HEAD[1], (z - foot) / (top - foot))
@@ -390,7 +432,7 @@ function tower(P: Parts, t: Tower, detail: boolean) {
     // Three grooves up each broad face, stepping off in turn.
     for (const f of [-1, 1]) [-0.9, 0, 0.9].forEach((o, i) => {
       const z1 = lerp(foot, top, [0.62, 0.95, 0.78][i]), hx = (z: number) => lerp(FOOT[0], HEAD[0], (z - foot) / (top - foot)) + 0.02
-      const q = (b: number, z: number) => at(x + f * hx(z), t.y + b, z)
+      const q = (b: number, z: number) => at(x + s * LEAN + f * hx(z), t.y + b, z)
       face(P.shade, q(o - 0.09, foot), q(o + 0.09, foot), q(o + 0.09, z1), q(o - 0.09, z1), [f, 0, 0])
     })
     // The racks of floodlights over the deck, on the faces toward the stays.
@@ -435,57 +477,60 @@ function lamps(P: Parts, R: Row[], y0: number, y1: number, d: number, reach: num
   }
 }
 
+/** The point of a deck's edge at y, just under its roadway. */
+function seek(R: Row[], d: number, y: number): V3 {
+  let lo = 0, hi = R.length - 1
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (point(rowAt(R, m), [d, 0])[1] < y) lo = m; else hi = m }
+  return point(rowAt(R, lo), [d, -0.15])
+}
+
 // ---- Everything ---------------------------------------------------------------------------
 
-/** Piers. The eastbound's in Brooklyn are the lidar's; the others keep one spacing, clear of the streets. */
-const EB_PIERS = [-396, -363, -330, -297, -262, -225, -188, -151, 226, 262, 298, 334, 370, 406, 442]
-const WB_PIERS = [-350, -323, -288, -253, -204, -169, -134, -99, 249, 282]
-const WB_ROAD_PIERS = [315, 350, 385, 420, 450]
-const PATH_PIERS = [315, 350, 385, 420, 450, 478]
-/** The two streets under the walled approach, 54th Road and 54th Avenue: [from, to] along each deck. */
-const EB_STREETS: [number, number][] = [[583, 603], [669, 688]]
-const WB_STREETS: [number, number][] = [[575, 594], [657, 674]]
+/** Piers, by the middle of the deck. Eastbound: the girders' ends in the orthophoto of 2016, before the deck was cast; westbound: the footings in that of 2018. */
+const EB_PIERS = [-363.6, -328.8, -297, -267.3, -228.7, -189.6, -151.7, 225.8, ...EB_SKEW.map((l) => middle(EB_PLAIN, l)), 332.7, 370.6, 407.6, 444.4]
+const WB_PIERS = [-353, -321.5, -288.5, -255, -220.5, -184.5, -148, -106.5, 247, 281.5]
+const WB_ROAD_PIERS = [317, 357.5, 398, 437]
+const PATH_PIERS = [317, 357.5, 398, 437, 476]
+/** Where the two columns stand across the deck: photos from the park, and the footings' places. */
+const EB_COLS = [0.18, 0.84], WB_COLS = [0.22, 0.83]
+/** The decks' depth over the two streets: 54th Avenue lies 5.5 m under the roadway (lidar) and lets trucks through. */
+const UNDERPASS = 1.1
 
 function build(detail: boolean): Parts {
   const names = ['concrete', 'shade', 'steel', 'red', 'pale', 'path', 'lamp', 'rail', 'lens'] as const
   const P = Object.fromEntries(names.map((n) => [n, new Part()])) as Parts
   // Eastbound.
-  viaduct(P, EB, first(EB), E0, detail)
+  walled(P, EB, first(EB), EB_FILL, detail)
+  viaduct(P, EB, EB_FILL, E0, detail)
   stayedDeck(P, EB, E0, E1, detail)
   viaduct(P, EB, E1, EB_WALL, detail)
   // Westbound.
-  viaduct(P, WB, first(WB), W0, detail)
+  walled(P, WB, first(WB), WB_FILL, detail)
+  viaduct(P, WB, WB_FILL, W0, detail)
   stayedDeck(P, WB, W0, W1, detail)
   viaduct(P, WB, W1, SPLIT, detail)
   viaduct(P, WB_ROAD, SPLIT, WB_WALL, detail)
   viaduct(P, PATH, SPLIT, 500, detail, 1.5)
   walled(P, PATH, 500, last(PATH), detail, [true, false])
-  for (const [R, start, streets] of [[EB, EB_WALL, EB_STREETS], [WB_ROAD, WB_WALL, WB_STREETS]] as [Row[], number, [number, number][]][]) {
+  for (const [R, start, streets] of [[EB, EB_WALL, EB_WALLS], [WB_ROAD, WB_WALL, WB_WALLS]] as [Row[], number, Line[]][]) {
     let y = start
-    for (const [a, b] of streets) { walled(P, R, y, a, detail); viaduct(P, R, a, b, detail, 1.5); y = b }
+    const [a0, b0, a1, b1] = streets.map((l) => middle(R, l))
+    for (const [a, b] of [[a0, b0], [a1, b1]]) { walled(P, R, y, a, detail); viaduct(P, R, a, b, detail, UNDERPASS); y = b }
     walled(P, R, y, last(R), detail, [true, true])
   }
   // The median paved between the two fills, on either side of 54th Road.
-  for (const [a, b] of [[479, 580], [606, 680]]) {
-    const ys = stations(a, b, 26), edge = (y: number): [V3, V3] => {
-      const p = (R: Row[], d: number, dz: number) => { let s = sAt(R, y); for (let k = 0; k < 4; k++) s += (y - point(rowAt(R, s), [d, 0])[1]) / 19; return point(rowAt(R, Math.min(s, R.length - 1)), [d, dz]) }
-      return [p(WB, RIGHT, -0.15), p(EB, 0, -0.15)]
-    }
-    for (let i = 1; i < ys.length; i++) { const [q, r] = [edge(ys[i - 1]), edge(ys[i])]; face(P.concrete, q[0], q[1], r[1], r[0], [0, 0, 1]) }
-  }
-  // The Brooklyn abutments, at the outline's end.
-  for (const R of [EB, WB]) {
-    const r = R[0], u = across(r), foot = (d: number): V3 => { const p = point(r, [d, 0]); return [p[0], p[1], ground(p[0], p[1]) - 0.1] }
-    for (const [k, n] of [[0.2, -1], [1.4, 1]] as [number, number][]) { // a thin wall under the last girders
-      const v: V3 = [-u[1] * k, u[0] * k, 0], m = (p: V3): V3 => [p[0] + v[0], p[1] + v[1], p[2]]
-      face(P.concrete, m(foot(0)), m(foot(RIGHT)), m(point(r, [RIGHT, -0.4])), m(point(r, [0, -0.4])), [-u[1] * n, u[0] * n, 0])
-    }
+  const ends: [Line | number, Line | number][] = [[WB_WALL + 3, WB_WALLS[0]], [WB_WALLS[1], WB_WALLS[2]]]
+  for (const [from, to] of ends) {
+    const edge = (l: Line | number): [V3, V3] => typeof l === 'number' ? [seek(WB, RIGHT, l), seek(EB, 0, l)] : [point(cut(WB, l), [RIGHT, -0.15]), point(cut(EB, l), [0, -0.15])]
+    const [a, b] = [edge(from), edge(to)], ys = [0, 1, 2, 3, 4].map((k) => k / 4)
+    const rows = ys.map((t): [V3, V3] => t === 0 ? a : t === 1 ? b : [seek(WB, RIGHT, lerp(a[0][1], b[0][1], t)), seek(EB, 0, lerp(a[1][1], b[1][1], t))])
+    for (let i = 1; i < rows.length; i++) { const [q, r] = [rows[i - 1], rows[i]]; face(P.concrete, q[0], q[1], r[1], r[0], [0, 0, 1]) }
   }
   path(P, WB, first(WB), SPLIT, detail, true)
   path(P, PATH, SPLIT, last(PATH), detail, false)
 
-  for (const y of EB_PIERS) pier(P, EB, y, detail)
-  for (const y of WB_PIERS) pier(P, WB, y, detail)
+  for (const y of EB_PIERS) pier(P, EB, y, detail, 2.3, EB_COLS)
+  for (const y of WB_PIERS) pier(P, WB, y, detail, 2.3, y === -106.5 ? [0.25, 0.86] : WB_COLS)
   for (const y of WB_ROAD_PIERS) pier(P, WB_ROAD, y, detail)
   for (const y of PATH_PIERS) pier(P, PATH, y, detail, 1.5, [0.5], 0.8)
   for (const [R, y] of [[EB, E0], [EB, E1], [WB, W0], [WB, W1]] as [Row[], number][]) pier(P, R, y, detail, 2.35, [0.2, 0.8], 1.9) // the joints' broader piers
@@ -500,7 +545,7 @@ function build(detail: boolean): Parts {
 
 if (import.meta.main) {
   // By night floodlights at the deck and the feet wash the legs, and small ones the stays.
-  const onLeg = (p: V3) => TOWERS.some((t) => Math.abs(p[1] - t.y) < 3.7 && Math.abs(Math.abs(p[0] - t.xc) - PLANE) < 1.95)
+  const onLeg = (p: V3) => TOWERS.some((t) => Math.abs(p[1] - t.y) < 3.7 && Math.abs(Math.abs(p[0] - t.xc) - PLANE - LEAN) < 1.95)
   const CONCRETE = { ...finish('concrete', 0xd9d5c9), floodlight: (p: V3, n: V3) => (onLeg(p) && n[2] < 0.3 ? 0.95 : 0) }
   const STEEL: Swatch = finish('edge-girder', 0x7f8b95)
   const SHADE: Swatch = finish('concrete-shade', 0xaaa79f)

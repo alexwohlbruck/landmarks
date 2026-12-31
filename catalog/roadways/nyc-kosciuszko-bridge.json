@@ -2,7 +2,7 @@
   "landmark": "nyc-kosciuszko-bridge",
   "datum": "NAVD88",
   "source": "NOAA Digital Coast 9306, 2017 NYC Topobathy Lidar, flown May 2017",
-  "zero": -1.64,
+  "zero": -1.51,
   "roadways": [
     {
       "kind": "road",
