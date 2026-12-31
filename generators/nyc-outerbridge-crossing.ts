@@ -29,19 +29,21 @@
  * towers 228.0 m apart; truss planes 14.4 m apart; walkways to 9.9 m either
  * side; viaduct deck 17.6 m wide; every tier of the river piers, their plinths
  * and tops; the viaduct piers near the water, 31.4 to 31.6 m apart; the
- * abutments, where returns from the ground under the deck stop.
+ * Staten Island abutment, where returns from the ground under the deck stop.
  *
  * Orthophotos: New Jersey 2020 (NJOGIS, img.nj.gov, no access constraints), in
  * which the pier feet show beside the leaning deck: 31.6 m apart to the
  * railway, 19.64 m apart from there toward the abutment; New York State 2020 to
  * 2024 (orthos.its.ny.gov): deck joints every fourth pier on Staten Island;
- * USGS NAIP. Eleven piers near the railway and State Street, where no foot
- * shows, are placed clear of the tracks and the roads: estimated.
+ * USGS NAIP. Twenty piers from the railway at Market Street west, where few
+ * feet show, are estimated: a joint in the deck every fourth to sixth pier,
+ * none in the way of the tracks, State Street or West Side Avenue.
  *
  * Published: spans 300, 375, 750, 375 and 300 ft; 62 ft wide at the truss and
  * 50 ft on the viaducts; 143 ft of clearance (Port Authority; nycroads.com);
  * rivet-connected Warren through truss (historicbridges.org); 74 deck girder
- * spans in all (the model has 68); opened 29 June 1928 (Wikipedia).
+ * spans in all, as here; New Jersey viaduct 4,578 ft, which sets its abutment;
+ * opened 29 June 1928 (Wikipedia).
  * https://www.panynj.gov/bridges-tunnels/en/Outerbridge-crossing/facts-info.html
  * https://en.wikipedia.org/wiki/Outerbridge_Crossing
  *
@@ -59,6 +61,11 @@
  *   Lowe, public domain: the whole bridge from the air, 1991;
  * - "The Outerbridge Crossing, at night.jpg", Xx surfer1dude xx, public domain:
  *   white lamps along both top chords, amber street lamps on the viaducts.
+ *
+ * Under the bridge: three tracks and West Side Avenue pass between the piers,
+ * and Boggs Street through the fill west of the abutment, in an opening whose
+ * walls are placed from the orthophotos. Lidar can't tell fill from viaduct
+ * between the abutment and that street: the deck is too low to see under.
  *
  * Estimated: members' widths, drawn as plain boxes or plates for the real
  * latticed ones; the bottom chord's depth (2.4 m under the roadway); the
@@ -286,7 +293,10 @@ function pier(P: Part, place: (o: number, a: number, z: number) => V3, tiers: Ti
       const [a, b, c, d] = [place(oa, s * h, za), place(ob, s * h, zb), place(ob, s * h, ztop), place(oa, s * h, ztop)]
       if (s < 0) P.quad(a, b, c, d); else P.quad(b, a, d, c)
     }
-    P.quad(place(oa, h, za), place(ob, h, zb), place(ob, -h, zb), place(oa, -h, za))
+    // The soffit, smooth-shaded toward the arch's middle.
+    const c = place(0, 0, spring), n = (o: number, z: number) => norm(sub(c, place(o, 0, z))), [na, nb] = [n(oa, za), n(ob, zb)]
+    P.tri(place(oa, h, za), place(ob, h, zb), place(ob, -h, zb), undefined, undefined, undefined, [na, nb, nb])
+    P.tri(place(oa, h, za), place(ob, -h, zb), place(oa, -h, za), undefined, undefined, undefined, [na, nb, na])
   }
   if (detail) P.quad(place(-inn, -h, ztop), place(inn, -h, ztop), place(inn, h, ztop), place(-inn, h, ztop))
 }
@@ -308,11 +318,14 @@ function riverPiers(P: Parts, detail: boolean) {
   }
 }
 
-const NJ_WALL = -1611, SI_WALL = 846 // the abutments (lidar)
+/** The abutments: New Jersey's at the published length of its viaduct, 4,578 ft from the trusses; Staten Island's from lidar. */
+const NJ_WALL = -1714.6, SI_WALL = 846
+/** Boggs Street passes through the fill behind the New Jersey abutment, between these walls (orthophotos). */
+const BOGGS = [-1768, -1750]
 const run = (from: number, step: number, n: number) => Array.from({ length: n }, (_, i) => from + step * i)
 /** The viaducts' piers, metres along the line. */
 const WEST_PIERS = [
-  ...run(-351.6, -31.58, 23), -1062, -1084, ...run(-1100, -19.64, 16), -1426, -1446, -1466, -1486, -1506, -1536, -1555, -1574, -1593,
+  ...run(-351.6, -31.58, 23), -1062, -1084, ...run(-1100, -19.64, 16), -1426, -1446, -1466, -1486, -1502, -1519, -1539, -1558.5, -1578, -1597.5, -1624, -1646.5, -1664, -1681, -1698,
 ]
 const EAST_PIERS = [...run(351, 31.45, 12), 726, 755, 784, 813]
 const GIRDER = 2.9 // the plate girders' bottom under the roadway
@@ -338,8 +351,18 @@ function viaductPiers(P: Parts, detail: boolean) {
 // ---- Viaduct decks and the walled approaches ------------------------------------------------
 
 const HALF = 8.8 // half the viaduct's deck
-const cuts = (R: Station[], a: number, b: number, detail: boolean) =>
-  (detail || a < -500 ? [a, ...R.map((r) => r[0]).filter((s) => s > a + 4 && s < b - 4).filter((_, i) => detail || i % 2 === 0), b] : stations(a, b, 160))
+/** Sections from a to b: the table's own in the detail model, in the low one only as many as keep the deck within 0.15 m of them. */
+function cuts(R: Station[], a: number, b: number, detail: boolean): number[] {
+  const all = [a, ...R.map((r) => r[0]).filter((s) => s > a + 4 && s < b - 4), b]
+  if (detail) return all
+  const out = [a], p = (s: number) => at(R, s, [0, 0])
+  const fits = (i: number, j: number) => all.slice(i + 1, j).every((s) => {
+    const [q, u, v] = [p(s), p(all[i]), p(all[j])], t = (s - all[i]) / (all[j] - all[i])
+    return Math.hypot(...[0, 1, 2].map((k) => q[k] - u[k] - (v[k] - u[k]) * t)) < 0.15
+  })
+  for (let i = 0; i < all.length - 1;) { let j = i + 1; while (j + 1 < all.length && fits(i, j + 1)) j++; out.push(all[j]); i = j }
+  return out
+}
 
 function parapet(P: Parts, R: Station[], ss: number[], s: number, down: number, detail: boolean) {
   sheet(P.concrete, R, ss, [s * HALF, -down], [s * HALF, 1.05], s, 0)
@@ -347,30 +370,30 @@ function parapet(P: Parts, R: Station[], ss: number[], s: number, down: number, 
   sheet(P.concrete, R, ss, [s * (HALF - 0.4), 1.05], [s * (HALF - 0.4), detail ? 0 : -0.3], -s, 0)
 }
 
-function viaduct(P: Parts, R: Station[], a: number, b: number, detail: boolean) {
+function viaduct(P: Parts, R: Station[], a: number, b: number, detail: boolean, depth = GIRDER) {
   const ss = cuts(R, a, b, detail), G = 6.1
   for (const s of [-1, 1]) {
     parapet(P, R, ss, s, 0.55, detail)
     sheet(P.concrete, R, ss, [s * HALF, -0.55], [s * G, -0.55], 0, -1)
-    sheet(P.steel, R, ss, [s * G, -0.55], [s * G, -GIRDER], s, 0)
+    sheet(P.steel, R, ss, [s * G, -0.55], [s * G, -depth], s, 0)
     if (!detail) continue
-    sheet(P.steel, R, ss, [s * (G - 0.4), -GIRDER], [s * (G + 0.2), -GIRDER], 0, -1)
-    sheet(P.steel, R, ss, [s * (G - 0.2), -0.55], [s * (G - 0.2), -GIRDER], -s, 0)
+    sheet(P.steel, R, ss, [s * (G - 0.4), -depth], [s * (G + 0.2), -depth], 0, -1)
+    sheet(P.steel, R, ss, [s * (G - 0.2), -0.55], [s * (G - 0.2), -depth], -s, 0)
   }
-  if (!detail) { sheet(P.steel, R, ss, [-G, -GIRDER], [G, -GIRDER], 0, -1); return }
+  if (!detail) { sheet(P.steel, R, ss, [-G, -depth], [G, -depth], 0, -1); return }
   sheet(P.concrete, R, ss, [-G, -0.55], [G, -0.55], 0, -1)
   for (const s of [-1, 1]) { sheet(P.concrete, R, ss, [0.28 * s, 0], [0.28 * s, 0.85], s, 0) }
   sheet(P.concrete, R, ss, [-0.28, 0.85], [0.28, 0.85], 0, 1)
   // Cross frames between the girders, and the brackets outside them that carry the slab.
   for (const s of stations(a + 3, b - 3, 6.3)) {
     const u = right(R, s), n: V3 = [-u[1], u[0], 0], q = (o: number, dz: number) => at(R, s, [o, dz])
-    face(P.dark, q(-G, -1.7), q(G, -1.7), q(G, -0.55), q(-G, -0.55), n)
-    for (const e of [-1, 1]) P.dark.tri(q(e * G, -0.55), q(e * (HALF - 0.3), -0.55), q(e * G, -2.2))
+    face(P.dark, q(-G, -0.6 * depth), q(G, -0.6 * depth), q(G, -0.55), q(-G, -0.55), n)
+    for (const e of [-1, 1]) P.dark.tri(q(e * G, -0.55), q(e * (HALF - 0.3), -0.55), q(e * G, -0.76 * depth))
   }
 }
 
 /** A walled fill: its sides down to the ground, its parapets where `open` doesn't leave a side to a ramp, and the abutment. */
-function walled(P: Parts, R: Station[], G: Ground, a: number, b: number, detail: boolean, abutment: number, open: Record<number, number>) {
+function walled(P: Parts, R: Station[], G: Ground, a: number, b: number, detail: boolean, abutments: number[], open: Record<number, number>) {
   const ss = cuts(R, a, b, detail)
   for (const s of [-1, 1]) {
     const mine = ss.filter((v) => v > (open[s] ?? -1e9)), line = open[s] ? [open[s], ...mine] : mine
@@ -381,9 +404,11 @@ function walled(P: Parts, R: Station[], G: Ground, a: number, b: number, detail:
       face(P.concrete, foot(line[i - 1]), foot(line[i]), at(R, line[i], [s * HALF, -0.3]), at(R, line[i - 1], [s * HALF, -0.3]), [n[0] * s, n[1] * s, 0])
     }
   }
-  const u = right(R, abutment), e = abutment === a ? -1 : 1, n: V3 = [-u[1] * e, u[0] * e, 0]
-  const foot = (o: number): V3 => { const p = at(R, abutment, [o, 0]); return [p[0], p[1], ground(G, abutment, o) - 0.1] }
-  face(P.concrete, foot(-HALF), foot(HALF), at(R, abutment, [HALF, -0.3]), at(R, abutment, [-HALF, -0.3]), n)
+  for (const v of abutments) {
+    const u = right(R, v), e = v === a ? -1 : 1, n: V3 = [-u[1] * e, u[0] * e, 0]
+    const foot = (o: number): V3 => { const p = at(R, v, [o, 0]); return [p[0], p[1], ground(G, v, o) - 0.1] }
+    face(P.concrete, foot(-HALF), foot(HALF), at(R, v, [HALF, -0.3]), at(R, v, [-HALF, -0.3]), n)
+  }
 }
 
 function lamps(P: Parts, detail: boolean) {
@@ -391,7 +416,7 @@ function lamps(P: Parts, detail: boolean) {
   for (const i of JOINTS) if (detail || i % 4 === 0) for (const s of [-1, 1]) bead(P.lamp, [s * TX, i * PANEL, top(i) + (detail ? 0.85 : 0.6)], detail ? 0.5 : 0.85, !detail)
   // Street lamps on the viaducts, 63 m apart on either side in turn (orthophotos).
   for (const [R, a, b] of [[WEST, -1790, -340], [EAST, 340, 910]] as [Station[], number, number][])
-    stations(a, b, detail ? 31.5 : 63).forEach((s, k) => {
+    stations(a, b, detail ? 31.5 : 94.5).forEach((s, k) => {
       const e = k % 2 ? 1 : -1, p = at(R, s, [e * (HALF - 0.2), 1]), h = at(R, s, [e * (HALF - 2.3), 10.6])
       if (!detail) { bead(P.lamp, h, 0.75, true); return }
       const t: V3 = [p[0], p[1], p[2] + 9.2]
@@ -411,8 +436,10 @@ function build(detail: boolean): Parts {
   viaductPiers(P, detail)
   viaduct(P, WEST, NJ_WALL, -END, detail)
   viaduct(P, EAST, END, SI_WALL, detail)
-  walled(P, WEST, WEST_GROUND, WEST[0][0], NJ_WALL, detail, NJ_WALL, { [-1]: -1752, 1: -1794 }) // ramps join on either side past here
-  walled(P, EAST, EAST_GROUND, SI_WALL, EAST[EAST.length - 1][0], detail, SI_WALL, {})
+  walled(P, WEST, WEST_GROUND, BOGGS[1], NJ_WALL, detail, [BOGGS[1], NJ_WALL], {})
+  viaduct(P, WEST, BOGGS[0], BOGGS[1], detail, 1.2)
+  walled(P, WEST, WEST_GROUND, WEST[0][0], BOGGS[0], detail, [BOGGS[0]], { [-1]: BOGGS[0] - 1, 1: -1794 }) // ramps join on either side past here
+  walled(P, EAST, EAST_GROUND, SI_WALL, EAST[EAST.length - 1][0], detail, [SI_WALL], {})
   lamps(P, detail)
   return P
 }

@@ -2,7 +2,7 @@
   "landmark": "nyc-outerbridge-crossing",
   "datum": "NAVD88",
   "source": "USGS 3DEP lidar, USGS_Lidar_Point_Cloud_NJ_SdL5_2014_LAS_2015 west of Staten Island and NY_NewYorkCity on it (one flight, March and April 2014)",
-  "zero": -1.37,
+  "zero": -1.36,
   "roadways": [
     {
       "kind": "road",
