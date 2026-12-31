@@ -1,0 +1,102 @@
+{
+  "id": "nyc-third-avenue-bridge",
+  "file": "models/nyc-third-avenue-bridge.glb",
+  "detail": "models/nyc-third-avenue-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-third-avenue-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "swing-bridge",
+    "truss",
+    "road",
+    "footway"
+  ],
+  "references": [
+    {
+      "title": "Third Avenue Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Third_Avenue_Bridge_(New_York_City)"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Third Avenue Bridge NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Third_Avenue_Bridge_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Third Avenue Bridge 20090530-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Third_Avenue_Bridge_20090530-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "3rd Ave Br - Port Morris, The Bronx NY",
+      "url": "https://commons.wikimedia.org/wiki/File:3rd_Ave_Br_-_Port_Morris,_The_Bronx_NY.jpg",
+      "author": "Bebo2good1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Third Avenue Bridge View from the Bronx",
+      "url": "https://commons.wikimedia.org/wiki/File:Third_Avenue_Bridge_View_from_the_Bronx.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Central Component of the Swing Bridge 3rd Avenue",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Central_Component_of_the_Swing_Bridge_3rd_Avenue.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Third Avenue Bridge View from Manhattan",
+      "url": "https://commons.wikimedia.org/wiki/File:Third_Avenue_Bridge_View_from_Manhattan.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Port Morris Harlem River Waterfront",
+      "url": "https://commons.wikimedia.org/wiki/File:Port_Morris_Harlem_River_Waterfront.jpg",
+      "author": "E.C.B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Harlem River Drive - New York - 4295842175",
+      "url": "https://commons.wikimedia.org/wiki/File:Harlem_River_Drive_-_New_York_-_4295842175.jpg",
+      "author": "Dougtone",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NYC Third Avenue Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:NYC_Third_Avenue_Bridge.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

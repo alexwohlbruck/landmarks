@@ -1,0 +1,15 @@
+{
+  "id": "nyc-third-avenue-bridge",
+  "name": "Third Avenue Bridge",
+  "model": "nyc-third-avenue-bridge",
+  "lng": -73.9325351,
+  "lat": 40.8075498,
+  "bearing": 60.27,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7784766",
+  "replaces": [
+    "way/576005611"
+  ],
+  "place": "new-york-area"
+}
