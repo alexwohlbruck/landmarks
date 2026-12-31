@@ -11,7 +11,7 @@
  */
 import { deck, lamps, make, piers, ramp, spans, trussSpan } from './nyc-pulaski-skyway'
 
-if (import.meta.main) await make('nyc-pulaski-skyway-jersey-city', 'Pulaski Skyway, Jersey City viaduct', { s0: 3800, bearing: 77.184, d0: 1.55, sink: -0.03 }, (k) => {
+if (import.meta.main) await make('nyc-pulaski-skyway-jersey-city', 'Pulaski Skyway, Jersey City viaduct', { s0: 3800, bearing: 77.184, d0: 1.55, sink: 0.02 }, (k) => {
   for (const [a, b] of spans(3112.5, 4456)) trussSpan(k, a, b)
   piers(k, 3113, 4455)
   deck(k, 3112.5, 4456)
