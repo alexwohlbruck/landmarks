@@ -1,0 +1,17 @@
+{
+  "id": "kyiv-lavra-refectory-church",
+  "name": "Refectory Church of Saints Anthony and Theodosius",
+  "model": "kyiv-lavra-refectory-church",
+  "place": "kyiv",
+  "lng": 30.558007,
+  "lat": 50.434841,
+  "bearing": 337,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2263392",
+  "replaces": [
+    "relation/9395265",
+    "relation/9395264",
+    "way/676659094"
+  ]
+}
