@@ -1,0 +1,75 @@
+{
+  "id": "ilm-st-james-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "gothic-revival",
+    "religious"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "St. James Episcopal Church - Wilmington, North Carolina 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._James_Episcopal_Church_-_Wilmington,_North_Carolina_01.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. James Episcopal Church - Wilmington, North Carolina 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._James_Episcopal_Church_-_Wilmington,_North_Carolina_02.jpg",
+      "author": "Farragutful",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. James Episcopal Church, Wilmington NC.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._James_Episcopal_Church,_Wilmington_NC.jpg",
+      "author": "Etbecks",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Church in Wilmington - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Church_in_Wilmington_-_panoramio.jpg",
+      "author": "Idawriter",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. James Episcopal Church Wilmington 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._James_Episcopal_Church_Wilmington_01.jpg",
+      "author": "Edward Orde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. James Episcopal Church Wilmington 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._James_Episcopal_Church_Wilmington_02.jpg",
+      "author": "Edward Orde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. James Episcopal Church Wilmington 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._James_Episcopal_Church_Wilmington_03.jpg",
+      "author": "Edward Orde",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/ilm-st-james-church.glb",
+  "detail": "models/ilm-st-james-church.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/ilm-st-james-church.ts"
+}

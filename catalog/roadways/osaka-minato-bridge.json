@@ -1,0 +1,26 @@
+{
+  "landmark": "osaka-minato-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 3,
+      "ways": [111784902],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 3,
+      "ways": [184439076],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [435242186],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

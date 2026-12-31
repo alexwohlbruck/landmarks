@@ -22,6 +22,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Rapp & Rapp",
+      "kind": "organization",
+      "role": "architects of the building (1929)",
+      "url": "https://en.wikipedia.org/wiki/Rapp_and_Rapp"
     }
   ],
   "references": [
@@ -60,8 +72,27 @@
       "url": "https://commons.wikimedia.org/wiki/File:Kings_Theater_(16318457690).jpg",
       "author": "Maxim Pierre",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "New York State orthoimagery, 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "New York State ITS GIS Program Office",
+      "license": "public"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2014)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Kings Theatre (Brooklyn), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kings_Theatre_(Brooklyn)",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nyc-kings-theatre.glb",
-  "source": "generators/nyc-kings-theatre.ts"
+  "source": "generators/nyc-kings-theatre.ts",
+  "detail": "models/nyc-kings-theatre.detail.glb",
+  "detailZoom": 16
 }

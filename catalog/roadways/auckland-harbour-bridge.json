@@ -1,0 +1,44 @@
+{
+  "landmark": "auckland-harbour-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [77452184, 1278463573, 1278463574, 1278463577, 1278461704, 1278461705, 4371914, 183732408],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [77452174],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [183732417, 183732416, 1278461707, 1278461702, 1278463579, 1278463576, 1278463572, 77452175],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [317864451],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [617694087],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [623894433, 1278463571, 1278463575, 1278463578, 1278461703, 1278461706, 623894432, 623894428],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

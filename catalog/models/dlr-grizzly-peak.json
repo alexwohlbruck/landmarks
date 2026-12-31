@@ -1,0 +1,90 @@
+{
+  "id": "dlr-grizzly-peak",
+  "file": "models/dlr-grizzly-peak.glb",
+  "detail": "models/dlr-grizzly-peak.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dlr-grizzly-peak.ts",
+  "type": "landscape",
+  "collection": "landmarks",
+  "description": "A granite mountain of 2001 whose summit is a roaring grizzly bear, with waterfalls and the raft river of Grizzly River Run round it.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Chris Runco",
+      "kind": "person",
+      "role": "concept designer of Grizzly Peak",
+      "url": "https://www.designingdisney.com/parks/disneyland-resort/designing-california-adventure-grizzly-peak/"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the mountain and its rockwork",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "rockwork",
+    "bear"
+  ],
+  "references": [
+    {
+      "title": "USGS 3D Elevation Program lidar, CA_CaliforniaGaps_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap, Grizzly Peak",
+      "url": "https://www.openstreetmap.org/way/154274688",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Designing California Adventure's Grizzly Peak (Designing Disney)",
+      "url": "https://www.designingdisney.com/parks/disneyland-resort/designing-california-adventure-grizzly-peak/"
+    },
+    {
+      "title": "Grizzly Peak, Disney California Adventure",
+      "url": "https://www.flickr.com/photos/nyalr/51993761740/",
+      "author": "A Guy Named Nyal",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grizzly Peak, Disney California Adventure, Anaheim, California",
+      "url": "https://www.flickr.com/photos/kenlund/17188717697/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grizzly Peak, Disney California Adventure, Anaheim, California",
+      "url": "https://www.flickr.com/photos/kenlund/17208472200/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Grizzly Peak, Disney California Adventure, Anaheim, California",
+      "url": "https://www.flickr.com/photos/kenlund/17209837459/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "GrizzlyPeakRight fxwb.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:GrizzlyPeakRight_fxwb.jpg",
+      "author": "Elf",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

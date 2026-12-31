@@ -1,0 +1,15 @@
+{
+  "id": "gso-sternberger-house",
+  "name": "Sigmund Sternberger House",
+  "model": "gso-sternberger-house",
+  "place": "greensboro-area",
+  "lng": -79.778958,
+  "lat": 36.081143,
+  "bearing": 142.6,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/692848651"
+  ],
+  "wikidata": "Q20679840"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dlr-disneyland-hotel-adventure",
+  "name": "Disneyland Hotel, Adventure Tower",
+  "model": "dlr-disneyland-hotel-adventure",
+  "lng": -117.9262282,
+  "lat": 33.8085606,
+  "bearing": 359.48,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/49808804"
+  ],
+  "place": "disneyland"
+}

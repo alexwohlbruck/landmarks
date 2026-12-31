@@ -1,0 +1,126 @@
+{
+  "id": "carowinds-ripcord",
+  "file": "models/carowinds-ripcord.glb",
+  "detail": "models/carowinds-ripcord.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "author": "Alex Wohlbruck",
+  "source": "generators/carowinds-ripcord.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Sky Fun 1 Inc.",
+      "kind": "organization",
+      "role": "manufacturer of the ride, a Skycoaster (1995)",
+      "url": "https://coasterpedia.net/wiki/Sky_Fun_1_Inc."
+    },
+    {
+      "name": "William Kitchen",
+      "kind": "person",
+      "role": "inventor of the Skycoaster, with Ken Bird",
+      "url": "https://en.wikipedia.org/wiki/Skycoaster"
+    },
+    {
+      "name": "Ken Bird",
+      "kind": "person",
+      "role": "inventor of the Skycoaster, with William Kitchen",
+      "url": "https://en.wikipedia.org/wiki/Skycoaster"
+    }
+  ],
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "USGS_LPC_NC_Phase4_Mecklenburg_2016_LAS_2019 (lidar, 2016)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS_LPC_SC_Northern_D24 (lidar, 9 December 2024)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "NAIP orthoimagery, 28 April and 23 June 2025",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "author": "U.S. Department of Agriculture",
+      "license": "Public domain"
+    },
+    {
+      "title": "NC OneMap orthoimagery",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Digital Obstacle File (22 December 2026)",
+      "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dof/",
+      "author": "Federal Aviation Administration",
+      "license": "Public domain"
+    },
+    {
+      "title": "RipCord (Carowinds), Coasterpedia",
+      "url": "https://coasterpedia.net/wiki/RipCord_(Carowinds)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Skycoaster, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Skycoaster",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RipCord (Carowinds) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:RipCord_(Carowinds)_1.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Xtreme SkyFlyer 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Xtreme_SkyFlyer_02.jpg",
+      "author": "Andrevruas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Xtreme SkyFlyer 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Xtreme_SkyFlyer_03.jpg",
+      "author": "Andrevruas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Xtreme SkyFlyer 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Xtreme_SkyFlyer_05.jpg",
+      "author": "Andrevruas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Xtreme Skyflyer (Arch Tower).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Xtreme_Skyflyer_(Arch_Tower).JPG",
+      "author": "Coasterman1234",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Xtreme Skyflyer (California's Great America) 2024-07-16 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Xtreme_Skyflyer_(California%27s_Great_America)_2024-07-16_1.jpg",
+      "author": "Yelderberry",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

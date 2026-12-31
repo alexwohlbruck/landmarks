@@ -22,6 +22,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -78,8 +90,52 @@
       "url": "https://www.flickr.com/photos/149560474@N03/37716608186",
       "author": "SimplyDusty",
       "license": "Public domain mark"
+    },
+    {
+      "title": "Aerial view in 2014 of Houston, Texas, with a bird's-eye view of Reliant Stadium, the city's primary rodeo and pro- football facility LCCN2014632177.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_in_2014_of_Houston,_Texas,_with_a_bird's-eye_view_of_Reliant_Stadium,_the_city's_primary_rodeo_and_pro-_football_facility_LCCN2014632177.tif",
+      "author": "Carol M. Highsmith, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "Enron Stadium, Houston, Texas LCCN2011631609.tif",
+      "url": "https://commons.wikimedia.org/wiki/File:Enron_Stadium,_Houston,_Texas_LCCN2011631609.tif",
+      "author": "Carol M. Highsmith, Library of Congress",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Plaza at Minute Maid Park.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Plaza_at_Minute_Maid_Park.jpg",
+      "author": "Brian Reading",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Entree du Minute Maid Park (3432269823).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Entree_du_Minute_Maid_Park_(3432269823).jpg",
+      "author": "Mark Hodgins",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar TX_Coastal_B1_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP Plus orthophoto",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "USGS / USDA",
+      "license": "Public domain"
+    },
+    {
+      "title": "OSM way/129025430",
+      "url": "https://www.openstreetmap.org/way/129025430",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
     }
   ],
   "file": "models/hou-daikin-park.glb",
-  "source": "generators/hou-daikin-park.ts"
+  "source": "generators/hou-daikin-park.ts",
+  "detail": "models/hou-daikin-park.detail.glb",
+  "detailZoom": 16
 }

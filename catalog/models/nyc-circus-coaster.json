@@ -23,6 +23,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Zamperla",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Zamperla"
     }
   ],
   "references": [
@@ -37,8 +49,26 @@
       "url": "https://www.flickr.com/photos/9036889@N06/4860004489",
       "author": "milst1",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "New York State orthoimagery, New York City (2016 to 2024)",
+      "url": "https://orthos.its.ny.gov/arcgis/rest/services/wms",
+      "author": "New York State ITS Geospatial Services"
+    },
+    {
+      "title": "Circus Coaster (length, height and maker)",
+      "url": "https://rcdb.com/9254.htm",
+      "author": "Roller Coaster DataBase"
     }
   ],
   "file": "models/nyc-circus-coaster.glb",
-  "source": "generators/nyc-circus-coaster.ts"
+  "source": "generators/nyc-circus-coaster.ts",
+  "detail": "models/nyc-circus-coaster.detail.glb",
+  "detailZoom": 16
 }

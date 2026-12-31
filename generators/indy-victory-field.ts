@@ -61,11 +61,11 @@
  *   the canopy struts.
  * Left out: the arched Center Field Gate sign (off the outline), the lawn,
  *   the bullpens, the netting, the seat aisles.
- * Night: the light banks are `lamp`; the suite band and the scoreboard are
+ * Night: the light banks are `neon-floodlight`; the suite band and the scoreboard are
  *   `window`.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { type XY, finishGlb, writeModel } from './sea-tacoma-union-station'
 import { box } from './indy-world-war-memorial'
 import { poly } from './indy-st-john-the-evangelist'
@@ -243,6 +243,6 @@ const built = finishGlb('Victory Field', [
   { part: brick, material: finish('indy-vf-brick', 0xa0604f) },
   { part: stone, material: PALETTE.stone },
   { part: win, material: PALETTE.window },
-  { part: lamp, material: finish('lamp-floods', 0xd9dcd6) },
+  { part: lamp, material: FLOODLIGHT },
 ], { bearing: 0, height: 34.9, replaces: ['way/113047379'] }, 5000)
 await writeModel('indy-victory-field', built)

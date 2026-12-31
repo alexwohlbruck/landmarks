@@ -1,0 +1,14 @@
+{
+  "id": "heidepark-inselsteg",
+  "name": "Inselsteg",
+  "model": "heidepark-inselsteg",
+  "place": "heide-park",
+  "lng": 9.8753571,
+  "lat": 53.0230623,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/59298612"
+  ]
+}

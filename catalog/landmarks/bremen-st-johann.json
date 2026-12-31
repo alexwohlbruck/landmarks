@@ -1,0 +1,22 @@
+{
+  "id": "bremen-st-johann",
+  "name": "Propsteikirche St. Johann",
+  "model": "bremen-st-johann",
+  "place": "bremen",
+  "wikidata": "Q873562",
+  "lng": 8.8081973,
+  "lat": 53.0736921,
+  "bearing": 33.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/164166394",
+    "way/246319686",
+    "way/246319687",
+    "way/246319692",
+    "way/246319693",
+    "way/246319694",
+    "way/246319695",
+    "way/246629725"
+  ]
+}

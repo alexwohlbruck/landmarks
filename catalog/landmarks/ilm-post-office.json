@@ -1,0 +1,14 @@
+{
+  "id": "ilm-post-office",
+  "name": "Wilmington Post Office",
+  "model": "ilm-post-office",
+  "place": "wilmington-area",
+  "lng": -77.94834,
+  "lat": 34.23731,
+  "bearing": 354.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/593927066"
+  ]
+}

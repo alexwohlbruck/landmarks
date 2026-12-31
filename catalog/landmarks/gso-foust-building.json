@@ -1,0 +1,15 @@
+{
+  "id": "gso-foust-building",
+  "name": "Julius I. Foust Building",
+  "model": "gso-foust-building",
+  "place": "greensboro-area",
+  "lng": -79.807931,
+  "lat": 36.067158,
+  "bearing": 352.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/339633152"
+  ],
+  "wikidata": "Q6309868"
+}

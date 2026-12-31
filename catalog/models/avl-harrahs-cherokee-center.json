@@ -1,0 +1,63 @@
+{
+  "id": "avl-harrahs-cherokee-center",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "arena",
+    "auditorium",
+    "theater",
+    "brutalist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Asheville Civic Center, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/53418572521",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville Civic Center, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/53418893354",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville Civic Center and George Vanderbilt Hotel, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/53418738058",
+      "author": "Warren LeMay",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville Civic Center, Asheville, NC",
+      "url": "https://www.flickr.com/photos/59081381@N03/46690372712",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Asheville Civic Center, Asheville, NC (46690372192).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_Civic_Center,_Asheville,_NC_(46690372192).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/avl-harrahs-cherokee-center.glb",
+  "source": "generators/avl-harrahs-cherokee-center.ts",
+  "detail": "models/avl-harrahs-cherokee-center.detail.glb",
+  "detailZoom": 16
+}

@@ -1,0 +1,14 @@
+{
+  "id": "gso-300-north-greene",
+  "name": "300 North Greene Street",
+  "model": "gso-300-north-greene",
+  "place": "greensboro-area",
+  "lng": -79.790958,
+  "lat": 36.075535,
+  "bearing": 4.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/414234839"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "gso-winston-monument",
+  "file": "models/gso-winston-monument.glb",
+  "source": "generators/gso-winston-monument.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "statue",
+    "bronze",
+    "historic",
+    "revolutionary-war"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/gso-winston-monument.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Orlo Epps",
+      "kind": "person",
+      "role": "designer of the monument (1893)",
+      "url": "https://en.wikipedia.org/wiki/Orlo_Epps"
+    },
+    {
+      "name": "W. H. Mullins Company",
+      "kind": "organization",
+      "role": "maker of the statue (1895)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Joseph Winston monument Guilford Court House National Military Park.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Joseph_Winston_monument_Guilford_Court_House_National_Military_Park.JPG",
+      "author": "MarmadukePercy",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Winston Monument.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston_Monument.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mapillary image 1735573717937710",
+      "url": "https://www.mapillary.com/app/?pKey=1735573717937710",
+      "author": "apm-wa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Winston Monument, Commemorative Landscapes of North Carolina",
+      "url": "https://docsouth.unc.edu/commland/monument/125/"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2012-15, 2016-19, latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ]
+}

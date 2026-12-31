@@ -1,0 +1,73 @@
+{
+  "id": "heidepark-abenteuerhotel",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "amusement-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/heidepark-abenteuerhotel.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Aerial orthophotos DOP20",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Height models DOM1 and DGM1",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/28859128",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    },
+    {
+      "title": "Soltau - Heide Park Abenteuerhotel",
+      "url": "https://commons.wikimedia.org/wiki/File:Soltau_-_Heide_Park_Abenteuerhotel.jpg",
+      "author": "Oxfordian Kissuth",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hotel Port Royal Mitte",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Port_Royal_Mitte.JPG",
+      "author": "Brian Ammon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hotel Port Royal Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Port_Royal_Eingang.JPG",
+      "author": "Brian Ammon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hotel Port Royal",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Port_Royal.JPG",
+      "author": "YanCoasterman",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/heidepark-abenteuerhotel.glb",
+  "source": "generators/heidepark-abenteuerhotel.ts"
+}

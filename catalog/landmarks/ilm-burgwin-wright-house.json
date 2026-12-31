@@ -1,0 +1,15 @@
+{
+  "id": "ilm-burgwin-wright-house",
+  "name": "Burgwin-Wright House",
+  "model": "ilm-burgwin-wright-house",
+  "place": "wilmington-area",
+  "lng": -77.9462601,
+  "lat": 34.235186,
+  "bearing": 354.7,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q29791439",
+  "replaces": [
+    "way/974385224"
+  ]
+}

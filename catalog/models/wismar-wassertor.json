@@ -1,0 +1,119 @@
+{
+  "id": "wismar-wassertor",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "city-gate",
+    "brick-gothic",
+    "medieval",
+    "historic",
+    "film-location"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The last of Wismar's five medieval town gates, a Brick Gothic gatehouse of about 1450 with a different stepped gable to the harbour and to the town.",
+  "detail": "models/wismar-wassertor.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wismar Wassertor 15",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wassertor_15.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wassertor (Wismar) 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Wassertor_(Wismar)_2026.jpg",
+      "author": "Андрей Романенко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar - Wassertor - 20200816154803",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_Wassertor_-_20200816154803.jpg",
+      "author": "QCA7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar 2012 (10)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_2012_(10).jpg",
+      "author": "Soluvo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Wassertor 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wassertor_12.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Wassertor 2017-08",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wassertor_2017-08.jpg",
+      "author": "Zinneke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar Wassertor 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wassertor_08.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Wassertor 13",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wassertor_13.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2012.02.25.135139 Wassertor Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.25.135139_Wassertor_Wismar.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Wismar Wassertor 14",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wassertor_14.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "ALKIS cadastral map",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-wassertor.glb",
+  "source": "generators/wismar-wassertor.ts"
+}

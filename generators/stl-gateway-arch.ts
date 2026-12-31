@@ -58,6 +58,10 @@
  * lightness. Left out: the observation windows at the crown (16 a side,
  * 7 x 27 in, far below 200 px), the panel seams, the grounds and the
  * underground museum.
+ *
+ * Bare metal (STYLE.md): stainless skin, clean and shiny in
+ * "Gateway Arch, St. Louis.jpg",
+ * Lewis Hulbert, CC BY-SA 4.0, Wikimedia Commons.
  */
 import { Part, writeGlb, type V3 } from './mesh'
 import { finish } from './palette'
@@ -167,7 +171,7 @@ const TIP = Math.max(...body.flatMap((r) => r.p.map((q) => q[2])))
 // Floodlit from pits at the feet: brightest low on the legs, fading up to the crown.
 const flood = (p: V3) => 0.95 - 0.35 * (p[2] / TIP)
 
-const parts = [{ part: steel, material: { ...finish('stainless', 0xdadfe3, 0.35), floodlight: flood } }]
+const parts = [{ part: steel, material: { ...finish('stainless', 0xdadfe3, 0.35, 1), floodlight: flood } }]
 const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
 if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
 const replaces = ['relation/12813920', ...Array.from({ length: 32 }, (_, i) => `way/${1419494392 + i}`)]

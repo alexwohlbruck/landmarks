@@ -19,10 +19,140 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "John Hench",
+      "kind": "person",
+      "role": "designer of the Space Mountain concept",
+      "url": "https://en.wikipedia.org/wiki/John_Hench"
+    },
+    {
+      "name": "Bill Watkins",
+      "kind": "person",
+      "role": "designer of the roller coaster"
+    },
+    {
+      "name": "WED Enterprises",
+      "kind": "organization",
+      "role": "design firm of the attraction",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Dynamic Structures",
+      "kind": "organization",
+      "role": "manufacturer of the present track (2005)",
+      "url": "https://en.wikipedia.org/wiki/Dynamic_Structures"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/dlr-space-mountain.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USGS 3DEP lidar, CA_CaliforniaGaps_B23 (tile 11SMT415741), flown 10 November 2023",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Space Mountain (Disneyland), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Space_Mountain_(Disneyland)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "John Hench, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Hench",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dynamic Structures, Wikipedia (track of 2005)",
+      "url": "https://en.wikipedia.org/wiki/Dynamic_Structures",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Space Mountain, Roller Coaster DataBase",
+      "url": "https://rcdb.com/201.htm"
+    },
+    {
+      "title": "Space Mountain, Disneyland.jpg (2026)",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain,_Disneyland.jpg",
+      "author": "Contributor19",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Disneyland Tomorrowland IMG 3983.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneyland_Tomorrowland_IMG_3983.jpg",
+      "author": "deror_avi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Disneyland Aug22 025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneyland_Aug22_025.jpg",
+      "author": "Lyght",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Space Mountain (28099690590).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain_(28099690590).jpg",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hyperspace Mountain (27766072163).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hyperspace_Mountain_(27766072163).jpg",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Space Mountain (2010-04-10)",
+      "url": "https://www.flickr.com/photos/harshlight/4526901445/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Space Mountain, the name sign (2015-03-29)",
+      "url": "https://www.flickr.com/photos/harshlight/17296462051/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneyland_(1).jpg",
+      "author": "Jon Sullivan",
+      "license": "Public domain"
+    },
+    {
+      "title": "Space Mountain night.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Space_Mountain_night.JPG",
+      "author": "Alton",
+      "license": "Public domain"
+    },
+    {
+      "title": "Space Mountain Night (2008-10-26)",
+      "url": "https://www.flickr.com/photos/superstrikertwo/3270907765/",
+      "author": "Tyler",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Disneyland (24273559699).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneyland_(24273559699).jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    }
+  ]
 }

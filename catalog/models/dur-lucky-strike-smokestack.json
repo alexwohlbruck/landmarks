@@ -1,0 +1,85 @@
+{
+  "id": "dur-lucky-strike-smokestack",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "chimney",
+    "historic",
+    "sign",
+    "industrial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The brick smokestack of the American Tobacco Company's power plant, with LUCKY STRIKE and the cigarette's roundel set into it in white, yellow, red and black glazed brick.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "National Register nomination, American Tobacco Company Manufacturing Plant (DH1872)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1872.pdf"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (2010 to latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Rebuilding, Restoration Of Lucky Strike Smokestack On Track",
+      "url": "https://www.wral.com/news/local/story/101131/",
+      "author": "WRAL"
+    },
+    {
+      "title": "SKYL066 Overcast American Tobacco Campus DiscoverDurham.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL066_Overcast_American_Tobacco_Campus_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "SKYL023 Lucky Strike ATC Skyline DiscoverDurham.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL023_Lucky_Strike_ATC_Skyline_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "American tobacco campus looking south from Burt’s Bees in Durham North Carolina.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:American_tobacco_campus_looking_south_from_Burt%E2%80%99s_Bees_in_Durham_North_Carolina.jpg",
+      "author": "A-a-ron=a2=e=mc2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "4th of July at Lucky Strike.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:4th_of_July_at_Lucky_Strike.jpg",
+      "author": "Willthacheerleader18",
+      "license": "CC0"
+    },
+    {
+      "title": "Lucky Strike tower",
+      "url": "https://www.flickr.com/photos/moonlightbulb/6984212406",
+      "author": "moonlightbulb",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bull Durham",
+      "url": "https://www.flickr.com/photos/kiril106/3110838732",
+      "author": "kiril106",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/dur-lucky-strike-smokestack.glb",
+  "source": "generators/dur-lucky-strike-smokestack.ts",
+  "detail": "models/dur-lucky-strike-smokestack.detail.glb",
+  "detailZoom": 16
+}

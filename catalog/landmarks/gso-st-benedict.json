@@ -1,0 +1,15 @@
+{
+  "id": "gso-st-benedict",
+  "name": "St. Benedict's Catholic Church",
+  "model": "gso-st-benedict",
+  "place": "greensboro-area",
+  "lng": -79.79005,
+  "lat": 36.07851,
+  "bearing": 3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/414236906"
+  ],
+  "wikidata": "Q18158358"
+}

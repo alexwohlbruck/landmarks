@@ -1,0 +1,179 @@
+{
+  "id": "bremen-st-stephani",
+  "file": "models/bremen-st-stephani.glb",
+  "source": "generators/bremen-st-stephani.ts",
+  "detail": "models/bremen-st-stephani.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "romanesque",
+    "gothic",
+    "brick",
+    "sandstone"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Protestant church in the west of the old town of Bremen, a brick basilica with a transept and a square choir, whose sandstone south tower carries a slender copper spire beside a lower, older north tower.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "50701 Stehanikirche v d Neustadt.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:50701_Stehanikirche_v_d_Neustadt.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50710 Stehanikirche v d Neustadt.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:50710_Stehanikirche_v_d_Neustadt.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50734 Stephani Querhaus v N.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:50734_Stephani_Querhaus_v_N.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50735 Stephani NO-Winkel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:50735_Stephani_NO-Winkel.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50740 Stephani Querhaus v N.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:50740_Stephani_Querhaus_v_N.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50741 Stephani v N.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:50741_Stephani_v_N.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "50744 Stephani Querhaus v S.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:50744_Stephani_Querhaus_v_S.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "60267Stephanikirche.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:60267Stephanikirche.JPG",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "785Bremen Stephani Südgiebel+Chor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:785Bremen_Stephani_S%C3%BCdgiebel%2BChor.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "802Bremen Stephani von S, Querschiff+Chor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:802Bremen_Stephani_von_S,_Querschiff%2BChor.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Stephani v Norden.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Stephani_v_Norden.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Stephani v Osten.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Stephani_v_Osten.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Stephani v Süden b.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Stephani_v_S%C3%BCden_b.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Stephani von NO.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Stephani_von_NO.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Stephani von SO.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Stephani_von_SO.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Stephani Chor von SO.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Stephani_Chor_von_SO.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen Stephani Chorgiebel Fensterbögen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_Stephani_Chorgiebel_Fensterb%C3%B6gen.jpg",
+      "author": "Ulamm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "061202-144842-St Stephani.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:061202-144842-St_Stephani.jpg",
+      "author": "Romwriter",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St Stephani 0004.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Stephani_0004.jpg",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "St Stephani 0016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St_Stephani_0016.jpg",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Kirche St Stephani 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_St_Stephani_01.jpg",
+      "author": "Wilfried Willker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, die Weser, Blick zur Kirche St. Stephani.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_die_Weser,_Blick_zur_Kirche_St._Stephani.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

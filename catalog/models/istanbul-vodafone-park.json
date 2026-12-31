@@ -22,6 +22,18 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -54,8 +66,94 @@
       "url": "https://commons.wikimedia.org/wiki/File:Besiktas_Stadion_-_Istambul,_2014.10.24_(1).JPG",
       "author": "Derzsi Elekes Andor",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tüpraş Stadyumu 20231011 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tüpraş_Stadyumu_20231011_1.jpg",
+      "author": "Beşiktaş JK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tüpraş Stadyumu 20231011 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tüpraş_Stadyumu_20231011_2.jpg",
+      "author": "Beşiktaş JK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tüpraş Stadyumu 20231011 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Tüpraş_Stadyumu_20231011_3.jpg",
+      "author": "Beşiktaş JK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Vodafone Park Panorama.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vodafone_Park_Panorama.jpg",
+      "author": "Erişim",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Vodafone Arena.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vodafone_Arena.jpg",
+      "author": "Maurice Flesier",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dolmabahçe Gazhane Street in May 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dolmabahçe_Gazhane_Street_in_May_2025.jpg",
+      "author": "Kurmanbek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "İstanbul 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:İstanbul_02.jpg",
+      "author": "Turkish delight2",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Istanbul Aug 2023 16 57 01 978000.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Istanbul_Aug_2023_16_57_01_978000.jpeg",
+      "author": "Robot8A",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bosphorus, Istanbul (P1100214).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bosphorus,_Istanbul_(P1100214).jpg",
+      "author": "Matti Blume",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vodafone Park gece.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vodafone_Park_gece.jpg",
+      "author": "Artemco",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap relation/6554433, way/440558676, way/440558677, way/1328815936 and 1 more, named in the generator",
+      "url": "https://www.openstreetmap.org/relation/6554433",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    },
+    {
+      "title": "Vodafone Arena resmen açıldı",
+      "url": "https://www.ntv.com.tr/spor/vodafone-arena-resmen-acildi,aCLxsb_dLEGalWjLETM-Eg",
+      "author": "NTV",
+      "license": "All rights reserved; facts only"
+    },
+    {
+      "title": "Kartal 5'ten havalanacak",
+      "url": "https://www.sporx.com/kartal-5ten-havalanacak-SXHBQ500317SXQ",
+      "author": "Sporx",
+      "license": "All rights reserved; facts only"
+    },
+    {
+      "title": "How Besiktas JK created its own construction company to deliver Vodafone Arena",
+      "url": "https://www.stadiumbusinesssummit.com/besiktas-jk-created-construction-company-deliver-vodafone-arena/",
+      "author": "TheStadiumBusiness",
+      "license": "All rights reserved; facts only"
     }
   ],
   "file": "models/istanbul-vodafone-park.glb",
-  "source": "generators/istanbul-vodafone-park.ts"
+  "source": "generators/istanbul-vodafone-park.ts",
+  "detail": "models/istanbul-vodafone-park.detail.glb",
+  "detailZoom": 16
 }

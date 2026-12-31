@@ -1,0 +1,20 @@
+{
+  "id": "copenhagen-opera",
+  "name": "Copenhagen Opera House",
+  "model": "copenhagen-opera",
+  "place": "copenhagen",
+  "lng": 12.60074,
+  "lat": 55.681988,
+  "bearing": 295.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q838297",
+  "replaces": [
+    "way/1088494374",
+    "way/25607878",
+    "way/1088494375",
+    "way/1088494376",
+    "way/1326081196",
+    "way/1327201845"
+  ]
+}

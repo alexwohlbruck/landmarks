@@ -1,0 +1,142 @@
+{
+  "id": "cologne-st-kunibert",
+  "file": "models/cologne-st-kunibert.glb",
+  "detail": "models/cologne-st-kunibert.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-st-kunibert.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "religious",
+    "church",
+    "romanesque"
+  ],
+  "description": "Late Romanesque basilica on the Rhine north of Cologne Cathedral, with a galleried apse between two square east towers and a tall west tower over a broad western transept.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2026 St. Kunibert (Köln) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Kunibert_%28K%C3%B6ln%29_%281%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 St. Kunibert (Köln) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Kunibert_%28K%C3%B6ln%29_%282%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 St. Kunibert (Köln) (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Kunibert_%28K%C3%B6ln%29_%283%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 St. Kunibert (Köln) (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Kunibert_%28K%C3%B6ln%29_%284%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 St. Kunibert (Köln) (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Kunibert_%28K%C3%B6ln%29_%285%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026 St. Kunibert (Köln) (6)",
+      "url": "https://commons.wikimedia.org/wiki/File:2026_St._Kunibert_%28K%C3%B6ln%29_%286%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Kunibert Köln (2030-32)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Kunibert_K%C3%B6ln_%282030-32%29.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Kunibert Köln (2036-38)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Kunibert_K%C3%B6ln_%282036-38%29.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Kunibert Köln. Westfassade-5611",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Kunibert_K%C3%B6ln._Westfassade-5611.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Kunibert Köln - Westportal von Toni Zenz",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Kunibert_K%C3%B6ln_-_Westportal_von_Toni_Zenz.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne Germany St-Kunibert-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_St-Kunibert-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany St-Kunibert-11",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_St-Kunibert-11.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany St-Kunibert-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_St-Kunibert-12.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln, St. Kunibert (Außenansicht) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_St._Kunibert_%28Au%C3%9Fenansicht%29_%281%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln Basilika St. Kunibert 1",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Basilika_St._Kunibert_1.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln Basilika St. Kunibert 3",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_Basilika_St._Kunibert_3.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Kunibert (Köln) 20130605",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Kunibert_%28K%C3%B6ln%29_20130605.JPG",
+      "author": "Rolf Heinrich",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

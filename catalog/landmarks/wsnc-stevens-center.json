@@ -1,0 +1,14 @@
+{
+  "id": "wsnc-stevens-center",
+  "name": "The Stevens Center",
+  "model": "wsnc-stevens-center",
+  "place": "winston-salem-area",
+  "lng": -80.2482613,
+  "lat": 36.0984059,
+  "bearing": 352.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/601144468"
+  ]
+}

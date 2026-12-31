@@ -1,0 +1,90 @@
+{
+  "id": "wdw-swan-dolphin-walkway",
+  "file": "models/wdw-swan-dolphin-walkway.glb",
+  "detail": "models/wdw-swan-dolphin-walkway.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wdw-swan-dolphin-walkway.ts",
+  "type": "infrastructure",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Michael Graves",
+      "kind": "person",
+      "role": "architect of the walkway and its two hotels",
+      "url": "https://en.wikipedia.org/wiki/Michael_Graves"
+    }
+  ],
+  "tags": [
+    "walkway",
+    "postmodern",
+    "theme-park"
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Walt Disney World Dolphin, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_World_Dolphin"
+    },
+    {
+      "title": "View from the Dolphin",
+      "url": "https://www.flickr.com/photos/harshlight/14248547744/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dolphin Reflection",
+      "url": "https://www.flickr.com/photos/edenpictures/52214793132/",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Swan-hotel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Swan-hotel.jpg",
+      "author": "Traveler100",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dolphin-hotel-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dolphin-hotel-2.jpg",
+      "author": "Traveler100",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "At Disney's Boardwalk 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:At_Disney%27s_Boardwalk_03.JPG",
+      "author": "Miosotis Jade",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dolphin Hotel, Exterior at Night",
+      "url": "https://www.flickr.com/photos/jared422/16862084728/",
+      "author": "Jared",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "avl-folk-art-center",
+  "name": "Folk Art Center",
+  "model": "avl-folk-art-center",
+  "place": "asheville-area",
+  "lng": -82.481874,
+  "lat": 35.592728,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q3075008",
+  "replaces": [
+    "way/269011373"
+  ]
+}

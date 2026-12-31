@@ -1,0 +1,70 @@
+{
+  "id": "avl-mccormick-field",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "baseball",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Home of the Asheville Tourists since 1924, with a sweeping blue canopy and a 36-foot right-field wall. Shown as it stood in May 2022, before the 2024-26 renovation and its renaming from McCormick Field.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "HomeTrust Park, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/HomeTrust_Park"
+    },
+    {
+      "title": "Asheville Tourists announce ballpark renaming to HomeTrust Park",
+      "url": "https://www.milb.com/asheville/news/asheville-tourists-announce-ballpark-renaming-to-hometrust-park"
+    },
+    {
+      "title": "Downtown Asheville North Carolina aerial panorama at sunset with McCormick Field",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Asheville_North_Carolina_aerial_panorama_at_sunset_with_McCormick_Field.jpg",
+      "author": "WillThomas",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "McCormick Field Asheville, NC",
+      "url": "https://commons.wikimedia.org/wiki/File:McCormick_Field_Asheville,_NC.jpg",
+      "author": "Mike Kalasnik",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "McCormick Field entrance",
+      "url": "https://commons.wikimedia.org/wiki/File:McCormick_Field_entrance.JPG",
+      "author": "Baseball Bugs",
+      "license": "Public domain"
+    },
+    {
+      "title": "McCormick Field from Memorial Stadium",
+      "url": "https://commons.wikimedia.org/wiki/File:McCormick_Field_from_Memorial_Stadium.JPG",
+      "author": "Baseball Bugs",
+      "license": "Public domain"
+    },
+    {
+      "title": "McCormick Field light tower",
+      "url": "https://commons.wikimedia.org/wiki/File:McCormick_Field_light_tower.jpg",
+      "author": "Baseball Bugs",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/avl-mccormick-field.glb",
+  "source": "generators/avl-mccormick-field.ts",
+  "detail": "models/avl-mccormick-field.detail.glb",
+  "detailZoom": 16
+}

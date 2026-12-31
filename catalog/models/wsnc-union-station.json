@@ -1,0 +1,57 @@
+{
+  "id": "wsnc-union-station",
+  "file": "models/wsnc-union-station.glb",
+  "detail": "models/wsnc-union-station.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wsnc-union-station.ts",
+  "type": "building",
+  "tags": [
+    "train-station",
+    "beaux-arts",
+    "historic",
+    "transit"
+  ],
+  "description": "Fellheimer & Wagner's 1926 Beaux-Arts railway station, one brick and limestone storey at street level over two concrete ones down the hillside; restored by the city and reopened in 2019.",
+  "references": [
+    {
+      "title": "Union Station (Winston-Salem, N.C.)",
+      "url": "https://commons.wikimedia.org/wiki/File:Union_Station_(Winston-Salem,_N.C.).jpg",
+      "author": "Jim Roberts",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Union Station, Winston-Salem, N.C. (postcard)",
+      "url": "https://www.flickr.com/photos/unclibraries_commons/22477623013/",
+      "author": "UNC Libraries",
+      "license": "No known copyright restrictions (Public Domain Mark)"
+    },
+    {
+      "title": "NC OneMap orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "National Register of Historic Places registration form: Union Station",
+      "url": "https://files.nc.gov/ncdcr/nr/FY1271.pdf",
+      "author": "North Carolina State Historic Preservation Office"
+    }
+  ],
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

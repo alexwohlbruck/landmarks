@@ -1,0 +1,16 @@
+{
+  "id": "copenhagen-un-city",
+  "name": "UN City",
+  "model": "copenhagen-un-city",
+  "place": "copenhagen",
+  "lng": 12.5975957,
+  "lat": 55.7047227,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q17039554",
+  "replaces": [
+    "way/215357647",
+    "way/243383167"
+  ]
+}

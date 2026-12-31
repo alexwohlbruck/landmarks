@@ -1,0 +1,15 @@
+{
+  "id": "wismar-karstadt-stammhaus",
+  "name": "Karstadt-Stammhaus",
+  "model": "wismar-karstadt-stammhaus",
+  "place": "wismar",
+  "wikidata": "Q102112124",
+  "lng": 11.4646933,
+  "lat": 53.8924248,
+  "bearing": 356.86,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/189516139"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "stuttgart-neues-schloss",
+  "name": "Neues Schloss",
+  "model": "stuttgart-neues-schloss",
+  "place": "stuttgart",
+  "lng": 9.181534,
+  "lat": 48.778069,
+  "bearing": 114.7,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q695076",
+  "replaces": [
+    "way/246115202",
+    "way/892621414",
+    "way/892621415"
+  ]
+}

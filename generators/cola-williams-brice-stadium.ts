@@ -60,10 +60,10 @@
  * are drawn solid where the real concourses are open frames.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { add, box, cylinder, mul, prism, quad, unit, type XY } from './dc-nationals-park'
 
-const seats = new Part(), concrete = new Part(), garnet = new Part(), steel = new Part(), glass = new Part(), shade = new Part()
+const seats = new Part(), concrete = new Part(), garnet = new Part(), steel = new Part(), glass = new Part(), shade = new Part(), lamp = new Part()
 
 // ---------------------------------------------------------------------------
 // The bowl: a loft round a rounded-rectangle field edge. Each column is a
@@ -136,6 +136,7 @@ const beam = (p: Part, a: V3, b: V3, w: number, h = w) => {
 // of the upper deck. East: two runs; west: one run over the press box.
 function truss(x: number, y0: number, y1: number, backX: number, backZ: number, supports: number[]) {
   beam(steel, [x, y0, 50.8], [x, y1, 50.8], 2.2, 3.2)
+  lamp.lens([x, y0 + 0.6, 50.8], [x, y1 - 0.6, 50.8], 2.2, [-x, 0, 0], 1.16) // the lamps, toward the field
   for (const y of supports) {
     for (const s of [-1, 1]) beam(steel, [backX, y + s * 3, backZ], [x, y, 49.5], 1.1)
     // the outer frame column below the strut
@@ -197,6 +198,7 @@ const parts = [
   { part: steel, material: PALETTE.trim },
   { part: glass, material: PALETTE.window },
   { part: shade, material: PALETTE.roof },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

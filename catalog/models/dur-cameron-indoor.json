@@ -1,0 +1,113 @@
+{
+  "id": "dur-cameron-indoor",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "basketball",
+    "arena",
+    "gothic-revival",
+    "university",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Duke's basketball hall of 1940, designed in the office of Horace Trumbauer by Julian Abele: a battlemented hall of dark Duke stone with stepped ends, extended south in 2016 by the Rubenstein Pavilion.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Julian Abele",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Julian_Abele"
+    },
+    {
+      "name": "Office of Horace Trumbauer",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Horace_Trumbauer"
+    },
+    {
+      "name": "The Beck Group",
+      "kind": "organization",
+      "role": "architects of the Rubenstein Pavilion (2016)",
+      "url": "https://www.beckgroup.com/"
+    }
+  ],
+  "references": [
+    {
+      "title": "NC OneMap statewide orthoimagery (latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "Cameron indoor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cameron_indoor.jpg",
+      "author": "Gregw824",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "CameronIndoor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:CameronIndoor.jpg",
+      "author": "self (Wikimedia Commons uploader)",
+      "license": "Public domain"
+    },
+    {
+      "title": "Mascot by K-ville sign.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mascot_by_K-ville_sign.jpg",
+      "author": "Bluedog423",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cameron Indoor Stadium north entrance (7792868).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cameron_Indoor_Stadium_north_entrance_(7792868).jpg",
+      "author": "monsieuricon",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Lonely Cameron Crazy",
+      "url": "https://www.flickr.com/photos/26491899@N04/32568568133/",
+      "author": "psinderbrand",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cameron Indoor Stadium 2017-07-14 (9)",
+      "url": "https://www.flickr.com/photos/kiskadee_3/24061940108/",
+      "author": "kiskadee_3",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Duke sports venues, Chanticleer 1952 page 214.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Duke_sports_venues,_Chanticleer_1952_page_214.jpg",
+      "author": "Duke University",
+      "license": "Public domain"
+    },
+    {
+      "title": "Open Durham: Duke (Cameron) Indoor Stadium",
+      "url": "https://www.opendurham.org/buildings/duke-cameron-indoor-stadium",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "Duke University Cameron Indoor Stadium Addition",
+      "url": "https://www.beckgroup.com/projects/duke-university-cameron-indoor-stadium-addition/",
+      "author": "The Beck Group",
+      "license": "Cited for facts"
+    }
+  ],
+  "file": "models/dur-cameron-indoor.glb",
+  "source": "generators/dur-cameron-indoor.ts",
+  "detail": "models/dur-cameron-indoor.detail.glb",
+  "detailZoom": 16
+}

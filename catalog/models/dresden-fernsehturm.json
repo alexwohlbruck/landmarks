@@ -1,0 +1,135 @@
+{
+  "id": "dresden-fernsehturm",
+  "file": "models/dresden-fernsehturm.glb",
+  "detail": "models/dresden-fernsehturm.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dresden-fernsehturm.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "Television tower on the slope above Wachwitz in Dresden, 252 m high, built from 1964 to 1969, with a goblet-shaped concrete head, a former café and viewing deck at 148 m, a red and white mast and the transmitter hall at its foot.",
+  "tags": [
+    "tower",
+    "television-tower",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Fernsehturm Dresden 2015-07-03 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Dresden_2015-07-03_01.JPG",
+      "author": "Stefan Kühn",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Fernsehturm Dresden 2015-07-03 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Dresden_2015-07-03_02.JPG",
+      "author": "Stefan Kühn",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Fernsehturm Dresden 2015-07-03 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Dresden_2015-07-03_03.JPG",
+      "author": "Stefan Kühn",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Fernsehturm Dresden 2015-07-03 04.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Dresden_2015-07-03_04.JPG",
+      "author": "Stefan Kühn",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Dresden Fernsehturm Gesamtansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Fernsehturm_Gesamtansicht.jpg",
+      "author": "Stefan Kühn",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dresden Fernsehturm Detailansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden_Fernsehturm_Detailansicht.jpg",
+      "author": "Stefan Kühn",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "2005041502 Dresdner Fernsehturm Kuppel Rollei-dk4010 nah 2005.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2005041502_Dresdner_Fernsehturm_Kuppel_Rollei-dk4010_nah_2005.jpg",
+      "author": "VSchagow",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Luftbild 094 Fernsehturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftbild_094_Fernsehturm.jpg",
+      "author": "DynaMoToR",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "DD-Fernsehturm-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DD-Fernsehturm-1.jpg",
+      "author": "SchiDD",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-Fernsehturm im März 2018-021.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Fernsehturm_im_M%C3%A4rz_2018-021.jpg",
+      "author": "Bybbisch94; Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-Fernsehturm im März 2018-022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Fernsehturm_im_M%C3%A4rz_2018-022.jpg",
+      "author": "Bybbisch94; Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-Fernsehturm im März 2018-023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Fernsehturm_im_M%C3%A4rz_2018-023.jpg",
+      "author": "Bybbisch94; Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-Fernsehturm im März 2018-025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Fernsehturm_im_M%C3%A4rz_2018-025.jpg",
+      "author": "Bybbisch94; Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dresden-Fernsehturm im März 2018-026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dresden-Fernsehturm_im_M%C3%A4rz_2018-026.jpg",
+      "author": "Bybbisch94; Christian Gebhardt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20251106.Night in Dresden.-012.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20251106.Night_in_Dresden.-012.jpg",
+      "author": "Bybbisch94",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ways 197647434, 219650177, 23200110 and building parts",
+      "url": "https://www.openstreetmap.org/way/197647434",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

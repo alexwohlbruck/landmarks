@@ -1,0 +1,23 @@
+{
+  "id": "cologne-eigelsteintorburg",
+  "name": "Eigelsteintorburg",
+  "model": "cologne-eigelsteintorburg",
+  "place": "cologne",
+  "lng": 6.956845,
+  "lat": 50.94929,
+  "bearing": 5.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/51570458",
+    "way/1267593211",
+    "way/1267593212",
+    "way/1267593213",
+    "way/1267593214",
+    "way/1267593215",
+    "way/1267593216",
+    "way/1267593217",
+    "way/1267593218"
+  ],
+  "wikidata": "Q153131"
+}

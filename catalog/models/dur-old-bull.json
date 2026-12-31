@@ -1,0 +1,93 @@
+{
+  "id": "dur-old-bull",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "factory",
+    "historic",
+    "italianate",
+    "sign",
+    "industrial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The former W. T. Blackwell & Company tobacco factory, begun in 1874 and a National Historic Landmark, with the OLD BULL neon billboard on its corner and the painted Bull Durham sign on its north front.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "National Register nomination, American Tobacco Company Manufacturing Plant (DH1872)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH1872.pdf"
+    },
+    {
+      "title": "NC OneMap statewide orthoimagery (2010 to latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap / State of North Carolina",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "SKYL024 Old Bull Building ATC DiscoverDurham.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL024_Old_Bull_Building_ATC_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Durham, NC",
+      "url": "https://www.flickr.com/photos/bz3rk/12841223475",
+      "author": "James Willamor",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Old Bull Sign (Illuminated), Durham (April 2023) 15.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Bull_Sign_(Illuminated),_Durham_(April_2023)_15.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Old Bull building, 1874.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Old_Bull_building,_1874.jpg",
+      "author": "Nick Doty",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Skyline from American Tobacco Campus, Durham, NC (49160944458).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Skyline_from_American_Tobacco_Campus,_Durham,_NC_(49160944458).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Standpipe, American Tobacco Campus, Durham, NC",
+      "url": "https://www.flickr.com/photos/warrenlemay/49161629452",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "SKYL023 Lucky Strike ATC Skyline DiscoverDurham.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:SKYL023_Lucky_Strike_ATC_Skyline_DiscoverDurham.jpg",
+      "author": "Discover Durham",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "American Tobacco Campus at Sunset.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:American_Tobacco_Campus_at_Sunset.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/dur-old-bull.glb",
+  "source": "generators/dur-old-bull.ts",
+  "detail": "models/dur-old-bull.detail.glb",
+  "detailZoom": 16
+}

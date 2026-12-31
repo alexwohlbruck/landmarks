@@ -1,0 +1,99 @@
+{
+  "id": "hamburg-kunsthalle",
+  "file": "models/hamburg-kunsthalle.glb",
+  "detail": "models/hamburg-kunsthalle.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/hamburg-kunsthalle.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "dome",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.5"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hamburger.Kunsthalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburger.Kunsthalle.jpg",
+      "author": "Membeth",
+      "license": "CC0"
+    },
+    {
+      "title": "Hamburg Kunsthalle 463-h",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Kunsthalle_463-h.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamburg Kunsthalle 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Kunsthalle_1.jpg",
+      "author": "Andrzej Otrębski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg Kunsthalle 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Kunsthalle_01.jpg",
+      "author": "Huhu Uet",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Kunsthalle night",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_night.jpg",
+      "author": "Morn the Gorn",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kunsthalle Hamburg - Joy of Museums",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_Hamburg_-_Joy_of_Museums.jpg",
+      "author": "Joyofmuseums",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kunsthalle - panoramio (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunsthalle_-_panoramio_(4).jpg",
+      "author": "hh oldman",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hamburger Kunsthalle-",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburger_Kunsthalle-.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hamburg.Kunsthalle.Kuppel.wmt",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamburg.Kunsthalle.Kuppel.wmt.jpg",
+      "author": "Wmeinhart",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2013-06-08 Projekt Heißluftballon - Highflyer DSCF7733",
+      "url": "https://commons.wikimedia.org/wiki/File:2013-06-08_Projekt_Hei%C3%9Fluftballon_-_Highflyer_DSCF7733.jpg",
+      "author": "Martina Nolte",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "DOP Zeitreihe belaubt 2024, 20 cm",
+      "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
+      "author": "Freie und Hansestadt Hamburg, LGV",
+      "license": "dl-de/by-2-0"
+    }
+  ]
+}

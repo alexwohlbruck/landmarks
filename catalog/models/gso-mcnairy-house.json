@@ -1,0 +1,73 @@
+{
+  "id": "gso-mcnairy-house",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "house",
+    "museum",
+    "clapboard"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/gso-mcnairy-house.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Francis McNairy House, Richardson Park, Greensboro, NC (48987476228).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Francis_McNairy_House,_Richardson_Park,_Greensboro,_NC_(48987476228).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Francis McNairy House, Richardson Park, Greensboro, NC (48987477128).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Francis_McNairy_House,_Richardson_Park,_Greensboro,_NC_(48987477128).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Francis McNairy House, Richardson Park, Greensboro, NC (48988020271).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Francis_McNairy_House,_Richardson_Park,_Greensboro,_NC_(48988020271).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Francis McNairy House, Richardson Park, Greensboro, NC (48988231512).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Francis_McNairy_House,_Richardson_Park,_Greensboro,_NC_(48988231512).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Mary Lynn Richardson Park",
+      "url": "https://greensborohistory.org/explore/mary-lynn-richardson-park/",
+      "author": "Greensboro History Museum"
+    },
+    {
+      "title": "The McNairy House",
+      "url": "https://greensborodailyphoto.com/2026/09/23/the-mcnairy-house/",
+      "author": "Greensboro Daily Photo"
+    },
+    {
+      "title": "NC OneMap orthoimagery (2010, 2012-2015, 2016-2019, latest)",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/gso-mcnairy-house.glb",
+  "source": "generators/gso-mcnairy-house.ts"
+}

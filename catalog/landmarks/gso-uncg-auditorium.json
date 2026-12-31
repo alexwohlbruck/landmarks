@@ -1,0 +1,14 @@
+{
+  "id": "gso-uncg-auditorium",
+  "name": "UNCG Auditorium",
+  "model": "gso-uncg-auditorium",
+  "place": "greensboro-area",
+  "lng": -79.806079,
+  "lat": 36.066909,
+  "bearing": 3.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/339633146"
+  ]
+}

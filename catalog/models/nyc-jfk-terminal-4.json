@@ -22,6 +22,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Skidmore, Owings & Merrill",
+      "kind": "organization",
+      "role": "architects of the building (2001)",
+      "url": "https://en.wikipedia.org/wiki/Skidmore,_Owings_%26_Merrill"
     }
   ],
   "references": [
@@ -44,18 +56,56 @@
       "license": "CC BY 2.0"
     },
     {
-      "title": "JFK Terminal 4 June 2019 departures.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:JFK_Terminal_4_June_2019_departures.jpg",
-      "author": "Mybirthday647",
-      "license": "CC0"
-    },
-    {
       "title": "John F. Kennedy International Airport (JFK) Terminal 4 Operations.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy_International_Airport_(JFK)_Terminal_4_Operations.jpg",
       "author": "Oleg Yunakov",
       "license": "CC0"
+    },
+    {
+      "title": "Flight around New York City 2025c.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Flight_around_New_York_City_2025c.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Departues.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Departues.jpg",
+      "author": "Ryan McLean",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "JFKNew YorkTerm4-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:JFKNew_YorkTerm4-2.jpg",
+      "author": "Mike Powell",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "JFK Airport td (2021-10-11) 053 - Van Wyck Expressway, Terminal 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:JFK_Airport_td_(2021-10-11)_053_-_Van_Wyck_Expressway,_Terminal_4.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Operations at Terminal 4, JFK Airport, New York City, New York (USA) (55083736758).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Operations_at_Terminal_4,_JFK_Airport,_New_York_City,_New_York_(USA)_(55083736758).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC0"
+    },
+    {
+      "title": "New York State orthoimagery, 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "New York State ITS GIS Program Office",
+      "license": "public"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2014)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
     }
   ],
   "file": "models/nyc-jfk-terminal-4.glb",
+  "detail": "models/nyc-jfk-terminal-4.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-jfk-terminal-4.ts"
 }

@@ -1,0 +1,118 @@
+{
+  "id": "wismar-alter-schwede",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "townhouse",
+    "brick-gothic",
+    "historic",
+    "unesco"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The oldest town house on Wismar's market square, built about 1380, with a stepped Brick Gothic gable whose upper lancets stand open to the sky.",
+  "detail": "models/wismar-alter-schwede.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Am Markt 20 (\"Alter Schwede\") in Wismar (2018)",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Markt_20_(%22Alter_Schwede%22)_in_Wismar_(2018).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Am Markt 22 (zur Wasserkunst) und 20 (Alter Schwede) in Wismar",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Markt_22_(zur_Wasserkunst)_und_20_(Alter_Schwede)_in_Wismar.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Am Markt 22 (zur Wasserkunst) und 20 (Alter Schwede) in Wismar am Abend",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Markt_22_(zur_Wasserkunst)_und_20_(Alter_Schwede)_in_Wismar_am_Abend.jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar, Am Markt 20,21 (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Am_Markt_20,21_(2).JPG",
+      "author": "Malchen53",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SchwedeWismar1",
+      "url": "https://commons.wikimedia.org/wiki/File:SchwedeWismar1.jpg",
+      "author": "BiiJii",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SchwedeWismar2",
+      "url": "https://commons.wikimedia.org/wiki/File:SchwedeWismar2.jpg",
+      "author": "BiiJii",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar-Markt-Alte Schwede",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-Markt-Alte_Schwede.jpg",
+      "author": "Sten Porse",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "\"Alter Schwede\", Wismar - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Alter_Schwede%22,_Wismar_-_panoramio.jpg",
+      "author": "kasselatze",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Alter Schwede - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Alter_Schwede_-_panoramio.jpg",
+      "author": "Foto Fitti",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marketplace Wismar - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Marketplace_Wismar_-_panoramio.jpg",
+      "author": "Tim Tregenza",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "ALKIS cadastral map",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-alter-schwede.glb",
+  "source": "generators/wismar-alter-schwede.ts"
+}

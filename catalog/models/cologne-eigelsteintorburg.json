@@ -1,0 +1,183 @@
+{
+  "id": "cologne-eigelsteintorburg",
+  "file": "models/cologne-eigelsteintorburg.glb",
+  "detail": "models/cologne-eigelsteintorburg.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-eigelsteintorburg.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "fortification",
+    "medieval",
+    "city-wall"
+  ],
+  "description": "The northern gate of Köln's medieval city wall: two round towers with battlements towards the field, a wooden gallery over the pointed gateway, and on the town side the figure of the Kölsche Boor and the wreck of a boat from the cruiser Cöln.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 45",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882%2C_Blatt_45.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 46",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882%2C_Blatt_46.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 47",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882%2C_Blatt_47.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 47a",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882%2C_Blatt_47a.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Koeln eigelsteintorburg stadtseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_eigelsteintorburg_stadtseite.jpg",
+      "author": "Hans Peter Schaefer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln eigelsteintorburg",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_eigelsteintorburg.jpg",
+      "author": "Hans Peter Schaefer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln eigelsteintorburg rettungsboot",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln_eigelsteintorburg_rettungsboot.jpg",
+      "author": "Hans Peter Schaefer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "KoelnEigelsteintorburgSued",
+      "url": "https://commons.wikimedia.org/wiki/File:KoelnEigelsteintorburgSued.jpg",
+      "author": "Gerd Franke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Old gate - panoramio (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_gate_-_panoramio_%282%29.jpg",
+      "author": "Olof Lagerkvist",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Eigelsteintorburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eigelsteintorburg.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Cologne Eigelsteintorburg southside",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Eigelsteintorburg_southside.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Skulptur des „Kölsche Boor“",
+      "url": "https://commons.wikimedia.org/wiki/File:Skulptur_des_%E2%80%9EK%C3%B6lsche_Boor%E2%80%9C.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "P1210700 Kohn Eigelsteintorburg rwk",
+      "url": "https://commons.wikimedia.org/wiki/File:P1210700_Kohn_Eigelsteintorburg_rwk.jpg",
+      "author": "Mbzt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "P1210701 Kohn Eigelsteintorburg rwk",
+      "url": "https://commons.wikimedia.org/wiki/File:P1210701_Kohn_Eigelsteintorburg_rwk.jpg",
+      "author": "Mbzt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "P1210703 Kohn Eigelsteintorburg rwk",
+      "url": "https://commons.wikimedia.org/wiki/File:P1210703_Kohn_Eigelsteintorburg_rwk.jpg",
+      "author": "Mbzt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "P1210705 Kohn Eigelsteintorburg rwk",
+      "url": "https://commons.wikimedia.org/wiki/File:P1210705_Kohn_Eigelsteintorburg_rwk.jpg",
+      "author": "Mbzt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "P1210707 Kohn Eigelsteintorburg rwk",
+      "url": "https://commons.wikimedia.org/wiki/File:P1210707_Kohn_Eigelsteintorburg_rwk.jpg",
+      "author": "Mbzt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "P1210708 Kohn Eigelsteintorburg rwk",
+      "url": "https://commons.wikimedia.org/wiki/File:P1210708_Kohn_Eigelsteintorburg_rwk.jpg",
+      "author": "Mbzt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Tour Porte Eigelstein - Cologne (DEA2) - 2026-09-29 - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Tour_Porte_Eigelstein_-_Cologne_%28DEA2%29_-_2026-09-29_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tour Porte Eigelstein - Cologne (DEA2) - 2026-09-29 - 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Tour_Porte_Eigelstein_-_Cologne_%28DEA2%29_-_2026-09-29_-_2.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Eigelstein-Köln-06-2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Eigelstein-K%C3%B6ln-06-2008.JPG",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Eigelstein-Köln-074",
+      "url": "https://commons.wikimedia.org/wiki/File:Eigelstein-K%C3%B6ln-074.JPG",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Köln, Eigelsteintorburg (1228 - 1248)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln%2C_Eigelsteintorburg_%281228_-_1248%29.jpg",
+      "author": "HOWI - Horsch, Willy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Cologne Eigelsteintorburg southside night",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Eigelsteintorburg_southside_night.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

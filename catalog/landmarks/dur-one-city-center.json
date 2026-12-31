@@ -1,0 +1,16 @@
+{
+  "id": "dur-one-city-center",
+  "name": "One City Center",
+  "model": "dur-one-city-center",
+  "place": "durham-area",
+  "lng": -78.901224,
+  "lat": 35.995745,
+  "bearing": 15.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/449346149",
+    "way/757093184"
+  ],
+  "wikidata": "Q115801700"
+}

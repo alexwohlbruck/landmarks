@@ -89,6 +89,10 @@
  *
  * Night: the column, base and hall are floodlit (`_FLOODLIGHT`), Victoria
  * glows gold, the hall's mosaic is lit (named as a window).
+ *
+ * Bare metal (STYLE.md): gilded Victoria, clean and shiny in
+ * "Viktoria Siegessäule.jpg",
+ * Thomas Wolf, CC BY-SA 3.0, Wikimedia Commons.
  */
 import { Part, type V3, type MaterialSpec } from './mesh'
 import { writeModel } from './london-buckingham-palace'
@@ -304,7 +308,7 @@ function build(hi: boolean) {
   return [
     { part: W(granite), material: { ...mat('red-granite', 0x7a4840, 0.5), floodlight: lit } },
     { part: W(sand, hi ? 35 : 50), material: { ...mat('obernkirchen-sandstone', 0x7a7364), floodlight: lit } },
-    { part: W(gilt, hi ? 60 : 179), material: { ...mat('gilt', 0xd8aa3e, 0.35), floodlight: () => 1 } },
+    { part: W(gilt, hi ? 60 : 179), material: { ...mat('gilt', 0xf6be56, 0.25), metal: 1, floodlight: () => 1 } },
     { part: W(steps), material: mat('stone', 0xb9b3a6) },
     { part: W(patina), material: mat('patina', 0x7fa398) },
     { part: W(mosaic), material: mat('window', 0x8a6b4c, 0.4) },

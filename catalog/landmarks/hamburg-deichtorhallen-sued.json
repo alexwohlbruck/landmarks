@@ -1,0 +1,23 @@
+{
+  "id": "hamburg-deichtorhallen-sued",
+  "name": "Deichtorhallen (Haus der Photographie)",
+  "model": "hamburg-deichtorhallen-sued",
+  "place": "hamburg",
+  "lng": 10.0062133,
+  "lat": 53.5463141,
+  "bearing": 26.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q134571475",
+  "replaces": [
+    "way/23191264",
+    "way/800391419",
+    "way/800391420",
+    "way/800391421",
+    "way/800391422",
+    "way/800391423",
+    "way/800391424",
+    "way/800391425",
+    "way/800391426"
+  ]
+}

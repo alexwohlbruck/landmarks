@@ -1,0 +1,124 @@
+{
+  "id": "cologne-st-engelbert",
+  "file": "models/cologne-st-engelbert.glb",
+  "detail": "models/cologne-st-engelbert.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-st-engelbert.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "religious",
+    "church",
+    "modernist",
+    "expressionist"
+  ],
+  "description": "Dominikus Böhm's round brick church of 1930-32 in Riehl, with eight parabolic wall shells under a folded metal roof, a raised forecourt and a slim bell tower tied to it by a low wing.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2011 St. Engelbert (Köln-Riehl)",
+      "url": "https://commons.wikimedia.org/wiki/File:2011_St._Engelbert_%28K%C3%B6ln-Riehl%29.jpg",
+      "author": "Chris06",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026-01-02-Engelbert Köln-061309",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-01-02-Engelbert_K%C3%B6ln-061309.jpg",
+      "author": "Superbass",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koeln Riehl St Engelbert Campanile",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_Riehl_St_Engelbert_Campanile.jpg",
+      "author": "Doppelklecks",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koeln Riehl St Engelbert Dach",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_Riehl_St_Engelbert_Dach.jpg",
+      "author": "Doppelklecks",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koeln Riehl St Engelbert mit Treppenaufgang",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_Riehl_St_Engelbert_mit_Treppenaufgang.jpg",
+      "author": "Doppelklecks",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Koeln Riehl St Engelbert suedost",
+      "url": "https://commons.wikimedia.org/wiki/File:Koeln_Riehl_St_Engelbert_suedost.jpg",
+      "author": "Doppelklecks",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Riehl, St. Engelbert (Außenansicht) (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Riehl%2C_St._Engelbert_%28Au%C3%9Fenansicht%29_%281%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Riehl, St. Engelbert (Außenansicht) (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Riehl%2C_St._Engelbert_%28Au%C3%9Fenansicht%29_%282%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Riehl, St. Engelbert (Außenansicht) (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Riehl%2C_St._Engelbert_%28Au%C3%9Fenansicht%29_%283%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Köln-Riehl, St. Engelbert (Außenansicht) (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6ln-Riehl%2C_St._Engelbert_%28Au%C3%9Fenansicht%29_%284%29.jpg",
+      "author": "Cmcmcm1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Engelbert Köln - Eingang (7589-91)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Engelbert_K%C3%B6ln_-_Eingang_%287589-91%29.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Engelbert Köln - Eingang und Glockenturm (7586-88)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Engelbert_K%C3%B6ln_-_Eingang_und_Glockenturm_%287586-88%29.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Engelbert Köln",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Engelbert_K%C3%B6ln.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sankt Engelbert in Köln-Riehl",
+      "url": "https://commons.wikimedia.org/wiki/File:Sankt_Engelbert_in_K%C3%B6ln-Riehl.jpg",
+      "author": "Rehgina",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

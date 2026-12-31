@@ -1,0 +1,110 @@
+{
+  "id": "avl-ymi-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "cultural-center",
+    "african-american-history"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46019883754).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46019883754).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46019883934).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46019883934).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46019884164).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46019884164).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46019884334).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46019884334).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46691724932).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46691724932).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46691725072).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46691725072).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46691725182).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46691725182).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46691725292).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46691725292).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "YMI Cultural Center, Asheville, NC (46691725422).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YMI_Cultural_Center,_Asheville,_NC_(46691725422).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Young Men's Institute Building.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Young_Men%27s_Institute_Building.jpg",
+      "author": "Upstateherd",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Young Mens Institute Building 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Young_Mens_Institute_Building_01.JPG",
+      "author": "Karen D. Hoffman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Young Mens Institute Building 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Young_Mens_Institute_Building_02.JPG",
+      "author": "Karen D. Hoffman",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Eagle Street, Downtown Asheville 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eagle_Street,_Downtown_Asheville_2013.jpg",
+      "author": "PunkToad",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "file": "models/avl-ymi-building.glb",
+  "source": "generators/avl-ymi-building.ts",
+  "detail": "models/avl-ymi-building.detail.glb",
+  "detailZoom": 16
+}

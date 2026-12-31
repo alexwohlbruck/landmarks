@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-pepper-building",
+  "name": "Pepper Building (Hotel Indigo)",
+  "model": "wsnc-pepper-building",
+  "place": "winston-salem-area",
+  "lng": -80.2451414,
+  "lat": 36.098189,
+  "bearing": 352.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/343485378"
+  ],
+  "wikidata": "Q21188722"
+}

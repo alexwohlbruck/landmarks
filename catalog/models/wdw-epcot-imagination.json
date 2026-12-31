@@ -1,0 +1,116 @@
+{
+  "id": "wdw-epcot-imagination",
+  "file": "models/wdw-epcot-imagination.glb",
+  "detail": "models/wdw-epcot-imagination.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/wdw-epcot-imagination.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designers of the pavilion, as WED Enterprises (1982)",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "pavilion",
+    "pyramid",
+    "glass"
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS NAIP orthoimagery",
+      "url": "https://imagery.nationalmap.gov/",
+      "author": "U.S. Geological Survey, USDA",
+      "license": "Public domain"
+    },
+    {
+      "title": "Imagination! (Epcot), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Imagination!_(Epcot)"
+    },
+    {
+      "title": "Epcot - 54163889191.jpg (north-east, dusk, 18 November 2024)",
+      "url": "https://commons.wikimedia.org/wiki/File:Epcot_-_54163889191.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bâtiment de Journey Into Imagination (Epcot) en janvier 2022.JPG (east)",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_de_Journey_Into_Imagination_(Epcot)_en_janvier_2022.JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Journey into Imagination.jpg (north, 1 September 2019)",
+      "url": "https://commons.wikimedia.org/wiki/File:Journey_into_Imagination.jpg",
+      "author": "HAL333",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Journey Into Imagination entrance.jpg (north-east, 18 March 2017)",
+      "url": "https://commons.wikimedia.org/wiki/File:Journey_Into_Imagination_entrance.jpg",
+      "author": "Michael Rivera",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Epcot FlowerandGarden 2016 4 (25541814020).jpg (north, 11 March 2016)",
+      "url": "https://commons.wikimedia.org/wiki/File:Epcot_FlowerandGarden_2016_4_(25541814020).jpg",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Imagination Pavilion (29392468285).jpg (south-east, 31 August 2016)",
+      "url": "https://commons.wikimedia.org/wiki/File:Imagination_Pavilion_(29392468285).jpg",
+      "author": "Theme Park Tourist",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Imagination! pavilion at Epcot.jpg (north-east, 8 January 2005)",
+      "url": "https://commons.wikimedia.org/wiki/File:Imagination!_pavilion_at_Epcot.jpg",
+      "author": "Benjamin D. Esham",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Imagination Pavilion Epcot Center (east, 23 May 2008)",
+      "url": "https://www.flickr.com/photos/kathika/2541223067/",
+      "author": "Michael Gray",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Imagination Pavilion Epcot Center (north planter, 23 May 2008)",
+      "url": "https://www.flickr.com/photos/kathika/2541219799/",
+      "author": "Michael Gray",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The pavilion before the overhaul announced in August 2026."
+}

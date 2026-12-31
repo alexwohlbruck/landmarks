@@ -137,13 +137,14 @@ for (const z of LEVELS) {
 }
 // Red diagonal braces in the long faces' end bays, ground to the first level.
 for (const x of [-6.0, 6.0]) for (const [y0, y1] of [[-10.8, -5.4], [5.4, 10.8]]) {
-  const a: V3 = [x, y0, 0.75], b: V3 = [x, y1, LEVELS[0] - 0.5]
+  const a: V3 = [x, y0, 0.15], b: V3 = [x, y1, LEVELS[0] - 0.5]
   flight(red, a, b, 0.3, 0.35)
 }
-// Stairs: red flights up the east side, zigzagging level to level.
-flight(red, [7.0, -4.8, 0.75], [7.0, 3.6, LEVELS[0]], 1.1, 0.4)
+// Stairs: red flights up the east side, zigzagging from the ground level to level, with a landing to the frame at each turn.
+flight(red, [7.0, -6.9, -0.05], [7.0, 3.6, LEVELS[0]], 1.1, 0.4)
 flight(red, [7.0, 3.6, LEVELS[0]], [7.0, -4.8, LEVELS[1]], 1.1, 0.4)
 flight(red, [7.0, -4.8, LEVELS[1]], [7.0, 3.6, LEVELS[2]], 1.1, 0.4)
+LEVELS.forEach((z, i) => beam(red, 6.1, i % 2 ? -5.3 : 4.1, 7.55, i % 2 ? -5.3 : 4.1, z, 1.1, 0.25))
 // The white roof truss: a band round the edge and one across at each column line.
 for (const x of [-6.0, 6.0]) beam(white, x, -11.1, x, 11.1, EAVE - 0.2, 0.45, EAVE - 0.2 - TRUSS0)
 for (const y of [-10.8, 10.8]) beam(white, -6.2, y, 6.2, y, EAVE - 0.2, 0.45, EAVE - 0.2 - TRUSS0)

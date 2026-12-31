@@ -1,0 +1,82 @@
+{
+  "id": "wsnc-graylyn",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "house",
+    "hotel",
+    "norman-revival"
+  ],
+  "description": "The stone manor house of Bowman Gray, completed in 1932, with an octagonal entrance tower, steep slate roofs and tall brick chimneys; now a hotel and conference centre.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Graylyn",
+      "url": "https://commons.wikimedia.org/wiki/File:Graylyn.jpg",
+      "author": "Selleg17",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Graylyn 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Graylyn_2.jpg",
+      "author": "Selleg17",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Graylyn Manor house",
+      "url": "https://commons.wikimedia.org/wiki/File:Graylyn_Manor_house.jpg",
+      "author": "Graylynestate",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Graylyn exterior ca1932",
+      "url": "https://commons.wikimedia.org/wiki/File:Graylyn_exterior_ca1932.jpg",
+      "author": "Unknown",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Graylyn Manor, Winston-Salem",
+      "url": "https://www.flickr.com/photos/tulio22/79465775/",
+      "author": "vincelaconte",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Ellen at Graylyn Manor, Winston-Salem",
+      "url": "https://www.flickr.com/photos/tulio22/79465162/",
+      "author": "vincelaconte",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-graylyn.glb",
+  "source": "generators/wsnc-graylyn.ts",
+  "detail": "models/wsnc-graylyn.detail.glb",
+  "detailZoom": 16
+}

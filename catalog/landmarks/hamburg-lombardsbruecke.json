@@ -1,0 +1,15 @@
+{
+  "id": "hamburg-lombardsbruecke",
+  "name": "Lombardsbrücke",
+  "model": "hamburg-lombardsbruecke",
+  "place": "hamburg",
+  "lng": 9.997368,
+  "lat": 53.556997,
+  "bearing": 114.15,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1868756",
+  "replaces": [
+    "way/370478529"
+  ]
+}

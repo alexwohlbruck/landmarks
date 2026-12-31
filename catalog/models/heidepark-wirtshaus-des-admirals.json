@@ -1,0 +1,62 @@
+{
+  "id": "heidepark-wirtshaus-des-admirals",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "restaurant",
+    "amusement-park",
+    "thatch"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/heidepark-wirtshaus-des-admirals.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (49).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(49).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (63).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(63).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Aerial orthophotos DOP20",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Height models DOM1 and DGM1",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/28859128",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    }
+  ],
+  "file": "models/heidepark-wirtshaus-des-admirals.glb",
+  "source": "generators/heidepark-wirtshaus-des-admirals.ts"
+}

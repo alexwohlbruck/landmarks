@@ -1,0 +1,12 @@
+{
+  "id": "gso-winston-monument",
+  "name": "Joseph Winston Monument",
+  "model": "gso-winston-monument",
+  "lng": -79.839648,
+  "lat": 36.130313,
+  "bearing": 90,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "place": "greensboro-area"
+}

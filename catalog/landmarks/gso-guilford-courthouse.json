@@ -1,0 +1,15 @@
+{
+  "id": "gso-guilford-courthouse",
+  "name": "Old Guilford County Courthouse",
+  "model": "gso-guilford-courthouse",
+  "place": "greensboro-area",
+  "lng": -79.792667,
+  "lat": 36.07215,
+  "bearing": 4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/208219206"
+  ],
+  "wikidata": "Q18706146"
+}

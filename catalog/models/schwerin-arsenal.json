@@ -1,0 +1,160 @@
+{
+  "id": "schwerin-arsenal",
+  "file": "models/schwerin-arsenal.glb",
+  "detail": "models/schwerin-arsenal.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/schwerin-arsenal.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "gothic-revival",
+    "castellated",
+    "government"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Arsenal am Pfaffenteich in Schwerin, a castellated Tudor-Gothic arsenal of 1840-44 by Georg Adolph Demmler and Hermann Willebrand round two courtyards, with crenellated ochre-rendered wings, corner pavilions with octagonal turrets and a central gate tower on the lake front, now the state interior ministry.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Aerial image of Arsenal am Pfaffenteich (view from the east).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Arsenal_am_Pfaffenteich_(view_from_the_east).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arsenal am Pfaffenteich Schwerin 2026a.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arsenal_am_Pfaffenteich_Schwerin_2026a.jpg",
+      "author": "Whgler",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2023 Arsenal Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2023_Arsenal_Schwerin.jpg",
+      "author": "Klaus Bärwinkel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin, das ehemalige Arsenal, Bild 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_das_ehemalige_Arsenal,_Bild_2.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin, das ehemalige Arsenal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin,_das_ehemalige_Arsenal.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin - Arsenal Ansicht Wismarsche Straße - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Arsenal_Ansicht_Wismarsche_Straße_-_panoramio.jpg",
+      "author": "giggel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "20200102 Arsenal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200102_Arsenal.jpg",
+      "author": "Matthias Bethke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arsenal am Pfaffenteich.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arsenal_am_Pfaffenteich.jpg",
+      "author": "Elmar Zenner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schwerin Arsenal.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_Arsenal.JPG",
+      "author": "Anaconda74",
+      "license": "CC0"
+    },
+    {
+      "title": "2012.02.26.150843 Arsenal am Pfaffenteich Schwerin.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2012.02.26.150843_Arsenal_am_Pfaffenteich_Schwerin.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "title": "Schwerin am 25.2.2018 38.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_am_25.2.2018_38.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin am 25.2.2018 39.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_am_25.2.2018_39.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Schwerin am 25.2.2018 150.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_am_25.2.2018_150.jpg",
+      "author": "Christian Alexander Tietgen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DE Schwerin Arsenal.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:DE_Schwerin_Arsenal.JPG",
+      "author": "Digr",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schwerin - Arsenal ICE-Panorama Wismarsche Straße - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerin_-_Arsenal_ICE-Panorama_Wismarsche_Straße_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Schwerinansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwerinansicht.jpg",
+      "author": "KulturkompassMV",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Arsenal am Pfaffenteich (de.wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Arsenal_am_Pfaffenteich",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Digital orthophoto (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model, 1 m (mv_dgm1)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "OpenStreetMap relation 32557 and building parts",
+      "url": "https://www.openstreetmap.org/relation/32557",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ]
+}

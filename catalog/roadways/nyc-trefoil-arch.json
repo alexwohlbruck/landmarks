@@ -1,0 +1,26 @@
+{
+  "landmark": "nyc-trefoil-arch",
+  "datum": "NAVD88",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "zero": 13.41,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [959011551],
+      "spread": 0.0,
+      "line": [
+        [-73.9688914, 40.7744673, 18.23],
+        [-73.968826, 40.7745372, 18.21]
+      ]
+    }
+  ],
+  "unsurveyed": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [959011557],
+      "why": "1 of 2 places read"
+    }
+  ]
+}

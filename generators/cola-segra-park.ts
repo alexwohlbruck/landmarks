@@ -56,10 +56,10 @@
  * 27 m) is treated as a separate building and not modelled or replaced.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { box, cylinder, prism, quad, triangulate, type XY } from './dc-nationals-park'
 
-const brick = new Part(), cream = new Part(), seats = new Part(), roof = new Part(), win = new Part(), pole = new Part()
+const brick = new Part(), cream = new Part(), seats = new Part(), roof = new Part(), win = new Part(), pole = new Part(), lamp = new Part()
 const Z = 2.2 // lidar height above ground_min of y = 0
 
 // ---------------------------------------------------------------------------
@@ -154,6 +154,7 @@ for (const [x, y, top, base] of [[112, -8, 33.6, 0], [-56, -12, 37.0, 16.6], [-3
   cylinder(pole, [x, y], 0.7, base, top - 2, 8, null)
   const d = Math.hypot(F[0] - x, F[1] - y), f: V3 = [(F[0] - x) / d, (F[1] - y) / d, 0], s: V3 = [-f[1], f[0], 0]
   box(pole, [x, y, top - 2], [s, f, [0, 0, 1]], [3.6, 0.6, 2.2], true)
+  lamp.lens([x - s[0] * 3.3, y - s[1] * 3.3, top - 2], [x + s[0] * 3.3, y + s[1] * 3.3, top - 2], 3.8, f, 0.66)
 }
 
 // ---------------------------------------------------------------------------
@@ -164,6 +165,7 @@ const parts = [
   { part: roof, material: finish('segra-roof', 0xdcdedc) },
   { part: win, material: PALETTE.window },
   { part: pole, material: finish('segra-steel', 0xa3a7aa) },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
 if (import.meta.main) {

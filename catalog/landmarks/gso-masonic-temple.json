@@ -1,0 +1,14 @@
+{
+  "id": "gso-masonic-temple",
+  "name": "Greensboro Masonic Temple",
+  "model": "gso-masonic-temple",
+  "place": "greensboro-area",
+  "lng": -79.795244,
+  "lat": 36.073089,
+  "bearing": 2.92,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/325370744"
+  ]
+}
