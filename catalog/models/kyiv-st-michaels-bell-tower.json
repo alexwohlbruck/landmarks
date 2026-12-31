@@ -1,0 +1,90 @@
+{
+  "id": "kyiv-st-michaels-bell-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "bell-tower",
+    "tower",
+    "gate",
+    "baroque",
+    "monastery"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Yurii Losytskyi",
+      "kind": "person",
+      "role": "architect of the rebuilding of 1997-98",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9B%D0%BE%D1%81%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%AE%D1%80%D1%96%D0%B9_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q28324471",
+  "description": "The gate and bell tower of St Michael's Golden-Domed Monastery in Kyiv, rebuilt in the 1990s: three blue and white tiers with a clock on each side under a gilded dome, 48 metres tall.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 514344711 and its building parts",
+      "url": "https://www.openstreetmap.org/way/514344711",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Bell Tower of St. Michael's Golden-Domed Monastery, Kiev (43398514031)",
+      "url": "https://commons.wikimedia.org/wiki/File:Bell_Tower_of_St._Michael%27s_Golden-Domed_Monastery,_Kiev_(43398514031).jpg",
+      "author": "Andrew Milligan sumo",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Дзвіниця Михайлівського Золотоверхого монастиря",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B2%D0%B5%D1%80%D1%85%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%8F.jpg",
+      "author": "Мандрівниця",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Дзвіниця Михайлівського монастиря, Київ",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%8F,_%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+      "author": "Alina Vozna",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Михайлівський Золотоверхий монастир з висоти",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B2%D0%B5%D1%80%D1%85%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%B7_%D0%B2%D0%B8%D1%81%D0%BE%D1%82%D0%B8.jpg",
+      "author": "Ryzhkov Oleksandr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Дзвіниця Михайлівського Золотоверхого монастиря1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B2%D0%B5%D1%80%D1%85%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%8F1.jpg",
+      "author": "Мандрівниця",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Брама дзвіниці 01",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%80%D0%B0%D0%BC%D0%B0_%D0%B4%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%96_01.jpg",
+      "author": "Мандрівниця",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Михайлівський Золотоверхий монастир в ночі",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B2%D0%B5%D1%80%D1%85%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%B2_%D0%BD%D0%BE%D1%87%D1%96.jpg",
+      "author": "Сергієнко Олексій",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-st-michaels-bell-tower.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-st-michaels-bell-tower.glb",
+  "source": "generators/kyiv-st-michaels-bell-tower.ts"
+}
