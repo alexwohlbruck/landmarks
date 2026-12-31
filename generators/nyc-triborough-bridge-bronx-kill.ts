@@ -31,6 +31,8 @@
  * - Estimated: the flight of the ramp under the deck, which the lidar can't see
  *   (OSM way/46627098 gives its line), and the piers between the approach spans,
  *   seen only from far off.
+ * - OSM draws the cycleway 1287205186 along the west truss, through the inner pier
+ *   beside a pylon, which a photo shows there; the pier stays.
  *
  * Doubts: OSM shows a newer ramp on the west side, way/1287205187, that the 2014
  * lidar doesn't; it isn't drawn.
@@ -125,10 +127,8 @@ function ramps(k: Kit) {
     flight(e * 17.4, e * 20, [[-3, 13.9], [47, 18.95]])
     for (const [y, z] of [[-2, 14], [15, 15.7], [31, 17.3]]) block(k.stone, e * 18.7, y - S, 0, nav(z - 0.95), 0.7, 0.7)
   }
-  // The low flight on the west side, as the lidar shows it.
-  flight(-20, -17.4, [[-52, 5.6], [-28, 6.1], [-9, 7.4]])
   flight(-20, 20, [[-6, 13.85], [-3, 13.85]])
-  flight(-1.4, 1.4, [[-58, 5.2], [-6, 13.85]])
+  flight(-1.4, 1.4, [[-64, 4.2], [-6, 13.85]])
   for (const [y, z] of [[-8, 13.4], [-24, 10.8], [-40, 8.1]]) block(k.stone, 0, y - S, 0, nav(z - 0.95), 0.8, 0.6)
 }
 
