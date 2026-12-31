@@ -35,16 +35,22 @@
  *   the plane they lie in; 72 on each bridge, as published;
  * - both decks' lines, edges, banking and heights every 10 to 40 m: 47.0 m at
  *   the crest, 4.0 % grades; the girders' depth, 2.85 m under the road;
- * - most piers, from returns off their columns and caps; the sign gantries.
+ * - the piers, from returns off both ends of their caps, to about 0.5 m: seven
+ *   on the eastbound and five on the westbound deck are skewed. The eastbound ones at
+ *   -922 to -1106 are from the 2017 survey; the sign gantries.
+ * Seen in orthophotos taken while it was built (New York State 2016 and 2018,
+ *   New Jersey 2017 and 2020; both public): two round columns to a pier, 10.8 m apart;
+ *   over the New Jersey Turnpike rows of five in its medians (their footings
+ *   in 2016, which the measured caps meet); the abutment at -1148.
  * Published (Parsons' Figg Medal submission; Wikipedia): 900 ft main span,
  *   prestressed girder approaches, D-shaped legs, 272 ft height limit,
  *   programmable lighting of the towers.
  * Estimated from photos: the round columns' diameter, the caps, the girders'
  *   number, stay anchors, the fence; lamps every 30.5 m, from the few the
  *   lidar catches.
- * Estimated by rule: piers toward Staten Island beyond -870, at an even 48 m;
- *   the westbound road there, laid level with the eastbound one; the
- *   eastbound piers at -917, 830, 1003 and the westbound one at 1004.
+ * Estimated: the westbound piers beyond -870, in line with the eastbound ones as
+ *   the next is to 0.2 m; five columns to its Turnpike piers, as to the others;
+ *   the westbound road there, laid level with the eastbound one.
  *
  * Photos (Wikimedia Commons, https://commons.wikimedia.org/wiki/File:...), all evidence:
  * - Goethals_Br_walkway_jeh.jpg, Goethals_Br_empty_walkway_jeh.jpg (2020),
@@ -61,8 +67,6 @@
  *   Parsons' word alone, in white; the real colours change.
  * - OSM's cycleway cuts inside the bend the walkway makes round the towers, so it
  *   passes through the model's fence and legs there.
- * - Some New Jersey piers are skewed to the streets under them; all are drawn
- *   square to the deck.
  */
 import { Part, sub, type V3 } from './mesh'
 import { finish } from './palette'
@@ -182,24 +186,20 @@ const WESTBOUND: Row[] = [
   [1055.88, 137.4, 1043.26, -8, 15.94, 8.99, 9.23, 9.19], [1080.62, 142.22, 1067.53, -8.15, 16.14, 8.08, 8.29, 8.11],
   [1093, 144.66, 1079.67, -8.15, 16.14, 7.6, 7.81, 7.62],
 ]
-/** Piers: station, and the ground under the left and the right column (NAVD88, the map's terrain). The first and last are abutments. */
-const PIERS_E: [number, number, number][] = [
-  [-1157, 2.56, 4], [-1109, 2.13, 2.09], [-1061, 1.72, 1.85], [-1013, 0.56, 0.88], [-965, 0.13, 0.56], [-917, 0.94, 1.48], [-870, 0.13, 0.88],
-  [-818, 0.87, -0.27], [-765.5, -0.13, 0.83], [-713, 1.28, 1.83], [-661.7, 1.75, 1.74], [-608.4, 0.68, 0.63], [-568, 0.57, 0.86], [-527, 0.95, 0.97],
-  [-486.5, 0.85, 0.78], [-432.9, 0.11, -0.33], [-397.7, 0.55, 0.71], [-347.6, 1.4, 2.01], [-297.4, 1.94, 2.05], [-249, 2, 1.9], [249, -0.19, -0.77],
-  [302.9, 2.25, 2.1], [360.6, 2.75, 2.69], [414, 3, 2.88], [467.7, 3.37, 3.46], [522, 3.31, 3.32], [575.9, 3, 2.76], [629.5, 2.2, 2.42],
-  [684, 2.23, 2.15], [731.7, 2.97, 3.3], [781.5, 2.98, 2.52], [830, 3.13, 3.15], [878.1, 3.23, 3.24], [922.9, 2.5, 2.73], [964.5, 2.96, 3],
-  [1003, 2.88, 2.81], [1041, 2.75, 2.32], [1086, 7.98, 2.92],
-]
-const PIERS_W: [number, number, number][] = [
-  [-1155, 6.24, 6.27], [-1107, 2.25, 2.53], [-1059, 2.01, 2.25], [-1011, 2.11, 2.13], [-963, 2.07, 1.75], [-916, 1.7, 1.25], [-868.4, 0.78, 0.85],
-  [-816.7, 1, 0.94], [-765, 0.75, 0.51], [-713, 1.91, 1.63], [-661, 1.94, 1.81], [-608, 0.57, 0.51], [-554.5, 0.73, 0.74], [-501, 0.82, -0.09],
-  [-448, 0.55, 0.53], [-397.5, 0.92, 1], [-347, 1.38, 0.87], [-297.4, 1.99, 0.96], [-249, 1.59, 0.89], [249, -1.25, -1.25], [307, -1.25, -1.25],
-  [359.6, 2.48, 2.38], [412, 3.07, 3.11], [465, 3.44, 3.47], [518.3, 3.13, 2.72], [570.5, 2.39, 2.22], [623.4, 2.47, 2.38], [676.5, 2.52, 2.69],
-  [730.5, 3.27, 2.5], [774.6, 2.48, 2.63], [828.3, 3, 3.19], [882.4, 2.94, 3.1], [929.8, 2.93, 2.45], [970.5, 2.97, 2.77], [1004, 2.85, 2.91],
-  [1043.5, 2.32, 2.13], [1093, 7.52, 3.5],
-]
-
+/** Piers: the stations at which each one's cap crosses the deck's left and right edges; they differ where the pier is skewed. */
+type Pier = [number, number]
+const PIERS_E: Pier[] = [[-1105.8, -1105.8], [-1067.2, -1067.2], [-1026.8, -1026.8], [-973.8, -973.8], [-922.3, -922.3], [-869.9, -869.9], [-818, -818], [-765.9, -765.9], [-713.7, -713.7], [-661.9, -661.9], [-608.4, -608.4], [-567.7, -567.7], [-527, -527], [-486.3, -486.3], [-433, -433], [-397.8, -397.8], [-347.5, -347.5], [-297.3, -297.3], [-249, -249], [248, 248], [306.9, 306.9], [360.7, 360.7], [413.9, 413.9], [467.7, 467.7], [522, 522], [575.6, 575.6], [630.1, 630.1], [684, 684], [731.7, 721.2], [781.5, 765.2], [813.7, 797.5], [838.5, 838.5], [878.2, 878.2], [915.4, 923.1], [957.8, 964.5], [995.4, 1001.6], [1040.7, 1047.1]]
+const PIERS_W: Pier[] = [[-1103.2, -1103.2], [-1064.6, -1064.6], [-1024.2, -1024.2], [-971.2, -971.2], [-919.8, -919.8], [-868, -868], [-816.6, -816.6], [-764.6, -764.6], [-712.8, -712.8], [-661.2, -661.2], [-607.8, -607.8], [-554.5, -554.5], [-501.1, -501.1], [-448, -448], [-397.5, -397.5], [-347.1, -347.1], [-297.3, -297.3], [-249, -249], [248, 248], [307, 307], [360.3, 360.3], [412, 412], [465.2, 465.2], [518.2, 518.2], [570.7, 570.7], [623.7, 623.7], [676.4, 676.4], [730.6, 721.4], [774.7, 774.7], [828.3, 828.3], [882.4, 882.4], [921.8, 929], [964.2, 970.8], [1002.3, 1009.8], [1043.7, 1051.9]]
+/** The decks' ends: station, and the ground at the left and the right (NAVD88, the map's terrain). */
+type Ends = [[number, number, number], [number, number, number]]
+const ENDS_E: Ends = [[-1157, 2.56, 4], [1086, 7.98, 2.92]], ENDS_W: Ends = [[-1155, 6.24, 6.27], [1093, 7.52, 3.5]]
+/** The abutments' faces toward Staten Island: from here to the deck's end it lies on fill. */
+const ABUT_E = -1148, ABUT_W = -1145.4
+/** Over the New Jersey Turnpike each pier stands in a median, on a row of columns along it. */
+const TURNPIKE = 900
+/** The ground under each column, in order (NAVD88, the map's terrain). */
+const FEET_E: number[] = [2.1, 2.07, 1.61, 1.75, 1.4, 1.33, 0.29, 0.52, 0.88, 1.51, 0.23, 0.88, 0.88, -0.28, -0.05, 0.82, 1.26, 1.82, 1.75, 1.75, 0.71, 0.63, 0.56, 0.86, 0.94, 0.98, 0.86, 0.78, 0.17, -0.26, 0.56, 0.72, 1.42, 2.04, 1.98, 2.12, 2, 1.91, -0.18, -0.76, 2.32, 2.23, 2.75, 2.69, 3, 2.88, 3.37, 3.48, 3.31, 3.34, 3.02, 2.79, 2.19, 2.45, 2.24, 2.26, 3, 2.88, 2.94, 2.94, 2.64, 2.5, 3.07, 3.17, 3.32, 3.25, 2.38, 2.38, 2.46, 2.56, 2.91, 2.87, 2.87, 2.93, 2.97, 3.05, 2.8, 2.83, 2.81, 2.81, 2.81, 2.77, 2.79, 2.68, 2.52, 2.37],
+  FEET_W: number[] = [2.29, 2.37, 2.06, 2.13, 2.11, 2.27, 2.08, 1.97, 1.47, 1.17, 0.75, 0.82, 1, 0.94, 0.73, 0.5, 1.98, 1.68, 1.9, 1.81, 0.57, 0.51, 0.67, 0.7, 0.82, -0.09, 0.68, 0.57, 0.97, 1.18, 1.38, 1.29, 1.97, 1.27, 1.46, 0.9, -1.25, -1.25, -1.25, -1.25, 2.44, 2.37, 3.06, 3.12, 3.45, 3.43, 3.08, 2.75, 2.37, 2.19, 2.5, 2.38, 2.52, 2.64, 3.31, 3.53, 2.52, 2.63, 3.03, 3.19, 2.94, 3.05, 3.07, 2.98, 2.79, 2.59, 2.39, 2.87, 2.9, 2.93, 2.93, 2.73, 2.82, 2.88, 2.93, 2.88, 2.88, 2.3, 2.22, 2.2, 2.22, 2.21]
 /** Sign gantries: lidar. */
 const GANTRIES_E = [-766, -348, 360, 629.5], GANTRIES_W = [-765, -448.3, 360, 570.5, 971]
 
@@ -209,7 +209,7 @@ const END = 249                   // the piers at the ends of the stayed spans, 
 const DEPTH = 2.85                // road to the girders' bottoms
 
 class Deck {
-  constructor(readonly rows: Row[], readonly piers: [number, number, number][], readonly gantries: number[], readonly walk: boolean) {}
+  constructor(readonly rows: Row[], readonly piers: Pier[], readonly ends: Ends, readonly abutment: number, readonly feet: number[], readonly gantries: number[], readonly walk: boolean) {}
   private find(s: number) { const R = this.rows; let i = 0; while (i < R.length - 2 && R[i + 1][0] < s) i++; return { i, u: (s - R[i][0]) / (R[i + 1][0] - R[i][0]) } }
   value(s: number, c: number) { const { i, u } = this.find(s), R = this.rows; return R[i][c] + (R[i + 1][c] - R[i][c]) * u }
   along(s: number): V3 {
@@ -296,24 +296,33 @@ function deck(k: Kit, v: Deck) {
     for (const s of stations(-END + 3.4, END - 3.4, 6.9)) bar(girder, v.at(s, G0(s) + 0.5, v.road(s, G0(s)) - 1.6), v.at(s, G1(s) - 0.5, v.road(s, G1(s)) - 1.6), 1.9, 0.4, v.along(s))
   }
 
-  // Piers: two round columns under a square-ended cap.
-  v.piers.forEach(([s, gl, gr], i) => {
-    const n = v.along(s), x = side(1)(s), l = L(s) + 0.3, r = v.walk ? G1(s) + 0.4 : R(s) - 0.3
-    if (i === 0 || i === v.piers.length - 1) {
-      // Abutments: a wall down to the ground.
-      const out = i ? 1 : -1, [ge, gf] = [gl + W, gr + W], e = L(s), f = R(s), top = (t: number) => v.road(s, t) - 0.5
-      for (const [o, m] of [[-1.2, -1], [0, 1]]) poly(concrete, [v.at(s, e, ge, out * o), v.at(s, f, gf, out * o), v.at(s, f, top(f), out * o), v.at(s, 0, top(0), out * o), v.at(s, e, top(e), out * o)], mul(n, out * m))
-      for (const [t, d, g] of [[e, -1, ge], [f, 1, gf]]) poly(concrete, [v.at(s, t, g, -out * 1.2), v.at(s, t, g), v.at(s, t, top(t)), v.at(s, t, top(t), -out * 1.2)], mul(x, d))
-      return
-    }
-    const zt = (t: number) => v.road(s, t) - DEPTH, h = 1.25, d = 1.9, q = (t: number, z: number, a: number) => v.at(s, t, z, a)
-    for (const e of [-1, 1]) poly(concrete, [q(l, zt(l) - d, e * h), q(r, zt(r) - d, e * h), q(r, zt(r), e * h), q(l, zt(l), e * h)], mul(n, e))
-    for (const [t, e] of [[l, -1], [r, 1]]) poly(concrete, [q(t, zt(t) - d, -h), q(t, zt(t) - d, h), q(t, zt(t), h), q(t, zt(t), -h)], mul(x, e))
-    poly(concrete, [q(l, zt(l) - d, -h), q(r, zt(r) - d, -h), q(r, zt(r) - d, h), q(l, zt(l) - d, h)], DOWN)
-    if (detail) poly(concrete, [q(l, zt(l), -h), q(r, zt(r), -h), q(r, zt(r), h), q(l, zt(l), h)], UP)
-    const big = Math.abs(s) === END ? 1.5 : 1.25
-    for (const [t, g] of [[L(s) + 3.4, gl], [r - 3.1, gr]]) post(concrete, q(t, g + W, 0), q(t, zt(t) - d + 0.05, 0), big, detail ? 12 : 7)
+  // Abutments: the end walls down to the ground, Staten Island's as long as its approach slab.
+  v.ends.forEach(([s, gl, gr], i) => {
+    const x = side(1)(s), n = v.along(s), out = i ? 1 : -1, back = i ? s - 1.2 : v.abutment
+    const wall = (q: number, d: number, g: [number, number]) => { const [e, f] = [L(q), R(q)], top = (t: number) => v.road(q, t) - 0.5; poly(concrete, [v.at(q, e, g[0]), v.at(q, f, g[1]), v.at(q, f, top(f)), v.at(q, 0, top(0)), v.at(q, e, top(e))], mul(n, d)) }
+    const near: [number, number] = [gl + W, gr + W]
+    wall(s, out, near); wall(back, -out, near)
+    for (const [t, d, g] of [[L, -1, near[0]], [R, 1, near[1]]] as [F, number, number][]) poly(concrete, [v.at(s, t(s), g), v.at(back, t(back), g), v.at(back, t(back), v.road(back, t(back)) - 0.5), v.at(s, t(s), v.road(s, t(s)) - 0.5)], mul(x, d))
   })
+  // Piers: round columns under a square-ended cap, two of them, or a row of five in the Turnpike's medians.
+  let foot = 0
+  for (const [sl, sr] of v.piers) {
+    const s = (sl + sr) / 2, [l, r] = [L(sl) + 0.3, R(sr) - 0.3], h = 1.25, d = 1.9
+    // A point of the pier's line, by its offset, with its cap's top.
+    const st = (t: number) => sl + ((sr - sl) * (t - l)) / (r - l), top = (t: number) => v.road(st(t), t) - DEPTH - 0.02
+    const A = v.at(sl, l, 0), B = v.at(sr, r, 0), x = unit(sub(B, A)), n: V3 = [-x[1], x[0], 0]
+    const q = (t: number, z: number, a: number): V3 => { const p = add(A, mul(sub(B, A), (t - l) / (r - l))); return [p[0] + n[0] * a, p[1] + n[1] * a, z] }
+    for (const e of [-1, 1]) poly(concrete, [q(l, top(l) - d, e * h), q(r, top(r) - d, e * h), q(r, top(r), e * h), q(l, top(l), e * h)], mul(n, e))
+    for (const [t, e] of [[l, -1], [r, 1]]) poly(concrete, [q(t, top(t) - d, -h), q(t, top(t) - d, h), q(t, top(t), h), q(t, top(t), -h)], mul(x, e))
+    poly(concrete, [q(l, top(l) - d, -h), q(r, top(r) - d, -h), q(r, top(r) - d, h), q(l, top(l) - d, h)], DOWN)
+    if (detail) poly(concrete, [q(l, top(l), -h), q(r, top(r), -h), q(r, top(r), h), q(l, top(l), h)], UP)
+    const many = s > TURNPIKE, m = (l + r) / 2, big = many ? 0.75 : Math.abs(Math.abs(s) - END) < 2 ? 1.5 : 1.25
+    for (const t of many ? [0, 1, 2, 3, 4].map((i) => l + 1.1 + ((r - l - 2.2) * i) / 4) : [m - 5.4, m + 5.4]) {
+      const g = v.feet[foot++] ?? 0
+      if (process.env.DUMP && !detail) console.log('COL', v.walk ? 'W' : 'E', s, ...q(t, 0, 0).slice(0, 2).map((w) => w.toFixed(2)))
+      post(concrete, q(t, g + W, 0), q(t, top(t) - d + 0.05, 0), big, detail ? 10 : many ? 5 : 7)
+    }
+  }
 
   // Sign gantries.
   for (const s of v.gantries) {
@@ -437,7 +446,7 @@ function tubeOf(p: Part, a: V3, b: V3, r: number, sides: number) {
 
 if (import.meta.main) for (const detail of [false, true]) {
   const k: Kit = { concrete: new Part(), legs: new Part(), girder: new Part(), stays: new Part(), steel: new Part(), path: new Part(), lamp: new Part(), detail }
-  const [east, west] = [new Deck(EASTBOUND, PIERS_E, GANTRIES_E, false), new Deck(WESTBOUND, PIERS_W, GANTRIES_W, true)]
+  const [east, west] = [new Deck(EASTBOUND, PIERS_E, ENDS_E, ABUT_E, FEET_E, GANTRIES_E, false), new Deck(WESTBOUND, PIERS_W, ENDS_W, ABUT_W, FEET_W, GANTRIES_W, true)]
   for (const [v, cx] of [[east, -CENTRE], [west, CENTRE]] as [Deck, number][]) {
     deck(k, v); stays(k, v, cx)
     for (const s of [-1, 1]) tower(k, cx, s)

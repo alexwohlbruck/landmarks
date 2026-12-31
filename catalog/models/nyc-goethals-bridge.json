@@ -100,6 +100,16 @@
       "url": "https://commons.wikimedia.org/wiki/File:Goethals_Bridge_05_-_New_bridge.jpg",
       "author": "Tdorante10",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New York State orthoimagery, 2014 to 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "NYS ITS GIS Program Office"
+    },
+    {
+      "title": "New Jersey orthoimagery, 2015 to 2020",
+      "url": "https://img.nj.gov/imagerywms/Natural2020",
+      "author": "NJ Office of GIS"
     }
   ],
   "reviewStatus": "unreviewed"
