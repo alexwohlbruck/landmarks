@@ -15,7 +15,7 @@
  * one under the deck; flared, ribbed feet; a thin deck with no truss; sail-
  * shaped anchorages. OSM tags it cable-stayed. It is a suspension bridge: the
  * straight stays, two on each cable at each tower, were added after the Tacoma
- * Narrows collapse and are still there in the 2017 lidar and in 2007 photos.
+ * Narrows collapse and are still there in the 2014 lidar and in 2007 photos.
  *
  * The deck is today's. The stiffening trusses of the 1940s, in the 1991
  * photos, came off in the 2000s; wedge-shaped fibreglass fairings replaced

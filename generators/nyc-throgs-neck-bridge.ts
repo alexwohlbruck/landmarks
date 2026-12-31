@@ -48,7 +48,7 @@
  * the four-column bents at s = -1136 to -1250, spaced on from those NAIP
  * shows; columns 2.5 x 2.8 m and girders 3.4 m under the road (photos); the
  * abutment's place, where the lidar loses the underside; truss panels of half
- * the suspender spacing; floor beams and bracing. The 2017 lidar also shows a
+ * the suspender spacing; floor beams and bracing. The 2014 lidar also shows a
  * platform hung 5.4 m under the Bronx viaduct: photos from 1991 and 2009 do
  * not, so it is taken for a work platform and left out.
  *
