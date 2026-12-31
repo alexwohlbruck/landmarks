@@ -74,6 +74,7 @@ const TOP = 85.75
 
 function build(D: boolean) {
   const ash = new Part(), rough = new Part(), tread = new Part(), glass = new Part(), entrance = new Part(), wedge = new Part()
+  const leaf = D ? wedge : glass // door leaves, not glazing, which would mirror the sky
 
   // ---------------------------------------------------------------- tools
   /** A convex polygon turned to face `n`. */
@@ -347,7 +348,7 @@ function build(D: boolean) {
     const land = 24.4 // the upper doors' landing
     for (const s of [-1, 1]) {
       if (D) { bar(ash, S, s * 3.35, s * 4.15, land, 27.2, 16.3, 16.95); bar(ash, S, s * 6.05, s * (SLOT + 0.1), land, 27.2, 16.3, 16.95) }
-      fan(glass, [S(s * 4.15, land, 16.5), S(s * 6.05, land, 16.5), S(s * 6.05, 27.2, 16.5), S(s * 4.15, 27.2, 16.5)], N)
+      fan(leaf, [S(s * 4.15, land, 16.5), S(s * 6.05, land, 16.5), S(s * 6.05, 27.2, 16.5), S(s * 4.15, 27.2, 16.5)], N)
       // the flight up to it
       const ns = 12, z0 = 18.4, z1 = 27.6
       if (!D) { // a plain ramp in the low model
@@ -371,7 +372,7 @@ function build(D: boolean) {
       for (const x of [x0, x1]) fan(ash, [S(s * x, PLAT - 0.4, 16.4), ...rows.map(([a, b]) => S(s * x, b, a)), S(s * x, h, 16.4)], sub(S(x === x1 ? s : -s, 0, 0), S(0, 0, 0)))
     }
     bar(ash, S, -1.66, 1.66, 21.9, 26.7, 16.4, 21.4, D ? 0.15 : 0, true)
-    fan(glass, [S(-1.66, PLAT, 20.6), S(1.66, PLAT, 20.6), S(1.66, 21.95, 20.6), S(-1.66, 21.95, 20.6)], N)
+    fan(leaf, [S(-1.66, PLAT, 20.6), S(1.66, PLAT, 20.6), S(1.66, 21.95, 20.6), S(-1.66, 21.95, 20.6)], N)
     if (D) bar(ash, S, -0.12, 0.12, PLAT, 21.95, 20.55, 20.75)
   }
 
@@ -593,7 +594,7 @@ function build(D: boolean) {
     // pedestal with the small door
     for (const s of [-1, 1]) bar(ash, V, s * 0.62, s * 1.45, 0, 3.5, -3, 1.3, D ? 0.12 : 0)
     bar(ash, V, -1.45, 1.45, 2.8, 3.62, -3, 1.36, D ? 0.14 : 0, true)
-    fan(glass, [V(-0.62, 0, 0.75), V(0.62, 0, 0.75), V(0.62, 2.8, 0.75), V(-0.62, 2.8, 0.75)], [0, -1, 0])
+    fan(leaf, [V(-0.62, 0, 0.75), V(0.62, 0, 0.75), V(0.62, 2.8, 0.75), V(-0.62, 2.8, 0.75)], [0, -1, 0])
     // the niche: two shield-like leaves either side of the figure, and the arch over it
     const jamb = (s: number, a: number, b: number, h0: number, h1: number, d: number, p = ash) => bar(p, W, s * a, s * b, h0, h1, -0.3, d, D ? 0.1 : 0)
     for (const s of [-1, 1]) {
