@@ -1,0 +1,23 @@
+{
+  "id": "walibi-goliath",
+  "name": "Goliath",
+  "model": "walibi-goliath",
+  "lng": 5.7610021,
+  "lat": 52.4386166,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1476731",
+  "place": "walibi-holland",
+  "replaces": [
+    "way/1091855575",
+    "way/1091855574",
+    "way/1091855577",
+    "way/1091855023",
+    "way/255396558",
+    "way/235708686",
+    "way/1091855576",
+    "way/1091855578",
+    "way/724801906"
+  ]
+}
