@@ -1,0 +1,15 @@
+{
+  "id": "nyc-park-avenue-lift-bridge",
+  "name": "Park Avenue Lift Bridge",
+  "model": "nyc-park-avenue-lift-bridge",
+  "lng": -73.9333996,
+  "lat": 40.8111646,
+  "bearing": 62.95,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7137622",
+  "replaces": [
+    "way/576006513"
+  ],
+  "place": "new-york-area"
+}
