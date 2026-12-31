@@ -1,0 +1,17 @@
+{
+  "id": "nyc-arthur-kill-lift-bridge",
+  "name": "Arthur Kill Vertical Lift Bridge",
+  "model": "nyc-arthur-kill-lift-bridge",
+  "lng": -74.195600034,
+  "lat": 40.637554497,
+  "bearing": 112.873,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/393402696",
+    "way/1016689049",
+    "way/1016689050"
+  ],
+  "wikidata": "Q4799357",
+  "place": "new-york-area"
+}
