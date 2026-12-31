@@ -1,0 +1,7 @@
+{
+  "id": "kyiv",
+  "name": "Kyiv",
+  "kind": "city",
+  "parent": "ukraine",
+  "wikidata": "Q1899"
+}
