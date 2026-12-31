@@ -1,0 +1,118 @@
+{
+  "id": "walibi-untamed",
+  "file": "models/walibi-untamed.glb",
+  "detail": "models/walibi-untamed.detail.glb",
+  "detailZoom": 17,
+  "license": "CC-BY-4.0",
+  "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
+  "source": "generators/walibi-untamed.ts",
+  "type": "coaster",
+  "collection": "landmarks",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Anne van der Veen",
+      "kind": "person",
+      "role": "creator",
+      "github": "vdveen"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Rocky Mountain Construction",
+      "kind": "organization",
+      "role": "ride manufacturer",
+      "url": "https://rcdb.com/16047.htm"
+    }
+  ],
+  "references": [
+    {
+      "title": "UNTAMED · published specifications",
+      "url": "https://rcdb.com/16047.htm",
+      "author": "Roller Coaster DataBase"
+    },
+    {
+      "title": "Walibi Holland Untamed first drop.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_Untamed_first_drop.jpg",
+      "author": "Laurensvanheerde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Untamed (A005).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Untamed_(A005).jpg",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Untamed (A012).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Untamed_(A012).jpg",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Untamed (A055).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Untamed_(A055).jpg",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Untamed (A042).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Untamed_(A042).jpg",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi Holland Untamed 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_Untamed_2.jpg",
+      "author": "Laurensvanheerde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Look only · Building UNTAMED",
+      "author": "Walibi Holland",
+      "url": "https://www.walibi.nl/nl/park/attracties/untamed/making"
+    },
+    {
+      "title": "Look only · Reinforcing the overbank",
+      "author": "Looopings",
+      "url": "https://www.looopings.nl/weblog/18469/Fotos-Walibi-Holland-verstevigt-constructie-van-hybrid-coaster-Untamed.html"
+    },
+    {
+      "title": "Hurler · timber frame spacing and simplified bracing",
+      "author": "Alex Wohlbruck and contributors",
+      "license": "CC0 1.0",
+      "url": "https://github.com/alexwohlbruck/landmarks/blob/6090cd7fd59f5cc99b9d8477ec16609a3da2b0d0/generators/carowinds-hurler.ts"
+    },
+    {
+      "title": "Mapterhorn · local foundation levels",
+      "author": "Mapterhorn contributors",
+      "url": "https://mapterhorn.com/attribution/"
+    },
+    {
+      "title": "AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000",
+      "url": "https://www.ahn.nl/dataroom",
+      "author": "Actueel Hoogtebestand Nederland",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026 orthophoto · 8 cm RGB",
+      "author": "Beeldmateriaal / PDOK",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities",
+      "license": "CC BY"
+    },
+    {
+      "title": "Flevoland · track and building geometry",
+      "url": "https://download.geofabrik.de/europe/netherlands/flevoland.html",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "author": "Anne van der Veen"
+}
