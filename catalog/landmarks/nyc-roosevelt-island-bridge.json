@@ -1,0 +1,15 @@
+{
+  "id": "nyc-roosevelt-island-bridge",
+  "name": "Roosevelt Island Bridge",
+  "model": "nyc-roosevelt-island-bridge",
+  "lng": -73.9458644,
+  "lat": 40.7634773,
+  "bearing": 304.33,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q282921",
+  "replaces": [
+    "way/395985758"
+  ],
+  "place": "new-york-area"
+}
