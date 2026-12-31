@@ -1,0 +1,157 @@
+{
+  "id": "leipzig-mendebrunnen",
+  "file": "models/leipzig-mendebrunnen.glb",
+  "source": "generators/leipzig-mendebrunnen.ts",
+  "detail": "models/leipzig-mendebrunnen.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "fountain",
+  "tags": [
+    "obelisk",
+    "sculpture",
+    "neo-baroque",
+    "bronze"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Adolf Gnauth",
+      "kind": "person",
+      "role": "architect of the fountain",
+      "url": "https://de.wikipedia.org/wiki/Adolf_Gnauth"
+    },
+    {
+      "name": "Hugo Licht",
+      "kind": "person",
+      "role": "architect who completed the fountain",
+      "url": "https://de.wikipedia.org/wiki/Hugo_Licht"
+    },
+    {
+      "name": "Jacob Ungerer",
+      "kind": "person",
+      "role": "sculptor of the bronze figures",
+      "url": "https://de.wikipedia.org/wiki/Jacob_Ungerer"
+    }
+  ],
+  "references": [
+    {
+      "title": "Mendebrunnen Gesamtansicht Leipzig 2011.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mendebrunnen_Gesamtansicht_Leipzig_2011.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Mendebrunnen 2010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Mendebrunnen_2010.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Mendebrunnen 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Mendebrunnen_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Mendebrunnen 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Mendebrunnen_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Mendebrunnen 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Mendebrunnen_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Mendebrunnen 04 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Mendebrunnen_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Mendebrunnen 05 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Mendebrunnen_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Mendebrunnen 06 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Mendebrunnen_06_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Fontaine Mende - Leipzig (DED5) - 2025-11-24 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fontaine_Mende_-_Leipzig_(DED5)_-_2025-11-24_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fontaine Mende - Leipzig (DED5) - 2025-11-24 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fontaine_Mende_-_Leipzig_(DED5)_-_2025-11-24_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fontaine Mende - Leipzig (DED5) - 2025-11-24 - 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fontaine_Mende_-_Leipzig_(DED5)_-_2025-11-24_-_5.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fontaine Mende - Leipzig (DED5) - 2025-11-24 - 9.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fontaine_Mende_-_Leipzig_(DED5)_-_2025-11-24_-_9.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mendebrunnen (Leipzig) (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mendebrunnen_(Leipzig)_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stern auf dem Mendebrunnen frontal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stern_auf_dem_Mendebrunnen_frontal.jpg",
+      "author": "Watchduck (T. Piesk)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stern auf dem Mendebrunnen seitlich.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stern_auf_dem_Mendebrunnen_seitlich.jpg",
+      "author": "Watchduck (T. Piesk)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Das Gewandhaus und der Mendebrunnen in Leipzig bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Das_Gewandhaus_und_der_Mendebrunnen_in_Leipzig_bei_Nacht.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Brunnen in Leipzig (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Brunnen_in_Leipzig"
+    }
+  ]
+}
