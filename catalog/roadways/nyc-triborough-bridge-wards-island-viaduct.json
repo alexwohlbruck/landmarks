@@ -1,8 +1,8 @@
 {
   "landmark": "nyc-triborough-bridge-wards-island-viaduct",
   "datum": "NAVD88",
-  "source": "USGS 3DEP lidar, NY_NewYorkCity",
-  "zero": 1.21,
+  "source": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+  "zero": 0.51,
   "roadways": [
     {
       "kind": "road",
@@ -83,7 +83,7 @@
         [-73.9281811, 40.7877639, 12.34],
         [-73.9281255, 40.7878274, 11.98]
       ],
-      "source": "USGS 3DEP lidar, NY_NewYorkCity, read 1-3 m east of the way, which OSM draws under the edge of the road deck"
+      "source": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014), read 1-3 m east of the way, which OSM draws under the edge of the road deck"
     },
     {
       "kind": "road",
