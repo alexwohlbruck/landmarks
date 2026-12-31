@@ -56,7 +56,10 @@
  * Doubts:
  * - The lower road's middle is hidden under the upper deck in every survey; its height
  *   is that of the deck's edges, and no survey shows it over the arch since 2020.
- * - Trees hide the piers and the bents' feet; they stand on the map's terrain.
+ * - Trees hide the bents' feet; they stand on the map's terrain. The bents at y = -178.3 and
+ *   -214.9 are drawn without footings: paths pass close beside, and none shows. The column at x = -8, y = -215
+ *   is where the 2017 lidar has it (14 returns over 37 m): OSM's path (way/932513548),
+ *   drawn straight between two nodes 25 m apart under the deck, runs through it.
  * - OSM's cycleway runs 0.5 to 1 m west of the walk's middle, along its rail.
  * - Latticed members are drawn solid. The red and green navigation lights under the arch
  *   that the night photo shows are left out: their places were not measured.
@@ -119,6 +122,7 @@ const BENT = 9.144                // 30 ft between bents over the arch
 const X = 8.05                    // column centres and rib centres, |x|
 const TOWER = [130, 139.8]        // the two braced legs of each tower, |y|
 const FAR = [160, 178.3, 196.6, 214.9]  // the bents beyond, on the hillsides
+const BARE = [-178.3, -214.9]     // no footing drawn: paths pass close beside, and none shows
 const S0 = -251.9, N0 = 251.2     // the ends of the outline
 const WALL_S = -241, WALL_N = 232
 
@@ -231,7 +235,7 @@ function beamAt(k: Kit, y: number) {
 function columns(k: Kit) {
   const st = k.steel
   const pair = (y: number, foot: (x: number) => number, w: number) => {
-    const u = UPPER(y), l = LOWER(y), f = Math.max(foot(-X), foot(X))
+    const u = UPPER(y), l = LOWER(y), f = Math.max(foot(-X), foot(X)) + (y === -214.9 ? 3.2 : 0)  // braced clear of the path under this one
     for (const e of [-1, 1]) {
       const x = e * X
       // Between the decks, where the upper deck still rests on it, and below the lower one.
@@ -248,7 +252,7 @@ function columns(k: Kit) {
   }
   for (let i = -13; i <= 13; i++) { const y = i * BENT; beamAt(k, y); pair(y, () => ribTop(y) - 0.1, 0.72) }
   for (const s of [-1, 1]) {
-    for (const v of FAR) { const y = s * v; beamAt(k, y); pair(y, (x) => ground(x, y), 0.85); for (const e of [-1, 1]) pad(k, e * X, y, 1.3) }
+    for (const v of FAR) { const y = s * v; beamAt(k, y); pair(y, (x) => ground(x, y), 0.85); for (const e of [-1, 1]) if (!BARE.includes(y)) pad(k, e * X, y, 1.3) }
     // Shorter posts carry the upper deck half way between.
     for (const v of [...FAR.map((q) => q + 9.15), 149.8, 233.2, 242.4]) { const y = s * v; beamAt(k, y); for (const e of [-1, 1]) if (k.detail) bar(st, [e * X, y, LOWER(y) + 0.2], [e * X, y, UPPER(y) - 1], 0.55, 0.55, ACROSS); else plate(st, [e * (X + 0.2), y, LOWER(y)], [e * (X + 0.2), y, UPPER(y) - 1.5], 0.75, ACROSS) }
   }
@@ -306,16 +310,22 @@ function tower(k: Kit, s: number) {
   }
   if (k.detail) for (const x of stations(xa, xb, 2.4)) for (const z of [z0, z1]) plate(st, [x, g - 1.6, z], [x, g + 1.6, z], 0.18, UP)
   for (const e of [-1, 1]) {
-    // One pier a side: a pedestal under each leg, a lower wall between, and the nose the rib stands on.
-    const [xa, xb] = [e * 5.2, e * 12.8], X0 = Math.min(xa, xb), X1 = Math.max(xa, xb), low = (x: number, y: number) => Math.min(ground(x, y), 11 + W)
-    const mass = (a: number, b: number, za: number, zb: number) => {
-      const n = k.detail ? 3 : 1, ys = stations(s * a, s * b, Math.abs(b - a) / n)
-      for (let i = 0; i + 1 < ys.length; i++) for (const [x, d] of [[X0, -1], [X1, 1]]) { const z = (y: number) => za + ((zb - za) * (Math.abs(y) - a)) / (b - a); poly(k.stone, [[x, ys[i], low(x, ys[i])], [x, ys[i + 1], low(x, ys[i + 1])], [x, ys[i + 1], z(ys[i + 1])], [x, ys[i], z(ys[i])]], [d, 0, 0]) }
-      poly(k.stone, [[X0, s * a, za], [X1, s * a, za], [X1, s * b, zb], [X0, s * b, zb]], UP)
+    // One pier a side: a pedestal under each leg, drawn out to a point on the outside, a lower and narrower
+    // wall between, and the nose the rib stands on. The plan is the lidar's.
+    const [xa, xb] = [e * 5.2, e * 10.3], X0 = Math.min(xa, xb), X1 = Math.max(xa, xb), low = (x: number, y: number) => Math.min(ground(x, y), 11 + W)
+    const mass = (plan: [number, number][], z: number, open: number[] = []) => {
+      const q = plan.map(([x, v]) => [e * x, s * v] as [number, number]), c = [q.reduce((t, p) => t + p[0], 0) / q.length, q.reduce((t, p) => t + p[1], 0) / q.length]
+      q.forEach((a, i) => {
+        if (open.includes(i)) return
+        const b = q[(i + 1) % q.length], n = unit([(b[1] - a[1]), -(b[0] - a[0]), 0]), out = n[0] * ((a[0] + b[0]) / 2 - c[0]) + n[1] * ((a[1] + b[1]) / 2 - c[1]) < 0 ? mul(n, -1) : n, ts = stations(0, 1, k.detail ? 0.5 : 1)
+        const at = (t: number, up: boolean): V3 => { const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; return [x, y, up ? z : low(x, y)] }
+        for (let j = 0; j + 1 < ts.length; j++) poly(k.stone, [at(ts[j], false), at(ts[j + 1], false), at(ts[j + 1], true), at(ts[j], true)], out)
+      })
+      poly(k.stone, q.map(([x, y]) => [x, y, z] as V3), UP)
     }
-    mass(127.2, 133.2, BASE, BASE); mass(133.2, 136.8, BASE - 0.7, BASE - 0.7); mass(136.8, 143, BASE, BASE)
-    for (const [a, d] of [[133.2, 1], [136.8, -1]]) poly(k.stone, [[X0, s * a, BASE - 0.7], [X1, s * a, BASE - 0.7], [X1, s * a, BASE], [X0, s * a, BASE]], [0, s * d, 0])
-    poly(k.stone, [[X0, s * 143, low(X0, s * 143)], [X1, s * 143, low(X1, s * 143)], [X1, s * 143, BASE], [X0, s * 143, BASE]], [0, s, 0])
+    mass([[5.2, 127.2], [10.3, 127.2], [13, 130], [10.3, 132.9], [5.2, 132.9]], BASE, [0])
+    mass([[5.2, 132.9], [8.8, 132.9], [8.8, 137], [5.2, 137]], BASE - 0.7, [0, 2])
+    mass([[5.2, 137], [10.3, 137], [13, 139.9], [10.3, 142.8], [5.2, 142.8]], BASE)
     // The skewback: its face square to the rib, then down to the shore.
     const F: [number, number][] = [[127.2, BASE], [124.3, 13 + W], [120.6, 7.6 + W], [119, 6.6 + W]]
     for (let i = 0; i + 1 < F.length; i++) poly(k.stone, [[X0, s * F[i][0], F[i][1]], [X1, s * F[i][0], F[i][1]], [X1, s * F[i + 1][0], F[i + 1][1]], [X0, s * F[i + 1][0], F[i + 1][1]]], [0, -s, 1.2])

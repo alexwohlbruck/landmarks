@@ -2,7 +2,7 @@
   "landmark": "nyc-henry-hudson-bridge",
   "datum": "NAVD88",
   "source": "NOAA Digital Coast 9306, 2017 NYC Topobathy Lidar, flown 4 to 16 May 2017 here, before the decks were renewed in 2017-2020; at the Manhattan end NJ_NE6County_B23 (24 March 2025) reads the same road within 2 cm",
-  "zero": -0.8,
+  "zero": -0.84,
   "roadways": [
     {
       "kind": "road",
