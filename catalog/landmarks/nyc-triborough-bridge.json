@@ -1,0 +1,18 @@
+{
+  "id": "nyc-triborough-bridge",
+  "name": "Triborough Bridge",
+  "model": "nyc-triborough-bridge",
+  "lng": -73.9266951,
+  "lat": 40.7796632,
+  "bearing": 330.04,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q125450",
+  "replaces": [
+    "way/576000507",
+    "relation/5891266",
+    "way/1016642595",
+    "way/1016642596"
+  ],
+  "place": "new-york-area"
+}
