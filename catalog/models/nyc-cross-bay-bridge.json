@@ -1,0 +1,78 @@
+{
+  "id": "nyc-cross-bay-bridge",
+  "file": "models/nyc-cross-bay-bridge.glb",
+  "detail": "models/nyc-cross-bay-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-cross-bay-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "girder-bridge",
+    "road",
+    "footway",
+    "concrete"
+  ],
+  "references": [
+    {
+      "title": "Cross Bay Veterans Memorial Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cross_Bay_Veterans_Memorial_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Cross Bay Bridge zoom jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Cross_Bay_Bridge_zoom_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "Cross Bay Veterans Memorial (7263771652)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cross_Bay_Veterans_Memorial_(7263771652).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cross Bay Veterans Memorial Bridge Aerial",
+      "url": "https://commons.wikimedia.org/wiki/File:Cross_Bay_Veterans_Memorial_Bridge_Aerial.jpg",
+      "author": "formulanone",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "NY Rockaway Beach Cross Bay Bridge IMG 1984",
+      "url": "https://commons.wikimedia.org/wiki/File:NY_Rockaway_Beach_Cross_Bay_Bridge_IMG_1984.JPG",
+      "author": "Bjoertvedt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "From the Q53 SBS td (2019-06-04) 046 - Cross Bay Bridge, Beach Channel High School",
+      "url": "https://commons.wikimedia.org/wiki/File:From_the_Q53_SBS_td_(2019-06-04)_046_-_Cross_Bay_Bridge,_Beach_Channel_High_School.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

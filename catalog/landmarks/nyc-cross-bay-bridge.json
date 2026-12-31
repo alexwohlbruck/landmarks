@@ -1,0 +1,15 @@
+{
+  "id": "nyc-cross-bay-bridge",
+  "name": "Cross Bay Veterans Memorial Bridge",
+  "model": "nyc-cross-bay-bridge",
+  "lng": -73.8196838,
+  "lat": 40.5914854,
+  "bearing": 348.25,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2487796",
+  "replaces": [
+    "way/614125643"
+  ],
+  "place": "new-york-area"
+}
