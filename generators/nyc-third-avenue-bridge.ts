@@ -36,8 +36,10 @@
  *
  * Left out: signs and their lettering, the red and white stripes of the gates' arms, the mesh of the fences (posts and
  * rails are drawn), the cables under the deck. Doubts: the piers over land. Photos show a pier between the
- * carriageways of the drive and the two bents either side of the rail link; the ones at -85.6, -128.5, -145.5 and 92
- * are placed where they keep clear of the roads and are estimates, as is the abutment at -162. OSM draws the
+ * carriageways of the drive (the deck's joint over it is at -113.5 in the state's orthophotos, orthos.its.ny.gov) and
+ * the two bents either side of the rail link; the ones at -85.6, -128.9, -145.5 and 92 are estimates, as is the abutment
+ * at -162. The one at -128.9 stands in the line of the barrier between the ramp to the drive and the footway behind it,
+ * the only room there is. Stairs, from the lidar: landings end at 94.5, a rest at 100 to 101.5 (6.45 m), foot at 108.5. OSM draws the
  * downstream footway closer to the truss than it is, so the path there runs along the truss's posts.
  *
  * Photos (https://commons.wikimedia.org/wiki/File:<title>), all evidence:
@@ -321,7 +323,7 @@ function landings(k: Kit) {
   // Clear of the Harlem River Drive's two carriageways and the ramp between them, and either side of the Oak Point Link.
   wall(k, way, -85.6, -11.8, 11.8, 0.75, -1.75, (_, s) => ground(s))
   wall(k, way, MEDIAN, -11.8, 11.8, 0.5, -1.75, (_, s) => ground(s), SKEW)
-  wall(k, way, -128.5, -11.8, 11.8, 0.75, -1.75, (_, s) => ground(s), SKEW)
+  wall(k, way, -128.9, -11.8, 11.8, 0.5, -1.75, (_, s) => ground(s), SKEW)
   wall(k, way, -145.5, -11.8, 11.8, 0.6, -1.75, (_, s) => ground(s)); wall(k, way, OUT_M + 0.6, -12.6, 12.6, 0.6, -0.5, (_, s) => ground(s))
   for (const y of [65.4, 75.2]) { wall(k, way, y, -11.9, 11.9, 0.8, -1.75, (_, s) => ground(s)); for (const e of [-1, 1]) block(k.stone, e * 12.4, y, ground(y), road(y) - 0.95, 0.75, 1.2) }
   wall(k, way, 92, -11.8, 11.8, 0.75, -1.75, (_, s) => ground(s))
@@ -338,11 +340,11 @@ function landings(k: Kit) {
   if (k.detail) for (const [y, e] of LAMPS) lamp(k, e * 9.68, y, road(y) + 0.8, road(y) + 9.2, [-e])
 }
 /** Where the stairs down to the Bronx bank leave the footways, west and east. */
-const STAIR = [89.9, 92.9]
+const STAIR = [90.9, 90.9]
 function stairs(k: Kit) {
   STAIR.forEach((at, i) => {
     const y = at + 1.2 // the middle of the landing
-    const x = i ? 14 : -14, z = road(y) + 0.05, foot = 111.2, zf = nav(2.2), a = y + 2.4, m = (a + foot) / 2 - 0.6, zm = z + ((zf - z) * (m - a)) / (foot - a - 1.2)
+    const x = i ? 14 : -14, z = road(y) + 0.05, foot = 108.5, zf = nav(2.2), a = y + 2.4, m = 100.1, zm = nav(6.45)
     block(k.stone, x, y, z - 0.6, z, 0.9, 2.45, 0.9, 2.45, [1, 0], { bottom: true })
     flight(k, x, a, z, m, zm, 0.75); block(k.stone, x, m + 0.6, zm - 0.3, zm, 0.8, 0.65, 0.8, 0.65, [1, 0], { bottom: true }); flight(k, x, m + 1.2, zm, foot, zf, 0.75)
     block(k.stone, x, m + 0.6, ground(m), zm - 0.3, 0.4, 0.4); block(k.stone, x, y, ground(y), z - 0.6, 0.4, 0.4)
