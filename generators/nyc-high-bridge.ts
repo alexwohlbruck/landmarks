@@ -54,6 +54,9 @@
  * - Photocopied_December_1977,_from_loose_drawing_in_Jervis_Library._ELEVATION_OF_ORIGINAL_DESIGN_FOR_HIGH_BRIDGE._-_Old_Croton_Aqueduct,_Harlem_River_Cro,
  *   Historic American Engineering Record, Public domain: Jervis's elevation of the arches;
  * Look-only: none.
+ * The walk beside the drive (way/683973333) and that beside Sedgwick Avenue (way/1015147633) are
+ * drawn in OSM 0.5 m from the Manhattan pier's shoes and from the corner of the Bronx abutment. Both
+ * stand where the lidar has them; the pavement it shows lies in front.
  * Doubts: the Manhattan abutment is hidden by trees, and its foot follows the map's terrain.
  */
 import { Part, cross, sub, type V3 } from './mesh'
@@ -353,10 +356,10 @@ function masonry(k: Kit) {
     }
   }
   // The two great piers the steel arch springs from.
-  for (const [a, b, inner, base, foot0, foot1] of [[-20.3, -13.4, -11.4, 7.2 + W, -23.2, -9.7], [-161.4, -154.7, -162.5, 7.5 + W, -162.6, -151.6]] as number[][]) {
-    const wide = 5.5, [ia, ib] = inner > b ? [b, inner] : [inner, a], river = a > -100
+  for (const [a, b, inner, base, foot0, foot1] of [[-20.3, -13.4, -11.4, 7.2 + W, -23.2, -9.7], [-161.4, -154.7, -162.5, 7.5 + W, -162.6, -152.1]] as number[][]) {
+    const wide = 5.5, plinth = a > -100 ? 6.4 : 6, [ia, ib] = inner > b ? [b, inner] : [inner, a], river = a > -100
     const ledge = (x: number, y: number) => Math.max(base, ground(x, y) + 0.05)
-    pier(tr, [-6.4, 6.4], [foot0, foot1], ground, ledge, { step: 3.4, cap: false }); ledgeTop(tr, [-6.4, 6.4], [foot0, foot1], ledge, 3.4)
+    pier(tr, [-plinth, plinth], [foot0, foot1], ground, ledge, { step: 3.4, cap: false }); ledgeTop(tr, [-plinth, plinth], [foot0, foot1], ledge, 3.4)
     if (river) pier(st, [-7.6, 7.6], [-24.3, -9], ground, 2 + W, { step: 4 })
     pier(st, [-wide, wide], [a, b], river ? base : ground, deck(EDGE, a) - 0.55, { grow: 0.3, cap: false, step: river ? 30 : 4 })
     pier(st, [-4.5, 4.5], [ia, ib], river ? base : ground, deck(EDGE, a) - 0.55, { cap: false, step: river ? 30 : 4 })
