@@ -1,0 +1,97 @@
+{
+  "id": "nyc-queensboro-bridge",
+  "file": "models/nyc-queensboro-bridge.glb",
+  "detail": "models/nyc-queensboro-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-queensboro-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "tags": [
+    "cantilever",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Gustav Lindenthal",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Gustav_Lindenthal"
+    },
+    {
+      "name": "Henry Hornbostel",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Henry_Hornbostel"
+    }
+  ],
+  "references": [
+    {
+      "title": "Queensboro Bridge",
+      "url": "https://en.wikipedia.org/wiki/Queensboro_Bridge",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "QBB 2018-01a from 58 St jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:QBB_2018-01a_from_58_St_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Queensboro Bridge 2025 003",
+      "url": "https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_2025_003.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Queensboro Bridge October 2024 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_October_2024_001.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Queensboro Bridge February 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_February_2023.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Queensboro Bridge February 2023 002",
+      "url": "https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_February_2023_002.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bridgemarket north side jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridgemarket_north_side_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Roosevelt Island Tramway from above",
+      "url": "https://commons.wikimedia.org/wiki/File:Roosevelt_Island_Tramway_from_above.jpg",
+      "author": "Anyasiberia",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Queensboro Bridge at night from Roosevelt Island",
+      "url": "https://commons.wikimedia.org/wiki/File:Queensboro_Bridge_at_night_from_Roosevelt_Island.jpg",
+      "author": "ShawnLangwell",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

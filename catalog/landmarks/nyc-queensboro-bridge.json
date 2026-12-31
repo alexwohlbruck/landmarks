@@ -1,0 +1,26 @@
+{
+  "id": "nyc-queensboro-bridge",
+  "name": "Queensboro Bridge",
+  "model": "nyc-queensboro-bridge",
+  "lng": -73.9544414,
+  "lat": 40.7568336,
+  "bearing": 299.79,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q125157",
+  "replaces": [
+    "way/500906008",
+    "way/1016487153",
+    "way/1016487154",
+    "way/1016487155",
+    "way/1016487156",
+    "way/1016487157",
+    "way/1016487158",
+    "way/1016487159",
+    "way/1016487160",
+    "way/1016487161",
+    "way/1016487170",
+    "way/1016487165"
+  ],
+  "place": "new-york-area"
+}
