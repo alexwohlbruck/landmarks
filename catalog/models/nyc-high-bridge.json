@@ -1,0 +1,128 @@
+{
+  "id": "nyc-high-bridge",
+  "file": "models/nyc-high-bridge.glb",
+  "detail": "models/nyc-high-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-high-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "John B. Jervis",
+      "kind": "person",
+      "role": "engineer of the 1848 bridge",
+      "url": "https://en.wikipedia.org/wiki/John_B._Jervis"
+    }
+  ],
+  "tags": [
+    "arch-bridge",
+    "aqueduct",
+    "footbridge",
+    "cycleway",
+    "historic",
+    "masonry"
+  ],
+  "references": [
+    {
+      "title": "High Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/High_Bridge_(New_York_City)"
+    },
+    {
+      "title": "2017 NYC Topobathy Lidar (NOAA Digital Coast 9306), flown 4 to 16 May 2017 here",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "High Bridge 20160917-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:High_Bridge_20160917-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "High Bridge big small Bronx arches jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:High_Bridge_big_small_Bronx_arches_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "HB south side zoom opening day jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:HB_south_side_zoom_opening_day_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "NYC High Bridge & Alexander Hamilton & Washington Bridges",
+      "url": "https://commons.wikimedia.org/wiki/File:NYC_High_Bridge_%26_Alexander_Hamilton_%26_Washington_Bridges.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "High Bridge jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:High_Bridge_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "High Bridge Deegan jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:High_Bridge_Deegan_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "The 9 Arches that Remained in the Eastern (the Bronx) Side",
+      "url": "https://commons.wikimedia.org/wiki/File:The_9_Arches_that_Remained_in_the_Eastern_(the_Bronx)_Side.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "High Bridge - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:High_Bridge_-_panoramio.jpg",
+      "author": "kajikawa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Hi Bridge & tower from Wash Br ramp in Bronx jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Hi_Bridge_%26_tower_from_Wash_Br_ramp_in_Bronx_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "AERIAL VIEW LOOKING SOUTH SHOWING HIGH BRIDGE IN THE CENTER OF THE PHOTOGRAPH. - Old Croton Aqueduct, Harlem River Crossing, Spanning Harlem River, Br",
+      "url": "https://commons.wikimedia.org/wiki/File:AERIAL_VIEW_LOOKING_SOUTH_SHOWING_HIGH_BRIDGE_IN_THE_CENTER_OF_THE_PHOTOGRAPH._-_Old_Croton_Aqueduct,_Harlem_River_Crossing,_Spanning_Harlem_River,_Bronx,_Bronx_County,_NY_HAER_NY,3-BRONX,12A-10.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "AERIAL VIEW OF HIGH BRIDGE SHOWING ORIGINAL MASONRY ARCHES THAT PREVIOUS TO 1923 SPANNED THE ENTIRE WIDTH OF THE HARLEM RIVER. - Old Croton Aqueduct, ",
+      "url": "https://commons.wikimedia.org/wiki/File:AERIAL_VIEW_OF_HIGH_BRIDGE_SHOWING_ORIGINAL_MASONRY_ARCHES_THAT_PREVIOUS_TO_1923_SPANNED_THE_ENTIRE_WIDTH_OF_THE_HARLEM_RIVER._-_Old_Croton_Aqueduct,_Harlem_River_Crossing,_HAER_NY,3-BRONX,12A-13.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "Photocopied December 1977, from loose drawing in Jervis Library. ELEVATION OF ORIGINAL DESIGN FOR HIGH BRIDGE. - Old Croton Aqueduct, Harlem River Cro",
+      "url": "https://commons.wikimedia.org/wiki/File:Photocopied_December_1977,_from_loose_drawing_in_Jervis_Library._ELEVATION_OF_ORIGINAL_DESIGN_FOR_HIGH_BRIDGE._-_Old_Croton_Aqueduct,_Harlem_River_Crossing,_Spanning_Harlem_River_HAER_NY,3-BRONX,12A-1.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
