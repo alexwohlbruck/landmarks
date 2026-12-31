@@ -2,7 +2,7 @@
   "landmark": "nyc-hell-gate-bridge-wards-island-viaduct",
   "datum": "NAVD88",
   "source": "USGS 3DEP lidar, NY_NewYorkCity",
-  "zero": 2.61,
+  "zero": 2.56,
   "roadways": [
     {
       "kind": "rail",
