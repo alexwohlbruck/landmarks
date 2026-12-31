@@ -26,6 +26,11 @@
  * Worked out from two aerial photos: the outer approach piers at 453.5, 509 and
  * 560 m, projected from the piers the lidar fixes; three views agree within 2 m, and
  * stray lidar returns stand at 453 m (both sides) and 561 m (north).
+ * The Rockaway end: deck joints in the state's orthophotos (orthos.its.ny.gov, 2012 to
+ * 2024) at 586.5 m, where the trusses end on a pier, and 612.7, the abutment; between
+ * them the lidar sees ground at 1.7 m beside the deck, and the Beach Channel Drive
+ * Greenway passes under (3.1 m clear here). That pier's form is taken from its neighbours'
+ * and the span's depth, 1.6 m, is estimated.
  * Estimated: truss panel counts, from photos; member sizes; the counterweight; lamps
  * on the truss spans; the tops of the outer piers.
  *
@@ -166,7 +171,7 @@ function floorOf(k: Kit, y0: number, y1: number, every: number, trussed: boolean
   if (!k.detail) return
   for (const y of stations(y0, y1, every)) {
     // Floor beams, cut up toward their ends.
-    const X0 = X_W + 0.15, X1 = X_E - 0.15, t = trussed ? TRUSS : 6, z = trussed ? -2.3 : -2.55
+    const X0 = X_W + 0.15, X1 = X_E - 0.15, t = trussed ? TRUSS : 6, z = trussed ? -2.3 : y < -PIERS[6][0] ? -1.6 : -2.55 // the last span to the Rockaways has no trusses to reach down to
     for (const e of [-0.22, 0.22]) poly(k.shade, [at(X0, y + e, -0.95), at(X1, y + e, -0.95), at(X1, y + e, -1.35), at(t, y + e, z), at(-t, y + e, z), at(X0, y + e, -1.35)], [0, e, 0])
     poly(k.shade, [at(-t, y - 0.22, z), at(t, y - 0.22, z), at(t, y + 0.22, z), at(-t, y + 0.22, z)], DOWN)
   }
@@ -320,6 +325,12 @@ function approach(k: Kit, s: number) {
     }
   }
   function b0(i: number) { return PIERS[i][0] }
+  if (s < 0) {
+    // On the Rockaway shore the trusses end on a pier of their own, and one more span of girders crosses the greenway.
+    const z = low(b0(6)) - 0.75, y = -b0(6)
+    pier(k, y, k.detail ? z : z + 0.4)
+    if (k.detail) for (const x of [-T2, T2]) block(k.shade, x, y, z, z + 0.4, 0.6, 0.6)
+  }
   // The tall pier under the end of the side span, with its braced steel bent.
   const P0 = 8 + W, y = s * PIER
   for (const e of [-1, 1]) solid(k.stone, foot(e, 3.4, 10.9, y, 2.9, 0), foot(e, 3.7, 9.7, y, 2.1, P0), [false, true])
@@ -346,7 +357,7 @@ const foot = (e: number, x0: number, x1: number, y: number, h: number, z: number
 function pier(k: Kit, y: number, z: number) {
   for (const e of [-1, 1]) solid(k.stone, foot(e, 2.6, 8.1, y, 2.2, 0), foot(e, 2.8, 7.6, y, 1.6, z), [false, true])
   const h = Math.max(0.9, z * 0.3)
-  solid(k.stone, foot(0, -2.9, 2.9, y, 1.45, z - h), foot(0, -2.9, 2.9, y, 1.45, z), [true, true])
+  solid(k.stone, foot(0, -2.9, 2.9, y, 1.45, z - h), foot(0, -2.9, 2.9, y, 1.45, z), [true, k.detail])
   if (Math.abs(y) < 550) block(k.stone, 0, y, 0, Math.min(1.2, z * 0.25), 2.8, 1.5)
 }
 
@@ -384,18 +395,21 @@ const GROUND: Record<string, GroundGrid> = {
   ] },
 }
 
+/** The Rockaway abutment's face, at the last deck joint. The greenway passes under the span before it. */
+const ABUTMENT_S = 611.4
+
 /** An abutment and the walls that hold the fill up to the road's edges, their feet on the ground. */
 function landing(k: Kit, s: number) {
-  const g = GROUND[s < 0 ? 'south' : 'north'], ground = (x: number, y: number) => Math.max(0, groundAt(g, x, y)), y0 = 586
+  const g = GROUND[s < 0 ? 'south' : 'north'], ground = (x: number, y: number) => Math.max(0, groundAt(g, x, y)), y0 = s < 0 ? ABUTMENT_S : 586
   const foot = (x: number, y: number): V3 => [x, s * y, ground(x, s * y)], head = (x: number, y: number, dz: number): V3 => [x, s * y, road(y) + dz]
   // The face, down to the shore.
-  const xs = stations(-8.9, X_E, k.detail ? 2 : 9), ys = stations(y0, END, k.detail ? 3 : 13)
+  const plain = s < 0 && !k.detail, xs = plain ? [X_W, X_E] : stations(-8.9, X_E, k.detail ? 2 : 9), ys = stations(y0, END, k.detail ? 3 : 13)
   for (let i = 0; i + 1 < xs.length; i++) poly(k.stone, [foot(xs[i], y0), foot(xs[i + 1], y0), head(xs[i + 1], y0, -0.95), head(xs[i], y0, -0.95)], [0, -s, 0])
   for (const [x, n] of [[X_W - 0.1, -1], [X_E + 0.1, 1]]) for (let i = 0; i + 1 < ys.length; i++) {
     const [a, b] = [ys[i], ys[i + 1]], dz = x < 0 ? 0.37 : 0.3
     if (road(b) + dz > ground(x, s * b)) poly(k.stone, [foot(x, a), foot(x, b), head(x, b, dz), head(x, a, dz)], [n, 0, 0])
   }
-  for (const [x0, x1] of [[X_W, -8.9]]) poly(k.stone, [foot(x0, y0), foot(x1, y0), head(x1, y0, -0.95), head(x0, y0, -0.95)], [0, -s, 0])
+  if (!plain) for (const [x0, x1] of [[X_W, -8.9]]) poly(k.stone, [foot(x0, y0), foot(x1, y0), head(x1, y0, -0.95), head(x0, y0, -0.95)], [0, -s, 0])
 }
 
 /** The walk, the railings and the barriers where the road runs on the fill, whose top is the map's. */
