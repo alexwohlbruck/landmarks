@@ -1,0 +1,96 @@
+{
+  "id": "nyc-madison-avenue-bridge",
+  "file": "models/nyc-madison-avenue-bridge.glb",
+  "detail": "models/nyc-madison-avenue-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-madison-avenue-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Alfred Pancoast Boller",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Alfred_P._Boller"
+    }
+  ],
+  "tags": [
+    "swing-bridge",
+    "truss",
+    "road",
+    "footway"
+  ],
+  "references": [
+    {
+      "title": "Madison Avenue Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Madison_Avenue_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Madison Avenue Bridge NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Avenue_Bridge_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Madison Avenue Bridge 20060916-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Avenue_Bridge_20060916-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Madison Av Bridge fr NW cloudy jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Av_Bridge_fr_NW_cloudy_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "Madison Avenue Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Avenue_Bridge.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Madison Avenue Bridge View from West",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Avenue_Bridge_View_from_West.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Madisonavbr5bbtjeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Madisonavbr5bbtjeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "NYC Madison Avenue Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:NYC_Madison_Avenue_Bridge.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
