@@ -1,0 +1,106 @@
+{
+  "id": "nyc-goethals-bridge",
+  "file": "models/nyc-goethals-bridge.glb",
+  "detail": "models/nyc-goethals-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-goethals-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "description": "The twin cable-stayed bridges of 2017 and 2018 with their approach viaducts.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Parsons",
+      "kind": "organization",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Parsons_Corporation"
+    }
+  ],
+  "tags": [
+    "cable-stayed-bridge",
+    "road"
+  ],
+  "references": [
+    {
+      "title": "Goethals Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Goethals_Bridge"
+    },
+    {
+      "title": "Goethals Bridge Replacement Project, Figg Medal submission, 2019",
+      "url": "https://eswp.com/wp-content/uploads/GOETHALS_Parsons.pdf",
+      "author": "Parsons"
+    },
+    {
+      "title": "USGS 3DEP lidar, NJ_NE6County_B23 (flown March 2025)",
+      "url": "https://www.sciencebase.gov/catalog/item/6aab3c581ba49b8ae256f28d",
+      "license": "Public domain"
+    },
+    {
+      "title": "2017 NYC Topobathy Lidar, NOAA Digital Coast 9306",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "author": "NOAA Office for Coastal Management",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Goethals Br walkway jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Goethals_Br_walkway_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Goethals Br empty walkway jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Goethals_Br_empty_walkway_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Goethals Br approach jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Goethals_Br_approach_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Goethals Bridge from airplane",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Goethals_Bridge_from_airplane.jpg",
+      "author": "Siddharth Patil",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Goethals Bridge, connecting New Jersey to Staten Island, New York, in Elizabeth, New Jersey",
+      "url": "https://commons.wikimedia.org/wiki/File:Goethals_Bridge,_connecting_New_Jersey_to_Staten_Island,_New_York,_in_Elizabeth,_New_Jersey.tif",
+      "author": "Carol M. Highsmith",
+      "license": "Public domain"
+    },
+    {
+      "title": "Goethals Bridge 01 - New bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Goethals_Bridge_01_-_New_bridge.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Goethals Bridge 05 - New bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Goethals_Bridge_05_-_New_bridge.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
