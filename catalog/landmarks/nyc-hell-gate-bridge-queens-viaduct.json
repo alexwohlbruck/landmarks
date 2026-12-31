@@ -2,9 +2,9 @@
   "id": "nyc-hell-gate-bridge-queens-viaduct",
   "name": "Hell Gate Bridge, Queens viaduct",
   "model": "nyc-hell-gate-bridge-queens-viaduct",
-  "lng": -73.9131103,
-  "lat": 40.7755169,
-  "bearing": 314.6,
+  "lng": -73.9131152,
+  "lat": 40.7755262,
+  "bearing": 314.79,
   "elevation": 0,
   "minzoom": 14,
   "replaces": [

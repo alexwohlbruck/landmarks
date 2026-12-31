@@ -2,7 +2,7 @@
   "landmark": "nyc-hell-gate-bridge-queens-viaduct",
   "datum": "NAVD88",
   "source": "USGS 3DEP lidar, NY_NewYorkCity",
-  "zero": 10.65,
+  "zero": 10.37,
   "roadways": [
     {
       "kind": "rail",
