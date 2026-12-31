@@ -38,7 +38,8 @@
  * plans and tips; the lamp posts at 77.6 and 90; the island's height.
  * From the drawings (Historic American Engineering Record NY-269, sheets 73 and 74,
  * public domain, https://www.loc.gov/item/ny1732/): how both trusses are framed; the piers of
- * the Bronx approach, 100.437, 99.687 and 221.876 ft apart; the piers' and arch's shape; the
+ * the Bronx approach, 100.437, 99.687 and 221.876 ft apart; the piers' and arch's shape (pier IV's
+ * plinth 2.92 m along the bridge and pier V's 3.7, scaled from the sheet); the
  * lattice trusses and their rising end. Published
  * (https://en.wikipedia.org/wiki/Macombs_Dam_Bridge): opened 1 May 1895, span 408 or 415 ft
  * (124 m between rest piers here), drum 44 ft across, 40 ft roadway, 25 ft clearance.
@@ -48,6 +49,11 @@
  * OSM: outline way/395345273; piers way/1016651856 to 1016651861.
  *
  * Night: no open photo shows it lit. Its lamps are lit; nothing is floodlit.
+ *
+ * Two service ways of OSM run close by piers IV and V. The parking aisle way/255480851 turns through
+ * pier IV's corner, though the lot is open for 6 m beyond it, to the wall at y = 102; way/578652354, the
+ * railway's track, is drawn 0.7 m from pier V, where 3 m lie open between the pier and the ballast.
+ * The piers stand where the drawing puts them, and are left.
  *
  * The houses' and the cab's windows are drawn dark, to keep to seven materials.
  *
@@ -331,9 +337,9 @@ function rest(k: Kit, s: number) {
 function pair(k: Kit, y: number, hx: number, hy: number, top: number) {
   for (const e of [-1, 1]) {
     const x = e * 6.2, box = (a: number, b: number): P2[] => [[x - a, y - b], [x + a, y - b], [x + a, y + b], [x - a, y + b]], z0 = land(0, y) + 1.1
-    footed(k.stone, box(hx + 0.75, hy + 0.65), land, z0)
-    poly(k.stone, box(hx + 0.75, hy + 0.65).map(([u, v]) => [u, v, land(u, v)] as V3), DOWN)
-    block(k.stone, x, y, land(0, y - 2), top - 0.45, hx + 0.62, hy + 0.52, hx, hy, [1, 0], { top: false })
+    footed(k.stone, box(hx + 0.55, hy + 0.53), land, z0)
+    poly(k.stone, box(hx + 0.55, hy + 0.53).map(([u, v]) => [u, v, land(u, v)] as V3), DOWN)
+    block(k.stone, x, y, land(0, y - 2), top - 0.45, hx + 0.28, hy + 0.27, hx, hy, [1, 0], { top: false })
     block(k.stone, x, y, top - 0.45, top, hx + 0.2, hy + 0.2, hx + 0.2, hy + 0.2, [1, 0], { bottom: true })
   }
 }
