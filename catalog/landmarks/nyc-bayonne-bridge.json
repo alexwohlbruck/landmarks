@@ -1,0 +1,15 @@
+{
+  "id": "nyc-bayonne-bridge",
+  "name": "Bayonne Bridge",
+  "model": "nyc-bayonne-bridge",
+  "lng": -74.142235745,
+  "lat": 40.641843109,
+  "bearing": 17.284,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "relation/13365299"
+  ],
+  "wikidata": "Q812580",
+  "place": "new-york-area"
+}
