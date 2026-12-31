@@ -2,7 +2,7 @@
   "landmark": "nyc-hell-gate-bridge",
   "datum": "NAVD88",
   "source": "USGS 3DEP lidar, NY_NewYorkCity",
-  "zero": 4.11,
+  "zero": 4.04,
   "roadways": [
     {
       "kind": "rail",
