@@ -110,7 +110,7 @@ const ground = (x: number, y: number) => Math.max(0, groundAt(GROUND[y < -100 + 
 const S = -108.2, N = 108.4, C = -1                      // the ends of the outline; the middle between the piers
 const PIERS = [-84, 82], PANEL = 9.65
 const RIBS = [-17.6, -4, 4, 17.6], PAIRS: [number, number][] = [[-17.6, -4], [4, 17.6]], HALF = 0.55
-const ARC = new Arc(C, 34.8 + W, 128.2, 76.8, (u) => 2.26 + 1.4 * (u / 70) ** 2)
+const ARC = new Arc(C, 34.8 + W, 128.2, 76.8, (u) => 2.26 + 1.25 * (u / 70) ** 2)
 const COLS = Array.from({ length: 16 }, (_, i) => C + (i - 7.5) * PANEL)
 const EDGE = 21.35, SHELL = 1.2, BEAM = 2.3
 
