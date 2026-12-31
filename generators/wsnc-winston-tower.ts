@@ -196,7 +196,7 @@ function build(detail: boolean) {
   for (const f of [faces.west, faces.east]) {
     const left = 14.6, foot = CROWN[0] + 0.85, off = 0.25
     const place = (u: number, v: number, w: number): V3 => f.p(left + u, foot + v, off + w)
-    for (const [u, pen] of word) strokes(P.blue, new Pen().add(pen, u).paths, { width: K, depth: 0.75, place })
+    for (const [u, pen] of word) strokes(P.blue, new Pen().add(pen, u).paths, { lines: [], width: K, depth: 0.75, place })
     for (const leg of LEGS) {
       const at = (w: number) => leg.map(([a, b]) => place(20 + a, b, w))
       P.blue.cap(at(0.75), true)

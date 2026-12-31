@@ -373,7 +373,7 @@ function sign(P: Parts, c: V3, d: V3, k: number, fine: boolean) {
   let u = -0.9
   GLYPHS.forEach(([a, b, w]) => {
     const place = (x: number, y: number, z: number): V3 => q(u + x * wide, -0.115 + y * cap, 0.02 + z * 0.12)
-    strokes(P.navy, a, { width: 0.25, depth: 1, flat: !fine, place }); strokes(P.navy, b, { width: 0.11, depth: 0.9, flat: !fine, place })
+    strokes(P.navy, a, { lines: [0.125, 0.875], width: 0.25, depth: 1, flat: !fine, place }); strokes(P.navy, b, { lines: [0.055, 0.945], width: 0.11, depth: 0.9, flat: !fine, place })
     u += (w + 0.03) * wide
   })
 }

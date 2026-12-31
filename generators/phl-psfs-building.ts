@@ -358,8 +358,8 @@ function sign() {
   for (const face of faces) {
     for (const { pen, at } of letters()) {
       const place = (u: number, v: number, w: number) => face(u + at, v, w)
-      strokes(lime, pen.paths, { width: W, depth: 0.45, place })
-      strokes(neon, pen.paths, { width: W * 0.4, depth: 0.12, place: (u, v, w) => place(u, v, w + 0.43) })
+      strokes(lime, pen.paths, { lines: [], width: W, depth: 0.45, place })
+      strokes(neon, pen.paths, { lines: [], width: W * 0.4, depth: 0.12, place: (u, v, w) => place(u, v, w + 0.43) })
     }
   }
 }

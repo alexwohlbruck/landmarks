@@ -203,7 +203,7 @@ function word(part: Part, text: string, long: number, cap: number, n: number, pl
   const w = [...text].map((c) => (c === ' ' ? 0.3 : SANS[c][0]) * cap), gap = (long - w.reduce((a, b) => a + b, 0)) / (text.length - 1)
   let u0 = 0
   ;[...text].forEach((c, i) => {
-    if (c !== ' ') { const pen = new Pen(), at = u0; SANS[c][1](pen, n); strokes(part, pen.paths, { width: 0.2, depth: 0, flat: true, place: (u, v, d) => place(at + u * cap, v * cap, d) }) }
+    if (c !== ' ') { const pen = new Pen(), at = u0; SANS[c][1](pen, n); strokes(part, pen.paths, { lines: [0.1, 0.9], width: 0.2, depth: 0, flat: true, place: (u, v, d) => place(at + u * cap, v * cap, d) }) }
     u0 += w[i] + gap
   })
 }

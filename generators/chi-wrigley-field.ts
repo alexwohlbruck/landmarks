@@ -387,7 +387,7 @@ function text(p: Part, f: Frame, s: string, u: number, v: number, o: Lettering) 
     }
     x += (w * sx + gap) * o.h
   }
-  strokes(q, pen.paths, { width: o.sw, depth: d, place: f })
+  strokes(q, pen.paths, { lines: [], width: o.sw, depth: d, place: f })
   for (let i = 0; i < q.pos.length; i += 9) if (q.nrm[i] * n[0] - q.nrm[i + 2] * n[1] + q.nrm[i + 1] * n[2] > 0.6) { p.pos.push(...q.pos.slice(i, i + 9)); p.nrm.push(...q.nrm.slice(i, i + 9)); p.uv.push(0, 0, 0, 0, 0, 0) }
 }
 /** sweepSection with its two end walls drawn over any stepped outline. */
@@ -784,7 +784,7 @@ function build(detail: boolean) {
     const rear = (p: Part, o: Pt[], w: number) => { const n = sub(f(0, 0, 0), f(0, 0, 1)); for (let i = 1; i < o.length - 1; i++) face(p, [f(o[0][0], o[0][1], w), f(o[i][0], o[i][1], w), f(o[i + 1][0], o[i + 1][1], w)], n) }
     rear(brick, circ(0, cz, 1.55, detail ? 20 : 10), -0.6); rear(brick, [[-2.3, z1 - 0.05], [2.3, z1 - 0.05], [2.1, z1 + 0.6], [1.2, z1 + 0.95], [-1.2, z1 + 0.95], [-2.1, z1 + 0.6]], -0.5)
     if (detail) {
-      strokes(pale, [[...circ(0, cz, 1.47, 20), [1.47, cz]]], { width: 0.12, depth: 0.08, place: shift(f, 0.05) })
+      strokes(pale, [[...circ(0, cz, 1.47, 15), [1.47, cz]]], { width: 0.12, depth: 0.08, place: shift(f, 0.05) })
       for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; plate(pale, shift(f, 0.05), circ(1.2 * Math.cos(a), cz + 1.2 * Math.sin(a), 0.09, 6), 0, 0.07, true) }
     } else plate(pale, shift(f, 0.05), circ(0, cz, 1.1, 8), 0, 0.07, true)
     // hands at ten past ten, the way clocks are shown; no time was meant

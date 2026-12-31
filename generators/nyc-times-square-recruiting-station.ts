@@ -203,7 +203,7 @@ function build(det: boolean) {
     const [x0, x1] = [px(line.x[2 * i]), px(line.x[2 * i + 1])], pen = new Pen(), sw = det ? 0.175 : 0.2
     coarse = !det || line === ARMS
     CAPS[ch](pen, (x1 - x0) / line.cap, sw / 2)
-    strokes(det ? steel : white, pen.paths, { width: sw, depth: line === ARMS ? 0.04 : 0.07, flat: !det || line === ARMS, place: (a, b, d) => on(S, x0 + a * line.cap, line.z + b * line.cap, 0.06 + d) })
+    strokes(det ? steel : white, pen.paths, { lines: [sw / 2, 1 - sw / 2], width: sw, depth: line === ARMS ? 0.04 : 0.07, flat: !det || line === ARMS, place: (a, b, d) => on(S, x0 + a * line.cap, line.z + b * line.cap, 0.06 + d) })
   })
   if (det) for (const x of [393, 683, 1152, 1501]) star(steel, S, px(x), ARMS.z + 0.08, 0.1, 0.05)
 

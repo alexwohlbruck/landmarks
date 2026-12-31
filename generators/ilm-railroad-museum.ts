@@ -130,7 +130,7 @@ export function word(part: Part, f: Face, text: string, s0: number, s1: number, 
   for (const { c, pen, w, k } of g) {
     const at = u
     const place = (a: number, b: number, c: number): V3 => onFace(f, s0 + (at + a * k) * kx, z + b * cap * k, d + c)
-    strokes(part, pen.paths, { width: o.width, depth: o.depth ?? 0.03, place })
+    strokes(part, pen.paths, { lines: [0.1, 0.9], width: o.width, depth: o.depth ?? 0.03, place })
     if (o.serif) strokes(part, (SERIFS[c] ?? []).map(([a, b]): XY[] => [[a - 0.13, b], [a + 0.13, b]]), { width: o.serif, depth: (o.depth ?? 0.03) + 0.005, place })
     u += w * k + gap
   }

@@ -213,9 +213,9 @@ function build(detail: boolean) {
       const pen = new Pen(), z = TOP - H - i * STEP
       glyph[ch](pen)
       const place = (u: number, v: number, w: number): V3 => [X + u * H, Y - w, z + v * H]
-      if (!detail) { strokes(tube.white, pen.paths, { width: 0.26, depth: 0.02, flat: true, place }); return }
-      strokes(sign, pen.paths, { width: 0.26, depth: 0.12, back: true, place: (u, v, w) => { const p = place(u, v, 0); return [p[0], p[1] + 0.1 - w, p[2]] } })
-      strokes(tint[i], pen.paths, { width: 0.08, depth: 0.05, flat: true, place })
+      if (!detail) { strokes(tube.white, pen.paths, { lines: [0.1, 0.9], width: 0.26, depth: 0.02, flat: true, place }); return }
+      strokes(sign, pen.paths, { lines: [0.1, 0.9], width: 0.26, depth: 0.12, back: true, place: (u, v, w) => { const p = place(u, v, 0); return [p[0], p[1] + 0.1 - w, p[2]] } })
+      strokes(tint[i], pen.paths, { lines: [0.1, 0.9], width: 0.08, depth: 0.05, flat: true, place })
     })
   }
   return { brick, band, roof, win, door, sign, stone, tube }

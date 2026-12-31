@@ -473,7 +473,7 @@ function blade(P: Parts, at: P2, n: P2, top: number, pitch: number, thick: numbe
   const cap = 0.86, w = 0.78 * slim, wt = slim < 0.8 ? 0.17 : 0.2
   WORD.split('').forEach((c, i) => {
     const ww = c === 'L' || c === 'E' ? w * 0.92 : w
-    strokes(P.neon, glyph(c, ww, wt), { width: wt, depth: 1, flat: !fine, place: (u, v, d) => Q(((u - ww / 2) * cap) / slim, 0.3 + i + (1 - v) * cap, 0.02 + d * 0.13 * Math.min(1.3, pitch)) })
+    strokes(P.neon, glyph(c, ww, wt), { lines: [wt / 2, 1 - wt / 2], width: wt, depth: 1, flat: !fine, place: (u, v, d) => Q(((u - ww / 2) * cap) / slim, 0.3 + i + (1 - v) * cap, 0.02 + d * 0.13 * Math.min(1.3, pitch)) })
   })
 }
 
@@ -527,7 +527,7 @@ function signs(P: Parts, fine: boolean) {
     poly(p, q.map(([x, y]) => place(x, y, 0)), out); poly(P.red, q.map(([x, y]) => place(x, y, -0.25)), mul(out, -1))
     q.forEach((a, k) => { const b = q[(k + 1) % 6]; if ((k === 1 && i < 10) || (k === 5 && i > 0) || (!fine && k !== 3)) return; const o = [b[1] - a[1], -(b[0] - a[0])]; poly(P.red, [place(...a, 0), place(...b, 0), place(...b, -0.25), place(...a, -0.25)], add(mul(d, o[0]), [0, 0, o[1]])) })
     // Drawn at a cap height of 1.7 m, so that the strokes keep an even weight.
-    strokes(P.neon, glyph(c, ww / 1.7, 0.155), { width: 0.155, depth: 0.14, flat: !fine, place: (x, y, w) => place(x * 1.7 - ww / 2, y, w + 0.02) })
+    strokes(P.neon, glyph(c, ww / 1.7, 0.155), { lines: [0.0775, 0.9225], width: 0.155, depth: 0.14, flat: !fine, place: (x, y, w) => place(x * 1.7 - ww / 2, y, w + 0.02) })
   })
   // Header board, the ticket booth behind it with its door and window, the way in on the right.
   slab(P.orange, G(mid, 3.45, 0.12), mul(d, mid - 0.2), mul(out, 0.08), [0, 0, 0.42])

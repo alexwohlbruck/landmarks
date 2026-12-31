@@ -170,7 +170,7 @@ function build(D: boolean) {
     for (const [p, q, r, s] of [[a + i, b - i, z0 + i, z0 + i + t], [a + i, b - i, z1 - i - t, z1 - i], [a + i, a + i + t, z0 + i + t, z1 - i - t], [b - i - t, b - i, z0 + i + t, z1 - i - t]]) nf.rect('sash', p, q, r, s, f)
     FRONT.forEach(([c, l, r], n) => {
       const big = n > 9 && n < 20, h = big ? 0.99 : 0.67, t = c === 'I' ? r - l : big ? 0.24 : 0.16
-      strokes(P.sash, letter(c, r - l, h, t).paths, { width: t, depth: 0, flat: true, place: (u, v) => nf.p(l + u, (big ? 9.34 : 9.46) + v, f) })
+      strokes(P.sash, letter(c, r - l, h, t).paths, { lines: [], width: t, depth: 0, flat: true, place: (u, v) => nf.p(l + u, (big ? 9.34 : 9.46) + v, f) })
     })
   }
   // Ends: four bays, the middle two rising as the monitor. y runs from the south on the east, from the north on the west.
@@ -262,7 +262,7 @@ function build(D: boolean) {
     const word = (text: string, a: number, b: number, z: number, h: number, t: number) => {
       const adv = (c: string) => (c === 'I' ? 0.36 : c === 'W' ? 1.3 : c === 'M' ? 1.15 : c === 'L' || c === 'E' || c === 'F' ? 0.72 : 0.9), gap = 0.16
       const q = (b - a) / ([...text].reduce((n, c) => n + adv(c) + gap, 0) - gap); let u = a
-      for (const c of text) { const w = adv(c) * q; strokes(P.sash, letter(c, w, h, c === 'I' ? Math.min(t, w) : t).paths, { width: c === 'I' ? w * 0.8 : t, depth: 0, flat: true, place: (p, v) => sf.p(sx(u) + p, z + v, f) }); u += w + gap * q }
+      for (const c of text) { const w = adv(c) * q; strokes(P.sash, letter(c, w, h, c === 'I' ? Math.min(t, w) : t).paths, { lines: [], width: c === 'I' ? w * 0.8 : t, depth: 0, flat: true, place: (p, v) => sf.p(sx(u) + p, z + v, f) }); u += w + gap * q }
     }
     word('WAFCO', -2.45, 0.68, 8.19, 0.67, 0.19); word('MILLS', 1.18, 3.77, 8.19, 0.67, 0.19)
     if (D) { word('FEEDS', -5.72, -4.34, 8.57, 0.33, 0.085); word('FLOUR', -5.84, -4.3, 8.18, 0.33, 0.085); word('CORN', 6.05, 7.42, 8.6, 0.34, 0.085); word('MEAL', 6, 7.44, 8.19, 0.34, 0.085) }

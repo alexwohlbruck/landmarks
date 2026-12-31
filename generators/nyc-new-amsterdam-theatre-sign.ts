@@ -195,15 +195,15 @@ export function build(det: boolean) {
       const [w, draw] = G[c], pen = new Pen(), z = TOP - CAP - i * PITCH
       draw(pen)
       const place = (d: number) => (u: number, v: number, k: number): V3 => [s * (LETTER + d + k * CAP), -1.55 + s * (u - w / 2) * CAP, z + v * CAP]
-      if (!det) { strokes(red, pen.paths, { width: 0.25, depth: 0.05, flat: true, place: place(0) }); continue }
-      strokes(edge, pen.paths, { width: 0.27, depth: 0.12, place: place(0) })
+      if (!det) { strokes(red, pen.paths, { lines: [0.125, 0.875], width: 0.25, depth: 0.05, flat: true, place: place(0) }); continue }
+      strokes(edge, pen.paths, { lines: [0.125, 0.875], width: 0.27, depth: 0.12, place: place(0) })
       // the tube's run inside the channel: open ends stop short of the edge
       const inner = pen.paths.map((q) => {
         const e = (a: Pt, b: Pt): Pt => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = 0.065 / l; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k] }
         const m = q.length - 1
         return Math.hypot(q[0][0] - q[m][0], q[0][1] - q[m][1]) < 1e-6 ? q : [e(q[0], q[1]), ...q.slice(1, m), e(q[m], q[m - 1])]
       })
-      strokes(red, inner, { width: 0.115, depth: 0.13, flat: true, place: place(0) })
+      strokes(red, inner, { lines: [0.125, 0.875], width: 0.115, depth: 0.13, flat: true, place: place(0) })
     }
     // NEW, on its small box beside the A
     const H = 0.36, z = 16.74, y0 = -1.0, x = s * (T + 0.16)
@@ -219,7 +219,7 @@ export function build(det: boolean) {
     for (const [c, u0] of word) {
       const pen = new Pen()
       NEW[c][1](pen)
-      strokes(white, pen.paths, { width: 0.18, depth: 0.12, flat: !det, place: (u, v, k) => [x + s * k * H * 0.6, (y0 - 0.18) / 2 + s * (u0 + u - W / 2) * H, z + v * H] })
+      strokes(white, pen.paths, { lines: [0.09, 0.91], width: 0.18, depth: 0.12, flat: !det, place: (u, v, k) => [x + s * k * H * 0.6, (y0 - 0.18) / 2 + s * (u0 + u - W / 2) * H, z + v * H] })
     }
   }
 

@@ -253,7 +253,7 @@ const STENCIL: Record<string, [number, Pt[][], Pt[][]]> = {
 function painted301(p: Part, f: Face, u: number, v: number, detail: boolean) {
   const cap = 0.5
   for (const [c, at] of [['3', 0], ['0', 0.9], ['1', 1.76], ['C', 2.82], ['A', 3.62], ['M', 4.52], ['P', 5.5]] as [string, number][])
-    strokes(p, STENCIL[c][detail ? 1 : 2], { width: detail ? 0.22 : 0.26, depth: 0.05, flat: true, place: (a, b, w) => f(u + (at + a) * cap, v + b * cap, w) })
+    strokes(p, STENCIL[c][detail ? 1 : 2], { lines: [0.11, 0.89], width: detail ? 0.22 : 0.26, depth: 0.05, flat: true, place: (a, b, w) => f(u + (at + a) * cap, v + b * cap, w) })
 }
 
 /** Paint layers on a wall, each 12 mm in front of whatever it overlaps. */

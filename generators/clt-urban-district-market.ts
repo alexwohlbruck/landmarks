@@ -207,7 +207,7 @@ function fitted(part: Part, font: Record<string, Glyph>, text: string, place: (u
   for (const c of text) {
     const pen = new Pen(), at = x
     font[c][1](pen, detail ? 3 : 1)
-    strokes(part, pen.paths, { width: o.stroke, depth: o.depth, flat: o.flat, back: true, place: (u, v, w) => place((at + u) * h, v * h, w) })
+    strokes(part, pen.paths, { lines: [0.1, 0.9], width: o.stroke, depth: o.depth, flat: o.flat, back: true, place: (u, v, w) => place((at + u) * h, v * h, w) })
     x += font[c][0] + gap
   }
 }

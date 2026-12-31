@@ -304,7 +304,7 @@ function pavilion(hi: boolean) {
     names.push(...[...'PLACE'].map((c, i): [string, number] => [c, 3.98 - 0.617 * i]))
     for (const f of [(u, v, w) => [XF - 0.24 - w, 18.93 - u, v], (u, v, w) => [PIER6 - u, YF + 0.24 + w, v]] as Face[])
       for (const [c, z] of names)
-        strokes(dark, belkLetter(c), { width: 0.25, depth: 0, flat: true, place: (u, v, w) => f(u * CAP * 1.06, Z(z) + (v - 0.5) * CAP, w) })
+        strokes(dark, belkLetter(c), { lines: [0.105, 0.895], width: 0.25, depth: 0, flat: true, place: (u, v, w) => f(u * CAP * 1.06, Z(z) + (v - 0.5) * CAP, w) })
   }
 }
 

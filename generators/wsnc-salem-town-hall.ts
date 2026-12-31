@@ -189,7 +189,7 @@ function build(detail: boolean) {
       let u = 0
       for (const c of t) {
         const [mk, adv] = GLYPH[c]
-        strokes(trim, mk().paths, { width: 0.24, depth: 1, place: (a, v, w) => {
+        strokes(trim, mk().paths, { lines: [0.1, 0.9], width: 0.24, depth: 1, place: (a, v, w) => {
           const th = from * Math.PI / 180 - ((u + a) * H * fit) / r1, r = r0 + v * H
           return onFace(fw, s + r * Math.cos(th), Z(zs) + r * Math.sin(th), 0.012 + w * 0.022)
         } })

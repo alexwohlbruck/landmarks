@@ -863,8 +863,8 @@ function build(detail: boolean) {
       let s0 = -width / 2
       for (const l of word) {
         const mid = s0 + l.w / 2
-        strokes(sign, back ? l.pen.paths : bend(l.pen.paths), { width: NAVY, depth: 1, back, place: (u, v, w) => at((mid + u) * k, v * k, d0 + (d1 - d0) * w) })
-        strokes(pl, back ? l.face.paths : bend(l.face.paths), { width: FACE, depth: 1, place: (u, v, w) => at((mid + u) * k, v * k, d1 - 0.03 + 0.11 * w) })
+        strokes(sign, back ? l.pen.paths : bend(l.pen.paths), { lines: [NAVY / 2, 1 - NAVY / 2], width: NAVY, depth: 1, back, place: (u, v, w) => at((mid + u) * k, v * k, d0 + (d1 - d0) * w) })
+        strokes(pl, back ? l.face.paths : bend(l.face.paths), { lines: [NAVY / 2, 1 - NAVY / 2], width: FACE, depth: 1, place: (u, v, w) => at((mid + u) * k, v * k, d1 - 0.03 + 0.11 * w) })
         s0 += l.w + l.gap
       }
     }

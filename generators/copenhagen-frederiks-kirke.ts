@@ -413,7 +413,7 @@ export function build(detail: boolean) {
         if (c === 'O') ring(0, 2 * Math.PI, 9)
         if (c === 'G') { ring(0.8, 2 * Math.PI - 0.75, 7); p.moveTo(m(w2 * 0.6, 0.45)).lineTo(m(w2 - 0.06, 0.45)).lineTo(m(w2 - 0.06, 0.14)) }
         if (c === 'S') [[w2 - 0.06, 0.8], [w2 * 0.6, 0.96], [0.16, 0.88], [0.08, 0.7], [0.2, 0.56], [w2 - 0.14, 0.42], [w2 - 0.05, 0.25], [w2 - 0.16, 0.08], [0.2, 0.04], [0.04, 0.2]].forEach((q, i) => { const v = m(q[0], q[1]); i ? p.lineTo(v) : p.moveTo(v) })
-        strokes(gold, p.paths, { width: 0.13, depth: 0.08, place })
+        strokes(gold, p.paths, { lines: [0.045, 0.815], width: 0.13, depth: 0.08, place })
         x += w2 * ch + gap
       }
     } else rect(gold, front, 0, 14.4, zt + 0.25, zt + 0.85, PF + 0.9)
