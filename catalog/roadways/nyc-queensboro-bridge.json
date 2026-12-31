@@ -1,8 +1,8 @@
 {
   "landmark": "nyc-queensboro-bridge",
   "datum": "NAVD88",
-  "source": "USGS 3DEP lidar, NY_NewYorkCity",
-  "zero": -1.76,
+  "source": "USGS 3DEP lidar, NY_NewYorkCity, flown March-April 2014",
+  "zero": -1.71,
   "roadways": [
     {
       "kind": "path",

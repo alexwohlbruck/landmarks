@@ -21,6 +21,9 @@
  * Manhattan, z up, metres; origin midway between the island's two towers.
  * Placed at bearing 299.79: the trusses' line in the lidar is 299.70 on the
  * ellipsoid, and the map's mercator scale turns a line this long by 0.09.
+ * The anchor stands 0.95 m north of the lidar's: its NAD83 lies that far south
+ * of the WGS84 the map and OSM use. OSM's ten pier outlines agree (0.9 m
+ * upstream and 0.5 m toward Manhattan of the lidar's piers, on average).
  *
  * Height. z is NAVD88 + 1.63: z = 0 is the river as the map lays it. No tower
  * stands in the water, so the lowest vertex is a pier's foot on the island's
@@ -50,7 +53,34 @@
  * 11.2 m over the upper roadway; the piers' ledges, batter and depth; the
  * turrets' domes 49.9 m (Queens) and 47.2 m (Manhattan); the upper level's
  * spread over the Manhattan approach; the ramps at the Queens end and the
- * bare steel frame beside them (y = -1240 to -1153).
+ * bare steel frame beside them (y = -1217 to -1153).
+ *
+ * The Queens viaduct, measured (NOAA Digital Coast 9306, 2017 NYC Topobathy
+ * Lidar, May to July 2017, and New York State orthophotos of 2006 to 2024,
+ * orthos.its.ny.gov): all 45 gussets of the trusses between its levels, 13.5
+ * to 16.9 m apart (`NODES`), seen from the abutment to the anchor pier. Its
+ * steel towers are one such panel long and stand under the posts on either
+ * side of a gusset. Which panels:
+ * - y = -620, -680, -747 and the bent at -583: photos with a known focal
+ *   length ("Queensboro Bridge February 2023 001", "004" and "006"), solved
+ *   for the camera's place from the finials and the turret; the legs come out
+ *   within 1 m of the posts (2 m for the farthest). Lidar returns off the
+ *   legs or their struts at -583, -627, -673 and -688 agree;
+ * - y = -983: lidar returns off its top strut, y = -989 to -977;
+ * - the bent at -1188: "MTA Qnsboro Plz 03", counting panels from the
+ *   abutment; the tower at -1136: "MTA Qnsboro Plz 01", its near leg level
+ *   with the ramp's tower beside it, which the lidar places;
+ * - y = -815, -878, -938, -1039 and -1092: inferred, not seen. They continue
+ *   the spacing (three or four panels) and are the panels that leave 21st and
+ *   22nd Streets and the two ramp roads clear; the road at -938 bends to pass
+ *   through the middle of that tower's arches.
+ *
+ * Under the bridge: the island piers' bases are 40 x 11 m (lidar of 2017); the
+ * walls of First Avenue stand at y = 690 and 720.5 (within 0.5 m); the granite
+ * abutment beside 23rd Street is at y = -1217.7, and the fill behind it is
+ * drawn as its two side walls only, open on top, because the map draws those
+ * roadways on its own terrain, which leaves the fill out. OSM's footways enter
+ * the market at y = 677, so the arcade's last bay is a plain way through.
  *
  * Published (Wikipedia, "Queensboro Bridge"): spans 469.5, 1,182, 630, 984 and
  * 459 ft; trusses 60 ft apart and 45 to 118 ft deep between chords; floor
@@ -83,21 +113,27 @@
  *   BY-SA 4.0: the piers in sun;
  * - "Queensboro Bridge at night from Roosevelt Island.jpg", ShawnLangwell, CC
  *   BY-SA 4.0: white lamps on the top chords, the trusses lit from the deck;
+ * - "Queensboro Bridge February 2023 001.jpg", "... 003.jpg" and "...
+ *   006.jpg", Kidfly182, "MTA Qnsboro Plz 01.jpg", "... 03.jpg" and "MTA 21st
+ *   St Queensbridge 01.jpg", Tdorante10, all CC BY-SA 4.0, and "20210626 76
+ *   Queensboro Plaza subway station (51631578186).jpg", David Wilson, CC BY
+ *   2.0: the viaduct's supports and its abutment;
  * - HAER NY,31-NEYO,160-12, Jet Lowe, public domain: the bridge from the air.
  *
  * Estimated: the bottom chord's depth under the lower level (2.1 m to its
  * centre, which gives the published depths); members' widths, drawn as plain
  * boxes or plates for the real lattice; the crown's bracing pattern; the
- * places of the viaduct's steel towers (46 m apart, clear of the streets and
- * the substation; photos show their form, none their spacing) and of the
- * plain bents and railway portals beyond; the arcade's arch springings.
+ * places of the railway portals at Queensboro Plaza; the arcade's arch
+ * springings.
  * Left out: the Guastavino vaults themselves (inside, out of sight), the
  * tram, gantries, lamp posts, maintenance travellers, the station at
  * Queensboro Plaza, and the ramps outside the outline.
  *
- * Doubts: OSM draws way/32947290 (lower level, eastbound) in the plane of the
- * north truss, 3 to 4 m off its lane, and way/46372158 (north path) up to
- * 0.5 m past the deck's edge near the island, so its railing meets the path.
+ * Doubts: OSM draws way/32947290 (lower level, eastbound) about 4 m north of
+ * its lanes, in the plane of the north truss. The footway way/832031839 beside
+ * 22nd Street runs into the leg at x = 9.2, y = -1128: the photo fixes the
+ * south leg there, the north one is taken to stand level with it, and OSM's
+ * line is a straight guess under the deck.
  */
 import { cross, Part, sub, writeGlb, type V3 } from './mesh'
 import { finish, PALETTE, type Swatch } from './palette'
@@ -142,75 +178,74 @@ const PATH_N = every20(-1220, [
 
 /** The map's terrain (Mapterhorn, NAVD88), 10 m apart in this frame: rows along y from y0, columns across from x = -30. */
 const QUEENS_GROUND: GroundGrid = { y0: -1340, x0: -30, step: 10, z: [
-  [7.4, 7.7, 7.7, 7.8, 7.7, 7.8, 7.6], [7.6, 7.9, 7.8, 7.9, 7.8, 8, 7.7], [7.7, 8, 8, 8, 7.9, 7.9, 7.8], [7.6, 7.8, 8, 8.2, 8.1, 7.8, 7.7],
-  [7.4, 7.5, 7.9, 8.4, 8.3, 7.6, 7.6], [7.2, 7.3, 7.5, 8, 7.9, 7.4, 7.3], [7, 7, 7.1, 7.2, 7.2, 7.1, 7], [6.8, 6.8, 6.9, 6.9, 6.9, 6.9, 6.7],
-  [6.4, 6.5, 6.6, 6.6, 6.6, 6.6, 6.5], [6.3, 6.3, 6.3, 6.4, 6.4, 6.3, 6.3], [6, 6.1, 6.1, 6.1, 6, 6.1, 6], [5.6, 5.9, 5.8, 5.9, 5.9, 5.8, 5.7],
-  [5.4, 5.6, 5.6, 5.6, 5.6, 5.6, 5.4], [5.1, 5.4, 5.4, 5.4, 5.4, 5.3, 5.3], [5.1, 5.1, 5.4, 5.4, 5.4, 5.2, 5.3], [4.9, 5.1, 5.2, 5.3, 5.3, 5.4, 5.2],
-  [4.9, 5.1, 5.4, 5.4, 5.4, 5.4, 5.1], [4.9, 5.1, 5.5, 5.5, 5.5, 5.5, 5.2], [4.9, 5.2, 5.5, 5.5, 5.5, 5.5, 5.2], [5.1, 5.1, 5.4, 5.4, 5.4, 5.4, 5.2],
-  [5.1, 5.2, 5.3, 5.4, 5.4, 5.4, 5.1], [5.1, 5.4, 5.4, 5.3, 5.3, 5.3, 5], [5.2, 5.2, 5.2, 5.1, 5.1, 5.1, 5], [5.1, 5.3, 5.3, 5.3, 5.3, 5.2, 4.9],
-  [4.9, 5.1, 5.3, 5.3, 5.2, 5.1, 4.8], [4.9, 5, 5.4, 5.3, 5.3, 5, 4.8], [4.8, 4.9, 5.1, 5.1, 5.1, 5, 4.7], [4.8, 4.9, 5.2, 5.1, 5.1, 5, 4.6],
-  [4.6, 4.7, 5.1, 5.1, 5.1, 4.8, 4.5], [4.6, 4.6, 4.9, 4.9, 4.9, 5, 4.5], [4.5, 4.6, 4.8, 4.8, 4.9, 4.7, 4.3], [4.4, 4.5, 4.8, 4.8, 4.9, 4.6, 4.2],
-  [4.3, 4.4, 4.5, 4.5, 4.4, 4.5, 4.3], [4.3, 4.4, 4.6, 4.6, 4.6, 4.6, 4.4], [4.4, 4.4, 4.4, 4.5, 4.6, 4.6, 4.2], [4.3, 4.5, 4.8, 4.8, 4.7, 4.8, 4.5],
-  [4.4, 4.5, 4.9, 5.2, 5.3, 5.3, 5.3], [4.5, 4.6, 5, 5.4, 5.8, 5.8, 5], [4.5, 4.6, 5.1, 5.6, 6.1, 5.2, 5.2], [4.4, 4.5, 4.8, 4.9, 5.1, 5.2, 5.7],
-  [4.2, 4.3, 4.8, 4.9, 5.1, 5.2, 5.5], [4.1, 4.2, 4.6, 4.8, 5.2, 5.4, 5.6], [4.1, 4.3, 4.8, 5.1, 5.4, 5.6, 5.8], [4.2, 4.2, 4.9, 5.3, 5.6, 5.8, 6],
-  [4.5, 4.3, 5.1, 6.2, 6.7, 7.1, 6.2], [4.8, 4.8, 5.1, 6.3, 7.6, 7.9, 6.3], [5.2, 5.2, 5.5, 6.4, 7.2, 7.5, 6.5], [5.5, 5.5, 5.6, 6.2, 6.8, 7.1, 6.7],
-  [5.7, 5.7, 5.8, 6.2, 6.6, 6.7, 6.9], [6, 6, 5.9, 6, 6.3, 6.3, 7], [6.1, 6.1, 6, 6, 6, 5.8, 7.2], [6.1, 6.2, 6, 5.8, 5.5, 5.4, 7.3],
-  [6.3, 6.4, 6, 5.7, 5.3, 4.9, 7.4], [6.4, 6.5, 6.2, 5.7, 5.1, 4.5, 7.5], [6.7, 6.7, 6.2, 5.4, 4.7, 4.1, 7.6], [6.9, 6.9, 6.4, 5.3, 4.3, 3.7, 7.7],
-  [7, 7.1, 6.7, 6.8, 7.3, 8.1, 7.7], [7.2, 7.2, 7.1, 7.8, 8.6, 8.7, 7.8], [7.2, 7.2, 7.2, 7.6, 7.9, 8, 7.9], [7, 7.1, 7, 7.4, 7.8, 7.7, 7.6],
-  [6.7, 6.9, 6.8, 7, 7.3, 7.4, 7.2], [6.4, 6.7, 6.5, 6.8, 6.9, 7.2, 7.1], [6.3, 6.4, 6.4, 6.6, 6.8, 6.9, 6.8], [6, 6.2, 6.1, 6.3, 6.6, 6.7, 6.7],
-  [5.8, 6, 5.8, 6.1, 6.3, 6.5, 6.5], [5.7, 5.8, 5.6, 6, 6.3, 6.5, 6.5], [5.7, 5.6, 5.5, 5.7, 6, 6.5, 6.4], [5.4, 5.4, 5.3, 5.5, 5.8, 6.1, 6.1],
-  [5.1, 5.1, 5.1, 5.3, 5.6, 5.7, 5.8], [4.8, 4.9, 4.8, 5, 5.3, 5.4, 5.6], [4.5, 4.7, 4.7, 5, 5.3, 5.4, 5.5], [4.3, 4.4, 4.5, 4.8, 5.1, 5.3, 5.5],
-  [4, 4.2, 4.2, 4.6, 4.9, 5.3, 5.5], [3.9, 3.9, 4.1, 4.3, 4.5, 4.9, 5.4], [3.9, 3.9, 4, 4.2, 4.5, 4.8, 5.5], [4, 3.9, 4.1, 4.4, 4.6, 4.9, 5.4],
-  [4, 4.1, 4.2, 4.5, 4.7, 5, 5.3], [4.2, 4.1, 4.4, 4.6, 4.8, 5.1, 5.3], [4.3, 4.2, 4.6, 4.7, 4.9, 5.1, 5.1], [4.5, 4.3, 4.6, 4.7, 4.9, 4.8, 4.9],
-  [4.5, 4.7, 4.9, 4.9, 4.9, 4.9, 4.6], [4.4, 4.3, 4.3, 4.2, 4.2, 4.1, 3.9], [4.4, 4.3, 4.3, 4.2, 4.1, 4, 3.9], [4.3, 4.3, 4.2, 4.1, 4, 3.9, 3.8],
-  [5.6, 5.4, 5.2, 5.2, 5, 5.5, 4.3], [6.1, 6, 5.9, 6.1, 6.2, 6.3, 4.7], [6, 6.2, 6.2, 6.3, 6.4, 6.2, 4.9], [6.1, 6.3, 6.3, 6.4, 6.4, 6.3, 5.2],
-  [6.4, 6.3, 6.6, 6.6, 6.5, 6.4, 5.3], [6.7, 6.5, 6.7, 6.6, 6.5, 6.4, 5.5], [6.5, 6.4, 6.4, 6.4, 6.4, 6.2, 5.2], [6.2, 6.2, 6.4, 6.4, 6.3, 6, 5.1],
-  [6, 6.1, 6.1, 5.9, 5.8, 5.6, 4.9], [5.6, 5.8, 5.9, 5.7, 5.5, 5.2, 4.5], [5.1, 5.5, 5.4, 5.3, 5.2, 4.7, 4.1], [4.5, 4.7, 4.4, 4.2, 4, 3.8, 3.6],
-  [3.6, 3.9, 3.8, 3.6, 3.5, 3.4, 3.8], [2.9, 3.1, 3, 2.9, 2.8, 2.7, 2.8], [2.5, 2.6, 2.2, 1.7, 1.6, 2.4, 2.3],
+  [7.5, 7.8, 7.7, 7.8, 7.7, 7.9, 7.6], [7.5, 7.9, 7.8, 7.9, 7.8, 8, 7.7], [7.7, 7.9, 7.9, 8, 7.9, 7.9, 7.8], [7.6, 7.7, 8, 8.2, 8.1, 7.8, 7.8],
+  [7.3, 7.5, 7.8, 8.3, 8.4, 7.6, 7.6], [7.1, 7.2, 7.4, 7.9, 8, 7.4, 7.3], [6.9, 7, 7.1, 7.1, 7.2, 7.1, 7], [6.7, 6.8, 6.8, 6.9, 6.9, 6.9, 6.8],
+  [6.4, 6.5, 6.6, 6.6, 6.6, 6.6, 6.5], [6.3, 6.3, 6.3, 6.4, 6.4, 6.3, 6.2], [6, 6.1, 6.1, 6, 6, 6.1, 6], [5.6, 5.8, 5.8, 5.9, 5.9, 5.8, 5.7],
+  [5.4, 5.6, 5.6, 5.6, 5.6, 5.5, 5.4], [5.1, 5.4, 5.3, 5.4, 5.4, 5.3, 5.3], [5.1, 5.1, 5.4, 5.4, 5.4, 5.3, 5.3], [4.9, 5.1, 5.3, 5.3, 5.4, 5.4, 5.2],
+  [4.8, 5.1, 5.4, 5.4, 5.4, 5.4, 5.2], [4.9, 5, 5.5, 5.5, 5.5, 5.5, 5.2], [4.9, 5.1, 5.5, 5.5, 5.5, 5.6, 5.2], [5.1, 5.1, 5.4, 5.4, 5.4, 5.4, 5.3],
+  [5.1, 5.2, 5.3, 5.3, 5.4, 5.4, 5.2], [5.1, 5.3, 5.4, 5.3, 5.3, 5.3, 5.1], [5.2, 5.2, 5.2, 5.1, 5.1, 5.1, 5], [5, 5.2, 5.3, 5.3, 5.2, 5.2, 4.9],
+  [4.9, 5.1, 5.3, 5.3, 5.3, 5.1, 4.9], [4.9, 5, 5.4, 5.3, 5.3, 5, 4.8], [4.7, 4.8, 5.1, 5.1, 5.1, 5, 4.7], [4.7, 4.8, 5.2, 5.1, 5.1, 5, 4.6],
+  [4.6, 4.7, 5.1, 5.1, 5.1, 4.8, 4.5], [4.5, 4.6, 4.9, 4.9, 4.9, 4.9, 4.5], [4.5, 4.5, 4.8, 4.8, 4.9, 4.7, 4.4], [4.4, 4.4, 4.8, 4.8, 4.8, 4.6, 4.3],
+  [4.3, 4.3, 4.5, 4.5, 4.4, 4.5, 4.3], [4.3, 4.4, 4.6, 4.6, 4.6, 4.5, 4.4], [4.4, 4.4, 4.5, 4.6, 4.6, 4.6, 4.3], [4.3, 4.5, 4.8, 4.8, 4.7, 4.8, 4.6],
+  [4.4, 4.5, 4.9, 5.2, 5.3, 5.3, 5.3], [4.5, 4.6, 5, 5.4, 5.8, 5.8, 5], [4.5, 4.6, 5.1, 5.6, 6, 5.2, 5.2], [4.4, 4.4, 4.7, 4.9, 5.1, 5.2, 5.7],
+  [4.1, 4.2, 4.7, 4.8, 5, 5.2, 5.5], [4.1, 4.1, 4.6, 4.8, 5.2, 5.4, 5.6], [4.1, 4.2, 4.8, 5.1, 5.4, 5.6, 5.9], [4.1, 4.2, 4.9, 5.3, 5.6, 5.8, 6.1],
+  [4.5, 4.3, 5, 6.2, 6.7, 7.1, 6.2], [4.8, 4.9, 5.1, 6.3, 7.5, 8, 6.3], [5.2, 5.2, 5.4, 6.3, 7.2, 7.5, 6.5], [5.5, 5.5, 5.7, 6.2, 6.8, 7.1, 6.7],
+  [5.7, 5.8, 5.8, 6.2, 6.6, 6.7, 6.9], [6, 6, 5.9, 6, 6.3, 6.3, 7], [6.1, 6.1, 6, 6, 6.1, 5.8, 7.2], [6.1, 6.2, 6, 5.8, 5.5, 5.4, 7.3],
+  [6.3, 6.4, 6.1, 5.7, 5.3, 4.9, 7.4], [6.4, 6.5, 6.2, 5.7, 5.1, 4.5, 7.5], [6.7, 6.7, 6.2, 5.5, 4.7, 4.1, 7.6], [6.9, 6.9, 6.4, 5.4, 4.3, 3.6, 7.7],
+  [7, 7.1, 6.8, 7, 7.5, 8.1, 7.7], [7.2, 7.2, 7.1, 7.9, 8.6, 8.7, 7.9], [7.2, 7.2, 7.2, 7.6, 7.9, 8, 7.9], [7, 7.1, 7, 7.4, 7.8, 7.7, 7.6],
+  [6.7, 6.9, 6.7, 7, 7.3, 7.4, 7.2], [6.4, 6.7, 6.5, 6.7, 6.9, 7.1, 7.1], [6.3, 6.4, 6.3, 6.6, 6.8, 6.9, 6.8], [6, 6.1, 6.1, 6.3, 6.5, 6.7, 6.7],
+  [5.8, 6, 5.8, 6.1, 6.3, 6.5, 6.5], [5.7, 5.8, 5.6, 5.9, 6.2, 6.5, 6.5], [5.7, 5.6, 5.4, 5.7, 6, 6.4, 6.4], [5.4, 5.4, 5.3, 5.5, 5.7, 6, 6],
+  [5.1, 5.1, 5.1, 5.3, 5.6, 5.7, 5.8], [4.8, 4.9, 4.8, 5, 5.3, 5.4, 5.6], [4.5, 4.6, 4.6, 5, 5.3, 5.4, 5.5], [4.3, 4.4, 4.5, 4.8, 5.1, 5.4, 5.4],
+  [4, 4.2, 4.2, 4.6, 4.9, 5.3, 5.5], [3.9, 3.9, 4.1, 4.3, 4.4, 4.9, 5.4], [3.9, 3.9, 4, 4.2, 4.5, 4.8, 5.5], [3.9, 3.9, 4.1, 4.4, 4.6, 4.9, 5.4],
+  [4, 4.1, 4.2, 4.5, 4.7, 5, 5.3], [4.2, 4.1, 4.4, 4.6, 4.8, 5.1, 5.3], [4.3, 4.3, 4.6, 4.8, 4.9, 5.1, 5.1], [4.5, 4.3, 4.6, 4.7, 4.9, 4.8, 4.9],
+  [4.5, 4.7, 4.9, 4.9, 4.9, 4.9, 4.5], [4.4, 4.3, 4.3, 4.2, 4.2, 4.1, 3.9], [4.4, 4.3, 4.3, 4.2, 4.1, 4, 3.9], [4.3, 4.3, 4.2, 4.1, 4, 4, 3.9],
+  [5.7, 5.4, 5.3, 5.2, 5.1, 5.6, 4.3], [6.1, 6, 6, 6.1, 6.2, 6.3, 4.7], [6, 6.2, 6.2, 6.3, 6.4, 6.2, 4.9], [6.1, 6.3, 6.4, 6.4, 6.4, 6.3, 5.2],
+  [6.4, 6.3, 6.6, 6.6, 6.4, 6.4, 5.3], [6.6, 6.5, 6.7, 6.6, 6.5, 6.4, 5.5], [6.6, 6.3, 6.4, 6.4, 6.4, 6.1, 5.2], [6.2, 6.2, 6.4, 6.4, 6.3, 6, 5.1],
+  [6, 6, 6.1, 5.9, 5.8, 5.6, 4.9], [5.6, 5.8, 6, 5.7, 5.5, 5.2, 4.5], [5.1, 5.5, 5.4, 5.2, 5.1, 4.7, 4.1], [4.5, 4.6, 4.3, 4.1, 4, 3.8, 3.6],
+  [3.6, 3.8, 3.8, 3.6, 3.5, 3.4, 3.8], [2.9, 3.1, 2.9, 2.9, 2.8, 2.7, 2.8], [2.5, 2.6, 2.1, 1.5, 1.6, 2.4, 2.3],
 ] }
 const ISLAND_GROUND: GroundGrid = { y0: -120, x0: -30, step: 10, z: [
-  [-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6], [-1.6, -1.6, -1.6, -1.6, -1.2, 1.7, 1.8], [1.7, 2.3, 1, 1.4, 2.5, 2.5, 2.3], [2.8, 2.9, 3.1, 3, 2.9, 2.9, 2.9],
-  [3.4, 3.3, 3.5, 3.5, 3.4, 3.9, 5.2], [5.4, 4.3, 3.9, 3.9, 4, 6.3, 5.3], [5.8, 5.7, 5.3, 5.4, 6.6, 6.7, 5.7], [6.2, 6.4, 6.4, 6.6, 6.7, 6.9, 6.6],
-  [6.2, 6.4, 6.5, 6.7, 6.8, 6.9, 6.6], [6, 6.2, 6.4, 6.5, 6.7, 7, 6.6], [5.7, 6, 6.2, 6.4, 6.6, 6.9, 6.9], [5.5, 5.8, 5.9, 6.2, 6.4, 6.4, 7],
-  [5.5, 5.7, 5.9, 6.1, 6.2, 6.4, 6.6], [5.7, 5.9, 6.1, 6.3, 6.3, 6.4, 6.6], [5.9, 6.2, 6.3, 6.4, 6.4, 6.4, 6.5], [6.2, 6.4, 6.4, 6.5, 6.5, 6.6, 6.5],
-  [6.4, 6.5, 6.6, 6.6, 6.6, 6.5, 6.3], [6.4, 6.4, 6.4, 6.4, 6.3, 6.4, 6.3], [5.5, 6.2, 6.2, 6.2, 6.4, 6.5, 6.1], [3.6, 5.5, 5.3, 5.4, 5.5, 5.7, 5.4],
-  [3.4, 3.5, 3.6, 3.8, 3.8, 3.8, 3.7], [3.4, 3.6, 2.5, 2.8, 3.3, 3.5, 3.5], [2.5, 1.9, 0.3, -0.2, 0.5, 1.3, 0.9], [-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6],
+  [-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6], [-1.6, -1.6, -1.6, -1.6, -0.8, 1.8, 1.8], [2, 2.3, 0.9, 1.7, 2.5, 2.5, 2.3], [2.9, 3, 3.1, 3, 2.9, 2.9, 2.9],
+  [3.5, 3.3, 3.5, 3.5, 3.5, 4.3, 5.2], [5.4, 4.2, 3.9, 4, 4.2, 6.3, 5.2], [5.8, 5.7, 5.4, 5.5, 6.7, 6.7, 5.7], [6.3, 6.4, 6.5, 6.6, 6.8, 6.8, 6.6],
+  [6.2, 6.4, 6.5, 6.7, 6.8, 6.8, 6.6], [6, 6.2, 6.4, 6.5, 6.7, 7, 6.6], [5.8, 6, 6.2, 6.4, 6.6, 6.9, 6.9], [5.5, 5.8, 6, 6.2, 6.4, 6.3, 7],
+  [5.5, 5.7, 5.9, 6.1, 6.2, 6.4, 6.7], [5.8, 6, 6.1, 6.3, 6.3, 6.4, 6.6], [6, 6.2, 6.3, 6.4, 6.4, 6.4, 6.5], [6.2, 6.4, 6.4, 6.5, 6.5, 6.6, 6.3],
+  [6.4, 6.5, 6.6, 6.6, 6.6, 6.5, 6.1], [6.4, 6.4, 6.4, 6.4, 6.3, 6.5, 6.2], [5.5, 6.2, 6.2, 6.2, 6.4, 6.4, 6.1], [3.6, 5.3, 5.2, 5.3, 5.4, 5.5, 5.2],
+  [3.4, 3.5, 3.6, 3.8, 3.9, 3.8, 3.7], [3.4, 3.6, 2.3, 2.7, 3.2, 3.4, 3.5], [2.2, 1.5, 0, -0.3, 0.5, 1, 0.8], [-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6],
   [-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6],
 ] }
 const MANHATTAN_GROUND: GroundGrid = { y0: 400, x0: -30, step: 10, z: [
-  [2.1, 2.2, 1.1, 1, 1.5, 2.1, 2.2], [5.2, 4.7, 2.8, 2.3, 2.4, 2.5, 2.4], [10.5, 6.6, 4.8, 3.7, 2.7, 2.3, 2.5], [12.2, 8.3, 6.8, 5.7, 5, 4.7, 4.2],
-  [13, 9.9, 8.8, 8.1, 7.5, 6.9, 6.3], [12, 10.6, 10.7, 10.1, 9.4, 8.3, 7.4], [11.9, 11.5, 10.8, 9.8, 8.8, 8.3, 8.9], [12, 11.7, 11.1, 10, 8.8, 8.1, 8.1],
-  [13.1, 12.1, 11.3, 10.3, 9.3, 8.4, 7.7], [13.3, 12.2, 11.4, 10.4, 9.4, 8.5, 7.7], [13.3, 12.2, 11.3, 10.2, 9.2, 8.4, 7.6],
-  [12.3, 12.3, 12.2, 11.5, 10.4, 8.7, 7.9], [12.3, 12.3, 12.3, 12.2, 11.8, 10.2, 8.4], [12.3, 12.3, 12.3, 12.2, 12.2, 12, 8.8],
-  [12.4, 12.4, 12.3, 12.3, 12.2, 12.1, 9.1], [12.6, 12.6, 12.5, 12.5, 12.4, 12.3, 9.6], [12.5, 12.5, 12.6, 12.6, 12.6, 12.5, 10],
-  [12.5, 12.5, 12.6, 12.6, 12.5, 12.3, 10.4], [12.7, 12.8, 12.8, 12.7, 12.6, 12.6, 10.8], [14.3, 14, 13.9, 13.3, 12.5, 11.8, 11.2],
-  [15.2, 15.6, 14.7, 13.6, 12.4, 11.9, 11.7], [16.1, 15.9, 14.8, 13.7, 12.5, 11.7, 12.1], [16.1, 15.9, 15.2, 14.4, 13.7, 12.8, 12.5],
-  [16, 16.3, 15.6, 14.8, 14.1, 13.2, 13], [16.3, 16.4, 15.7, 15.1, 14.4, 13.7, 13.4], [16.2, 16.3, 15.8, 15.2, 14.6, 14, 13.8],
-  [16.4, 16.3, 15.9, 15.4, 14.9, 14.4, 14.2], [16.3, 16.4, 16.1, 15.7, 15.3, 14.9, 14.7], [16.3, 16.9, 16.5, 16, 15.6, 15.3, 15.1],
-  [15.9, 16, 16, 16, 16, 15.8, 15.5], [16, 16, 16, 16, 16, 15.9, 15.8], [16, 16, 16, 16, 16, 15.9, 15.9], [16.2, 16.2, 16.2, 16.1, 16, 16, 15.9],
-  [16.3, 16.5, 16.4, 16.4, 16.3, 16.2, 16],
+  [2.2, 2.2, 1, 1.1, 1.8, 2.1, 2.3], [5.4, 4.4, 2.7, 2.3, 2.4, 2.5, 2.4], [10, 6.1, 4.7, 3.6, 2.6, 2.4, 2.6], [11.7, 7.8, 6.7, 5.7, 5, 4.8, 4.1],
+  [12.7, 9.5, 8.8, 8.1, 7.5, 6.8, 6.1], [12, 10.8, 10.5, 9.9, 9.3, 8.3, 7], [11.8, 11.4, 10.6, 9.7, 8.7, 8.3, 8.8], [12, 11.7, 11, 9.8, 8.6, 8.1, 8],
+  [13, 12, 11.2, 10.1, 9.2, 8.3, 7.6], [13.1, 12.1, 11.2, 10.2, 9.2, 8.4, 7.7], [13.1, 12.1, 11.1, 10.1, 9.1, 8.3, 7.5],
+  [12.3, 12.3, 12.2, 11.3, 10.3, 8.6, 7.9], [12.3, 12.3, 12.3, 12.2, 11.7, 9.7, 8.3], [12.4, 12.3, 12.3, 12.2, 12.2, 11.3, 8.7],
+  [12.4, 12.3, 12.3, 12.3, 12.2, 12.1, 9.1], [12.6, 12.6, 12.5, 12.5, 12.4, 11.7, 9.6], [12.5, 12.5, 12.6, 12.6, 12.6, 11.8, 10],
+  [12.6, 12.5, 12.6, 12.6, 12.6, 11.8, 10.4], [13, 12.8, 12.8, 12.7, 12.7, 12.4, 10.8], [14.2, 14.2, 13.9, 13.2, 12.2, 11.7, 11.2],
+  [15.3, 15.6, 14.5, 13.4, 12.2, 12, 11.7], [16, 15.8, 14.6, 13.5, 12.3, 12, 12.1], [16.1, 15.8, 15, 14.3, 13.6, 12.8, 12.6],
+  [16.1, 16.2, 15.5, 14.7, 14, 13.1, 13], [16.3, 16.3, 15.6, 14.9, 14.3, 13.6, 13.4], [16.2, 16.2, 15.7, 15.1, 14.5, 13.9, 13.8],
+  [16.4, 16.2, 15.8, 15.3, 14.9, 14.4, 14.3], [16.3, 16.4, 16, 15.7, 15.2, 14.8, 14.7], [16.3, 16.9, 16.4, 16, 15.6, 15.2, 15.1],
+  [15.8, 16, 15.9, 16, 16, 15.7, 15.5], [16, 16.1, 16, 16, 16, 15.9, 15.8], [16, 16, 16, 16, 16, 15.9, 15.9], [16.2, 16.2, 16.2, 16.1, 16.1, 15.8, 15.8],
+  [16.3, 16.5, 16.4, 16.3, 16.3, 16.1, 16],
 ] }
 /** The same every 3 m at the island piers, which stand on the shore's slope. */
 const EAST_PIER_GROUND: GroundGrid = { y0: -108, x0: -24, step: 3, z: [
-  [-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.5, -1.4, -1.2, -0.8, -0.3, 0.7, 1.8, 1.8, 1.9, 1.9],
-  [-1.4, -1.3, -1.2, -0.7, -0.2, -0.5, -0.9, -0.8, -0.4, 0, 0.4, 1, 1.7, 2.1, 2, 2.1, 2.1],
-  [1.3, 1.6, 1.5, 1.7, 1.5, 0.3, 0, 0.2, 0.7, 1.1, 1.6, 2, 2.3, 2.4, 2.3, 2.3, 2.3],
-  [2.3, 2.4, 2.3, 2.2, 2, 0.9, 0.9, 1.3, 1.8, 2.2, 2.5, 2.6, 2.5, 2.6, 2.5, 2.6, 2.6],
-  [2.5, 2.6, 2.6, 2.6, 2.4, 1.7, 1.9, 2.4, 2.7, 2.7, 2.7, 2.7, 2.6, 2.8, 2.7, 2.6, 2.7],
-  [2.8, 2.8, 2.8, 2.9, 2.8, 2.6, 2.9, 2.9, 2.9, 2.9, 2.8, 2.8, 2.8, 2.9, 2.9, 2.7, 2.8],
-  [2.9, 2.9, 3, 3, 3.1, 3.1, 3, 3.1, 3, 3, 2.9, 2.9, 2.9, 2.9, 3, 2.9, 2.9],
-  [2.9, 3, 3, 3.1, 3.2, 3.2, 3.1, 3.1, 3.1, 3, 3, 3, 3, 3, 3, 3, 3],
-  [2.9, 2.9, 3, 3, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3, 3, 3, 3, 3],
+  [-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.5, -1.4, -1.2, -0.9, -0.5, 0.1, 1.3, 1.9, 1.8, 1.9, 2],
+  [-1.1, -1, -0.7, 0, 0.1, -0.6, -0.8, -0.5, -0.1, 0.3, 0.7, 1.3, 2, 2.1, 2.1, 2.1, 2.2],
+  [1.7, 1.9, 1.7, 1.9, 1.4, 0.2, 0.2, 0.5, 1, 1.4, 1.8, 2.2, 2.4, 2.4, 2.4, 2.4, 2.4],
+  [2.4, 2.4, 2.3, 2.3, 1.8, 0.9, 1.1, 1.6, 2, 2.4, 2.6, 2.6, 2.6, 2.6, 2.5, 2.6, 2.6],
+  [2.6, 2.7, 2.6, 2.6, 2.3, 1.8, 2.2, 2.6, 2.7, 2.8, 2.7, 2.7, 2.7, 2.8, 2.7, 2.6, 2.7],
+  [2.9, 2.8, 2.9, 2.9, 2.8, 2.8, 2.9, 2.9, 2.9, 2.9, 2.8, 2.8, 2.8, 2.9, 2.9, 2.8, 2.9],
+  [2.9, 2.9, 3, 3.1, 3.1, 3.1, 3.1, 3.1, 3, 3, 2.9, 2.9, 2.9, 3, 3, 2.9, 2.9], [3, 3, 3, 3.1, 3.2, 3.2, 3.1, 3.1, 3.1, 3, 3.1, 3, 3, 3, 3, 3, 3],
+  [3, 3, 3, 3, 3.1, 3.1, 3.1, 3.2, 3.1, 3.1, 3.1, 3.1, 3, 3, 3, 3, 3.3],
 ] }
 const WEST_PIER_GROUND: GroundGrid = { y0: 84, x0: -24, step: 3, z: [
   [3.4, 3.5, 3.5, 3.5, 3.6, 3.6, 3.6, 3.7, 3.7, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8],
-  [3.4, 3.5, 3.6, 3.6, 3.4, 3.2, 3.4, 3.5, 3.6, 3.7, 3.7, 3.8, 3.8, 3.9, 3.8, 3.8, 3.7],
-  [3.5, 3.6, 3.6, 3.4, 2.8, 2.4, 2.5, 2.6, 2.8, 2.9, 3.1, 3.2, 3.4, 3.6, 3.7, 3.4, 3.5],
-  [3.3, 3.3, 3.2, 2.8, 2.2, 1.7, 1.6, 1.7, 1.9, 2, 2.1, 2.3, 2.5, 2.9, 3.1, 3.1, 3.1],
-  [2.9, 2.9, 2.6, 2.1, 1.5, 1.1, 0.8, 0.8, 1, 1.1, 1.3, 1.4, 1.8, 2.2, 2.5, 2.8, 2.7],
-  [2.6, 2.5, 2, 1.3, 0.8, 0.3, 0, -0.1, 0.1, 0.2, 0.3, 0.6, 1, 1.5, 1.9, 1.6, 1.6],
-  [1.2, 0.6, 0.6, 0.4, -0.2, -0.4, -0.8, -0.9, -0.8, -0.7, -0.5, -0.2, 0.2, 0.6, 0.6, 0.4, 0],
-  [-1.3, -1.3, -1.3, -1.4, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.3, -1.2, -1.2, -1.4, -1.4],
+  [3.5, 3.6, 3.6, 3.6, 3.2, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.8, 3.8, 3.8, 3.8, 3.7],
+  [3.5, 3.6, 3.5, 3.2, 2.6, 2.2, 2.4, 2.6, 2.7, 2.8, 3, 3.1, 3.3, 3.6, 3.5, 3.4, 3.4],
+  [3.2, 3.2, 3, 2.5, 2, 1.5, 1.5, 1.6, 1.8, 1.9, 2.1, 2.2, 2.5, 2.9, 3, 3, 3],
+  [2.9, 2.8, 2.3, 1.8, 1.3, 0.9, 0.6, 0.7, 0.9, 1, 1.2, 1.3, 1.8, 2.2, 2.5, 2.6, 2.7],
+  [2.4, 2.2, 1.6, 1.1, 0.6, 0.1, -0.2, -0.2, 0, 0.1, 0.3, 0.6, 1.1, 1.5, 1.7, 1.3, 1.4],
+  [0.7, 0.2, 0.3, 0, -0.5, -0.7, -1, -1.1, -0.9, -0.9, -0.6, -0.3, 0.2, 0.3, 0.3, 0, -0.2],
+  [-1.4, -1.5, -1.5, -1.5, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.5, -1.5, -1.4, -1.4, -1.5, -1.6],
   [-1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6, -1.6],
 ] }
 
@@ -366,17 +401,17 @@ function pier(stone: Part, shade: Part, yc: number, ledge: number, cap: number, 
   const { out, d } = sides, IN = 7.6, seg = detail ? 5 : 60
   const base = Math.max(...[-1, 1].flatMap((s) => [-d, d].map((v) => ground(s * out, yc + v)))) + 3.6
   const plan = (s: number, g: number, i: number): [number, number][] => {
-    const [x0, x1] = [s * (IN - i), s * (out + g)].sort((a, b) => a - b)
+    const [x0, x1] = [s * (IN - i), s * (out + g) + (g > -1 ? 0.25 : 0)].sort((a, b) => a - b) // the bases stand 0.25 m north of the trusses' middle
     return [[x0, yc - d - g], [x1, yc - d - g], [x1, yc + d + g], [x0, yc + d + g]]
   }
   const spring = ledge - 1.9 - 7.6
   for (const s of [-1, 1])
     footedLoft(stone, ground, [
-      { plan: plan(s, 1.4, 0.5), z: 'ground' }, { plan: plan(s, 1.4, 0.5), z: base - 0.6 }, { plan: plan(s, 0.6, 0), z: base },
-      { plan: plan(s, -0.7, 0), z: ledge - 1.6 },
+      { plan: plan(s, 0.7, 0.5), z: 'ground' }, { plan: plan(s, 0.7, 0.5), z: base - 0.6 }, { plan: plan(s, -0.3, 0), z: base },
+      { plan: plan(s, -1, 0), z: ledge - 1.6 },
     ], seg, false)
   // The spandrels over the arch, front and back, and its soffit.
-  const dy = (z: number) => d - 0.7 + (1.3 * (ledge - 1.6 - z)) / (ledge - 1.6 - base)
+  const dy = (z: number) => d - 1 + (0.7 * (ledge - 1.6 - z)) / (ledge - 1.6 - base)
   const n = detail ? 14 : 6, rise = ellipse(IN, 6.6)
   for (let i = 0; i < n; i++) {
     const at = (k: number): [number, number] => { const a = Math.PI - (Math.PI * k) / n; return [IN * Math.cos(a), spring + rise(IN * Math.cos(a))] }
@@ -505,7 +540,8 @@ function portals(cream: Part, detail: boolean) {
 // ---- Decks ----------------------------------------------------------------------------
 
 const W0 = 10.3, W1 = 14.2 // the lower level's outer paths, |x|
-const DECK_END = -1285     // the lower level meets the ground here
+const DECK_END = -1217.7   // the lower level comes onto its granite abutment, just past 23rd Street
+const FILL_END = -1310     // where the walled fill behind it runs out into the street
 /** The lower roadways past the paths' survey, down to Queens Plaza (lidar). */
 const LOWER_TAIL = piecewise([[-1333, 7.84], [-1295, 8.6], [-1255, 9.73], [-1235, 10.75], [-1220, 11.42]].map(([y, z]) => [y, H(z)] as [number, number]))
 const pathAt = (s: number) => (y: number) => (y < -1220 ? LOWER_TAIL(y) : s < 0 ? PATH_S(y) : PATH_N(y))
@@ -524,11 +560,11 @@ function lowerDeck(dark: Part, deck: Part, rail: Part, detail: boolean) {
         railing(rail, far.map((y) => [s * x, y, z(y) + (x > W1 ? 0.25 : 0)] as V3), h, x > W1 ? 10 : 20)
     }
     const under = (y: number) => lowerAt(y) - 1
-    band(dark, -W1, W1, ys.filter((y) => y > DECK_END + 15 || y === ys[0]), under, under, { bottom: true })
+    band(dark, -W1, W1, ys, under, under, { bottom: true })
   }
   if (!detail) return
   // Floor beams, 13 ft past the trusses to each side, deeper in the middle.
-  const beams = [...JOINTS.filter((_, i) => MAIN.has(i)).map(([y]) => y), ...stations(-1240, -548, 24)]
+  const beams = [...JOINTS.filter((_, i) => MAIN.has(i)).map(([y]) => y), ...stations(-1195, -548, 24)]
   for (const y of beams) {
     const z = lowerAt(y) - 1, n: V3 = [0, 1, 0]
     face(dark, [-TX, y, z], [TX, y, z], [TX, y, z - 1.7], [-TX, y, z - 1.7], n)
@@ -563,13 +599,14 @@ const beside = (line: V3[], d: number): V3[] => line.map((q, i) => {
   return add(q, mul(norm([b[1] - a[1], a[0] - b[0], 0]), d))
 })
 
+const OSM_X = 0.87 // OSM's lines lie this far north of the lidar's, across the bridge
 const SPLIT = -985 // where the upper level parts into its ramps
 /** The upper roadways' middle lines where they spread: [x, y, height in NAVD88] (lidar along the OSM ways). */
-const navd = (line: V3[]) => line.map(([x, y, z]) => [x, y, H(z)] as V3)
+const navd = (line: V3[]) => line.map(([x, y, z]) => [x - OSM_X, y, H(z)] as V3)
 const RAMP_S = navd([[-9.7, -1151.4, 26.84], [-7.4, -1148, 26.8], [-5.1, -1142.4, 26.76], [-3.2, -1132.8, 26.61], [-2.8, -1124.6, 26.42], [-3, -1088.8, 25.52], [-3.1, -1062, 24.98], [-3.1, -1042.5, 24.72], [-3.2, -1023, 24.98], [-3.2, -1003.5, 25.56], [-3.3, SPLIT, 26.17]])
 const RAMP_N = navd([[1.3, -1144.1, 21.02], [3.2, -1134.3, 21.2], [3.6, -1109.7, 21.95], [3.7, -1070.6, 23.26], [3.8, -1031.4, 24.6], [3.9, SPLIT, 26.17]])
 /** The south roadway swinging out to its own ramp, which leaves the outline at y = -930. */
-const SWING: V3[] = ([[-11.9, -928, 28.21], [-11.1, -920, 28.49], [-8.8, -900, 29.18], [-6.2, -880, 29.86], [-5, -860, 30.46]] as V3[]).map(([x, y, z]) => [x, y, H(z)])
+const SWING: V3[] = ([[-11.9, -928, 28.21], [-11.1, -920, 28.49], [-8.8, -900, 29.18], [-6.2, -880, 29.86], [-5, -860, 30.46]] as V3[]).map(([x, y, z]) => [x - OSM_X, y, H(z)])
 /** The two roadways parting over the Manhattan approach. */
 const PART_X: Record<number, (y: number) => number> = {
   [-1]: piecewise([[594, -2.5], [600, -2.5], [620, -3.5], [640, -5.8], [660, -8.5], [680, -11.2], [700, -12.2], [722, -12.8]]),
@@ -602,7 +639,7 @@ function upperDeck(dark: Part, detail: boolean) {
   }
   // The two roadways parting over the Manhattan approach.
   for (const s of [-1, 1]) {
-    const line = stations(594, 722, detail ? 9.4 : 32).map((y) => [PART_X[s](y), y, (s < 0 ? UPPER_S : UPPER_N)(y)] as V3)
+    const line = stations(594, 722, detail ? 9.4 : 32).map((y) => [PART_X[s](y) - OSM_X, y, (s < 0 ? UPPER_S : UPPER_N)(y)] as V3)
     edge(dark, beside(line, s * 4.5), 0.9, 1.3, detail)
     edge(dark, beside(line, -s * 4.5).filter(([, y]) => y > 640), 0.9, 1.3, detail)
     under(dark, line, 4.4, 1)
@@ -611,87 +648,93 @@ function upperDeck(dark: Part, detail: boolean) {
 
 // ---- Approaches -----------------------------------------------------------------------
 
-/** The Warren truss between the two levels of the Queens viaduct, in the trusses' planes. */
+/** The gussets on the viaduct trusses' top chords (lidar of 2017, within 0.3 m), evenly spaced in four runs. */
+const NODES = [...stations(-1210.2, -1120.6, 15), ...stations(-1105.5, -998.4, 13.5), ...stations(-983.5, -848.5, 15), ...stations(-831.6, -679.9, 16.9), ...stations(-665, -545.7, 15)]
+/** The posts half way between them, where the diagonals meet the bottom chord and the supports stand. */
+const POSTS = [DECK_END, ...NODES.slice(1).map((y, i) => (y + NODES[i]) / 2)]
+const FRAME = 6.4 // the upper level over the lower one
+
+/** The trusses between the viaduct's two levels: a post at every gusset and between, and two diagonals falling from each gusset. */
 function viaductTruss(cream: Part, dark: Part, detail: boolean) {
-  const PANEL = 7.5, n: V3 = [1, 0, 0]
-  const ys = stations(-1000, -545, PANEL), top = (y: number) => (y < -880 ? lower(y) + 6.4 : upper(y)) - 1.5
+  const n: V3 = [1, 0, 0], bot = (y: number) => lower(y) - 0.4, top = (y: number) => lower(y) + FRAME - 1.5
   for (const s of [-1, 1]) {
-    const x = s * TX, bot = (y: number) => lower(y) - 0.6
-    ys.forEach((y, i) => {
-      if (s < 0 && y < -925) return
-      if (detail && i % 2 === 0) plates(cream, [x, y, bot(y)], [x, y, top(y)], 0.8, 0.5)
-      if (!i || (!detail && i % 2)) return
-      const j = detail ? i - 1 : i - 2, [a, b] = (detail ? i : i / 2) % 2 ? [ys[j], y] : [y, ys[j]]
-      if (s < 0 && ys[j] < -925) return
-      if (detail) bar(cream, [x, a, bot(a)], [x, b, top(b)], 0.8, 0.75)
-      else flat(cream, [x, a, bot(a)], [x, b, top(b)], 1.2, n)
+    const x = s * TX
+    NODES.forEach((a, i) => {
+      if (!detail && i % 2) return
+      const ends = [POSTS[i], POSTS[i + 1] ?? -538.5]
+      ends.forEach((m, k) => {
+        const e = k ? -1 : 1, p: V3 = [x, m + e * 0.9, bot(m)], q: V3 = [x, a - e * 1.7, top(a)]
+        if (detail) plates(cream, p, q, 0.8, 0.75); else flat(cream, p, q, 1.2, n)
+      })
+      if (detail) for (const y of [a, POSTS[i]]) flat(cream, [x, y, bot(y)], [x, y, top(y)], 0.6, n)
     })
-    if (detail) band(dark, x - 0.6, x + 0.6, stations(s < 0 ? -925 : -1000, -545, 20), (y) => lower(y) + 0.45, (y) => lower(y) - 0.9, { out: true, in: true, top: true })
+    if (detail) band(dark, x - 0.6, x + 0.6, stations(DECK_END, -545, 40), (y) => lower(y) + 0.45, (y) => lower(y) - 0.9, { out: true, in: true, top: true })
+    band(dark, x - 0.35, x + 0.35, stations(DECK_END, SPLIT, detail ? 40 : 120), (y) => lower(y) + FRAME - 0.1, top, { out: true, in: true, top: true, ends: true })
   }
-  // Past it the ramps stand on columns.
-  for (const y of stations(-1140, -1015, detail ? 15.6 : 42)) {
-    const zr = (line: V3[]) => piecewise(line.map(([, v, z]) => [v, z] as [number, number]))(y) - 1
-    for (const [x, z] of [[-6.9, zr(RAMP_S)], [0.55, Math.min(zr(RAMP_S), zr(RAMP_N))], [TX + 0.3, zr(RAMP_N)]])
-      if (Math.abs(x) !== 6.9 || y > -1130) detail ? bar(cream, [x, y, lower(y) - 0.6], [x, y, z], 0.7, 0.7) : flat(cream, [x, y, lower(y) - 0.6], [x, y, z], 0.9, n)
+  // Past the viaduct's own upper level the south ramp climbs away from the frame on columns.
+  for (const y of stations(-1140, -1060, detail ? 15.6 : 40)) {
+    const z = piecewise(RAMP_S.map(([, v, q]) => [v, q] as [number, number]))(y) - 1
+    for (const x of [-6.9, 0.55]) if (y > -1130) detail ? bar(cream, [x, y, lower(y) - 0.6], [x, y, z], 0.7, 0.7) : flat(cream, [x, y, lower(y) - 0.6], [x, y, z], 0.9, n)
   }
 }
 
-/** The bare steel of the removed upper roadway, still standing east of the ramps. */
-function skeleton(dark: Part, cream: Part, detail: boolean) {
-  const z = piecewise([[-1240, H(17.4)], [-1150, H(20.6)]]), ys = stations(-1240, -1153, detail ? 14.5 : 29)
-  for (const x of [-9.2, 8.9]) {
-    for (let i = 1; i < ys.length; i++) bar(dark, [x, ys[i - 1], z(ys[i - 1]) - 0.5], [x, ys[i], z(ys[i]) - 0.5], 0.5, 1)
-    for (const y of ys) bar(cream, [x, y, lowerAt(y) - 0.6], [x, y, z(y) - 0.9], 0.6, 0.6)
-  }
-  for (const y of ys) bar(dark, [-9.2, y, z(y) - 0.5], [8.9, y, z(y) - 0.5], 0.5, 0.9, [0, 1, 0])
-  if (detail) for (const x of [-3.2, 2.9]) bar(dark, [x, -1240, z(-1240) - 0.5], [x, -1153, z(-1153) - 0.5], 0.4, 0.7)
+/** The bare floor of the removed upper roadway, still standing past the ramps to the viaduct's end. */
+function skeleton(dark: Part, detail: boolean) {
+  const z = (y: number) => lower(y) + FRAME - 0.6
+  for (const y of [...POSTS.slice(0, 5), ...NODES.slice(0, 4)].filter((_, i) => detail || i % 2 === 0)) bar(dark, [-TX, y, z(y)], [TX, y, z(y)], 0.5, 0.9, [0, 1, 0])
+  if (detail) for (const x of [-3.2, 2.9]) bar(dark, [x, DECK_END, z(DECK_END)], [x, -1153, z(-1153)], 0.4, 0.7)
 }
 
-/** The viaduct's steel towers, 14 m long: four legs, an arch of lattice in every face. */
-const STEEL_TOWERS = [-574, -623, -669, -715, -761, -807, -853, -899, -945, -987]
-const LEG_X = 8.4, LEG_Y = 7
+/** The viaduct's four-legged steel towers, each a truss panel long, by the number of its gusset; single bents stand under two of the posts. */
+const STEEL_TOWERS = [5, 8, 12, 16, 19, 23, 27, 31, 35, 39]
+const BENTS = [POSTS[2], POSTS[42]]
+const LEG_X = TX
 function steelTowers(cream: Part, stone: Part, detail: boolean) {
-  for (const yc of STEEL_TOWERS) {
-    const top = (y: number) => lower(y) - 2.6
-    const feet: V3[] = []
-    for (const s of [-1, 1]) for (const t of [-1, 1]) {
-      const x = s * LEG_X, y = yc + t * LEG_Y, g = ground(x, y)
-      feet.push([x, y, g])
-      if (detail) footedLoft(stone, ground, [{ plan: [[x - 1, y - 1], [x + 1, y - 1], [x + 1, y + 1], [x - 1, y + 1]], z: 'ground' }, { plan: [[x - 1, y - 1], [x + 1, y - 1], [x + 1, y + 1], [x - 1, y + 1]], z: g + 0.7 }], 4)
-      if (detail) bar(cream, [x, y, g + 0.6], [x, y, top(y)], 0.9, 0.9)
-      else { flat(cream, [x, y, g], [x, y, top(y)], 1.3, [1, 0, 0]); flat(cream, [x, y, g], [x, y, top(y)], 1.3, [0, 1, 0]) }
+  const top = (y: number) => lower(y) - 1.4
+  const leg = (s: number, y: number): V3 => {
+    const x = s * LEG_X, g = ground(x, y), h = 0.7
+    const plan: [number, number][] = [[x - h, y - h], [x + h, y - h], [x + h, y + h], [x - h, y + h]]
+    if (detail) footedLoft(stone, ground, [{ plan, z: 'ground' }, { plan, z: g + 0.7 }], 4)
+    if (detail) bar(cream, [x, y, g + 0.6], [x, y, top(y)], 0.9, 0.9)
+    else { flat(cream, [x, y, g], [x, y, top(y)], 1.1, [1, 0, 0]); flat(cream, [x, y, g], [x, y, top(y)], 1.1, [0, 1, 0]) }
+    return [x, y, g]
+  }
+  /** One side of a tower: a lattice arch between two legs, springing at their feet. */
+  const faceOf = (a: V3, b: V3) => {
+    const n = norm([b[1] - a[1], a[0] - b[0], 0]), g = Math.max(a[2], b[2]), zt = Math.min(top(a[1]), top(b[1])) - 0.3
+    const at = (u: number, z: number): V3 => [a[0] + ((b[0] - a[0]) * (u + 1)) / 2, a[1] + ((b[1] - a[1]) * (u + 1)) / 2, z]
+    const spring = g + 0.6, crown = zt - Math.min(3, (zt - g) * 0.2)
+    const m = detail ? 8 : 4
+    const arc = (k: number): V3 => { const th = Math.PI - (Math.PI * k) / m; return at(Math.cos(th) * 0.97, spring + (crown - spring) * Math.sin(th)) }
+    for (let k = 0; k < m; k++) flat(cream, arc(k), arc(k + 1), detail ? 0.5 : 0.9, n)
+    flat(cream, at(-1, zt), at(1, zt), detail ? 0.6 : 0.9, n)
+    if (!detail || zt - g < 9) return
+    // The lattice between the arch, the legs and the top strut.
+    for (const s of [-1, 1]) {
+      const K = (k: number) => arc(s < 0 ? k : m - k), up = (k: number) => at(s, K(k)[2])
+      flat(cream, up(2), K(2), 0.35, n)
+      flat(cream, up(1), K(2), 0.35, n)
+      flat(cream, up(2), K(3), 0.35, n)
+      flat(cream, at(s, zt), K(2), 0.35, n)
+      flat(cream, K(2), at(s * 0.45, zt), 0.35, n)
+      flat(cream, at(s * 0.45, zt), K(4), 0.35, n)
     }
-    const faceOf = (a: V3, b: V3) => {
-      const n = norm([b[1] - a[1], a[0] - b[0], 0]), g = Math.max(a[2], b[2]), zt = Math.min(top(a[1]), top(b[1])) - 0.3
-      const at = (u: number, z: number): V3 => [a[0] + ((b[0] - a[0]) * (u + 1)) / 2, a[1] + ((b[1] - a[1]) * (u + 1)) / 2, z]
-      const spring = g + 0.6, crown = zt - Math.min(3, (zt - g) * 0.2)
-      const m = detail ? 8 : 4
-      const arc = (k: number): V3 => { const th = Math.PI - (Math.PI * k) / m; return at(Math.cos(th) * 0.97, spring + (crown - spring) * Math.sin(th)) }
-      for (let k = 0; k < m; k++) flat(cream, arc(k), arc(k + 1), detail ? 0.5 : 0.9, n)
-      flat(cream, at(-1, zt), at(1, zt), detail ? 0.6 : 0.9, n)
-      if (!detail) return
-      // The lattice between the arch, the legs and the top strut.
-      for (const s of [-1, 1]) {
-        const K = (k: number) => arc(s < 0 ? k : m - k), leg = (k: number) => at(s, K(k)[2])
-        flat(cream, leg(2), K(2), 0.35, n)
-        flat(cream, leg(1), K(2), 0.35, n)
-        flat(cream, leg(2), K(3), 0.35, n)
-        flat(cream, at(s, zt), K(2), 0.35, n)
-        flat(cream, K(2), at(s * 0.45, zt), 0.35, n)
-        flat(cream, at(s * 0.45, zt), K(4), 0.35, n)
-      }
-    }
+  }
+  for (const i of STEEL_TOWERS) {
+    const feet = [-1, 1].flatMap((s) => [POSTS[i], POSTS[i + 1]].map((y) => leg(s, y)))
     for (const [a, b] of detail ? [[0, 1], [2, 3], [0, 2], [1, 3]] : [[0, 1], [0, 2], [1, 3]]) faceOf(feet[a], feet[b])
   }
-  // Lower down, plain bents.
-  for (const y of stations(-1240, -1030, detail ? 17.5 : 35)) {
-    const z = lowerAt(y) - 2.2
-    for (const s of [-1, 1]) {
-      const g = ground(s * LEG_X, y) - 0.2
-      if (detail) bar(cream, [s * LEG_X, y, g], [s * LEG_X, y, z + 0.6], 0.8, 0.8)
-      else flat(cream, [s * LEG_X, y, g], [s * LEG_X, y, z + 0.6], 1, [0, 1, 0])
-    }
-    flat(cream, [-W1, y, z + 0.3], [W1, y, z + 0.3], 1, [0, 1, 0])
+  for (const y of BENTS) faceOf(leg(-1, y), leg(1, y))
+}
+
+/** The granite abutment beside 23rd Street and the walls of the fill behind it. The roadways come down between them, open for the map to draw. */
+function queensWalls(stone: Part, detail: boolean) {
+  const top = (_x: number, y: number) => lowerAt(y) + 0.9, xw = W1 + 0.35, step = detail ? 8 : 40
+  footedWall(stone, [-xw, DECK_END], [xw, DECK_END], ground, () => lower(DECK_END) - 1, [0, 1, 0], step)
+  for (const s of [-1, 1]) {
+    footedWall(stone, [s * xw, FILL_END], [s * xw, DECK_END], ground, top, [s, 0, 0], step)
+    footedWall(stone, [s * W1, FILL_END], [s * W1, DECK_END], ground, top, [-s, 0, 0], step)
+    band(stone, s * W1, s * xw, stations(FILL_END, DECK_END, detail ? 20 : 50), (y) => top(0, y), (y) => top(0, y) - 0.1, { top: true })
   }
 }
 
@@ -716,9 +759,10 @@ function railway(dark: Part, deck: Part, detail: boolean) {
  * open steel frame between the two upper roadways.
  */
 const MX: Record<number, number> = { [-1]: -18.6, [1]: 19.4 }
-const BAY0 = 603, BAY1 = 688, BAYS = 9
-const AVE0 = 694.5, AVE1 = 719.5
-const ARC_END = 722.3
+const BAY0 = 601.5, BAY1 = 682.5, BAYS = 9
+const AVE0 = 690, AVE1 = 720.5 // the avenue's two walls (lidar, within 0.5 m), its full 100 ft apart
+const ARC_END = 722
+const DOOR = H(19.9) // head of the way through the arcade's last bay, where OSM's footways enter the market
 function arcade(stone: Part, panels: Part, glass: Part, cream: Part, dark: Part, detail: boolean) {
   const seg = detail ? 10 : 4, w = (BAY1 - BAY0) / BAYS
   const sideTop = (y: number) => PATH_N(Math.min(y, 700)) - (y > 700 ? (y - 700) * 0.06 : 0)
@@ -735,8 +779,9 @@ function arcade(stone: Part, panels: Part, glass: Part, cream: Part, dark: Part,
         const [ya, za] = P(i), [yb, zb] = P(i + 1)
         face(stone, [x, ya, za], [x, yb, zb], [x, yb, top(yb)], [x, ya, top(ya)], n)
         if (!detail && i) continue
-        if (!detail) face(glass, [x - s * 0.1, c - R, ground(x, c - R)], [x - s * 0.1, c + R, ground(x, c + R)], [x - s * 0.1, c + R * 0.75, zs + R * 0.9], [x - s * 0.1, c - R * 0.75, zs + R * 0.9], n)
-        else face(glass, [x - s * 0.7, ya, ground(x, ya)], [x - s * 0.7, yb, ground(x, yb)], [x - s * 0.7, yb, zb], [x - s * 0.7, ya, za], n)
+        const sill = (y: number) => (k === BAYS - 1 ? DOOR : ground(x, y))
+        if (!detail) face(glass, [x - s * 0.1, c - R, sill(c - R)], [x - s * 0.1, c + R, sill(c + R)], [x - s * 0.1, c + R * 0.75, zs + R * 0.9], [x - s * 0.1, c - R * 0.75, zs + R * 0.9], n)
+        else face(glass, [x - s * 0.7, ya, Math.min(sill(ya), za)], [x - s * 0.7, yb, Math.min(sill(yb), zb)], [x - s * 0.7, yb, zb], [x - s * 0.7, ya, za], n)
         if (!detail) continue
         const m: V3 = norm([0, c - (ya + yb) / 2, zs - (za + zb) / 2])
         face(stone, [x, ya, za], [x, yb, zb], [x - s * 0.7, yb, zb], [x - s * 0.7, ya, za], m)
@@ -746,7 +791,7 @@ function arcade(stone: Part, panels: Part, glass: Part, cream: Part, dark: Part,
       if (!detail) continue
       for (const e of [-1, 1]) face(stone, [x, c + e * R, ground(x, c + e * R)], [x - s * 0.7, c + e * R, ground(x, c + e * R)], [x - s * 0.7, c + e * R, zs], [x, c + e * R, zs], [0, -e, 0])
       // Mullions, the transom, and the pierced tile panel over the arch.
-      for (const v of [-1.2, 1.2]) box(panels, ...order(x - s * 0.62, x - s * 0.45), c + v - 0.1, c + v + 0.1, ground(x, c), zs + 3.1, { r: 0 })
+      for (const v of [-1.2, 1.2]) box(panels, ...order(x - s * 0.62, x - s * 0.45), c + v - 0.1, c + v + 0.1, k === BAYS - 1 ? DOOR : ground(x, c), zs + 3.1, { r: 0 })
       box(panels, ...order(x - s * 0.62, x - s * 0.45), c - R, c + R, zs - 0.15, zs + 0.15, { r: 0 })
       const z0 = zs + R + 1.1, z1 = top(c) - 1.5
       if (z1 - z0 > 0.8) face(panels, [x + s * 0.06, c - 3, z0], [x + s * 0.06, c + 3, z0], [x + s * 0.06, c + 3, z1 - 0.15], [x + s * 0.06, c - 3, z1], n)
@@ -754,8 +799,8 @@ function arcade(stone: Part, panels: Part, glass: Part, cream: Part, dark: Part,
     }
     // The arch over First Avenue.
     wall(BAY1, AVE0)
-    const c = (AVE0 + AVE1) / 2, R = (AVE1 - AVE0) / 2, m = detail ? 16 : 6
-    const zs = H(17.6), rise = Math.min(6.2, top(AVE1) - 1.5 - zs)
+    const c = (AVE0 + AVE1) / 2, R = (AVE1 - AVE0) / 2, m = detail ? 16 : 8
+    const zs = H(18.4), rise = Math.min(5.8, top(AVE1) - 1.5 - zs)
     for (let i = 0; i < m; i++) {
       const P = (j: number): [number, number] => { const th = Math.PI - (Math.PI * j) / m; return [c + R * Math.cos(th), zs + rise * Math.sin(th)] }
       const [ya, za] = P(i), [yb, zb] = P(i + 1)
@@ -783,8 +828,14 @@ function arcade(stone: Part, panels: Part, glass: Part, cream: Part, dark: Part,
   if (detail) for (const x of [-3, 3.4]) band(dark, x - 0.2, x + 0.2, stations(640, 722, w), (y) => upper(y) - 1.2, (y) => upper(y) - 2, { out: true, in: true, top: true })
   // Ends, the arch's flanks, and the floor under the lower roadways.
   const [xa, xb] = [MX[-1], MX[1]]
+  { // the way through the last bay
+    const c = BAY1 - w / 2, y0 = c - 3.3, y1 = c + 3.3
+    footedWall(stone, [xa, y0], [xb, y0], ground, () => DOOR, [0, 1, 0], detail ? 8 : 40)
+    footedWall(stone, [xa, y1], [xb, y1], ground, () => DOOR, [0, -1, 0], detail ? 8 : 40)
+    face(stone, [xa, y0, DOOR], [xb, y0, DOOR], [xb, y1, DOOR], [xa, y1, DOOR], [0, 0, -1])
+  }
   for (const [y, s] of [[BAY0 - 4.6, -1], [AVE0, 1], [AVE1, -1], [ARC_END, 1]] as [number, number][])
-    footedWall(stone, [xa, y], [xb, y], ground, () => (y === AVE0 || y === AVE1 ? H(17.6) : sideTop(y) - 0.5), [0, s, 0], detail ? 5 : 40)
+    footedWall(stone, [xa, y], [xb, y], ground, () => (y === AVE0 || y === AVE1 ? H(18.4) : sideTop(y) - 0.5), [0, s, 0], detail ? 5 : 40)
   const ys = stations(598, ARC_END, detail ? 20 : 32)
   band(stone, xa, xb, ys, (y) => Math.min(sideTop(y), PATH_S(y)) - 0.5, (y) => sideTop(y) - 0.6, { top: true })
 }
@@ -799,7 +850,7 @@ const rect = (x: number, s: number, y0: number, y1: number): [number, number][] 
 function approachPaths(deck: Part, detail: boolean) {
   const at = (s: number, xs: [number, number][], y1: number) => {
     const X = piecewise(xs), z = pathAt(s)
-    ribbon(deck, stations(594, y1, detail ? 12 : 64).map((y) => [X(y), y, z(y)] as V3), 3.2, 0.3)
+    ribbon(deck, stations(594, y1, detail ? 12 : 64).map((y) => [X(y) - OSM_X, y, z(y)] as V3), 3.2, 0.3)
   }
   at(1, [[594, 12], [600, 11.7], [620, 14.9], [640, 16.6], [700, 17]], 704)
   at(-1, [[594, -11.5], [620, -10.6], [640, -9.4], [722, -7.7]], 722)
@@ -829,7 +880,8 @@ function build(detail: boolean) {
   lowerDeck(dark, deck, rail, detail)
   upperDeck(dark, detail)
   viaductTruss(cream, dark, detail)
-  skeleton(dark, cream, detail)
+  skeleton(dark, detail)
+  queensWalls(stone, detail)
   steelTowers(cream, stone, detail)
   railway(dark, deck, detail)
   arcade(stone, detail ? panels : stone, glass, cream, dark, detail)
