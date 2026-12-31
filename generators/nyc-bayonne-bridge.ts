@@ -35,8 +35,9 @@
  * - the roadways: 68.93 m at the crest, both the same, a 4.93-4.97 % grade to
  *   Staten Island and 4.85 % to New Jersey; read every 10 to 20 m into SOUTH
  *   and NORTH with the decks' edges, banking and curves;
- * - piers at -343, -426.5, -508.5, -582.5 and -632, and all of the New Jersey
- *   ones but those at 411, 1004 and 1117; the second arch of the tall piers;
+ * - the piers, one column under each box: at -343, -426.5, -508.5, -582.5 and
+ *   -632 and at 334 to 870, 994 and 1060 from returns off their caps and columns;
+ *   the second arch of the tall piers;
  *   the sign gantries; the stepped bases under the arch and its towers.
  * Published: 1,652 ft from pin to pin (ASPIRE), which with 40 panels sets the
  *   springings; 12 and 14 approach spans of 2,377 and 2,929 ft, the longest 272
@@ -45,9 +46,17 @@
  * Estimated from photos: the steel towers' legs and bracing, members' widths,
  *   the pier columns' section and heads, hanger sockets, the walkway's fence,
  *   lamps every 52 m (the lidar catches only some of them).
- * Estimated by rule: piers from -685 to -952, at the even 53.4 m that the
- *   published span count leaves; 411 and 1117, evenly between; the southbound
- *   road on those last 180 m, laid in the northbound one's plane.
+ * Measured in orthophotos (New York State 2014 to 2024, New Jersey 2015 to
+ *   2020; both public), straightened along the deck: the footings and first
+ *   segments of the northbound piers at -680.4, -751.3, -826.5, -884.5, -922.2
+ *   and -971 (2014, 2015), those at 411 and 925.5 (2015, 2017), the joint and
+ *   gantry at -884, and the closure pours in the finished decks (2020, 2022,
+ *   2024). A pier stands midway between two closures, which finds five known
+ *   New Jersey piers to within 2 m; so are placed 1123.7 and the southbound
+ *   columns at -691, -768.4 and -833.9, not beside the northbound ones.
+ *   They make the published 12 and 14 spans.
+ * Estimated: whether the boxes of 70 m spans past the arched piers are haunched;
+ *   the southbound road on those last 180 m, laid in the northbound one's plane.
  *
  * Photos (Wikimedia Commons, https://commons.wikimedia.org/wiki/File:...), all evidence:
  * - High_BB_from_Bayonne_jeh.jpg, New_Bayonne_Bridge_from_Trantor_Pl_jeh.jpg,
@@ -154,8 +163,8 @@ function arch(k: Kit) {
   const member = (a: V3, b: V3, w: number, t: number, n: V3) => detail ? bar(steel, a, b, w, t, n) : plate(steel, a, b, w * 1.25, n)
   const mid = (y: number, z: (y: number) => number, d: number) => z(y) - d / 2
   for (const x of [-TRUSS, TRUSS]) {
-    chord(steel, x, topOf, TOP_D, 1.5, detail ? 40 : 22)
-    chord(steel, x, lowOf, LOW_D, 1.5, detail ? 40 : 22)
+    chord(steel, x, topOf, TOP_D, 1.5, detail ? 40 : 20)
+    chord(steel, x, lowOf, LOW_D, 1.5, detail ? 40 : 20)
     for (let i = -20; i <= 20; i++) {
       const y = i * PW, lo = mid(y, lowOf, LOW_D), hi = mid(y, topOf, TOP_D), end = Math.abs(i) === 20
       member([x, y, lo], [x, y, hi], end ? 1.5 : 0.95, end ? 1.3 : 0.9, X)
@@ -242,7 +251,7 @@ function archDeck(k: Kit) {
     // The tall fence outside the walkway.
     const out = DECK_E - 0.2
     for (const h of [1.25, 2.6]) seg((a, b) => bar(steel, [out, a, archRoad(a) + h], [out, b, archRoad(b) + h], 0.15, 0.15, UP))
-    for (const y of stations(-end, end, 3.6)) plate(steel, [out, y, archRoad(y) + 0.7], [out, y, archRoad(y) + 2.65], 0.15, [1, 0, 0])
+    for (const y of stations(-end, end, 5)) plate(steel, [out, y, archRoad(y) + 0.7], [out, y, archRoad(y) + 2.65], 0.15, [1, 0, 0])
   }
 }
 
@@ -363,19 +372,20 @@ const NORTH: Row[] = [
   [1175.3, 102.69, 1165.47, -15.31, 20.33, 15.99, 16.19, 15.87],
 ]
 
-/** Piers: station, and the ground under the left and the right column (NAVD88, the map's terrain). */
-const PIERS_S: [number, number, number][] = [
-  [-951.9, 16.34, 15.97], [-898.5, 16.94, 15.37], [-845.1, 10.44, 10.45], [-791.7, 9.76, 9.25], [-738.3, 5.54, 7.32], [-685, 9.36, 8.37],
-  [-632, 7.52, 6.96], [-582.5, 5.31, 4.85], [-508.5, 4.69, 4.07], [-426.5, 3.38, 3.35], [-343, 1.86, 2],
+/** Piers: the stations of the left and the right column, and the ground under each (NAVD88, the map's terrain). */
+type Pier = [number, number, number, number]
+const PIERS_S: Pier[] = [
+  [-971, -971, 16.19, 16], [-922.2, -922.2, 16.62, 15.28], [-884.5, -884.5, 17.32, 15.57], [-833.9, -826.5, 10.22, 10.08], [-768.4, -751.3, 9.49, 8.95], [-691, -680.4, 9.26, 8.32], [-632, -632, 7.59, 7.11],
+  [-582.5, -582.5, 5.35, 4.92], [-508.5, -508.5, 4.75, 4.07], [-426.5, -426.5, 3.42, 3.35], [-343, -343, 1.97, 2],
 ]
-const PIERS_N: [number, number, number][] = [
-  [334, 2.28, 2.2], [411, 2.14, 2.31], [488, 2.23, 2.38], [558, 1.95, 2.12], [635.5, 2.25, 2.38], [691.5, 2.78, 2.88], [748, 4, 4],
-  [818, 6.19, 5.8], [870, 5.73, 5.85], [934, 6.55, 6.7], [993.5, 6.66, 7.12], [1060, 5.82, 6.14], [1117, 5.38, 5.6],
+const PIERS_N: Pier[] = [
+  [334, 334, 2.33, 2.28], [411, 411, 2.17, 2.33], [488, 488, 2.25, 2.41], [558, 558, 2.03, 2.12], [635.5, 635.5, 2.25, 2.43], [691.5, 691.5, 2.78, 2.88], [748, 748, 4, 4],
+  [818, 818, 6.29, 5.85], [870, 870, 5.98, 5.89], [925.5, 925.5, 6.56, 6.38], [994, 994, 6.73, 7.19], [1060, 1060, 5.82, 6.25], [1123.7, 1123.7, 5.47, 5.45],
 ]
 const GAP = 0.35                 // half the slot between the two boxes
 
 class Approach {
-  constructor(readonly rows: Row[], readonly piers: [number, number, number][]) {}
+  constructor(readonly rows: Row[], readonly piers: Pier[]) {}
   private find(s: number) { const R = this.rows; let i = 0; while (i < R.length - 2 && R[i + 1][0] < s) i++; return { i, u: (s - R[i][0]) / (R[i + 1][0] - R[i][0]) } }
   value(s: number, c: number) { const { i, u } = this.find(s), R = this.rows; return R[i][c] + (R[i + 1][c] - R[i][c]) * u }
   along(s: number): V3 {
@@ -394,35 +404,40 @@ class Approach {
     return [this.value(s, 1) + a[1] * t + a[0] * along, this.value(s, 2) - a[0] * t + a[1] * along, z]
   }
   /** Depth of the boxes: 14 ft over the piers of the long spans, 10 ft between and elsewhere. */
-  depth(s: number) {
-    const P = [this.rows[0][0], ...this.piers.map((p) => p[0]), this.rows[this.rows.length - 1][0]]
+  depth(s: number, box = 0) {
+    const P = [this.rows[0][0], ...this.piers.map((p) => p[box]), this.rows[this.rows.length - 1][0]]
     let i = 0
     while (i < P.length - 2 && P[i + 1] < s) i++
     const span = P[i + 1] - P[i], d = Math.min(s - P[i], P[i + 1] - s), near = s - P[i] < span / 2 ? i : i + 1
     const longest = Math.max(near > 0 ? P[near] - P[near - 1] : 0, near < P.length - 1 ? P[near + 1] - P[near] : 0)
     return near === 0 || near === P.length - 1 || longest < 69 ? 3.05 : 3.05 + 1.22 * Math.max(0, 1 - d / (span * 0.36))
   }
-  /** Stations to draw: every row in the detail model, enough of them to hold the line in the low one. */
+  /**
+   * Stations to draw: every row in the detail model, enough of them to hold the
+   * line in the low one, and with either the piers and middles of the haunched spans.
+   */
   cut(detail: boolean) {
-    const R = this.rows, must = new Set([0, R.length - 1, ...this.piers.map((p) => R.findIndex((r) => Math.abs(r[0] - p[0]) < 0.01))])
-    if (detail) return R.map((r) => r[0])
+    const R = this.rows, extra: number[] = []
+    for (const box of [0, 1]) {
+      const P = [R[0][0], ...this.piers.map((p) => p[box]), R[R.length - 1][0]]
+      for (let i = 0; i + 1 < P.length; i++) if (P[i + 1] - P[i] > 69) {
+        extra.push(P[i], P[i + 1])
+        for (const u of detail ? [0.36, 0.64] : [0.5]) extra.push(P[i] + (P[i + 1] - P[i]) * u)
+      }
+    }
     const keep = (a: number, b: number): number[] => {
       let worst = 0, k = -1
       for (let i = a + 1; i < b; i++) {
         const u = (R[i][0] - R[a][0]) / (R[b][0] - R[a][0]), e = (c: number) => Math.abs(R[i][c] - R[a][c] - (R[b][c] - R[a][c]) * u)
-        const off = Math.max(e(1), e(2), e(4) * 0.6, e(6) * 2, e(5) * 2)
+        const off = Math.max(e(1), e(2), e(4) * 0.6, e(6) * 2.9, e(5) * 2.9)
         if (off > worst) { worst = off; k = i }
       }
-      return worst > 0.7 || (must.has(k)) ? [...keep(a, k), ...keep(k, b)] : [a]
+      return worst > 1 ? [...keep(a, k), ...keep(k, b)] : [a]
     }
-    const list = [...must].sort((a, b) => a - b), out: number[] = []
-    for (let i = 0; i + 1 < list.length; i++) {
-      const [a, b] = [list[i], list[i + 1]], m = Math.round((a + b) / 2)
-      // A haunched span needs its middle.
-      const long = R[b][0] - R[a][0] > 69
-      out.push(...(long ? [...keep(a, m), ...keep(m, b)] : keep(a, b)))
-    }
-    return [...out, R.length - 1].map((i) => R[i][0])
+    const base = detail ? R.map((r) => r[0]) : [...keep(0, R.length - 1), R.length - 1].map((i) => R[i][0])
+    // A station of the line close by one of the piers' is left out for it.
+    const out = [...new Set(extra)].filter((s, i, a) => !a.slice(0, i).some((t) => Math.abs(t - s) < 3))
+    return [...base.filter((s, i) => i === 0 || i === base.length - 1 || !out.some((t) => Math.abs(t - s) < (detail ? 2.5 : 20))), ...out].sort((a, b) => a - b).filter((s, i, a) => !i || s - a[i - 1] > 0.01)
   }
 }
 
@@ -444,10 +459,10 @@ function approach(k: Kit, v: Approach) {
   sheet(stone, c(GAP), c(-0.3), walk, c(-0.3), () => UP)
   sheet(path, walk, c(0.02), (s) => R(s) - 0.3, c(0.02), () => UP)
   // Each box: its wings, sloping webs and bottom.
-  for (const [a, b] of [[L, c(-GAP)], [c(GAP), R]] as [F, F][]) {
+  for (const [box, [a, b]] of ([[L, c(-GAP)], [c(GAP), R]] as [F, F][]).entries()) {
     const mid: F = (s) => (a(s) + b(s)) / 2, w: F = (s) => b(s) - a(s)
     const web = (d: number): F => (s) => mid(s) + d * w(s) * 0.29, foot = (d: number): F => (s) => mid(s) + d * w(s) * 0.235
-    const down: F = (s) => -v.depth(s)
+    const down: F = (s) => -v.depth(s, box)
     if (!detail) {
       // Wing and web as one slope.
       const n = (d: number) => (s: number) => add(side(d)(s), [0, 0, -1])
@@ -470,7 +485,10 @@ function approach(k: Kit, v: Approach) {
   barrier(stone, ss.map((s) => (t: number, z: number) => v.at(s, t, v.road(s, 0) + z)), 0.8, detail)
   barrier(stone, ss.map((s) => (t: number, z: number) => v.at(s, walk(s) - 0.25 + t, v.road(s, walk(s)) + z)), 0.45, detail)
 
-  for (const [s, gl, gr] of v.piers) pier(k, v, s, [gl, gr])
+  for (const [sl, sr, gl, gr] of v.piers) {
+    if (sl === sr) pier(k, v, sl, [gl, gr])
+    else { pier(k, v, sl, [gl, gr], 0); pier(k, v, sr, [gl, gr], 1) }
+  }
   // Abutments.
   for (const s of [v.rows[0][0], v.rows[v.rows.length - 1][0]]) {
     if (Math.abs(s) < 300) continue
@@ -501,7 +519,7 @@ function approach(k: Kit, v: Approach) {
     const q = (s: number) => v.at(s, R(s) - 0.2, v.road(s, R(s)) + h)
     bar(steel, q(ss[i]), q(ss[i + 1]), 0.15, 0.15, UP)
   }
-  for (const s of stations(S0, S1, 3.6)) plate(steel, v.at(s, R(s) - 0.2, v.road(s, R(s)) + 0.55), v.at(s, R(s) - 0.2, v.road(s, R(s)) + 2.65), 0.15, side(1)(s))
+  for (const s of stations(S0, S1, 5)) plate(steel, v.at(s, R(s) - 0.2, v.road(s, R(s)) + 0.55), v.at(s, R(s) - 0.2, v.road(s, R(s)) + 2.65), 0.15, side(1)(s))
   for (const s of stations(S0 + 24, S1 - 24, 52)) for (const [t, d] of [[L(s) + 0.2, 1], [walk(s) - 0.25, -1]]) lampPost(steel, lamp, (a, z) => v.at(s, t + d * a, v.road(s, t) + z), v.along(s))
 }
 
@@ -512,15 +530,15 @@ export function lampPost(steel: Part, lamp: Part, at: (a: number, z: number) => 
   bead(lamp, at(1.7, 9.85), 0.4, true)
 }
 
-/** Sign gantries over the approaches: lidar. */
-const GANTRIES = [-582.4, -342.6, 334.3, 692, 1060.3]
+/** Sign gantries over the approaches: lidar, and the southernmost from the 2020 orthophoto. */
+const GANTRIES = [-883, -582.4, -342.6, 334.3, 692, 1060.3]
 /** Inside these the two columns of a pier are joined by an arched cap; the outer, wider spans stand on single ones. */
 const JOINED = [-660, 950]
 
 /** A pier: a column with a flared head under each box, joined over a round arch where the bridge is at its usual width. */
-function pier(k: Kit, v: Approach, s: number, ground: [number, number]) {
-  const p = k.stone, th = 1.35, half = 2.05, joined = s > JOINED[0] && s < JOINED[1], n = v.along(s)
-  const cs = [(v.value(s, 3) - GAP) / 2, (v.value(s, 4) + GAP) / 2], top = Math.min(...cs.map((t) => v.road(s, t))) - v.depth(s) - 0.15
+function pier(k: Kit, v: Approach, s: number, ground: [number, number], only?: 0 | 1) {
+  const p = k.stone, th = 1.35, half = 2.05, joined = only === undefined && s > JOINED[0] && s < JOINED[1], n = v.along(s)
+  const cs = [(v.value(s, 3) - GAP) / 2, (v.value(s, 4) + GAP) / 2], own = cs.filter((_, i) => only === undefined || i === only), top = Math.min(...own.map((t) => v.road(s, t))) - v.depth(s, only ?? 0) - 0.15
   const right: V3 = [n[1], -n[0], 0]
   const Q = (t: number, z: number, d: number) => v.at(s, t, z, d * th)
   /** A flat outline in the pier's plane, front and back, and the edges between them that show. */
@@ -538,6 +556,8 @@ function pier(k: Kit, v: Approach, s: number, ground: [number, number]) {
   const face = (pts: [number, number][]) => { for (const d of [-1, 1]) poly(p, pts.map(([t, z]) => Q(t, z, d)), mul(n, d)) }
   const headH = 1.15
   cs.forEach((t, i) => {
+    if (only !== undefined && i !== only) return
+    if (process.env.DUMP) console.log('COL', only === undefined ? s : `${s}`, i, ...v.at(s, t, 0).slice(0, 2).map((q) => q.toFixed(2)))
     const out = i ? 1 : -1, g = ground[i] + W, r = joined ? Math.abs(cs[1 - i] - t) / 2 - half : 1.9, rise = joined ? r : 1.9
     const z1 = top - headH, z0 = z1 - rise
     // The shaft.
@@ -545,7 +565,7 @@ function pier(k: Kit, v: Approach, s: number, ground: [number, number]) {
     for (const e of [-1, 1]) poly(p, [Q(t + e * half, g, -1), Q(t + e * half, g, 1), Q(t + e * half, z0, 1), Q(t + e * half, z0, -1)], mul(right, e))
     // The head: a small flare outside; inside, the same or half the arch.
     for (const e of [-1, 1]) {
-      const inside = e !== out, seg = k.detail ? 6 : inside && joined ? 3 : 1, [w, h] = inside ? [r, rise] : [1.6, 1.9], zb = z1 - h
+      const inside = e !== out, seg = k.detail ? (inside && joined ? 5 : 4) : inside && joined ? 3 : 1, [w, h] = inside ? [r, rise] : [1.6, 1.9], zb = z1 - h
       const arc = Array.from({ length: seg + 1 }, (_, j) => { const a = (Math.PI / 2) * (j / seg); return [t + e * (half + w * (1 - Math.cos(a))), zb + h * Math.sin(a)] as [number, number] })
       for (let j = 0; j < seg; j++) {
         const [a, b] = [arc[j], arc[j + 1]]
@@ -574,9 +594,9 @@ function pier(k: Kit, v: Approach, s: number, ground: [number, number]) {
   }
   const w = half + 1.6
   if (joined) extrude([[cs[0] - w, top - headH], [cs[1] + w, top - headH], [cs[1] + w, top], [cs[0] - w, top]], [0])
-  else for (const t of cs) extrude([[t - half - 1.9, top - headH], [t + half + 1.9, top - headH], [t + half + 1.9, top], [t - half - 1.9, top]], [0])
+  else for (const t of own) extrude([[t - half - 1.9, top - headH], [t + half + 1.9, top - headH], [t + half + 1.9, top], [t - half - 1.9, top]], [0])
   if (joined) face([[cs[0] - w, top - headH], [cs[1] + w, top - headH], [cs[1] + w, top], [cs[0] - w, top]])
-  else for (const t of cs) face([[t - half - 1.9, top - headH], [t + half + 1.9, top - headH], [t + half + 1.9, top], [t - half - 1.9, top]])
+  else for (const t of own) face([[t - half - 1.9, top - headH], [t + half + 1.9, top - headH], [t + half + 1.9, top], [t - half - 1.9, top]])
 }
 
 if (import.meta.main) for (const detail of [false, true]) {

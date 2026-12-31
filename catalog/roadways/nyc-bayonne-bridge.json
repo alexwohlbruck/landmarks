@@ -2,7 +2,7 @@
   "landmark": "nyc-bayonne-bridge",
   "datum": "NAVD88",
   "source": "USGS 3DEP lidar, NJ_NE6County_B23, flown 24 March 2025 (LAZ tiles K7C5 and K7C1)",
-  "zero": -1.23,
+  "zero": -1.25,
   "roadways": [
     {
       "kind": "road",
