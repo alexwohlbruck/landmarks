@@ -1,0 +1,103 @@
+{
+  "id": "nyc-spuyten-duyvil-bridge",
+  "file": "models/nyc-spuyten-duyvil-bridge.glb",
+  "detail": "models/nyc-spuyten-duyvil-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-spuyten-duyvil-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "swing-bridge",
+    "truss",
+    "railway"
+  ],
+  "references": [
+    {
+      "title": "Spuyten Duyvil Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Spuyten_Duyvil_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Drawbridge operation: 33 CFR 117.789",
+      "url": "https://www.law.cornell.edu/cfr/text/33/117.789"
+    },
+    {
+      "title": "Closed clearance: Federal Register, 81 FR 76512",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2016-11-03/pdf/2016-26531.pdf"
+    },
+    {
+      "title": "Spuyten Duyvil Bridge 20120706-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Spuyten_Duyvil_Bridge_20120706-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Spuyten Duyvil Bridge from HHB jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Spuyten_Duyvil_Bridge_from_HHB_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "View from the Henry Hudson Bridge 04",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_the_Henry_Hudson_Bridge_04.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Turning rail bridge (7433334182)",
+      "url": "https://commons.wikimedia.org/wiki/File:Turning_rail_bridge_(7433334182).jpg",
+      "author": "KimonBerlin",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Spuyten Duyvil Bridge NY2",
+      "url": "https://commons.wikimedia.org/wiki/File:Spuyten_Duyvil_Bridge_NY2.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Spuyten Duyvil Bridge north fixed span from gap jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Spuyten_Duyvil_Bridge_north_fixed_span_from_gap_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Circle Line crossing open Spuyten Duyvil Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Circle_Line_crossing_open_Spuyten_Duyvil_Bridge.jpg",
+      "author": "TheTurducken",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "New-York-City,-Harlem-River,-Spuyten-Duyvil-Bridge,-Hudson-(1996)",
+      "url": "https://commons.wikimedia.org/wiki/File:New-York-City,-Harlem-River,-Spuyten-Duyvil-Bridge,-Hudson-(1996).jpg",
+      "author": "Earnest B",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}
