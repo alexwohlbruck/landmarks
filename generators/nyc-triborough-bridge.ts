@@ -14,8 +14,8 @@
  * - nyc-triborough-bridge-harlem-river: the vertical-lift bridge;
  * - nyc-triborough-bridge-manhattan-viaduct: the loop and ramps at 125th Street;
  * - nyc-triborough-bridge-bronx-kill: the truss spans to the Bronx.
- * One model can't hold it: the eight low models come to about 27,000 triangles
- * and 1.4 MB, against 6,500 and 250 KB for one. It would also stand on one
+ * One model can't hold it: the eight low models come to about 26,000 triangles
+ * and 1.3 MB, against 6,500 and 250 KB for one. It would also stand on one
  * height, where the ground runs from the river to 12 m in Astoria. The viaducts
  * share OSM's one outline, relation/5891266, so it is replaced only because
  * together they draw the structure across all of it.
@@ -196,7 +196,7 @@ export function viaduct(k: Kit, d: Deck, { depth: full = 2.6, inset = 1.1, rail 
   const slab = -0.45, hang = -0.6, top = 1.0
   for (let i = 0; i + 1 < ss.length; i++) {
     // Shallower girders where a road passes close underneath.
-    const depth = ss[i + 1] > shallow[0] && ss[i] < shallow[1] ? 1.5 : full
+    const depth = ss[i + 1] > shallow[0] && ss[i] < shallow[1] ? 1.25 : full
     const a = d.at(ss[i]), b = d.at(ss[i + 1] - 1e-6), h = Math.max(...[a, b].map((s) => (s.w < 5 ? 0.3 : inset)))
     const joinL = d.at(ss[i] + 0.01).joinL, joinR = d.at(ss[i] + 0.01).joinR
     for (const [f, g] of [[0, 0.5], [0.5, 1]]) poly(k.parapet, [a.p(a.w * f, slab), a.p(a.w * g, slab), b.p(b.w * g, slab), b.p(b.w * f, slab)], UP)
@@ -239,38 +239,43 @@ export function viaduct(k: Kit, d: Deck, { depth: full = 2.6, inset = 1.1, rail 
 /** What a deck stands on: concrete columns joined by arches, the newer flat-capped pairs, or steel columns under arched floor beams. */
 export type BentKind = 'old' | 'new' | 'steel'
 
-/** The bents under a deck: each is [station, then its columns' places across, 0 to 1]. They run down to y = 0. */
-export function bents(k: Kit, d: Deck, kind: BentKind, list: number[][], depth = 2.6) {
-  for (const [s, ...all] of list) {
-    // Under a wide deck the low model keeps the outer bays and leaves out the columns no view from afar reaches.
-    const cols = k.detail || all.length < 5 ? all : [all[0], all[1], all[all.length - 2], all[all.length - 1]]
-    const q = d.at(s), u: [number, number] = [q.across[0], q.across[1]], top = (f: number) => q.p(q.w * f + 1e-6, -depth)[2]
-    const at = (f: number, z: number, along = 0): V3 => { const c = q.p(q.w * f + 1e-6); return [c[0] + q.along[0] * along, c[1] + q.along[1] * along, z] }
+/**
+ * The bents under a deck: each is its columns in order across it, three numbers
+ * a column, east and north in the survey's frame and the road's height over it
+ * (m NAVD88). They run down to y = 0.
+ */
+export function bents(k: Kit, site: Site, kind: BentKind, list: number[][], depth = 2.6) {
+  for (const flat of list) {
+    const all: V3[] = Array.from({ length: flat.length / 3 }, (_, i) => [flat[i * 3] - site.e, flat[i * 3 + 1] - site.n, flat[i * 3 + 2] - site.d0 - depth])
+    // Under a wide deck the low model keeps the outer columns and the middle one, and leaves out the columns no view from afar reaches.
+    const cols = k.detail || all.length < 5 ? all : [all[0], all[all.length >> 1], all[all.length - 1]]
+    const first = cols[0], last = cols[cols.length - 1], len = Math.hypot(last[0] - first[0], last[1] - first[1])
+    const u: [number, number] = len > 0.1 ? [(last[0] - first[0]) / len, (last[1] - first[1]) / len] : [1, 0], along: V3 = [-u[1], u[0], 0]
+    /** The point `t` metres from the first column along the bent, `dz` under the girders, `a` to its side. */
+    const at = (t: number, dz: number, a = 0): V3 => { const f = len > 0.1 ? Math.min(Math.max(t / len, 0), 1) : 0; return [first[0] + u[0] * t - u[1] * a, first[1] + u[1] * t + u[0] * a, first[2] + (last[2] - first[2]) * f - dz] }
     const half = { old: 1.25, new: 0.95, steel: 0.5 }[kind], thick = { old: 1.15, new: 0.95, steel: 0.55 }[kind], part = kind === 'steel' ? k.steel : k.stone
-    for (const f of cols) {
-      const c = at(f, 0), z = top(f) - (kind === 'new' ? 1.5 : 0)
-      block(part, c[0], c[1], 0, z, half, thick, half * 0.94, thick * 0.94, u, { top: false, cut: k.detail && kind !== 'steel' ? 0.42 : 0 })
-      if (k.detail && kind === 'old') block(part, c[0], c[1], z - 1.1, z - 0.02, half + 0.2, thick + 0.2, half + 0.2, thick + 0.2, u, { bottom: true, cut: 0.42 })
+    for (const [x, y, top] of cols) {
+      const z = top - (kind === 'new' ? 1.5 : 0)
+      block(part, x, y, 0, z, half, thick, half * 0.94, thick * 0.94, u, { top: false, cut: k.detail && kind !== 'steel' ? 0.42 : 0 })
+      if (k.detail && kind === 'old') block(part, x, y, z - 1.1, z - 0.02, half + 0.2, thick + 0.2, half + 0.2, thick + 0.2, u, { bottom: true, cut: 0.42 })
     }
     if (kind === 'new') {
       // The cap beam runs on past the columns either side, its ends cut up underneath.
-      const f0 = Math.max(0, Math.min(cols[0], 0.12) - 1.9 / q.w), f1 = Math.min(1, Math.max(cols[cols.length - 1], 0.88) + 1.9 / q.w), t = 1.05
-      const ring = (a: number): V3[] => (k.detail ? [at(f0, top(f0), a), at(f1, top(f1), a), at(f1, top(f1) - 0.9, a), at(cols[cols.length - 1], top(f1) - 1.6, a), at(cols[0], top(f0) - 1.6, a), at(f0, top(f0) - 0.9, a)] : [at(f0, top(f0), a), at(f1, top(f1), a), at(f1, top(f1) - 1.6, a), at(f0, top(f0) - 1.6, a)])
-      solid(k.stone, ring(-t), ring(t))
+      const t = 1.05, [a, b] = [-1.5, len + 1.5]
+      const ring = (q: number): V3[] => (k.detail ? [at(a, 0, q), at(b, 0, q), at(b, 0.9, q), at(len, 1.6, q), at(0, 1.6, q), at(a, 0.9, q)] : [at(a, 0, q), at(b, 0, q), at(b, 1.6, q), at(a, 1.6, q)])
+      if (len > 0.1) solid(k.stone, ring(-t), ring(t))
+      else solid(k.stone, [[-1.5, -t], [1.5, -t], [1.5, t], [-1.5, t]].map(([x, y]) => [first[0] + x, first[1] + y, first[2] - 1.6] as V3), [[-1.5, -t], [1.5, -t], [1.5, t], [-1.5, t]].map(([x, y]) => [first[0] + x, first[1] + y, first[2]] as V3))
       continue
     }
-    if (cols.length < 2) continue
     for (let i = 0; i + 1 < cols.length; i++) {
-      const [a, b] = [cols[i] + half / q.w, cols[i + 1] - half / q.w], span = (b - a) * q.w
+      const reach = (c: V3) => Math.hypot(c[0] - first[0], c[1] - first[1]), a = reach(cols[i]) + half, span = reach(cols[i + 1]) - half - a
       if (span < 1 || span > 24) continue
       const rise = kind === 'old' ? Math.min(3.4, span / 2.6) : 1.5, crown = kind === 'old' ? 1.3 : 0.5, t = kind === 'old' ? 0.85 : 0.28
-      const cuts = k.detail ? stations(0, 1, 1 / 8) : [0, 0.2, 0.8, 1]
-      const under = (g: number) => crown + rise * (1 - Math.sqrt(Math.max(0, 1 - (2 * g - 1) ** 2)))
+      const cuts = k.detail ? stations(0, 1, 1 / 8) : [0, 0.2, 0.8, 1], under = (g: number) => crown + rise * (1 - Math.sqrt(Math.max(0, 1 - (2 * g - 1) ** 2)))
       for (let j = 0; j + 1 < cuts.length; j++) {
-        const [g0, g1] = [cuts[j], cuts[j + 1]], [f0, f1] = [a + (b - a) * g0, a + (b - a) * g1]
-        const lo0 = top(f0) - under(g0), lo1 = top(f1) - under(g1)
-        for (const e of [-1, 1]) poly(part, [at(f0, top(f0), e * t), at(f1, top(f1), e * t), at(f1, lo1, e * t), at(f0, lo0, e * t)], mul(q.along, e))
-        poly(part, [at(f0, lo0, -t), at(f0, lo0, t), at(f1, lo1, t), at(f1, lo1, -t)], DOWN)
+        const [g0, g1] = [cuts[j], cuts[j + 1]], [t0, t1] = [a + span * g0, a + span * g1]
+        for (const e of [-1, 1]) poly(part, [at(t0, 0, e * t), at(t1, 0, e * t), at(t1, under(g1), e * t), at(t0, under(g0), e * t)], mul(along, e))
+        if (k.detail) poly(part, [at(t0, under(g0), -t), at(t0, under(g0), t), at(t1, under(g1), t), at(t1, under(g1), -t)], DOWN)
       }
     }
   }
@@ -419,12 +424,12 @@ export function approaches(k: Kit, { decks, bents: under, walls: solidWalls = {}
     if (n.endsWith('-path')) {
       walkway(k, d, { cage })
       if (solidWalls[n]) walls(k, d, solidWalls[n], 0.85, 0.2)
-      if (under[n]) bents(k, d, under[n][0], under[n][1], 0.85)
+      if (under[n]) bents(k, site, under[n][0], under[n][1], 0.85)
       continue
     }
     const depth = under[n] ? DEPTH[under[n][0]] : 2.4
     viaduct(k, d, { depth, shallow: shallow[n], ends: ends[n] ?? [false, false] })
-    if (under[n]) bents(k, d, under[n][0], under[n][1], depth)
+    if (under[n]) bents(k, site, under[n][0], under[n][1], depth)
     if (solidWalls[n]) walls(k, d, solidWalls[n], depth)
   }
   streetLamps(k, lamps.map(([e, n, d, h, dir, reach]) => {
@@ -604,8 +609,9 @@ function anchorage(k: Kit, s: number) {
     solid(st, quad(x0, x1, f, 433, lid), quad(x0, x1, f, 433, () => nav(40.1)), [false, true])
     solid(st, quad(e * 19.8, e * 20.8, 433, back, lid), quad(e * 19.8, e * 20.8, 433, back, (a) => road(a) + 1.1), [false, true])
     solid(k.parapet, quad(e * 16.2, e * 17.2, 426, 433, lid), quad(e * 16.2, e * 17.2, 426, 433, () => nav(38.9)), [false, true])
-    // The buttress low on the side, and the plinth round the foot.
-    solid(st, quad(e * 20.4, e * 22.2, 447.5, back - 2, zero), quad(e * 20.4, e * 22.2, 447.5, back - 2, () => nav(23)), [false, true])
+    // The buttress low on the side, and the plinth round the foot. The one on the Queens anchorage's west side, by the path, is a little shallower.
+    const out = e < 0 && s < 0 ? 21.7 : 22.2
+    solid(st, quad(e * 20.4, e * out, 447.5, back - 2, zero), quad(e * 20.4, e * out, 447.5, back - 2, () => nav(23)), [false, true])
     solid(st, quad(e * 20.4, e * 21.4, f - 0.6, 447.5, zero), quad(e * 20.4, e * 21.4, f - 0.6, 447.5, () => nav(s > 0 ? 7.7 : 15.6)), [false, true])
     if (k.detail) for (let i = 0; i < 6; i++) { const a = f + 6 + i * 4.6; solid(st, quad(e * 20.5, e * 21, a, a + 2.2, zero), quad(e * 20.5, e * 21, a, a + 2.2, () => nav(31.5)), [false, true]) }
     // The housing the cable goes down through.

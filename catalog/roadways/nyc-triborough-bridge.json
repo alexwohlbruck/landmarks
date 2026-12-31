@@ -1,7 +1,7 @@
 {
   "landmark": "nyc-triborough-bridge",
   "datum": "NAVD88",
-  "source": "USGS 3DEP lidar, NY_NewYorkCity",
+  "source": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
   "zero": -1.93,
   "roadways": [
     {
