@@ -14,6 +14,100 @@ import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 
 type Layers = { part: Part; material: MaterialSpec }[]
 
+/** Whether something lies on a ray between `min` and `max`. Rays of one `slot` run alike, so each first tries what stopped the last ones. */
+export type Blocked = (ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, min: number, max: number, skip: number, slot: number, away?: boolean) => boolean
+
+/**
+ * The yes or no question for many rays, over the triangles in `P` (nine numbers each). Much faster than looking for
+ * the nearest hit: the tree is split by surface area, and most rays end at the triangle that stopped the one before.
+ * `eps` is how far past its edge a triangle still counts.
+ */
+export function blocker(P: Float64Array, eps = 1e-6, slots = 64): Blocked {
+  const n = P.length / 9, ord = Int32Array.from({ length: n }, (_, i) => i), box: number[] = [], kid: number[] = []
+  const lo = new Float64Array(n * 3), hi = new Float64Array(n * 3), E = new Float64Array(n * 9) // a corner and two edges
+  for (let t = 0; t < n; t++) for (let k = 0; k < 3; k++) {
+    const a = P[t * 9 + k], b = P[t * 9 + 3 + k], c = P[t * 9 + 6 + k]
+    lo[t * 3 + k] = Math.min(a, b, c); hi[t * 3 + k] = Math.max(a, b, c)
+    E[t * 9 + k] = a; E[t * 9 + 3 + k] = b - a; E[t * 9 + 6 + k] = c - a
+  }
+  const BINS = 16, cen = (t: number, k: number) => lo[t * 3 + k] + hi[t * 3 + k]
+  const grow = (b: number[], t: number) => { for (let k = 0; k < 3; k++) { b[k] = Math.min(b[k], lo[t * 3 + k]); b[k + 3] = Math.max(b[k + 3], hi[t * 3 + k]) } }
+  const none = () => [1e9, 1e9, 1e9, -1e9, -1e9, -1e9], side = (b: number[]) => { const x = b[3] - b[0], y = b[4] - b[1], z = b[5] - b[2]; return x < 0 ? 0 : x * y + y * z + z * x }
+  const make = (a: number, b: number, depth: number): number => {
+    const id = kid.length / 3, all = none()
+    for (let i = a; i < b; i++) grow(all, ord[i])
+    kid.push(-1, a, b)
+    for (let k = 0; k < 6; k++) box.push(all[k] + (k < 3 ? -1e-6 : 1e-6))
+    if (b - a <= 2) return id
+    let best = Infinity, ax = -1, cut = 0, c0 = 0, wide = 1
+    if (depth < 48) for (let k = 0; k < 3; k++) {
+      let l = Infinity, h = -Infinity
+      for (let i = a; i < b; i++) { const c = cen(ord[i], k); l = Math.min(l, c); h = Math.max(h, c) }
+      if (h - l < 1e-9) continue
+      const bb = Array.from({ length: BINS }, none), cnt = new Array<number>(BINS).fill(0), w = BINS / (h - l), right = new Array<number>(BINS).fill(0)
+      for (let i = a; i < b; i++) { const q = Math.min(BINS - 1, Math.floor((cen(ord[i], k) - l) * w)); cnt[q]++; grow(bb[q], ord[i]) }
+      const join = (x: number[], y: number[]) => { for (let q = 0; q < 3; q++) { x[q] = Math.min(x[q], y[q]); x[q + 3] = Math.max(x[q + 3], y[q + 3]) } }
+      let acc = none(), m = 0
+      for (let q = BINS - 1; q > 0; q--) { join(acc, bb[q]); m += cnt[q]; right[q] = side(acc) * m }
+      acc = none(); m = 0
+      for (let q = 1; q < BINS; q++) {
+        join(acc, bb[q - 1]); m += cnt[q - 1]
+        const cost = side(acc) * m + right[q]
+        if (m && m < b - a && cost < best) { best = cost; ax = k; cut = q; c0 = l; wide = w }
+      }
+    }
+    let m = a
+    if (ax >= 0) {
+      for (let i = a; i < b; i++) if (Math.min(BINS - 1, Math.floor((cen(ord[i], ax) - c0) * wide)) < cut) { const x = ord[i]; ord[i] = ord[m]; ord[m++] = x }
+    } else if (b - a <= 8) return id
+    else m = (a + b) >> 1
+    const l = make(a, m, depth + 1), r = make(m, b, depth + 1)
+    kid[id * 3] = l; kid[id * 3 + 1] = r
+    return id
+  }
+  if (n) make(0, n, 0)
+  const B = Float64Array.from(box), K = Int32Array.from(kid), st = new Int32Array(256), memo = new Int32Array(slots * 2).fill(-1)
+  const meets = (t: number, ox: number, oy: number, oz: number, dx: number, dy: number, dz: number, min: number, max: number, away: boolean) => {
+    const c = t * 9, ax = E[c + 3], ay = E[c + 4], az = E[c + 5], bx = E[c + 6], by = E[c + 7], bz = E[c + 8]
+    const px = dy * bz - dz * by, py = dz * bx - dx * bz, pz = dx * by - dy * bx, det = ax * px + ay * py + az * pz
+    if (Math.abs(det) < 1e-12 || (away && det > 0)) return false
+    const tx = ox - E[c], ty = oy - E[c + 1], tz = oz - E[c + 2], u = (tx * px + ty * py + tz * pz) / det
+    if (u < -eps || u > 1 + eps) return false
+    const qx = ty * az - tz * ay, qy = tz * ax - tx * az, qz = tx * ay - ty * ax, v = (dx * qx + dy * qy + dz * qz) / det
+    if (v < -eps || u + v > 1 + eps) return false
+    const r = (bx * qx + by * qy + bz * qz) / det
+    return r > min && r < max
+  }
+  return (ox, oy, oz, dx, dy, dz, min, max, skip, slot, away = false) => {
+    const s = slot * 2, m0 = memo[s], m1 = memo[s + 1]
+    if (m0 >= 0 && m0 !== skip && meets(m0, ox, oy, oz, dx, dy, dz, min, max, away)) return true
+    if (m1 >= 0 && m1 !== skip && meets(m1, ox, oy, oz, dx, dy, dz, min, max, away)) { memo[s] = m1; memo[s + 1] = m0; return true }
+    if (!n) return false
+    const i0 = 1 / (dx || 1e-12), i1 = 1 / (dy || 1e-12), i2 = 1 / (dz || 1e-12)
+    let sp = 0; st[sp++] = 0
+    while (sp) {
+      const q = st[--sp], b = q * 6
+      let a = (B[b] - ox) * i0, z = (B[b + 3] - ox) * i0, near = a < z ? a : z, far = a < z ? z : a
+      a = (B[b + 1] - oy) * i1; z = (B[b + 4] - oy) * i1
+      if (a > z) { const x = a; a = z; z = x }
+      if (a > near) near = a
+      if (z < far) far = z
+      a = (B[b + 2] - oz) * i2; z = (B[b + 5] - oz) * i2
+      if (a > z) { const x = a; a = z; z = x }
+      if (a > near) near = a
+      if (z < far) far = z
+      if ((near > min ? near : min) > (far < max ? far : max)) continue
+      const k = q * 3
+      if (K[k] >= 0) { st[sp++] = K[k]; st[sp++] = K[k + 1]; continue }
+      for (let i = K[k + 1]; i < K[k + 2]; i++) {
+        const t = ord[i]
+        if (t !== skip && meets(t, ox, oy, oz, dx, dy, dz, min, max, away)) { memo[s] = t; memo[s + 1] = m0; return true }
+      }
+    }
+    return false
+  }
+}
+
 /** The parts' triangles in the map frame, with their normals and areas, and rays through them. */
 function trace(parts: Layers) {
   // the triangles in the map frame, with their normals and areas
@@ -168,7 +262,7 @@ export function closeUp(parts: Layers, room: Room = { tris: Infinity, bytes: Inf
 
 /** Closes backs that are open over at least `min` m², the largest first and at most `room` triangles. Returns how many it added. */
 export function closeBacks(parts: Layers, room = Infinity, min = 0.004): number {
-  const { N, A, own, ds, n, P, z0, ray, hit: last } = trace(parts)
+  const { N, A, own, ds, n, P, z0, ray, hit: last } = trace(parts), blocked = blocker(P, 1e-6, 40)
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const per = Math.max(0.01, A.reduce((a, b) => a + b, 0) / 500000), open: { size: number; to: number; n: number[]; v: number[][] }[] = []
   // One triangle, or a piece of it: where its back lies on two colours it is halved until each piece lies on one.
@@ -179,12 +273,27 @@ export function closeBacks(parts: Layers, room = Infinity, min = 0.004): number 
     const b = [m[1] * a[2] - m[2] * a[1], m[2] * a[0] - m[0] * a[2], m[0] * a[1] - m[1] * a[0]]
     const k = Math.max(12, Math.ceil(area / per))
     let seen = 0
-    const near = parts.map(() => 0)
+    const near = parts.map(() => 0), spots: number[][] = []
     for (let i = 0; i < k; i++) {
       let u = rnd(), v = rnd()
       if (u + v > 1) { u = 1 - u; v = 1 - v }
       const o = [0, 1, 2].map((q) => V[0][q] + u * (V[1][q] - V[0][q]) + v * (V[2][q] - V[0][q]))
       if (o[2] < z0 + 0.15) continue
+      spots.push(o)
+      const o3 = [o[0] - m[0] * 0.003, o[1] - m[1] * 0.003, o[2] - m[2] * 0.003] // just in front, so a front laid on this back counts as covering it
+      for (let j = 0; j < 13; j++) {
+        const th = j === 0 ? 0 : j < 7 ? 0.6 : 1.1, ph = j * 1.0472 + (j > 6 ? 0.5 : 0) + i * 0.7, s = Math.sin(th), w = Math.cos(th)
+        const d = [0, 1, 2].map((q) => m[q] * w + s * (a[q] * Math.cos(ph) + b[q] * Math.sin(ph)))
+        const down = d[2] < -1e-3 ? (z0 - o[2]) / d[2] : 1e6
+        if (down < 1 || blocked(o[0], o[1], o[2], d[0], d[1], d[2], 2e-4, down, -1, j) || blocked(o3[0], o3[1], o3[2], d[0], d[1], d[2], 1e-5, 0.02, t, 13 + j, true)) continue
+        if (down < 1e6 && blocked(o[0] + d[0] * down, o[1] + d[1] * down, z0 + 0.01, 0.01, 0.013, 1, 1e-3, 1e6, -1, 26 + j)) continue
+        seen++
+        break
+      }
+    }
+    const size = (seen * area) / k
+    if (size < min / 2 || (size < min && !depth)) return
+    for (const o of spots) {
       // Another colour facing the same way within 4 cm would flicker with the new face, so that takes the same colour. Where two lie there, the triangle is split.
       for (let s = -0.04, g = 0; g < 6; g++) {
         const l = ray(o.map((x, q) => x + m[q] * s), m, 1e-6, 0.04 - s, false, t)
@@ -192,19 +301,8 @@ export function closeBacks(parts: Layers, room = Infinity, min = 0.004): number 
         s += l
         if (N[last() * 3] * m[0] + N[last() * 3 + 1] * m[1] + N[last() * 3 + 2] * m[2] > 0.9) near[own[last()][0]]++
       }
-      const o3 = [o[0] - m[0] * 0.003, o[1] - m[1] * 0.003, o[2] - m[2] * 0.003] // just in front, so a front laid on this back counts as covering it
-      for (let j = 0; j < 13; j++) {
-        const th = j === 0 ? 0 : j < 7 ? 0.6 : 1.1, ph = j * 1.0472 + (j > 6 ? 0.5 : 0) + i * 0.7, s = Math.sin(th), w = Math.cos(th)
-        const d = [0, 1, 2].map((q) => m[q] * w + s * (a[q] * Math.cos(ph) + b[q] * Math.sin(ph)))
-        const down = d[2] < -1e-3 ? (z0 - o[2]) / d[2] : 1e6
-        if (down < 1 || ray(o, d, 2e-4, down, true) < down || ray(o3, d, 1e-5, 0.02, true, t, true) < 0.02) continue
-        if (down < 1e6 && ray([o[0] + d[0] * down, o[1] + d[1] * down, z0 + 0.01], [0.01, 0.013, 1], 1e-3, 1e6, true) < 1e6) continue
-        seen++
-        break
-      }
     }
-    const size = (seen * area) / k, cols = near.filter((x) => x).length
-    if (size < min / 2 || (size < min && !depth)) return
+    const cols = near.filter((x) => x).length
     if (cols > 1) {
       const len = [0, 1, 2].map((q) => Math.hypot(...[0, 1, 2].map((r) => V[(q + 1) % 3][r] - V[q][r]))), q = len.indexOf(Math.max(...len))
       if (depth > 9 || len[q] < 0.15) { open.push({ size, to: near.indexOf(Math.max(...near)), n: m, v: V }); return } // too small to flicker visibly

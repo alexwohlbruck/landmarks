@@ -59,7 +59,7 @@
  */
 import { Part, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
-import { closeUp, roomFor } from './close-backs'
+import { blocker, closeUp, roomFor } from './close-backs'
 
 // ===========================================================================
 // CHURCH KIT. Shared by the Leipzig churches: import from this file.
@@ -700,37 +700,7 @@ export function place(to: Part, from: Part, deg: number, dx: number, dy: number)
  */
 export function cullHidden(parts: { part: Part }[], step = 0.25): number {
   const P: number[] = []; for (const { part } of parts) for (let i = 0; i < part.pos.length; i += 3) P.push(part.pos[i], -part.pos[i + 2], part.pos[i + 1])
-  const n = P.length / 9, T = Float64Array.from(P), ord = Int32Array.from({ length: n }, (_, i) => i), box: number[] = [], kid: number[] = []
-  const cen = (t: number, q: number) => T[t * 9 + q] + T[t * 9 + 3 + q] + T[t * 9 + 6 + q]
-  const make = (a: number, b: number): number => { // the tree of boxes the rays run through
-    const id = kid.length / 3, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; kid.push(-1, a, b); box.push(0, 0, 0, 0, 0, 0)
-    for (let i = a; i < b; i++) for (let q = 0; q < 9; q++) { const x = T[ord[i] * 9 + q]; lo[q % 3] = Math.min(lo[q % 3], x); hi[q % 3] = Math.max(hi[q % 3], x) }
-    for (let q = 0; q < 3; q++) { box[id * 6 + q] = lo[q] - 1e-6; box[id * 6 + 3 + q] = hi[q] + 1e-6 }
-    if (b - a <= 4) return id
-    const w = [0, 1, 2].map((q) => hi[q] - lo[q]), ax = w.indexOf(Math.max(...w)); ord.subarray(a, b).sort((x, y) => cen(x, ax) - cen(y, ax))
-    const m = (a + b) >> 1, l = make(a, m), r = make(m, b); kid[id * 3] = l; kid[id * 3 + 1] = r
-    return id
-  }
-  make(0, n)
-  const B = Float64Array.from(box), K = Int32Array.from(kid), st = new Int32Array(128), keep = new Uint8Array(n)
-  const free = (o: number[], d: number[], self: number): boolean => {
-    const far = d[2] < 0 ? o[2] / -d[2] : 1e6, inv = d.map((x) => 1 / (x || 1e-12)); let sp = 0; st[sp++] = 0
-    while (sp) {
-      const q = st[--sp], b = q * 6; let t0 = 0, t1 = far
-      for (let a = 0; a < 3; a++) { const u = (B[b + a] - o[a]) * inv[a], v = (B[b + 3 + a] - o[a]) * inv[a]; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)) }
-      if (t0 > t1) continue
-      if (K[q * 3 + 2] < K[q * 3 + 1] || K[q * 3] >= 0) { st[sp++] = K[q * 3]; st[sp++] = K[q * 3 + 1]; continue }
-      for (let i = K[q * 3 + 1]; i < K[q * 3 + 2]; i++) {
-        const t = ord[i], c = t * 9; if (t === self) continue
-        const ax = T[c + 3] - T[c], ay = T[c + 4] - T[c + 1], az = T[c + 5] - T[c + 2], bx = T[c + 6] - T[c], by = T[c + 7] - T[c + 1], bz = T[c + 8] - T[c + 2]
-        const px = d[1] * bz - d[2] * by, py = d[2] * bx - d[0] * bz, pz = d[0] * by - d[1] * bx, det = ax * px + ay * py + az * pz; if (Math.abs(det) < 1e-12) continue
-        const tx = o[0] - T[c], ty = o[1] - T[c + 1], tz = o[2] - T[c + 2], u = (tx * px + ty * py + tz * pz) / det; if (u < 0 || u > 1) continue
-        const qx = ty * az - tz * ay, qy = tz * ax - tx * az, qz = tx * ay - ty * ax, v = (d[0] * qx + d[1] * qy + d[2] * qz) / det; if (v < 0 || u + v > 1) continue
-        const r = (bx * qx + by * qy + bz * qz) / det; if (r > 1e-5 && r < far) return false
-      }
-    }
-    return true
-  }
+  const n = P.length / 9, T = Float64Array.from(P), keep = new Uint8Array(n), blocked = blocker(T, 0, 33)
   for (let t = 0; t < n; t++) {
     const v = [0, 3, 6].map((q) => [T[t * 9 + q], T[t * 9 + q + 1], T[t * 9 + q + 2]]), e = v[1].map((x, q) => x - v[0][q]), g = v[2].map((x, q) => x - v[0][q])
     const c = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]], l = Math.hypot(...c); if (l < 1e-7) continue
@@ -741,7 +711,8 @@ export function cullHidden(parts: { part: Part }[], step = 0.25): number {
       const o = [0, 1, 2].map((q) => v[0][q] + e[q] * u + g[q] * w + N[q] * 2e-4)
       for (let s = 0; s < 33; s++) { // straight out, then rings of ever flatter looks
         const th = s ? [0.5, 0.95, 1.25, 1.45][(s - 1) >> 3] : 0, ph = s * 0.7854 + (i * 3 + j) * 0.37 + (s >> 3) * 0.4, sn = Math.sin(th), cs = Math.cos(th)
-        if (free(o, [0, 1, 2].map((q) => N[q] * cs + sn * (A[q] * Math.cos(ph) + Q[q] * Math.sin(ph))), t)) { keep[t] = 1; break look }
+        const d = [0, 1, 2].map((q) => N[q] * cs + sn * (A[q] * Math.cos(ph) + Q[q] * Math.sin(ph)))
+        if (!blocked(o[0], o[1], o[2], d[0], d[1], d[2], 1e-5, d[2] < 0 ? o[2] / -d[2] : 1e6, t, s)) { keep[t] = 1; break look }
       }
     }
   }
