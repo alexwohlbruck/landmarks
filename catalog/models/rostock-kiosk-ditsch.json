@@ -1,0 +1,81 @@
+{
+  "id": "rostock-kiosk-ditsch",
+  "file": "models/rostock-kiosk-ditsch.glb",
+  "detail": "models/rostock-kiosk-ditsch.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/rostock-kiosks.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "kiosk",
+    "bakery",
+    "railway-station"
+  ],
+  "description": "The Ditsch bakery kiosk on the forecourt of Rostock Hauptbahnhof: a small steel and glass hexagon under a low metal roof that runs out into a clear glass canopy, with tan and white striped panels, an open pastry counter and three red script signs with pretzels.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock Hauptbahnhof, 2019 (01)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof,_2019_(01).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof, 2019 (02)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof,_2019_(02).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof, 2019 (04)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof,_2019_(04).jpg",
+      "author": "Bahnfrend",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ditch (24312171085)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ditch_(24312171085).jpg",
+      "author": "Susanne Nilsson",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof Fassade Eingang Nord",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof_Fassade_Eingang_Nord.jpg",
+      "author": "Horst-schlaemma",
+      "license": "Public domain"
+    },
+    {
+      "title": "Rostock-hbf-nord",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock-hbf-nord.jpg",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-07",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=9e098ee2-abd6-48f4-bb82-55cd6ebb122d",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1 and DOP (Mecklenburg-Vorpommern)",
+      "url": "https://www.geodaten-mv.de/",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}
