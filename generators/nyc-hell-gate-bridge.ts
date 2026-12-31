@@ -527,7 +527,7 @@ export function deckRun(k: Kit, v: Viaduct, s0: number, s1: number, o: {
 }
 
 /** A tall concrete pier: two battered legs joined over a round-headed opening, under a cornice. `sink` sets its feet deeper. */
-export function pier(k: Kit, v: Viaduct, s: number, { half = 9.2, left = -half, right = half, open = 6, crown = 0.62, thick = 3.2, batter = 0.045, cap = 4.45, sink = 0 } = {}) {
+export function pier(k: Kit, v: Viaduct, s: number, { half = 9.2, left = -half, right = half, open = 6, crown = 0.62, thick = 3.2, batter = 0.045, cap = 4.45, sink = 0 }: { half?: number; left?: number; right?: number; open?: number; crown?: number; thick?: number; batter?: number; cap?: number; sink?: number } = {}) {
   const zt = v.deck(s) - (k.detail ? cap : 4.3), seg = k.detail ? 10 : 6
   const c = (left + right) / 2, w = (right - left) / 2
   const hw = (z: number) => w + (zt - z) * batter, th = (z: number) => thick / 2 + (zt - z) * 0.034
