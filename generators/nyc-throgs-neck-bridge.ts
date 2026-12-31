@@ -47,7 +47,8 @@
  * Estimated: bents 1165 to 1886 from the lidar dips and their 50-57 m rhythm;
  * the four-column bents at s = -1136 to -1250, spaced on from those NAIP
  * shows; columns 2.5 x 2.8 m and girders 3.4 m under the road (photos); the
- * abutment's place, where the lidar loses the underside; truss panels of half
+ * abutment's place, from OSM and the level ground the 2017 lidar shows before it
+ * (NOAA Digital Coast 9306); the size of the road passage through it, which OSM maps; truss panels of half
  * the suspender spacing; floor beams and bracing. The 2014 lidar also shows a
  * platform hung 5.4 m under the Bronx viaduct: photos from 1991 and 2009 do
  * not, so it is taken for a work platform and left out.
@@ -512,7 +513,9 @@ const QUEENS_BENTS = [
 ]
 const BRONX_BENTS = [541, 601, 655, 715, 772, 831, 889, 946, 1003, 1060, 1111, 1165, 1216, 1267, 1318, 1372, 1423, 1474, 1533, 1582, 1633,
   1690, 1738, 1792, 1846, 1886].map((s) => ({ s, cols: two }))
-const ABUTMENT = 1912
+// The walled end of the approach, as OSM's way/1312944861 and the lidar's level ground before it place it,
+// and the service road's passage through it (way/1312945798, tunnel=building_passage).
+const ABUTMENT = 1919.5, PASSAGE = [1928.7, 1934.7] as const, PASSAGE_HEAD = nav(8.6)
 // The ramps to the Cross Island Parkway leave over these stretches.
 const GAPS: [number, number, number][] = [[-1, -1190, -1030], [1, -1220, -1030]]
 
@@ -565,7 +568,11 @@ function make(detail: boolean) {
 
   viaduct(k, { path: queens, from: -1266, to: -480, edges: EDGE_Q, gaps: GAPS, edge: 'steel', inset: 2.6, depth: 3.4, bents: QUEENS_BENTS, col: [1.25, 1.4], cap: 'arched', ground: gQ })
   viaduct(k, { path: bronx, from: 480, to: ABUTMENT, edges: EDGE_B, edge: 'steel', inset: 2.6, depth: 3.4, bents: BRONX_BENTS, col: [1.25, 1.4], cap: 'arched', ground: (s, o) => (s < 824 ? gB(s, o) : s > 1804 ? gE(s, o) : 0) })
-  walledRamp(k, bronx, ABUTMENT, 1956, EDGE_B, gE, [ABUTMENT, 1956])
+  walledRamp(k, bronx, ABUTMENT, PASSAGE[0], EDGE_B, gE, [ABUTMENT, PASSAGE[0]])
+  walledRamp(k, bronx, PASSAGE[1], 1956, EDGE_B, gE, [PASSAGE[1], 1956])
+  // Over the passage the walls stop at its head, with a flat ceiling between them.
+  walledRamp(k, bronx, PASSAGE[0], PASSAGE[1], EDGE_B, () => PASSAGE_HEAD, [])
+  sweep(k.stone, bronx, [...PASSAGE], [EDGE_B[0], () => PASSAGE_HEAD], [EDGE_B[1], () => PASSAGE_HEAD], [0, -1])
   // The parapets carry on over the anchorages.
   for (const s of [-1, 1]) for (const [a, b] of [[FRONT, 480], [-480, -FRONT]])
     band(k.steel, s * 13.15, s * 13.6, stations(a, b, 25), (y) => road(y) + 1.05, (y) => road(y) - 0.32, { out: true, in: true, top: true })
