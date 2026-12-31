@@ -240,6 +240,13 @@ stands on. On a slope the uphill side of the base runs into the hill; read
 the ground with `bun tools/terrain.ts grid` and build terraces, steps,
 abutments and the ends of a bridge to the ground's real height there.
 
+To find every model with parts hidden under the ground (stadium ranks,
+bridge decks, coaster track, doors and windows), run
+`bun tools/below-ground.ts`, or give it landmark ids. It stands each
+placement on the terrain the way `terrain.ts check` does, keeps only what
+could be seen without the ground, and writes a ranked report to
+`preview/below-ground/`.
+
 ### The frame contract
 
 Every model uses the same frame, so a client can place it from a position, a
