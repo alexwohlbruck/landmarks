@@ -1,0 +1,15 @@
+{
+  "id": "nyc-macombs-dam-bridge",
+  "name": "Macombs Dam Bridge",
+  "model": "nyc-macombs-dam-bridge",
+  "lng": -73.9338392,
+  "lat": 40.8280938,
+  "bearing": 84.09,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q6724821",
+  "replaces": [
+    "way/395345273"
+  ],
+  "place": "new-york-area"
+}
