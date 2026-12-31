@@ -423,8 +423,9 @@ than climbing onto a roof over it.
 
 ## Animation (experimental)
 
-A few landmarks really move, and the Wonder Wheel turns. This is opt-in
-and outside the Open Landmarks v1 contract. A model that moves must still
+Rides move: wheels turn, coasters run a train and flat rides go through
+their cycle. Other landmarks move only where the real one does. This is
+outside the Open Landmarks v1 contract. A model that moves must still
 read as itself standing still, because that is all a client without
 animation will draw.
 
@@ -448,20 +449,101 @@ animation will draw.
   real wheel's 8 to 10 minutes.
 - **Same budget.** The triangle count is what is drawn, counting a mesh
   shared by several nodes once per node.
-- **Coaster trains** come from `generators/coaster-train.ts`: one node per car,
-  run round the ride's own measured track at the speed its energy gives.
-  Only the close-up model gets one. Keyframes stand only where the track bends,
-  so that a car is never more than about 0.05 m off its rails. It starts
-  standing in the station, empty, in the colours the real train has today.
-- **Flat rides** take their run from `generators/ride-motion.ts`: they stand,
-  gather speed, run, slow and stop in the pose they began in, at published
-  speeds where there are any. A ride with a close-up model moves only there.
-  Hung cars swing out as far as their speed gives, cords and rams are rigid
-  lengths that slide in one another, and nothing passes through anything at
-  any time in the loop.
 
 The server sizes a moving node as a sphere about its pivot that holds it
 in any pose, so its `height` can come out a little over the real one.
+
+### What moves, and in which file
+
+- **Coasters and flat rides move only in the close-up model** where there is
+  one, and the low model stands still. A flat ride with a single GLB moves in
+  that one. A coaster with no close-up model gets no train until it has one,
+  and one wholly inside a building, such as Space Mountain, needs none.
+- **Wheels, carousels and tall towers** (the SkyTower, WindSeeker) may move in
+  both, since their motion reads from far off. Both files then keep the same
+  loop and pose.
+- **A model with an `opening`** carries the same motion in its `.below.glb`
+  as in its detail GLB.
+- **Room for the keyframes.** They count towards the file's size. A coaster's
+  detail GLB with its train stays within 1.5 MB; a flat ride's motion should
+  add less than about 100 KB.
+
+### Coaster trains
+
+Build them with `train()` from `generators/coaster-train.ts`. Examples:
+`nyc-thunderbolt.ts` (one car), `carowinds-fury-325.ts` (eight cars and an
+opening), `heidepark-toxic-garden.ts` (inverted), `wdw-expedition-everest.ts`
+(forwards and backwards).
+
+- **One train, empty.** Even where the real ride runs several. No riders.
+- **The real train as it is today,** from open photos: its number of cars,
+  rows and seats, its spacing, its nose and its colours. Where no open photo
+  shows it, draw the maker's standard train and say so in the header.
+- **One node per car**, all alike cars sharing one mesh. About 100 to 200
+  triangles a car, up to 600 for a ride with a single car. Author it with x
+  forward, y to the riders' left and z up, its origin on the rails' tops half
+  way along; under an inverted track it hangs below z = 0.
+- **It starts standing in the station,** beside the platform, and the loop
+  ends there.
+- **The speed is worked out, not chosen.** Give the station and lift pace,
+  the launches and brakes, and the losses the energy check uses; gravity does
+  the rest. Compare the result with the published top speed and ride time. If
+  the train stalls, correct the numbers or a wrongly measured height, never
+  the shape of a track that matches its evidence.
+- **On its rails.** Keyframes stand only where the track bends, so that a car
+  is never more than about 0.05 m off its rails or 1.5 degrees off their
+  lean; 0.1 m and 2.5 degrees on a long ride that would not fit otherwise.
+- **A clear way.** Try the train's full outline, every car, round the whole
+  loop. No support, catwalk, roof, wall or sign may be inside it. The real
+  train passes, so whatever it hits is drawn in the wrong place or too thick:
+  move or thin that, by as little as the evidence allows. Never move the track
+  or shrink the train. Where it drives into a building, the wall has a real
+  doorway with a dark reveal.
+
+### Flat rides
+
+Take the run from `generators/ride-motion.ts`: `turned` and `pace` for the
+turning, `flungOut` for hung seats, `keyTimes` for the keyframes. Examples:
+`carowinds-zephyr.ts` (chairs on chains), `carowinds-electro-spin.ts` (arms
+that flip), `carowinds-ripcord.ts` (a swing and its cables),
+`nyc-slingshot.ts` (cords that stretch), `carowinds-hover-and-dodge.ts` (cars
+that drive about).
+
+- **The whole ride, shortened.** It stands for 3 to 6 s, starts, runs, slows
+  and stops in exactly the pose it began in, in about 45 to 90 s. A carousel
+  or wheel may simply keep turning. A ride known by its raised pose, such as
+  WindSeeker, may begin and end there instead.
+- **The motion the real ride makes.** Find out from the maker, a ride
+  database or photos which parts turn, about which axes, which way (seats face
+  forwards), how fast and in what order the arms rise and the cars tip. Don't
+  add a flip or a change of direction the ride doesn't make. Use the published
+  speed and height where there are any.
+- **Free parts obey physics.** Chairs on chains and hung cars swing out as far
+  as their speed gives; a swing let go keeps a pendulum's time.
+- **Everything stays joined.** Cords, cables and rams can't stretch, because
+  there is no `scale` channel: build them from rigid lengths that slide in one
+  another or out of sight into the machine. In every frame each arm, rod and
+  rope still meets what carries it. If there is no honest rigid way, leave the
+  part out and say so.
+- **Nothing passes through anything:** platform, fence, booth, canopy, sign,
+  column or the next car, at any time in the loop.
+- **Close enough keyframes.** No node turns more than about 85 degrees between
+  two, or it may go the short way round, and a car on a long arm stays within
+  about 0.05 m of its true path (0.15 m on the biggest rides).
+
+### Check it moving
+
+`bun run preview`, `bun tools/view.ts` and the contact sheets draw frame 0
+only, so they can't show a fault in the motion.
+
+- Watch the whole loop close up in `bun run viewer <id>`: the start, full
+  speed, the stop, and the seam where it repeats.
+- Test the clearance with a short script that poses the nodes at 40 or more
+  times in the loop, and look at a still of the tightest place.
+- Check that adding motion left frame 0 looking as it did, and the low GLB
+  unchanged where only the close-up model moves.
+- In the generator's header, give the loop's length and say what is known,
+  with its source, what is estimated and what was left out or quickened.
 
 ## Building a famous or intricate model
 
@@ -571,9 +653,33 @@ almost all data.
   - Banking follows speed and curvature, and changes gradually.
   - The kit flags kinks and sudden twists. Fix every flag: a kinked first
     drop is the first thing anyone notices.
-- **Structure.** The track is a broad ribbon in its real rail colours, never
-  two thin rails. Supports are chunky columns or A-frames, never lattice. A
-  wooden coaster's trestle is broad walls with large regular openings.
+- **Structure, low model.** The track is a broad ribbon in its real rail
+  colours, never two thin rails. Supports are chunky columns or A-frames in
+  their main real places, never lattice. A wooden coaster's trestle is broad
+  walls with large regular openings.
+- **Structure, close-up model.** Every coaster gets one, with `detailZoom: 16`.
+  - Two rails at their real gauge on their real spine or ties, with the cross
+    ties, the lift chain or launch, and catwalks with handrails on the lift
+    and brakes. Nothing thinner than about 0.1 m.
+  - Each support in its real place and form (column, A-frame, bent, lattice
+    tower), measured from lidar or an aerial where there is one. It reaches
+    the track at its head and a footing in the ground at its foot.
+  - **Wooden coasters are stylised a little**, so that the timber reads as
+    beams and doesn't shimmer: posts, ledgers and diagonals about half as
+    thick again as the real ones, at their real spacing. `coney-island-cyclone.ts`
+    shows the look.
+  - Share the helpers in `heidepark-krake.ts` (`fineTrack`, `support`, `legs`,
+    `catwalk`, `clearOf`, `openWalls`) rather than writing them again.
+- **Station.** Its real roof, platforms and stairs, with a doorway wherever the
+  track passes a wall. Stairs join the platform and the ground (see "Ground").
+- **Dives below ground.** Where the track runs into a pit or tunnel the map's
+  ground would hide, cut it in with an `opening` (see Openings in the ground in
+  `docs/reference.md`), as Fury 325 does. Not for ground that merely slopes.
+- **Triangles.** Rough guide, low / close-up: a kiddie coaster 800–2,000 /
+  3,000–9,000; an ordinary steel one 3,000–4,500 / 10,000–20,000; the biggest
+  and wooden ones 4,500–6,500 / 20,000–35,000.
+- **The train** runs in the close-up model: see "Coaster trains" under
+  Animation.
 - **Photo matching.** Match renders to at least two photos from known
   positions, and check the hills line up.
 
@@ -590,9 +696,10 @@ almost all data.
   reads at 200 px. Real dimensions and the real pose matter more than
   surface detail.
 - **Moving rides** (wheels, observation cabins, rotating sculpture): build
-  the moving part as its own node from the start, even if it ships static,
-  so it can be animated later (see Animation). Give it a detail that shows
-  the motion, such as the flag stripes on the SkyTower's cabin.
+  the moving part as its own node from the start, with its pivot on the real
+  axle or hinge, and make it move (see Animation). Give it a detail that shows
+  the motion, such as the flag stripes on the SkyTower's cabin. For a flat
+  ride, model the ride at rest first, get that right, then add the run.
 - **Famous signs** (the Cyclone, a theatre marquee, the Pepsi-Cola sign)
   may carry their lettering when the sign is the landmark, and note the
   exception in the generator. Other marquees and signs are plain boxes.
