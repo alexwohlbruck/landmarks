@@ -2,7 +2,7 @@
   "landmark": "nyc-hell-gate-bridge-bronx-viaduct",
   "datum": "NAVD88",
   "source": "USGS 3DEP lidar, NY_NewYorkCity",
-  "zero": -1.54,
+  "zero": -1.56,
   "roadways": [
     {
       "kind": "rail",
