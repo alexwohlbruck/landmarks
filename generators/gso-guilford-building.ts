@@ -365,8 +365,8 @@ function build(detail: boolean) {
       const h = 0.52, s = (from + to) / 2, set = (to - from) / (line.width * h)
       // Stretched a little to the measured ends of the line.
       const spread = (paths: Pt[][]) => paths.map((p) => p.map(([u, v]) => [u * set, v] as Pt))
-      write(w, 'letters', spread(line.thick), line.width * set, s, 14.44, h, 0, 0.15, 0.015)
-      write(w, 'letters', spread(line.thin), line.width * set, s, 14.44, h, 0, 0.09, 0.012)
+      write(w, 'letters', spread(line.thick), line.width * set, s, 14.44, h, 0, 0.15, 0.015, true, [0.05, 0.95])
+      write(w, 'letters', spread(line.thin), line.width * set, s, 14.44, h, 0, 0.09, 0.012, true, [0.02, 0.98])
       for (const e of [from - 0.55, to + 0.55]) { const p = k.parts.letters; p.quad(w.p(e, 14.52, 0.012), w.p(e + 0.08, 14.7, 0.012), w.p(e, 14.88, 0.012), w.p(e - 0.08, 14.7, 0.012)) }
       shield(w, 0.85); shield(w, w.L - 0.85)
     }
@@ -398,7 +398,7 @@ function build(detail: boolean) {
   awning(west.out(0.4), mid - 3.0, mid + 3.0, 6.25, 4.5, 1.15)
   if (detail) {
     const l = roman('THE GUILFORD BUILDING'), h = 5.0 / l.width
-    write(west.out(1.55), 'trim', l.thick, l.width, mid, 4.58, h, 0, 0.17, 0.02); write(west.out(1.55), 'trim', l.thin, l.width, mid, 4.58, h, 0, 0.11, 0.015)
+    write(west.out(1.55), 'trim', l.thick, l.width, mid, 4.58, h, 0, 0.17, 0.02, true, [0.05, 0.95]); write(west.out(1.55), 'trim', l.thin, l.width, mid, 4.58, h, 0, 0.11, 0.015, true, [0.02, 0.98])
   }
   for (const part of Object.values(k.parts)) for (let i = 1; i < part.pos.length; i += 3) part.pos[i] = Math.max(0, part.pos[i] - G)
   return k

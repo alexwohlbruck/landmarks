@@ -122,6 +122,11 @@ export type StrokeOptions = {
    * height already.
    */
   lines?: number[]
+  /**
+   * Not letters but a star, an arrow, a brace or a drawing: every end is cut
+   * square where it is drawn, and points run out to a tip.
+   */
+  figure?: boolean
 }
 
 /**
@@ -140,16 +145,16 @@ export type StrokeOptions = {
 export function strokes(part: Part, paths: Pt[][], o: StrokeOptions) {
   const h = o.width / 2
   const joined = join(paths.map(dedupe).filter((p) => p.length > 1), h * 0.02)
-  const reach = ends(joined, h, o.lines)
+  const reach = o.figure ? undefined : ends(joined, h, o.lines)
   for (const pts of joined) {
     const closed = pts.length > 2 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 1e-6
     const ring = closed ? pts.slice(0, -1) : pts
     const n = ring.length, segs = closed ? n : n - 1
     const corners = ring.map((q, i) => {
       const end = !closed && (i === 0 || i === n - 1)
-      if (end && meets(q, joined, pts, h)) return corner(ring, i, closed, h)
+      if (!reach || (end && meets(q, joined, pts, h))) return corner(ring, i, closed, h, undefined, undefined, o.figure)
       const to = ring[i ? i - 1 : 1]
-      return corner(ring, i, closed, h, (s) => reach(pts, q, s), end ? beside(q, (q[0] - to[0]) / (q[1] - to[1]), joined, pts, h) : undefined)
+      return corner(ring, i, closed, h, (s) => reach(pts, q, s), end ? beside(q, (q[0] - to[0]) / (q[1] - to[1]), joined, pts, h) : undefined, !end && stands(ring, i, joined, pts, h))
     })
     const P = (q: Pt, w: number) => o.place(q[0], q[1], w)
     const out = (dir: Pt, w = 0) => sub(o.place(dir[0], dir[1], w), o.place(0, 0, 0))
@@ -182,7 +187,10 @@ export function strokes(part: Part, paths: Pt[][], o: StrokeOptions) {
     // A trimmed corner: the triangle between the two segments, and its edge.
     for (const c of corners) if (c.trim) {
       const [a, b, m, dir] = c.trim
-      triFacing(part, P(a, o.depth), P(b, o.depth), P(m, o.depth), front)
+      // A flat sign's `place` may leave out w. Then nothing but the order of
+      // the points says which way the reader is: counter-clockwise.
+      const [x, y] = Math.hypot(...front) < 1e-12 && area(a, b, m) < 0 ? [m, b] : [b, m]
+      triFacing(part, P(a, o.depth), P(x, o.depth), P(y, o.depth), front)
       if (o.back && !o.flat) triFacing(part, P(a, 0), P(b, 0), P(m, 0), rear)
       wall(a, b, dir)
     }
@@ -272,7 +280,7 @@ function ends(paths: Pt[][], h: number, lines?: number[]) {
   // letter: its ends stay square unless a bar or `lines` says otherwise.
   const letter = paths.length > 1 || levels.some((l) => l.length) || paths[0]?.some((q, i, p) => i > 0 && i < p.length - 1 && dot2(unit2(sub2(q, p[i - 1])), unit2(sub2(p[i + 1], q))) < 0.2)
     || (paths[0]?.length === 2 && Math.abs(paths[0][0][0] - paths[0][1][0]) < 1e-6)
-  return (path: Pt[], q: Pt, s: number) => {
+  const reach = (path: Pt[], q: Pt, s: number) => {
     const [, , foot, top] = at.get(path)!
     if (Math.abs(q[1] - (s > 0 ? top : foot)) > near) return undefined
     const all = s > 0 ? tops : feet
@@ -283,6 +291,15 @@ function ends(paths: Pt[][], h: number, lines?: number[]) {
     // Traced letters differ a little: take the edge most of them share.
     const votes = on.map((d) => on.filter((e) => Math.abs(e - d) < 0.15 * h).length)
     return on.length ? on[votes.indexOf(Math.max(...votes))] : 0
+  }
+  return (path: Pt[], q: Pt, s: number) => {
+    // A full stop drawn as a short upright stroke moves to the line, it doesn't grow.
+    const [a, b] = path, [, , foot, top] = at.get(path)!
+    if (path.length === 2 && Math.abs(a[0] - b[0]) < 1e-6 && top - foot < 3 * h && Math.abs(a[1] - b[1]) > top - foot - 1e-6) {
+      const down = reach(path, a[1] < b[1] ? a : b, -1)
+      return down === undefined ? undefined : -s * down
+    }
+    return reach(path, q, s)
   }
 }
 
@@ -315,7 +332,14 @@ function meets(p: Pt, paths: Pt[][], own: Pt[], h: number) {
   }))
 }
 
-function corner(ring: Pt[], i: number, closed: boolean, h: number, reach?: (s: number) => number | undefined, stem?: [number, number]): Corner {
+/** Whether another stroke runs on from the outside of the corner at i, as the stem does from the arms of a Y. */
+function stands(ring: Pt[], i: number, paths: Pt[][], own: Pt[], h: number) {
+  const n = ring.length, p = ring[i], out = unit2(sub2(unit2(sub2(p, ring[(i + n - 1) % n])), unit2(sub2(ring[(i + 1) % n], p))))
+  return paths.some((path) => path !== own && [[path[0], path[1]], [path[path.length - 1], path[path.length - 2]]].some(([e, q]) =>
+    Math.hypot(e[0] - p[0], e[1] - p[1]) < 0.1 * h && dot2(unit2(sub2(q, e)), out) > 0.9))
+}
+
+function corner(ring: Pt[], i: number, closed: boolean, h: number, reach?: (s: number) => number | undefined, stem?: [number, number], figure = false): Corner {
   const n = ring.length, p = ring[i]
   const prev = closed ? ring[(i + n - 1) % n] : ring[i - 1]
   const next = closed ? ring[(i + 1) % n] : ring[i + 1]
@@ -350,6 +374,9 @@ function corner(ring: Pt[], i: number, closed: boolean, h: number, reach?: (s: n
     const k = Math.min(2, 1 / Math.max(0.5, cos))
     return both(at(p, nl, h * k), at(p, nl, -h * k), nl)
   }
+  // A star or an arrow keeps its tip, up to four strokes long, and so do the
+  // arms of a Y, whose point lies in the stem.
+  if (figure && cos > 0.25) return both(at(p, nl, h / cos), at(p, nl, -h / cos), nl)
   // The inner sides meet h / cos from the point, which a short segment may not reach.
   const inner = h * Math.tan(turn / 2)
   const fits = inner < Math.min(Math.hypot(p[0] - prev[0], p[1] - prev[1]), Math.hypot(next[0] - p[0], next[1] - p[1]))

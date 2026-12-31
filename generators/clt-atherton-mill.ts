@@ -202,9 +202,9 @@ const SPACED = [0, 0.63, 1.3, 2.12, 2.68, 3.24, 3.81, 4.64, 5.68, 6.59, 6.9, 7.3
 const ROMAN: Record<string, Glyph> = {
   S: [0.62, (p, n) => p.moveTo([0.53, 0.72]).quadTo([0.5, 0.92], [0.31, 0.92], n + 1).quadTo([0.09, 0.92], [0.09, 0.73], n + 1).cubicTo([0.09, 0.5], [0.54, 0.55], [0.54, 0.27], 2 * n + 1).quadTo([0.54, 0.08], [0.31, 0.08], n + 1).quadTo([0.1, 0.08], [0.08, 0.3], n + 1)],
   O: [0.88, (p, n) => p.circle([0.44, 0.5], 0.35, 0.42, 4 * n + 4)],
-  L: [0.7, (p) => { p.moveTo([0.2, 0]).lineTo([0.2, 1]); p.moveTo([0.02, 0.94]).lineTo([0.4, 0.94]); p.moveTo([0.02, 0.07]).lineTo([0.66, 0.07]).lineTo([0.66, 0.3]) }],
+  L: [0.7, (p) => { p.moveTo([0.2, 0]).lineTo([0.2, 1]); p.moveTo([0.02, 0.935]).lineTo([0.4, 0.935]); p.moveTo([0.02, 0.065]).lineTo([0.66, 0.065]).lineTo([0.66, 0.3]) }],
   A: [0.92, (p) => { p.moveTo([0.16, 0.05]).lineTo([0.44, 0.98]).lineTo([0.74, 0.05]); p.moveTo([0.25, 0.34]).lineTo([0.62, 0.34]); for (const x of [0.15, 0.74]) p.moveTo([x - 0.15, 0.06]).lineTo([x + 0.16, 0.06]) }],
-  N: [0.92, (p) => { p.moveTo([0.17, 0]).lineTo([0.17, 1]); p.moveTo([0.74, 0]).lineTo([0.74, 1]); p.moveTo([0.17, 0.95]).lineTo([0.74, 0.05]); p.moveTo([0.02, 0.06]).lineTo([0.33, 0.06]); p.moveTo([0.58, 0.94]).lineTo([0.9, 0.94]) }],
+  N: [0.92, (p) => { p.moveTo([0.17, 0]).lineTo([0.17, 1]); p.moveTo([0.74, 0]).lineTo([0.74, 1]); p.moveTo([0.17, 0.95]).lineTo([0.74, 0.05]); p.moveTo([0.02, 0.065]).lineTo([0.33, 0.065]); p.moveTo([0.58, 0.935]).lineTo([0.9, 0.935]) }],
 }
 
 /** A sign box on a wall: `a` its left end as read, `u` along it, `o` out. */
@@ -215,7 +215,7 @@ function solaSign(a: XY, u: XY, o: XY, len: number, detail: boolean) {
   cap(awning, [at(0, 0), at(len, 0), at(len, d), at(0, d)], z0, false)
   const P = (w0: number) => (s: number, z: number, w: number): V3 => [...at(s, d + w0 + w), z] as V3
   // The words fill the box between the discs.
-  const H = 0.52, zb = z0 + 0.12, set = { width: detail ? 0.17 : 0.2, depth: detail ? 0.06 : 0.03, detail }, wide = word(new Part(), ROMAN, 'SOLA SALONS', () => [0, 0, 0], set, 0.16, 0.75)
+  const H = 0.52, zb = z0 + 0.12, set = { width: detail ? 0.17 : 0.2, depth: detail ? 0.06 : 0.03, detail, lines: [0.065, 0.935] }, wide = word(new Part(), ROMAN, 'SOLA SALONS', () => [0, 0, 0], set, 0.16, 0.75)
   const s0 = 1.05, k = (len - 2 * s0) / wide
   word(trim, ROMAN, 'SOLA SALONS', (x, v, w) => P(0)(s0 + x * k, zb + v * H, w), set, 0.16, 0.75)
   const n = detail ? 16 : 10
@@ -296,7 +296,7 @@ export function buildAthertonMill(detail = false) {
     quad(awning, a[0], b[0], b[1], a[1], [1, 0, -1])
   }
   prism(awning, rect(xf + 0.7, -15.95, xf + 0.82, -11.45), 4.2, 4.4)
-  ;[...'ATHERTONMILL'].forEach((ch, i) => letter(trim, FLARED[ch], (u, v, w) => [xf + 0.72 + w, -15.9 + (SPACED[i] + u) * 0.548, 4.42 + v * 0.548], { width: detail ? 0.18 : 0.2, depth: detail ? 0.08 : 0.04, detail }))
+  ;[...'ATHERTONMILL'].forEach((ch, i) => letter(trim, FLARED[ch], (u, v, w) => [xf + 0.72 + w, -15.9 + (SPACED[i] + u) * 0.548, 4.42 + v * 0.548], { width: detail ? 0.18 : 0.2, depth: detail ? 0.08 : 0.04, detail, lines: [0.08, 0.92] }))
   // The shop door in the second band and its canopy (aerial: y -9.8 to -5.6).
   window(awning, [xf, -7.9], [0, 1], [1, 0], { z0: zs, z1: 4.03, w: 2.3 }, undefined, 0.07)
   window(win, [xf, -7.9], [0, 1], [1, 0], { z0: zs + 0.25, z1: 3.9, w: 2.0 }, undefined, 0.1)
@@ -345,11 +345,11 @@ export function buildAthertonMill(detail = false) {
       letter(awning, [0, (p) => p.add(fan)], (u, v, w) => [xc - u, y - 0.04 + w, z + v], { width: 0.16, depth: 0.04, detail: false })
       for (const x of [xc - 1.7, xc + 1.7]) prism(awning, rect(x - 0.13, 47.3, x + 0.13, 47.56), 0, z - 0.3, null)
       // Read from Tremont: the first letter is on the east, the arc's radius 2.9 m.
-      const R = 2.9, H = 0.5, wide = word(new Part(), CONDENSED, 'MILL SHOPS', () => [0, 0, 0], { width: 0.13, depth: 0, detail: false }, 0.2, 0.45)
+      const R = 2.9, H = 0.5, wide = word(new Part(), CONDENSED, 'MILL SHOPS', () => [0, 0, 0], { width: 0.145, depth: 0, detail: false }, 0.2, 0.45)
       word(awning, CONDENSED, 'MILL SHOPS', (u, v, w) => {
         const t = (u - wide / 2) * H * 0.84 / R, r = R + v * H
         return [xc - r * Math.sin(t), 46.25 + w, 5.35 - R + r * Math.cos(t)]
-      }, { width: 0.13, depth: 0.05, detail }, 0.2, 0.45)
+      }, { width: 0.145, depth: 0.05, detail }, 0.2, 0.45)
     }
   }
   // Canopy west of the wing (OSM 113) and the canopy east of the mid-section (118).

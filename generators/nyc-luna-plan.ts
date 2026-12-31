@@ -172,7 +172,7 @@ export function write(p: Part, text: string, u0: number, u1: number, v0: number,
   let u = u0
   for (const [a, b, w] of G) {
     const at = u, q = (x: number, y: number, z: number) => place(at + x * k, v0 + y * cap, z)
-    strokes(p, a, { width: heavy, depth: 0.05, flat, place: q }); strokes(p, b, { width: 0.09, depth: 0.045, flat, place: q })
+    strokes(p, a, { lines: [heavy / 2, 1 - heavy / 2], width: heavy, depth: 0.05, flat, place: q }); strokes(p, b, { lines: [0.045, 0.955], width: 0.09, depth: 0.045, flat, place: q })
     u += (w + 0.07) * k
   }
 }

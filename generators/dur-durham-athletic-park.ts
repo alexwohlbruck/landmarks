@@ -134,7 +134,7 @@ export function word(p: Part, text: string, face: Face, u0: number, u1: number, 
   let x = 0
   for (const ch of text) { if (ch === ' ') { x += 0.42; continue } const g = capital(ch, face, n); for (const [w, ps] of g.ink) out.push([w, ps.map((q) => q.map(([u, v]): Pt => [u + x, v]))]); x += g.w + 0.1 }
   const k = (u1 - u0) / (x - 0.1), put: Place = (u, v, w) => place(u0 + u * k, v0 + v * cap, at + w)
-  for (const [w, ps] of out) if (ps.length) { if (depth) strokes(p, ps, { width: w + grow, depth, place: put }); else ribbon(p, ps, w + grow, 0, put) }
+  for (const [w, ps] of out) if (ps.length) { if (depth) strokes(p, ps, { lines: [w / 2, 1 - w / 2], width: w + grow, depth, place: put }); else ribbon(p, ps, w + grow, 0, put) }
 }
 /** Paint a flat shape on a curved wall: triangles cut into strips `step` wide so they follow the curve. */
 export function paint(p: Part, poly: Pt[], w: number, place: Place, step = 0.35) {

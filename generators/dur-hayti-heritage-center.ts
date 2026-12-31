@@ -255,7 +255,7 @@ function build(D: boolean) {
     const leaves = p((q) => q.moveTo([0, 0.16]).lineTo([0.1, 0.28]).lineTo([0.09, 0.48]).moveTo([0, 0.3]).lineTo([0.06, 0.5]).moveTo([0, 1.42]).cubicTo([0.16, 1.5], [0.15, 1.72], [0.04, 1.8], D ? 5 : 3).lineTo([0.1, 1.7]).moveTo([0, 1.3]).lineTo([0.07, 1.36]))
     for (const a of [0, 90, 180, 270]) {
       const C = Math.cos((a * Math.PI) / 180), S = Math.sin((a * Math.PI) / 180), place = (u: number, v: number, w: number): V3 => [TX + C * u * k - S * (w - t / 2), TY + S * u * k + C * (w - t / 2), Z + v]
-      strokes(iron, D ? [...frame, ...inner, ...leaves] : [frame[0], leaves[0], leaves[2]], { width: t, depth: t, place, back: true })
+      strokes(iron, D ? [...frame, ...inner, ...leaves] : [frame[0], leaves[0], leaves[2]], { figure: true, width: t, depth: t, place, back: true })
       if (D) box(iron, TX + C * 0.22 - 0.04, TX + C * 0.22 + 0.04, TY + S * 0.22 - 0.04, TY + S * 0.22 + 0.04, Z + 0.6, Z + 0.68, true, true)
     }
     const rod = (h: number, a: number, b: number) => box(iron, TX - h, TX + h, TY - h, TY + h, Z + a, Z + b, false)

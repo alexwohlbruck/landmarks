@@ -96,7 +96,7 @@ export function roman(p: Part, w: Wall, text: string, s0: number, s1: number, z:
     const real = (q: Pt[]): Pt[] => q.map(([u, v]) => [(u * f) / h, v])
     const place = (u: number, v: number): V3 => at((u * h) / f, v)
     strokes(p, paths.map(real), { width: weight, depth: 0, flat: true, place })
-    if (feet.length) strokes(p, feet.map(([u, v]): Pt[] => [[(u * f) / h - 0.15, v], [(u * f) / h + 0.15, v]]), { width: weight * 0.5, depth: 0, flat: true, place })
+    if (feet.length) strokes(p, feet.map(([u, v0]): Pt[] => { const v = v0 <= 0 ? v0 - weight / 4 : v0 >= 1 ? v0 + weight / 4 : v0; return [[(u * f) / h - 0.15, v], [(u * f) / h + 0.15, v]] }), { width: weight * 0.5, depth: 0, flat: true, place })
   }
 }
 
@@ -193,7 +193,7 @@ function build(detail: boolean) {
     const w = east(k, FX), c = 10.8, oval = (f: number, m: number): Pt[] => Array.from({ length: m }, (_, i) => { const a = (i * 2 * Math.PI) / m; return [YA + 0.84 * f * Math.cos(a), c + 0.6 * f * Math.sin(a)] })
     if (detail) { band(P.shade, w, oval(0.94, 24), oval(1, 24), 0.04, 0.04, true); for (let i = 0; i < 28; i++) { const a = ((i + 0.5) * 2 * Math.PI) / 28, r = [0.86, 0.74][i % 2]; strokes(P.shade, [[[0.45 * Math.cos(a) * 0.84 / 0.72, 0.43 * Math.sin(a)], [0.84 * r * Math.cos(a), 0.6 * r * Math.sin(a)]]], { width: 0.035, depth: 0, flat: true, place: (u, v) => w.p(YA + u, c + v, 0.03) }) } }
     const star = (e: number): Pt[] => [90, 210, 330, 90].map((q) => [0.4 * Math.cos((q * Math.PI) / 180), e * 0.4 * Math.sin((q * Math.PI) / 180)])
-    strokes(P.shade, [star(1), star(-1)], { width: detail ? 0.07 : 0.1, depth: 0, flat: true, place: (u, v) => w.p(YA + u, c + v, 0.05) })
+    strokes(P.shade, [star(1), star(-1)], { figure: true, width: detail ? 0.07 : 0.1, depth: 0, flat: true, place: (u, v) => w.p(YA + u, c + v, 0.05) })
   }
   k.box(rect(-4.5, -3.5, 11.8, 12.8), 8.4, 13.1, 'brick'); k.box(rect(-4.58, -3.42, 11.72, 12.88), 13.1, 13.3, 'dark', 'dark', true)
 
@@ -222,7 +222,7 @@ function build(detail: boolean) {
       reveal(P.white, w, arch, d); pierced(P.white, w, arch, [fan], d); reveal(P.white, w, fan, d - 0.1, d); pierced(P.window, w, fan, [], d - 0.1)
       const bars: Pt[][] = Array.from({ length: 5 }, (_, i) => { const a = ((i + 1) * Math.PI) / 6; return [[0, 0], [1.03 * Math.cos(a), 1.03 * Math.sin(a)]] })
       bars.push(Array.from({ length: 9 }, (_, i): Pt => { const a = (i * Math.PI) / 8; return [0.55 * Math.cos(a), 0.55 * Math.sin(a)] }))
-      strokes(P.white, bars, { width: 0.045, depth: 0, flat: true, place: (u, v) => w.p(YA + u, 5.92 + v, d - 0.07) })
+      strokes(P.white, bars, { figure: true, width: 0.045, depth: 0, flat: true, place: (u, v) => w.p(YA + u, 5.92 + v, d - 0.07) })
       w.rect('shade', YA - 0.012, YA + 0.012, FLOOR, 5.24, d + 0.02); w.rect('shade', YA - 1.14, YA + 1.14, 5.24, 5.28, d + 0.02)
       for (const e of [-1, 1]) for (const [a, b] of [[1.72, 2.2], [2.32, 2.55], [2.7, 4.35], [4.55, 5.05]]) band(P.shade, w, square(YA + e * 0.58, 0.36, a, b), square(YA + e * 0.58, 0.4, a - 0.04, b + 0.04), d + 0.02, d + 0.02, true)
       for (let i = 0; i < 6; i++) w.rect('shade', YA - 1.02 + i * 0.37, YA - 0.86 + i * 0.37, 5.42, 5.66, d + 0.02)
@@ -234,7 +234,7 @@ function build(detail: boolean) {
     plate(P.marble, w, [[YA - 0.1, 7.1], [YA + 0.1, 7.1], [YA + 0.16, 7.64], [YA - 0.16, 7.64]], 0.08, detail ? 0 : 0.08)
     for (const e of [-1, 1]) {
       const y = YA + e * 2.5; holes.push(sash(w, y, 0.38, 2.68, 4.28))
-      if (detail) strokes(P.white, [[[-0.24, 2.85], [0.24, 3.45], [-0.24, 4.05]], [[0.24, 2.85], [-0.24, 3.45], [0.24, 4.05]], [[-0.24, 2.92], [0.24, 2.92]], [[-0.24, 4.0], [0.24, 4.0]]], { width: 0.035, depth: 0, flat: true, place: (u, v) => w.p(y + u, v, -0.05) })
+      if (detail) strokes(P.white, [[[-0.24, 2.85], [0.24, 3.45], [-0.24, 4.05]], [[0.24, 2.85], [-0.24, 3.45], [0.24, 4.05]], [[-0.24, 2.92], [0.24, 2.92]], [[-0.24, 4.0], [0.24, 4.0]]], { figure: true, width: 0.035, depth: 0, flat: true, place: (u, v) => w.p(y + u, v, -0.05) })
     }
     pierced(P.brick, w, square(YA, HW, Z0, SOFFIT), detail ? holes : [])
     if (detail) {

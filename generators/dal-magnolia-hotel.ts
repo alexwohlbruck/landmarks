@@ -255,7 +255,7 @@ export function pegasus(p: Part, place: (u: number, v: number, w: number) => V3,
   slab(p, WING_FRONT.map(pg), -h - 0.15, h + 0.15, place)
   const pathM = LEGS.map((l) => l.map(pg))
   const shifted = (u: number, v: number, w: number) => place(u, v, w - h)
-  strokes(p, pathM, { width: 15 * PEG_SCALE, depth: thick, place: shifted, back: true })
+  strokes(p, pathM, { figure: true, width: 15 * PEG_SCALE, depth: thick, place: shifted, back: true })
 }
 export const PEG_SOCKET: Pt = pg([805, 835])
 

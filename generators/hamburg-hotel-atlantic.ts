@@ -465,7 +465,7 @@ function atlantic(): Letter[] {
     return { pen, face, w, gap }
   }
   const A = (gap: number) => L(0.92, gap, (p, x) => {
-    p.moveTo([x(0.12), 0]).lineTo([x(0.46), 1 - o * 1.75]).lineTo([x(0.8), 0])
+    p.moveTo([x(0.12), 0]).lineTo([x(0.46), 1 - o]).lineTo([x(0.8), 0])
     p.moveTo([x(0.23), 0.31]).lineTo([x(0.69), 0.31])
   })
   const T = (gap: number) => L(0.7, gap, (p, x) => { p.moveTo([x(0), 1 - o]).lineTo([x(0.7), 1 - o]); p.moveTo([x(0.35), 1 - o]).lineTo([x(0.35), 0]) })

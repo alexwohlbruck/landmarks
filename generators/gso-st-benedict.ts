@@ -119,7 +119,7 @@ function build(detail: boolean) {
     for (const x of [c - TH, c + TH]) { const a = w.p(x, 0), q: XY = [a[0], y - e * (y - (e > 0 ? NY : SY)) * e]; const s = (x > c) === (e > 0) ? k.wall([a[0], y], q) : k.wall([a[0], y], q); const f = (x > c) ? s : k.wall(q, [a[0], y]); f.rect('brick', 0, f.L, Z0, z(TH)) }
     w.block('stone', c - 1.5, c + 1.5, 3.42, 3.72, 0, 0.12, detail)
     // Tracery: three lights whose heads cross.
-    const line = (a: Pt[], t: number, d: number, m = 'dark') => strokes(P[m], [a], { width: t, depth: 0, flat: true, place: (u, v) => w.p(u, v, d) })
+    const line = (a: Pt[], t: number, d: number, m = 'dark') => strokes(P[m], [a], { figure: true, width: t, depth: 0, flat: true, place: (u, v) => w.p(u, v, d) })
     const d = detail ? -0.16 : 0.05, g = 0.44
     for (const s of [-1, 1]) { line([[c + s * g, 3.72], [c + s * g, 5.6]], 0.09, d); if (detail) { line([[c + s * g, 5.6], [c + s * 0.3, 6.25], [c - s * 0.05, 6.85], [c - s * 0.3, 7.08]], 0.07, d); line([[c + s * g, 5.6], [c + s * 0.6, 6.2], [c + s * 0.86, 6.52]], 0.07, d) } }
     line([[c - 1.32, 4.45], [c + 1.32, 4.45]], 0.09, d)
@@ -151,7 +151,7 @@ function build(detail: boolean) {
     if (detail) band(P.brick, w, pointed(c, 1.62, 5.95, 10.35, 1.75, 7), pointed(c, 1.95, 5.95, 10.72, 2.1, 7), 0.1, 0)
     // White louvre, brick panels, and the cross on the point.
     w.rect('white', c - 0.3, c + 0.3, 11.65, 13.0, 0.05); if (detail) for (let i = 0; i < 8; i++) w.rect('dark', c - 0.22, c + 0.22, 11.74 + i * 0.155, 11.81 + i * 0.155, 0.07)
-    if (detail) for (const s of [-1, 1]) strokes(P.brick, [[[s * 0.5, 11.45], [s * 2.2, 11.45], [s * 0.5, 13.05], [s * 0.5, 11.45]], [[s * 0.6, 11.55], [s * 1.25, 12.3]]], { width: 0.08, depth: 0, flat: true, place: (u, v) => w.p(c + u, v, 0.02) })
+    if (detail) for (const s of [-1, 1]) strokes(P.brick, [[[s * 0.5, 11.45], [s * 2.2, 11.45], [s * 0.5, 13.05], [s * 0.5, 11.45]], [[s * 0.6, 11.55], [s * 1.25, 12.3]]], { figure: true, width: 0.08, depth: 0, flat: true, place: (u, v) => w.p(c + u, v, 0.02) })
     for (const [a, z] of [[L.y1, roofZ(L.y1)], [T.y0, roofZ(T.y0)]] as Pt[]) plate(P.roof, w, [[a, z + 0.05], [c, RIDGE + 0.28], [c, RIDGE], [a, z - 0.24]], 0.14, -0.35, true)
     k.box(rect(FX - 0.35, FX + 0.25, c - 0.3, c + 0.3), RIDGE + 0.05, RIDGE + 0.5, 'white'); k.box(rect(FX - 0.12, FX + 0.02, c - 0.08, c + 0.08), RIDGE + 0.5, RIDGE + 1.6, 'white'); k.box(rect(FX - 0.12, FX + 0.02, c - 0.34, c + 0.34), RIDGE + 1.1, RIDGE + 1.25, 'white', 'white', true)
     pier((p) => rect(FX - 0.3, FX + p, 4.2, 4.85), [[0.45, 5.6, 6.05], [0.22, 8.5, 8.85]], 'front'); pier((p) => rect(FX - 0.3, FX + p, -2.75, -2.1), [[0.45, 5.6, 6.05], [0.22, 8.5, 8.85]], 'front')

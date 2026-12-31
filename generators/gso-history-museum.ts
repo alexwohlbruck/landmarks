@@ -141,8 +141,8 @@ function build(D: boolean) {
       const [c, r] = (([a, b]) => [Math.min(a, o.flat || o.split ? 2 : 3), b > 3 || o.flat ? Math.min(b, 2) : b])(o.bars ?? [2, 3]), bar = (a: number, b: number, z: number, y: number) => w.rect('red', a, b, z, y, d + 0.035)
       for (let i = 1; i < c; i++) { const x = x0 + ((x1 - x0) * i) / c; bar(x - 0.03, x + 0.03, o.z0 + f, top) }
       for (let i = 1; i < r; i++) { const z = o.z0 + f + ((top - o.z0 - f) * i) / r; bar(x0, x1, z - 0.03, z + 0.03) }
-      if (o.k === 'a') { bar(x0, x1, top - 0.025, top + 0.025); for (const a of [0.25, 0.5, 0.75]) strokes(P.red, [[[l.s, top], [l.s + (h - f) * Math.cos(a * Math.PI), top + (h - f) * Math.sin(a * Math.PI)]]], { width: 0.04, depth: 0, flat: true, place: (s, z) => w.p(s, z, d + 0.04) }) }
-      if (o.k === 'o') { bar(l.s - 0.04, l.s + 0.04, o.z0 + f, o.z1 - f); strokes(P.red, [[[-0.7, -0.7], [0.7, 0.7]], [[-0.7, 0.7], [0.7, -0.7]]].map((p) => p.map(([a, b]): Pt => [l.s + a * (h - f), (o.z0 + o.z1) / 2 + b * (h - f)])), { width: 0.04, depth: 0, flat: true, place: (s, z) => w.p(s, z, d + 0.03) }) }
+      if (o.k === 'a') { bar(x0, x1, top - 0.025, top + 0.025); for (const a of [0.25, 0.5, 0.75]) strokes(P.red, [[[l.s, top], [l.s + (h - f) * Math.cos(a * Math.PI), top + (h - f) * Math.sin(a * Math.PI)]]], { figure: true, width: 0.04, depth: 0, flat: true, place: (s, z) => w.p(s, z, d + 0.04) }) }
+      if (o.k === 'o') { bar(l.s - 0.04, l.s + 0.04, o.z0 + f, o.z1 - f); strokes(P.red, [[[-0.7, -0.7], [0.7, 0.7]], [[-0.7, 0.7], [0.7, -0.7]]].map((p) => p.map(([a, b]): Pt => [l.s + a * (h - f), (o.z0 + o.z1) / 2 + b * (h - f)])), { figure: true, width: 0.04, depth: 0, flat: true, place: (s, z) => w.p(s, z, d + 0.03) }) }
     }
     if (o.split) { const a = o.s - o.split / 2, b = o.s + o.split / 2, q = cut ? 0 : 0.05; w.rect(k.main, a, b, o.z0, o.z1, q); w.cross(k.main, a, o.z0, o.z1, d, q, false); w.cross(k.main, b, o.z0, o.z1, d, q, true) }
   }
@@ -332,7 +332,7 @@ function build(D: boolean) {
     const spr = 6.43, step = 3.55, f = (m: string, r: number, d: number, d0 = 0) => plate(P[m], w, [[c - r, spr], [c + r, spr], ...arcs(c, spr, r, 0, Math.PI, D ? 14 : 8)], d, d0)
     f('granite', 1.85, 0.22); if (D) { f('green', 1.52, 0.225, 0.225); f('granite', 1.49, 0.23, 0.23); f('green', 1.02, 0.235, 0.235) }
     f('white', 0.98, 0.24, 0.24)
-    if (D) { const z = Array.from({ length: 29 }, (_, i): Pt => { const a = (Math.PI * (i + 0.5)) / 29, r = i % 2 ? 1.36 : 1.14; return [c + r * Math.cos(a), spr + r * Math.sin(a)] }); strokes(P.bronze, [z], { width: 0.035, depth: 0, flat: true, place: (a, b) => w.p(a, b, 0.24) }) }
+    if (D) { const z = Array.from({ length: 29 }, (_, i): Pt => { const a = (Math.PI * (i + 0.5)) / 29, r = i % 2 ? 1.36 : 1.14; return [c + r * Math.cos(a), spr + r * Math.sin(a)] }); strokes(P.bronze, [z], { figure: true, width: 0.035, depth: 0, flat: true, place: (a, b) => w.p(a, b, 0.24) }) }
     w.rect('red', c - 0.86, c + 0.86, step, 6.28, 0.03); w.block('granite', c - 0.98, c + 0.98, 6.28, spr, 0, 0.2, true)
     if (D) { w.rect('green', c - 0.02, c + 0.02, step, 5.62, 0.045); w.rect('green', c - 0.86, c + 0.86, 5.62, 5.68, 0.045); for (const e of [-1, 1]) for (let i = 0; i < 4; i++) w.rect('bronze', c + e * 0.43 - 0.28, c + e * 0.43 + 0.28, step + 0.35 + i * 0.5, step + 0.38 + i * 0.5, 0.04) }
     for (const e of [-1, 1]) {

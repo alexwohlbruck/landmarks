@@ -125,3 +125,31 @@ test('a bend tighter than the stroke is wide leaves no hole', () => {
   // The u of Pillsbury's: a serif exactly half a stroke long.
   expect(holes([[[0.28, 0.55], [0.36, 0.55], [0.36, 0.1]]], 0.16)).toEqual([])
 })
+
+test('a trimmed point has no notch when `place` leaves out the depth', () => {
+  // Flat signs may map (u, v) only; every face must still turn to the reader.
+  const tris: V3[][] = []
+  const part = { quad: (a: V3, b: V3, c: V3, d: V3) => tris.push([a, b, c], [a, c, d]), tri: (...t: V3[]) => tris.push(t) } as unknown as Part
+  for (const path of [[[0, 0], [0.35, 1], [0.7, 0]], [[0, 1], [0.35, 0], [0.7, 1]]] as Pt[][]) strokes(part, [path], { width: 0.2, depth: 0, flat: true, place: (u, v) => [u, v, 0] })
+  for (const [a, b, c] of tris) expect((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])).toBeGreaterThan(-1e-9)
+})
+
+test('a figure keeps its square ends and its tips', () => {
+  const pts: V3[] = []
+  const part = { quad: (...q: V3[]) => pts.push(...q), tri: (...t: V3[]) => pts.push(...t) } as unknown as Part
+  strokes(part, [[[0, 1], [1, 0], [0, -1]]], { width: 0.2, depth: 0, flat: true, figure: true, place: (u, v) => [u, v, 0] })
+  expect(Math.max(...pts.map((p) => p[0]))).toBeCloseTo(1 + 0.1 * Math.SQRT2, 6)
+  expect(Math.max(...pts.map((p) => p[1]))).toBeCloseTo(1 + 0.1 * Math.SQRT1_2, 6)
+})
+
+test('a full stop moves to the line of the letters and keeps its size', () => {
+  const b = facePoints([[[0, 1], [0, 0], [0.5, 0]], [[1, 0], [1, 0.12]]]).filter((p) => p[0] > 0.8).map((p) => p[1])
+  expect(Math.min(...b)).toBeCloseTo(-0.1, 6)
+  expect(Math.max(...b)).toBeCloseTo(0.02, 6)
+})
+
+test('the arms of a Y run into its stem without a step', () => {
+  const pts = facePoints([[[0, 1], [0.35, 0.45], [0.7, 1]], [[0.35, 0.45], [0.35, 0]]])
+  // Just above the join only the stem's own edges and the arms' tip inside them.
+  for (const [u, v] of pts) if (v < 0.4) expect(Math.abs(u - 0.35)).toBeLessThan(0.1 + 1e-6)
+})

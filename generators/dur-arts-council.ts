@@ -277,7 +277,7 @@ function build(detail: boolean) {
         for (const ch of text) {
           const [adv, strokes, serifs] = SERIF[ch]
           letters(f, 'letter', strokes.map((p) => p.map(([u, v]) => [x + u * sx, up(z) + v * h] as Pt)), h * 0.17, (p) => p, 0, 0.02, true)
-          for (const [u, v, r] of serifs) f.rect('letter', x + (u - r) * sx, x + (u + r) * sx, up(z) + v * h - 0.05 * h, up(z) + v * h + 0.05 * h, 0.021)
+          for (const [u, v, r] of serifs) f.rect('letter', x + (u - r) * sx, x + (u + r) * sx, up(z) + (v - (v < 0.5 ? 0.085 : 0.05)) * h, up(z) + (v + (v > 0.5 ? 0.085 : 0.05)) * h, 0.021)
           x += adv * sx
         }
       }

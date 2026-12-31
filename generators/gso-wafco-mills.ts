@@ -86,8 +86,8 @@ function letter(c: string, w: number, h: number, t: number): Pen {
     case 'S': q.moveTo([w * 0.95, h * 0.8]).quadTo([w * 0.8, u], [m, u], 2).quadTo([a, u], [a, h * 0.74], 2).quadTo([a, h * 0.58], [m, h * 0.51], 2).quadTo([r, h * 0.43], [r, h * 0.27], 2).quadTo([r, a], [m, a], 2).quadTo([w * 0.18, a], [w * 0.04, h * 0.2], 2); break
     case 'N': q.moveTo([a, 0]).lineTo([a, h]); q.moveTo([a, h * 0.94]).lineTo([r, h * 0.06]); q.moveTo([r, 0]).lineTo([r, h]); break
     case 'M': q.moveTo([a, 0]).lineTo([a + w * 0.06, h]); q.moveTo([a + w * 0.06, h * 0.93]).lineTo([m, h * 0.28]).lineTo([r - w * 0.06, h * 0.93]); q.moveTo([r - w * 0.06, h]).lineTo([r, 0]); break
-    case 'A': q.moveTo([a, 0]).lineTo([m, u]).lineTo([r, 0]); q.moveTo([w * 0.24, h * 0.3]).lineTo([w * 0.76, h * 0.3]); break
-    case 'W': q.moveTo([a, h]).lineTo([w * 0.29, a]).lineTo([m, h * 0.8]).lineTo([w * 0.71, a]).lineTo([r, h]); break
+    case 'A': q.moveTo([a, 0]).lineTo([m, h]).lineTo([r, 0]); q.moveTo([w * 0.24, h * 0.3]).lineTo([w * 0.76, h * 0.3]); break
+    case 'W': q.moveTo([a, h]).lineTo([w * 0.29, 0]).lineTo([m, h * 0.8]).lineTo([w * 0.71, 0]).lineTo([r, h]); break
     default: throw new Error(`no letter ${c}`)
   }
   return q

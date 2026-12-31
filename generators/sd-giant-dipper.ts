@@ -639,7 +639,7 @@ function signs(P: Parts, fine: boolean, bead: (c: V3, r: number) => void) {
     const q = (a: number, b: number): Pt => [(a - 478) / 440, (640 - b) / 440]
     panel(red, gd, -0.72, 0.72, 0, 1.5, 0); panel(white, gd, -0.63, 0.63, 0.09, 1.41, 0.015); poly(white, [gd(-0.72, 0, -0.06), gd(0.72, 0, -0.06), gd(0.72, 1.5, -0.06), gd(-0.72, 1.5, -0.06)], mul(gn, -1))
     for (const u of [-0.6, 0.6]) rod(black, gd(u, -Z(3.75), -0.1), gd(u, 1.4, -0.1), 0.1)
-    const ink = (paths: Pt[][], width: number) => strokes(black, paths, { width, depth: 0.03, place: gd, flat: true })
+    const ink = (paths: Pt[][], width: number, figure = false) => strokes(black, paths, { lines: [], figure, width, depth: 0.03, place: gd, flat: true })
     let gx = q(330, 0)[0]
     for (const c of 'GIANT') {
       const g = c === 'G' ? new Pen().moveTo([0.6, 0.78]).cubicTo([0.46, 0.98], [0.1, 0.9], [0.1, 0.5], 4).cubicTo([0.1, 0.06], [0.6, 0.04], [0.62, 0.46], 4).lineTo([0.38, 0.46]).paths : c === 'I' ? new Pen().moveTo([0.1, 0]).lineTo([0.1, 1]).paths : eastGlyph(c)[0]
@@ -650,7 +650,7 @@ function signs(P: Parts, fine: boolean, bead: (c: V3, r: number) => void) {
     for (const c of 'DIPPER') {
       const w = c === 'I' ? 0.2 : 0.58, tall = 0.36 - dx * 0.02, g = c === 'I' ? new Pen().moveTo([0.1, 0]).lineTo([0.1, 1]).paths : c === 'R' ? new Pen().moveTo([0.13, 0]).lineTo([0.13, 0.9]).lineTo([0.3, 0.9]).cubicTo([0.56, 0.9], [0.56, 0.45], [0.3, 0.45], 4).lineTo([0.13, 0.45]).moveTo([0.3, 0.45]).cubicTo([0.5, 0.2], [0.7, -0.1], [1.25, -0.02], 5).paths : eastGlyph(c)[0]
       const [u0, v0] = q(232, 424)
-      ink(g.map((r) => r.map(([a, b]) => { const u = u0 + dx + a * 0.3; return [u, v0 + rise(u - u0) + b * tall] as Pt })), 0.052); dx += w * 0.33
+      ink(g.map((r) => r.map(([a, b]) => { const u = u0 + dx + a * 0.3; return [u, v0 + rise(u - u0) + b * tall] as Pt })), 0.052, true); dx += w * 0.33
     }
     ink([[q(230, 252), q(230, 130)]], 0.02); poly(black, [gd(...q(240, 135), 0.03), gd(...q(240, 208), 0.03), gd(...q(310, 175), 0.03), gd(...q(375, 172), 0.03), gd(...q(310, 150), 0.03)], gn)
     panel(red, gd, ...([q(466, 0)[0], q(698, 0)[0], q(0, 458)[1], q(0, 358)[1]] as [number, number, number, number]), 0.03)

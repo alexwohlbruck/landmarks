@@ -278,7 +278,7 @@ function reliefPlace(T: number[]) {
 type Place = (u: number, v: number, w: number) => V3
 /** Strokes laid out from their own first point, so a bent place() keeps its directions. */
 const strokes = (part: Part, paths: Pt[][], o: StrokeOptions) => {
-  for (const p of paths) { const [x, y] = p[0]; rawStrokes(part, [p.map(([u, v]) => [u - x, v - y] as Pt)], { ...o, place: (u, v, w) => o.place(u + x, v + y, w) }) }
+  for (const p of paths) { const [x, y] = p[0]; rawStrokes(part, [p.map(([u, v]) => [u - x, v - y] as Pt)], { ...o, lines: o.lines?.map((v) => v - y), place: (u, v, w) => o.place(u + x, v + y, w) }) }
 }
 /** A flat shape raised off a face: its outline in (u, v), closed sides. */
 function raise(part: Part, pts: Pt[], place: Place, w: number, w0 = -0.12, cuts?: number[]) {
@@ -342,7 +342,7 @@ function ribbon(part: Part, A: Pt[], B: Pt[], place: Place, w: number, sides = t
 /** Diego Rivera's relief, traced from ProtoplasmaKid's photo 01 of 2026 in its own pixels. */
 function relief(g: Parts, T: number[], detail: boolean) {
   const place = reliefPlace(T), cuts = T.map((t) => (t > Math.PI ? t / D - 360 : t / D)).filter((t) => Math.abs(t) < 14), px = (p: Pt[]) => p.map(([x, y]) => [x, -y] as Pt)
-  const line = (part: Part, paths: Pt[][], o: StrokeOptions) => strokes(part, paths.map((p) => atCuts(p, cuts)), o)
+  const line = (part: Part, paths: Pt[][], o: StrokeOptions) => strokes(part, paths.map((p) => atCuts(p, cuts)), { ...o, figure: true })
   const fill = (part: Part, p: Pt[], pl: Place, w: number) => raise(part, p, pl, w, -0.12, cuts)
   const sheet = (part: Part, A: Pt[], B: Pt[], pl: Place, w: number) => {
     const X: Pt[] = [], Y: Pt[] = []
@@ -418,26 +418,26 @@ const signPlace: Place = (s, z, w) => signAt(SIGN.a0 + s / SIGN.r1, SIGN.r1 + w,
 const GLYPH: Record<string, [number, () => Pen]> = {
   E: [0.95, () => new Pen().moveTo([0.95, 1]).lineTo([0, 1]).lineTo([0, 0]).lineTo([0.95, 0]).moveTo([0.02, 0.5]).lineTo([0.88, 0.5])],
   S: [1.05, () => new Pen().moveTo([1.02, 0.78]).quadTo([1, 1], [0.8, 1], 3).lineTo([0.24, 1]).quadTo([0.02, 1], [0.02, 0.76], 3).quadTo([0.02, 0.54], [0.26, 0.52], 3).lineTo([0.8, 0.48]).quadTo([1.05, 0.46], [1.05, 0.24], 3).quadTo([1.05, 0], [0.82, 0], 3).lineTo([0.24, 0]).quadTo([0.02, 0], [0, 0.24], 3)],
-  T: [1.05, () => new Pen().moveTo([0, 1]).lineTo([1.05, 1]).moveTo([0.525, 0.98]).lineTo([0.525, -0.08])],
-  A: [1.15, () => new Pen().moveTo([0, -0.07]).lineTo([0.55, 1.05]).moveTo([0.6, 1.05]).lineTo([1.15, -0.07]).moveTo([0.2, 0.3]).lineTo([0.95, 0.3])],
+  T: [1.05, () => new Pen().moveTo([0, 1]).lineTo([1.05, 1]).moveTo([0.525, 0.98]).lineTo([0.525, 0])],
+  A: [1.15, () => new Pen().moveTo([0, 0]).lineTo([0.575, 1]).lineTo([1.15, 0]).moveTo([0.2, 0.3]).lineTo([0.95, 0.3])],
   D: [1.1, () => new Pen().moveTo([0, 0]).lineTo([0, 1]).lineTo([0.7, 1]).quadTo([1.1, 1], [1.1, 0.6], 3).lineTo([1.1, 0.4]).quadTo([1.1, 0], [0.7, 0], 3).lineTo([0, 0])],
-  I: [0.02, () => new Pen().moveTo([0.01, -0.08]).lineTo([0.01, 1.08])],
+  I: [0.02, () => new Pen().moveTo([0.01, 0]).lineTo([0.01, 1])],
   O: [1.15, () => new Pen().moveTo([0.3, 0]).quadTo([0, 0], [0, 0.32], 3).lineTo([0, 0.68]).quadTo([0, 1], [0.3, 1], 3).lineTo([0.85, 1]).quadTo([1.15, 1], [1.15, 0.68], 3).lineTo([1.15, 0.32]).quadTo([1.15, 0], [0.85, 0], 3).lineTo([0.3, 0])],
-  L: [0.9, () => new Pen().moveTo([0, 1.08]).lineTo([0, 0]).lineTo([0.9, 0])],
-  M: [1.3, () => new Pen().moveTo([0, -0.08]).lineTo([0, 1.08]).moveTo([0.05, 1.04]).lineTo([0.63, 0]).moveTo([0.67, 0]).lineTo([1.25, 1.04]).moveTo([1.3, 1.08]).lineTo([1.3, -0.08])],
-  P: [1.05, () => new Pen().moveTo([0, -0.08]).lineTo([0, 1]).lineTo([0.76, 1]).quadTo([1.05, 1], [1.05, 0.68], 3).quadTo([1.05, 0.38], [0.76, 0.38], 3).lineTo([0.02, 0.38])],
+  L: [0.9, () => new Pen().moveTo([0, 1]).lineTo([0, 0]).lineTo([0.9, 0])],
+  M: [1.3, () => new Pen().moveTo([0, 0]).lineTo([0, 1]).lineTo([0.65, 0]).lineTo([1.3, 1]).lineTo([1.3, 0])],
+  P: [1.05, () => new Pen().moveTo([0, 0]).lineTo([0, 1]).lineTo([0.76, 1]).quadTo([1.05, 1], [1.05, 0.68], 3).quadTo([1.05, 0.38], [0.76, 0.38], 3).lineTo([0.02, 0.38])],
   C: [1.1, () => new Pen().moveTo([1.1, 0.72]).quadTo([1.1, 1], [0.82, 1], 3).lineTo([0.3, 1]).quadTo([0, 1], [0, 0.68], 3).lineTo([0, 0.32]).quadTo([0, 0], [0.3, 0], 3).lineTo([0.82, 0]).quadTo([1.1, 0], [1.1, 0.28], 3)],
-  U: [1.1, () => new Pen().moveTo([0, 1.08]).lineTo([0, 0.32]).quadTo([0, 0], [0.3, 0], 3).lineTo([0.8, 0]).quadTo([1.1, 0], [1.1, 0.32], 3).lineTo([1.1, 1.08])],
-  N: [1.1, () => new Pen().moveTo([0, -0.08]).lineTo([0, 1.08]).moveTo([0.05, 1.04]).lineTo([1.05, -0.04]).moveTo([1.1, -0.08]).lineTo([1.1, 1.08])],
-  V: [1.15, () => new Pen().moveTo([0, 1.07]).lineTo([0.55, -0.05]).moveTo([0.6, -0.05]).lineTo([1.15, 1.07])],
-  R: [1.08, () => new Pen().moveTo([0, -0.08]).lineTo([0, 1]).lineTo([0.78, 1]).quadTo([1.05, 1], [1.05, 0.7], 3).quadTo([1.05, 0.42], [0.78, 0.42], 3).lineTo([0.02, 0.42]).moveTo([0.72, 0.42]).lineTo([1.08, -0.08])],
+  U: [1.1, () => new Pen().moveTo([0, 1]).lineTo([0, 0.32]).quadTo([0, 0], [0.3, 0], 3).lineTo([0.8, 0]).quadTo([1.1, 0], [1.1, 0.32], 3).lineTo([1.1, 1])],
+  N: [1.1, () => new Pen().moveTo([0, 0]).lineTo([0, 1]).lineTo([1.1, 0]).lineTo([1.1, 1])],
+  V: [1.15, () => new Pen().moveTo([0, 1]).lineTo([0.575, 0]).lineTo([1.15, 1])],
+  R: [1.08, () => new Pen().moveTo([0, 0]).lineTo([0, 1]).lineTo([0.78, 1]).quadTo([1.05, 1], [1.05, 0.7], 3).quadTo([1.05, 0.42], [0.78, 0.42], 3).lineTo([0.02, 0.42]).moveTo([0.72, 0.42]).lineTo([1.08, 0])],
 }
 function word(part: Part, text: string, s0: number, s1: number, z: number, cap: number) {
   const W = 0.16, sum = [...text].reduce((s, c) => s + GLYPH[c][0] + W, 0), gap = ((s1 - s0) / cap - sum) / (text.length - 1)
   let x = W / 2
   for (const c of text) {
     const [w, make] = GLYPH[c]
-    strokes(part, make().paths, { width: W, depth: 0.16, place: (u, v, d) => signPlace(s0 + (x + u) * cap, z + v * cap, d < 0.001 ? -0.12 : d) })
+    strokes(part, make().paths, { lines: [0, 1], width: W, depth: 0.16, place: (u, v, d) => signPlace(s0 + (x + u) * cap, z + v * cap, d < 0.001 ? -0.12 : d) })
     x += w + W + gap
   }
 }
@@ -445,7 +445,7 @@ function word(part: Part, text: string, s0: number, s1: number, z: number, cap: 
 /** The university's coat of arms on the sign, its large lines, traced from photo 09 of 2026 in its own pixels; the mottoes are left out. */
 function crest(g: Parts) {
   const S = 5.1 / 152, place: Place = (x, up, w) => signPlace(21.6 + (x - 1668) * S, 16.4 + (800 + up - 0.15 * (x - 1680)) / 34.7, w < 0.001 ? -0.04 : w)
-  const px = (p: Pt[]) => p.map(([x, y]) => [x, -y] as Pt), line = (p: Pt[], w = 2.6, d = 0.12) => strokes(g.dark, [px(p)], { width: w, depth: d, place }), fill = (p: Pt[], d = 0.1) => raise(g.red, px(p), place, d, -0.04)
+  const px = (p: Pt[]) => p.map(([x, y]) => [x, -y] as Pt), line = (p: Pt[], w = 2.6, d = 0.12) => strokes(g.dark, [px(p)], { figure: true, width: w, depth: d, place }), fill = (p: Pt[], d = 0.1) => raise(g.red, px(p), place, d, -0.04)
   line([[1680, 647], [1700, 638], [1730, 631], [1760, 627], [1790, 627], [1816, 633], [1813, 646], [1790, 641], [1760, 641], [1730, 645], [1705, 652], [1686, 660], [1680, 647]])
   line([[1715, 677], [1781, 672], [1780, 715], [1772, 735], [1758, 753], [1744, 764], [1728, 753], [1716, 735], [1714, 715], [1715, 677]])
   line([[1723, 685], [1772, 681], [1771, 715], [1764, 731], [1744, 753], [1729, 735], [1722, 718], [1723, 685]], 2, 0.15)
