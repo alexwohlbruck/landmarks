@@ -21,8 +21,75 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling (2026 rework)",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "David Childs",
+      "kind": "person",
+      "role": "architect of the building (2014)",
+      "url": "https://en.wikipedia.org/wiki/David_Childs"
+    },
+    {
+      "name": "Skidmore, Owings & Merrill",
+      "kind": "organization",
+      "role": "architecture firm of the building (2014)",
+      "url": "https://en.wikipedia.org/wiki/SOM_(architectural_firm)"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "One World Trade Center: Top and spire",
+      "url": "https://commons.wikimedia.org/wiki/File:One_World_Trade_Center,_top_and_spire.JPG",
+      "author": "Opencooper",
+      "license": "CC0"
+    },
+    {
+      "title": "One World Trade Center: Blue hour",
+      "url": "https://commons.wikimedia.org/wiki/File:One_World_Trade_Center_at_blue_hour,_New_York_City.jpg",
+      "author": "Christian David",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "One World Trade Center: From the Hudson",
+      "url": "https://commons.wikimedia.org/wiki/File:One_World_Trade_Center_in_April_2016.jpg",
+      "author": "Ron Cogswell",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "One World Trade Center: From the Liberty Street Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-05-20_15_07_24_View_toward_One_World_Trade_Center_from_the_east_end_of_the_Liberty_Street_Bridge_over_New_York_State_Route_9A_(West_Side_Highway)_in_Manhattan,_New_York_City,_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "One World Trade Center: Podium and curtain wall",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_-_Freedom_tower.jpg",
+      "author": "Oleg Yunakov",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "One World Trade Center: Looking up from the corner",
+      "url": "https://commons.wikimedia.org/wiki/File:Looking_Up_At_One_World_Trade_Center.jpg",
+      "author": "Liam Enea",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "One World Trade Center: Crown from the air",
+      "url": "https://commons.wikimedia.org/wiki/File:CBP_Returns_to_the_Freedom_Tower_WTC_(29162542284).jpg",
+      "author": "U.S. Customs and Border Protection",
+      "license": "Public domain"
+    },
+    {
+      "title": "One World Trade Center, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/One_World_Trade_Center"
+    }
+  ]
 }
