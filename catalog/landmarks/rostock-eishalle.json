@@ -1,0 +1,15 @@
+{
+  "id": "rostock-eishalle",
+  "name": "Eishalle Rostock",
+  "model": "rostock-eishalle",
+  "place": "rostock",
+  "lng": 12.0975482,
+  "lat": 54.0830289,
+  "bearing": 27.44,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1313736",
+  "replaces": [
+    "way/33781287"
+  ]
+}

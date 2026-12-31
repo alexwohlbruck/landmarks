@@ -1,0 +1,80 @@
+{
+  "id": "rostock-eishalle",
+  "file": "models/rostock-eishalle.glb",
+  "detail": "models/rostock-eishalle.detail.glb",
+  "detailZoom": 17,
+  "source": "generators/rostock-eishalle.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "arena",
+    "ice-rink",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Rostock's ice rink of 1971 on Schillingallee: seven sky-blue portal frames stand outside the hall and carry a sawtooth of six pale roof bays, over folded pastel-yellow concrete walls, a band of translucent siding with blue and yellow signs, and a long brick wall under a turquoise band on the street side.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostocker Eishalle",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostocker_Eishalle.JPG",
+      "author": "M.Meisser",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-09 (street corner)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=07b06849-386d-42fe-8f00-6f55945df097",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-09 (street corner)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=7b85f9a8-cba7-4267-84c4-6aa54177eae5",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-09 (brick side)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=01f2abc1-8f38-4964-9cd6-624ead6be530",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-09 (brick side and door)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=c1e74fbc-df5d-4761-bf04-bc811e45bf32",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax street photo, 2025-09-09 (entrance front)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=f0c179b5-16e1-400f-87d0-220647482996",
+      "author": "!i!",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM and DOP (Mecklenburg-Vorpommern)",
+      "url": "https://www.geodaten-mv.de/",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Eishalle Rostock, German Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Eishalle_Rostock"
+    }
+  ]
+}
