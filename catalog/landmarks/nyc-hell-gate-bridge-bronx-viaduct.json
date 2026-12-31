@@ -1,0 +1,16 @@
+{
+  "id": "nyc-hell-gate-bridge-bronx-viaduct",
+  "name": "Hell Gate Bridge, Randalls Island and Bronx viaduct",
+  "model": "nyc-hell-gate-bridge-bronx-viaduct",
+  "lng": -73.9156907,
+  "lat": 40.7981822,
+  "bearing": 314.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/1256780010",
+    "way/1256780016",
+    "way/1256780015"
+  ],
+  "place": "new-york-area"
+}
