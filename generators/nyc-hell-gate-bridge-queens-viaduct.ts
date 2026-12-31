@@ -30,7 +30,7 @@
  *
  * Sources:
  * - OSM: the outline; streets for the arches' places; no supports mapped.
- * - Lidar (USGS 3DEP NY_NewYorkCity 2017), returns within 32 m of the centre
+ * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), returns within 32 m of the centre
  *   line. Measured: the centre line (the deck's edges, smoothed), the track
  *   bed every 20 m, the deck's width (17 m on steel, 19 m on concrete, which
  *   shows where each begins), every pier's station from its cornice, the

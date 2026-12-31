@@ -34,7 +34,7 @@
  *   way/278346567 (the east wing), way/278346550 (Cullman building) and the
  *   parts inside them; way/282907126, the garden wall, 5 m. OSM's 74.8 m for
  *   the office tower agrees with lidar.
- * - Lidar, USGS 3DEP NY_NewYorkCity (2017), read on a 0.5 m grid in this
+ * - Lidar, USGS 3DEP NY_NewYorkCity (flown March–April 2014), read on a 0.5 m grid in this
  *   frame. MEASURED: every roof height and step here (25, 31, 33.5, 75, and
  *   8 m for the garden canopy) and the edges of the porches and roofs.
  * - Photo cameras were solved from 6-10 building corners each; the corners

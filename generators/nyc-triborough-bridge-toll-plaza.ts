@@ -13,10 +13,10 @@
  * Sources:
  * - OSM: the outline relation/5891266, whose edges the decks follow, and the
  *   roads under it, which no column or wall stands in.
- * - Lidar (USGS 3DEP NY_NewYorkCity 2017), every return within 14 m of the OSM
+ * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), every return within 14 m of the OSM
  *   outline, heights in m NAVD88.
  *   Measured: all decks every 12 m, the lamps.
- * - USGS NAIP: the toll booths of the 2017 lidar are gone and a gantry stands
+ * - USGS NAIP: the toll booths of the 2014 lidar are gone and a gantry stands
  *   further west; its height, 7.6 m, is estimated.
  * - Photos (Wikimedia Commons), all evidence:
  *   - a ramp and its wall (Tdorante10, CC BY-SA 4.0):

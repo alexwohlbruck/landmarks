@@ -37,7 +37,7 @@
  * Evidence
  * - OSM way/388436810: one outline for the whole complex, no parts. It does
  *   include the Gilder Center, whose curving front is its west edge.
- * - Lidar, USGS 3DEP NY_NewYorkCity (2017), 0.5 m grid in the model's frame.
+ * - Lidar, USGS 3DEP NY_NewYorkCity (flown March–April 2014), 0.5 m grid in the model's frame.
  *   MEASURED: every roof, ridge and eave south, east and north of the Gilder
  *   Center, the corner towers (48.8 m), the cube (34.2 m), the terrace (5.3 m)
  *   and the ground.

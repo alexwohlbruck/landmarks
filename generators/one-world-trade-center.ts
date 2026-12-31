@@ -19,7 +19,7 @@
  * https://cdn.archilovers.com/projects/d9ddddde-e0d4-4a0b-8326-81d53b479c75.pdf
  *
  * MEASURED: plan from OSM (ODbL), a 65 m square; USGS 3DEP lidar
- * NY_NewYorkCity (2017), above the plaza: coping 417 m, ring platform 427 m between 15 and 22 m
+ * NY_NewYorkCity (flown March–April 2014), above the plaza: coping 417 m, ring platform 427 m between 15 and 22 m
  * out, tip 541.3 m, and four stays on the square's diagonals running from
  * 4 m out at 456 m to 12.7 m out at 430 m.
  *

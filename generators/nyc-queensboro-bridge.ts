@@ -42,7 +42,7 @@
  * The map owns the road surfaces; the model owns the two paths and the
  * stretch of elevated railway that crosses the outline at Queensboro Plaza.
  *
- * Measured (USGS 3DEP lidar, NY_NewYorkCity, 2017, every return within 30 m of
+ * Measured (USGS 3DEP lidar, NY_NewYorkCity, flown March–April 2014, every return within 30 m of
  * the axis): the towers' places (spans 360.2, 192.3 and 299.8 m); all 119
  * joints of the top chord and which way every diagonal leans; the truss
  * planes 18.4 m apart; platforms 101.8 m on the island, 97.1 Queens, 94.7

@@ -25,7 +25,7 @@
  * Sources:
  * - OSM: the outline; the two Bronx Kill abutments, way/1256780016 and
  *   way/1256780015 (bridge:support).
- * - Lidar (USGS 3DEP NY_NewYorkCity 2017), returns within 32 m of the centre
+ * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), returns within 32 m of the centre
  *   line. Measured: the centre line and each branch's edges, the track bed
  *   every 20 m, every pier's station from its cornice, the bents' stations
  *   (20 m apart) from their columns, the pylons' tiers and ball (top 15 m over

@@ -12,7 +12,7 @@
  *
  * Sources:
  * - OSM: inside relation/5891266; the walks, way/46627097 and way/46627101.
- * - Lidar (USGS 3DEP NY_NewYorkCity 2017), every return within 14 m of the OSM
+ * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), every return within 14 m of the OSM
  *   outline, heights in m NAVD88.
  *   Measured: every span's portals, panel points and top chord; the trusses
  *   28.7 m apart; the road; the pylons' plan and tops, 32.7 and 32.2; the end
@@ -32,7 +32,7 @@
  *   (OSM way/46627098 gives its line), and the piers between the approach spans,
  *   seen only from far off.
  *
- * Doubts: OSM shows a newer ramp on the west side, way/1287205187, that the 2017
+ * Doubts: OSM shows a newer ramp on the west side, way/1287205187, that the 2014
  * lidar doesn't; it isn't drawn.
  */
 import { type V3 } from './mesh'

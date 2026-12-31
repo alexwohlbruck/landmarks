@@ -18,7 +18,7 @@
  * Sources:
  * - OSM: way/576003316 (man_made=bridge), towers way/1016646456 and
  *   way/1016646459.
- * - Lidar (USGS 3DEP NY_NewYorkCity 2017), every return within 14 m of the OSM
+ * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), every return within 14 m of the OSM
  *   outline, heights in m NAVD88.
  *   Measured: the machinery house's steps, 57, 59.6, 63.8 and 67.2, and its
  *   plan; the lattice's levels; the arch's crown, about 50; the top chords and

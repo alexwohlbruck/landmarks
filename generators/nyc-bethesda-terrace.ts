@@ -31,7 +31,7 @@
  * The ground. The map fills the terrain under a flat model from the ground
  * round it, so it climbs from the plaza to the drive through the Arcade: about
  * the lowest 0.7 m of the arches is under it, and a dark backing just inside
- * them stands for the hall. The 2017 DEM blurs the well's sheer walls into
+ * them stands for the hall. The DEM from that flight blurs the well's sheer walls into
  * slopes, which cover much of the grand stair. `terrain.ts check` reports those
  * steps as buried; they are at their real heights. `opening` cuts both places
  * open for a map that can, and `.below.glb` then draws the loggia, the hall
@@ -39,7 +39,7 @@
  * and the whole stair.
  *
  * Evidence
- * - Lidar: USGS 3DEP NY_NewYorkCity (2017), 0.5 m grid. Measured, above the
+ * - Lidar: USGS 3DEP NY_NewYorkCity (flown March–April 2014), 0.5 m grid. Measured, above the
  *   plaza: drive and deck 5.9; stair landings 2.95 (drawn 3.0); flights from
  *   y = 12.2 to 4.6 and from about -0.5 to -7; walls' centre lines 11.5 and
  *   23.9 either side of the axis; screen walls' tops 8.0-8.1, urns 9.1; landing

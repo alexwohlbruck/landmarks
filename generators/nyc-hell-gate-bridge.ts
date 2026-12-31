@@ -52,7 +52,7 @@
  * - OSM: way/394608567 (man_made=bridge, the span's outline), towers
  *   way/1016643613 (Wards Island) and way/1016643614 (Queens),
  *   bridge:support, about 44 x 27 m at their feet.
- * - Lidar (USGS 3DEP NY_NewYorkCity 2017): the top chord's top, over -1 m
+ * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014): the top chord's top, over -1 m
  *   NAVD88, 94.2 m at the crown, 89.5 at ±50 m, 75.4 at ±100, 61.7 at ±130, 58
  *   m where it meets the towers; bottom chord about 76–81 m at the crown,
  *   66–70 at ±60, at the deck near ±100 and down to about 18–22 m at ±140; the

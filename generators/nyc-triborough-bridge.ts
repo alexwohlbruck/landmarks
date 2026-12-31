@@ -41,7 +41,7 @@
  * Sources:
  * - OSM: way/576000507 and relation/5891266 (man_made=bridge), towers
  *   way/1016642595 and way/1016642596 (bridge:support=pylon, height 96).
- * - Lidar (USGS 3DEP NY_NewYorkCity 2017), every return within 14 m of the OSM
+ * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), every return within 14 m of the OSM
  *   outline, heights in m NAVD88.
  *   Measured: tower tops 105.8, lantern steps 97, 100.5 and 102.3, struts'
  *   tops 95.3, 75.9 and 60.7; cables' parabola, 55.4 at mid-span and 96.6 at the

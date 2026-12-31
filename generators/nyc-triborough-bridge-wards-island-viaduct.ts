@@ -15,7 +15,7 @@
  * Sources:
  * - OSM: the outline relation/5891266, whose edges the decks follow, and the
  *   roads under it, which no column or wall stands in.
- * - Lidar (USGS 3DEP NY_NewYorkCity 2017), every return within 14 m of the OSM
+ * - Lidar (USGS 3DEP NY_NewYorkCity, flown March–April 2014), every return within 14 m of the OSM
  *   outline, heights in m NAVD88.
  *   Measured: the decks' heights every 12 m, the slip road, the path, the lamps,
  *   the first eight bents of the bend.

@@ -37,7 +37,7 @@
  * north side of the tallest hill; overlooks at the NW, SW and SE corners;
  * trees to 35 ft (11 m).
  *
- * No lidar: the USGS 3DEP NYC flight (2017) predates the island, so every
+ * No lidar: the USGS 3DEP NYC flight (2014) predates the island, so every
  * height here is from the published range and the photos.
  *
  * Reworked December 2026 (second time): the pots, the edge's heights, the

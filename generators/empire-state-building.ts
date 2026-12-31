@@ -18,7 +18,7 @@
  * - OSM building parts (ODbL): way/137425131, 137425133, 137425128, 137425127,
  *   137425129, 137425125, 137425144, 137425142. Their plans have the recess and
  *   agree with the drawings to about 0.2 m. Their heights are rounded guesses.
- * - Setback heights MEASURED from USGS 3DEP lidar NY_NewYorkCity (2017), less
+ * - Setback heights MEASURED from USGS 3DEP lidar NY_NewYorkCity (flown March–April 2014), less
  *   the 3.7 m between its lowest return and the street: 77.3, 92.3, 111.5,
  *   263.5, 296, 313, deck 320. The older 75/90/115/255/290/310 were OSM's.
  * - PUBLISHED: setbacks at the 6th, 21st, 25th, 30th, 72nd, 81st and 85th
