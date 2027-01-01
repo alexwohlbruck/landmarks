@@ -25,76 +25,16 @@ import {
   len,
   writeGlb,
 } from './mesh'
+import { cars as trainCars } from './walibi-trains'
+import { hallFront, riverStation, scenery } from './walibi-stations'
+import { bigW, walibi, word } from './walibi-signs'
+import { X, Y, Z, add, box, dot, mid, mul, offset, parts, pi, point, rod, unit } from './walibi-shapes'
 import { PALETTE as pal, finish } from './palette'
 import { train, type CarParts, type Ride, type Shuttle } from './coaster-train'
 import data from './walibi-track.json'
 import { writeFileSync } from 'node:fs'
 import type { TrackFrame as Frame } from './coaster-kit'
 type Key = keyof typeof data
-const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
-const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k]
-const unit = (a: V3) => mul(a, 1 / (len(a) || 1)),
-  Z: V3 = [0, 0, 1],
-  X: V3 = [1, 0, 0],
-  Y: V3 = [0, 1, 0]
-const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-const offset = (p: V3, t: V3, x: number, l: V3, y: number, z = 0) => add(add(add(p, mul(t, x)), mul(l, y)), mul(Z, z))
-const point = (f: Frame, l: number, h: number) => add(add(f.p, mul(f.left, l)), mul(f.up, h))
-const mid = (a: V3, b: V3) => mul(add(a, b), 0.5)
-const pi = Math.PI
-function box(q: Part, c: V3, w: number, d: number, h: number, x = X, y = Y, z = Z) {
-  const ring = (k: number) =>
-    [
-      [-1, -1],
-      [1, -1],
-      [1, 1],
-      [-1, 1],
-    ].map(([u, v]) => add(add(add(c, mul(x, (u * w) / 2)), mul(y, (v * d) / 2)), mul(z, (h * k) / 2)))
-  const a = ring(-1),
-    b = ring(1)
-  q.loft([a, b])
-  q.cap(b, true)
-  q.cap(a, false)
-}
-function rod(q: Part, a: V3, b: V3, r: number, n = 5, cap = false) {
-  const t = unit(sub(b, a)),
-    u = unit(cross(Math.abs(t[2]) > 0.94 ? X : Z, t)),
-    v = cross(t, u)
-  const dirs = Array.from({ length: n }, (_, i) =>
-    add(mul(u, Math.cos((i * 2 * pi) / n)), mul(v, Math.sin((i * 2 * pi) / n))),
-  )
-  const ring = (p: V3) => dirs.map((d) => add(p, mul(d, r)))
-  const A = ring(a),
-    B = ring(b)
-  // Cut raking legs at the footing plane before deepening foundations.
-  if (a[2] === 0 && b[2] > 0.3) {
-    for (const p of A) p[2] = 0
-    if (cap) for (const p of B) p[2] = b[2]
-  }
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n,
-      x = dirs[i],
-      y = dirs[j]
-    q.tri(A[i], A[j], B[j], undefined, undefined, undefined, [x, y, y])
-    q.tri(A[i], B[j], B[i], undefined, undefined, undefined, [x, y, x])
-  }
-  if (cap) {
-    q.cap(A, false)
-    q.cap(B, true)
-  }
-}
-function parts() {
-  const p = new Map<MaterialSpec, Part>()
-  return {
-    get(m: MaterialSpec) {
-      if (!p.has(m)) p.set(m, new Part())
-      return p.get(m)!
-    },
-    list() {
-      return [...p].map(([material, part]) => ({ material, part })).filter((x) => x.part.triangles)
-    },
-  }
-}
 const keys: Key[] = ['chill', 'thrill', 'goliath', 'untamed', 'lost', 'condor', 'speed', 'xpress', 'dust', 'drako']
 type Spec = [
   string,
@@ -127,7 +67,7 @@ const specs: Record<Key, Spec> = {
     8,
     1.58,
     0x2087d9,
-    0x284e4b,
+    0x4a664d,
     0x38cfe8,
     'Single rail',
     1427932069,
@@ -144,7 +84,7 @@ const specs: Record<Key, Spec> = {
     8,
     1.58,
     0x50ba52,
-    0x284e4b,
+    0x4a664d,
     0x94d544,
     'Single rail',
     1427932069,
@@ -160,8 +100,8 @@ const specs: Record<Key, Spec> = {
     8,
     2.65,
     0x344c9e,
-    0x313948,
-    0x4288e4,
+    0x4a4c58,
+    0xc9ced3,
     'Mega coaster',
     724801906,
     'Q1476731',
@@ -176,14 +116,14 @@ const specs: Record<Key, Spec> = {
     4,
     6,
     2.95,
-    0xcb6930,
-    0x987456,
-    0xbe562a,
+    0xb5633b,
+    0x9c866b,
+    0x3f9274,
     'Hybrid IBox',
     1094632939,
     'Q60729793',
   ],
-  lost: ['Lost Gravity', 'Mack Rides', 12315, 32, 680, 87, 2, 1, 3.8, 0xf5bd26, 0x34383e, 0xf3be35, 'BigDipper', 712500060],
+  lost: ['Lost Gravity', 'Mack Rides', 12315, 32, 680, 87, 2, 1, 3.8, 0xf5bd26, 0x4a4f57, 0xf5bd26, 'BigDipper', 712500060],
   condor: [
     'Condor',
     'Vekoma',
@@ -195,7 +135,7 @@ const specs: Record<Key, Spec> = {
     8,
     2.15,
     0xee6334,
-    0x198177,
+    0x279684,
     0xbc4053,
     'Suspended looping coaster',
     279641602,
@@ -212,8 +152,8 @@ const specs: Record<Key, Spec> = {
     7,
     2.65,
     0xf5642f,
-    0x75447e,
-    0x344789,
+    0x7a62a6,
+    0xf3ead9,
     'Boomerang',
     279641737,
     'Q2584850',
@@ -228,7 +168,7 @@ const specs: Record<Key, Spec> = {
     3,
     6,
     3.15,
-    0x434956,
+    0x4a505c,
     0x9ca6ae,
     0xad4347,
     'LSM launch',
@@ -252,7 +192,7 @@ const specs: Record<Key, Spec> = {
     1308007027,
     'Q122459760',
   ],
-  drako: ['Drako', 'Zierer', 774, 6, 199, 32, 0, 13, 1.25, 0xc3533b, 0x467c63, 0x604536, 'Tivoli', 724801749, 'Q730329'],
+  drako: ['Drako', 'Zierer', 774, 6, 199, 32, 0, 13, 1.25, 0xd9a63f, 0x8c5238, 0xb5443a, 'Tivoli', 724801749, 'Q730329'],
 }
 function frames(k: Key): Frame[] {
   const rows = data[k].rows,
@@ -289,7 +229,7 @@ const tracks = Object.fromEntries(keys.map((k) => [k, frames(k)])) as Record<Key
 function closest(F: Frame[], s: number) {
   return F.reduce((a, b) => (Math.abs(a.s - s) < Math.abs(b.s - s) ? a : b))
 }
-const graphite = finish('graphite', 0x303844),
+const graphite = finish('charcoal', 0x4a4f57),
   cream = pal.trim,
   slate = pal.roof,
   wood = finish('oak', 0xb38963)
@@ -317,17 +257,7 @@ function sweep(q: Part, F: Frame[], l: number, h: number, w: number, d: number, 
   }
 }
 function car(k: Key): CarParts[] {
-  const [, , , , , , , count, pitch, , , color] = specs[k],
-    p = parts(),
-    paint = p.get(finish('train', color)),
-    seat = p.get(graphite),
-    bar = p.get(cream)
-  const single = k === 'chill' || k === 'thrill',
-    inv = k === 'condor',
-    cols = single ? 1 : k === 'lost' ? 4 : 2,
-    rows = single || inv || k === 'dust' || k === 'drako' ? 1 : 2
-  const width = cols * 0.72,
-    base = inv ? -1.94 : 0.34
+  const [, , , , , , , count, pitch, , , accent] = specs[k]
   // Leave articulation room at the inside of a tight bend. Preserve the
   // axle spacing and seat layout, shortening only the square deck ends.
   const decks: Partial<Record<Key, number>> = {
@@ -339,19 +269,10 @@ function car(k: Key): CarParts[] {
     dust: 0.74,
     drako: 0.73,
   }
-  const deck = decks[k] ?? 0.89
-  box(paint, [0, 0, base], pitch * deck, width, 0.4)
-  box(seat, [0, 0, inv ? -0.22 : 0.14], pitch * 0.73, 0.62, 0.23)
-  if (inv) box(seat, [0, 0, -0.8], 0.4, 0.4, 1.45)
-  for (let row = 0; row < rows; row++)
-    for (let col = 0; col < cols; col++) {
-      const y = (col - (cols - 1) / 2) * 0.72,
-        x = ((row - (rows - 1) / 2) * pitch) / rows
-      box(seat, [x - 0.23, y, base + 0.6], 0.19, 0.57, 0.97)
-      box(paint, [x - 0.24, y, base + 1.05], 0.22, 0.44, 0.28)
-      box(bar, [x + 0.22, y, base + 0.53], 0.12, 0.62, 0.12)
-    }
-  return Array(count).fill(p.list())
+  // Fittings share a finish the ride already has.
+  const fit =
+    k === 'speed' || k === 'xpress' ? cream : k === 'drako' ? graphite : finish(k === 'untamed' ? 'teal-beams' : k === 'goliath' ? 'silver' : 'track', k === 'untamed' || k === 'goliath' ? accent : specs[k][9])
+  return trainCars(k, count, pitch, decks[k] ?? 0.89, fit)
 }
 function run(k: Key, F: Frame[]) {
   const { station: start, crest, brake, lift } = data[k]
@@ -417,7 +338,6 @@ function foundationGrade(k: string, p: V3) {
 }
 
 function station(k: Key, p: ReturnType<typeof parts>, fine: boolean, steel: Part, rail: Part) {
-  if (k === 'thrill') return
   if (k === 'xpress') {
     // Covered switch, station and parallel launch and brake sheds. The arch
     // roof follows the launch axis across the southern side of the lake.
@@ -456,70 +376,11 @@ function station(k: Key, p: ReturnType<typeof parts>, fine: boolean, steel: Part
     }
   }
   const { station } = data[k],
-    roof = k === 'lost' ? 10 : k === 'xpress' ? 14 : data[k].roof,
-    f = closest(tracks[k], station),
-    t = unit([f.t[0], f.t[1], 0]),
-    l = cross(Z, t)
-  const duo = k === 'chill',
-    inv = k === 'condor',
-    w = duo ? 14 : k === 'drako' ? 6.2 : k === 'lost' ? 8.3 : k === 'xpress' ? 10 : 8.6
-  const c = duo ? mid(f.p, closest(tracks.thrill, data.thrill.station).p) : k === 'drako' ? add(f.p, mul(l, -1.34)) : f.p
-  const floor = c[2] + (inv ? -2.25 : 0.25),
-    h = duo ? 8.7 : Math.max(c[2] + (inv ? 1.9 : 3.85), k === 'untamed' ? 8 : 4.7)
-  const at = (x: number, y: number, z: number) => offset([c[0], c[1], z], t, x, l, y)
-  const roofMat = k === 'speed' && !fine ? steel : p.get(duo || k === 'untamed' || k === 'drako' ? wood : k === 'lost' ? cream : slate)
-  const walls = p.get(cream)
-  for (const s of [-1, 1]) {
-    const depth = k === 'drako' && s === 1 ? 0.62 : k === 'lost' ? 1.94 : 2.5
-    const y = s * (w / 2 - depth / 2 - 0.05)
-    box(walls, at(0, y, floor / 2), roof, depth, floor, t, l)
-    for (let i = 0; i <= (fine ? 6 : 3); i++) {
-      const x = (i / (fine ? 6 : 3) - 0.5) * (roof - 0.6)
-      box(steel, at(x, s * (w / 2 - 0.22), h / 2), 0.34, 0.38, h, t, l)
-      if (fine) rod(steel, at(x, s * (w / 2 - 0.22), h - 1.3), at(x, s * (w / 2 - 1.7), h), 0.11, 4)
-    }
-    box(rail, at(0, (s * w) / 2, h - 0.37), roof + 0.4, 0.27, 0.68, t, l)
-    const slope = k === 'lost' || k === 'xpress' ? 0 : duo ? 0.17 : 0.235
-    const side = unit(add(l, mul(Z, -s * slope)))
-    box(roofMat, at(0, (s * w) / 4, h + (slope * w) / 4), roof + 1, w / 2 + 0.5, 0.35, t, side, cross(t, side))
-    if (fine) {
-      for (const v of [0.55, 1.08])
-        rod(steel, at(-roof / 2, (s * w) / 2, floor + v), at(roof / 2, (s * w) / 2, floor + v), 0.07, 4)
-      for (let i = 0; i < 8; i++)
-        box(steel, at((i / 7 - 0.5) * (roof - 0.5), (s * w) / 2, floor + 0.5), 0.09, 0.09, 1.2, t, l)
-      if (s === 1 && k !== 'drako') {
-        const start = -roof / 2 + 1
-        const rise = Math.min(floor, Math.max(0, foundationGrade(k, at(start, w / 2 + 1, 0))))
-        const steps = Math.max(1, Math.round(((floor - rise) * 10) / floor))
-        for (let j = 0; j < steps; j++) {
-          const top = rise + ((j + 1) * (floor - rise)) / steps
-          box(walls, at(start + (10 - steps + j) * 0.36, w / 2 + 1, top / 2), 0.37, 2, top, t, l)
-        }
-      }
-    }
-  }
-  if (fine && k === 'drako') {
-    const front = at(0, -w / 2 - 0.36, 0)
-    box(roofMat, add(front, [0, 0, 5.7]), 5.6, 0.6, 3.8, t, l)
-    for (const s of [-1, 1]) box(steel, at(s * 2.6, -w / 2 - 0.71, 3.6), 0.32, 0.37, 7.2, t, l)
-    for (let i = 0; i < 13; i++) box(walls, at((i - 6) * 0.4, -w / 2 - 0.7, 6.65), 0.23, 0.14, 1.34, t, l)
-    letters(rail, 'DRAKO', at(0, -w / 2 - 0.81, 4.5), t, 1.1)
-  }
-  if (fine && k === 'goliath') {
-    for (let i = 0; i < 6; i++)
-      for (let s of [-1, 1]) {
-        const x = (i / 5 - 0.5) * (roof - 0.6)
-        for (let j of [-1, 1]) rod(walls, at(x, s * (w / 2 - 0.1), h - 2), at(x + j * 1.6, s * (w / 2 - 0.1), h), 0.15, 5)
-      }
-  }
-  if (duo || k === 'drako' || k === 'xpress') {
-    box(roofMat, at(0, -w / 2, (floor + h) / 2), roof, 0.22, h - floor, t, l)
-    if (fine)
-      for (let i = 0; i < 12; i++) {
-        const x = (i / 12 - 0.46) * roof
-        box(walls, at(x, -w / 2 - 0.13, h - 1.3 + Math.sin(i * 0.65) * 0.54), roof / 12, 0.05, 0.53, t, l)
-      }
-  }
+    at = closest(tracks[k], station)
+  // The ground table holds the footings' places; a stair takes its nearest one.
+  const near = Object.entries(levels as Record<string, number>).filter(([key]) => key.startsWith(k + ':')).map(([key, z]) => [...key.split(':')[1].split(',').map(Number), z])
+  const ground = (q: V3) => near.reduce((a, b) => (Math.hypot(b[0] - q[0], b[1] - q[1]) < Math.hypot(a[0] - q[0], a[1] - q[1]) ? b : a), [1e6, 1e6, 0.5])[2]
+  scenery(k, { P: p, fine, steel, rail, F: tracks[k], G: k === 'chill' ? tracks.thrill : undefined, floor: at.p[2] + (k === 'condor' ? -2.25 : 0.25), ground })
 }
 // UNTAMED: close-set straight posts carry the deck. Outer raking legs widen
 // the lift tower. The horizontal tiers continue across changes of grade.
@@ -527,7 +388,7 @@ function station(k: Key, p: ReturnType<typeof parts>, fine: boolean, steel: Part
 function timber(F: Frame[], fine: boolean, frame: Part, rail: Part, clear: (a: V3, b: V3) => boolean) {
   type Tower = { s: number; tops: V3[]; legs: V3[] }
   const towers: Tower[] = []
-  const tier = fine ? 3.6 : 9
+  const tier = fine ? 4.3 : 9
   const post = fine ? 0.186 : 0.28
   const bar = fine ? 0.137 : 0.22
   const member = (a: V3, b: V3, r = bar) => {
@@ -835,7 +696,7 @@ function section(k: Key, F: Frame[], sampled: Frame[], rail: Part, paint: (s: nu
   if (ibox) return
   let prev: Frame | undefined,
     index = 0
-  const pitch = mega ? 2.36 : mack ? 1.52 : k === 'xpress' ? 1.65 : inv ? 1.25 : k === 'drako' ? 0.96 : 1.26
+  const pitch = mega ? 2.36 : mack ? 1.52 : k === 'xpress' ? 1.8 : inv ? 1.45 : k === 'drako' ? 0.96 : 1.26
   for (const f of F) {
     const boxRail = mega && boxed(f)
     const boundary = mega && (f === liftBox.start || f === liftBox.end)
@@ -877,7 +738,7 @@ function coaster(k: Key, fine: boolean) {
     single = k === 'chill' || k === 'thrill'
   const steel = p.get(finish('structure', spec[10])),
     rail = p.get(finish('track', spec[9])),
-    dark = p.get(graphite)
+    dark = k === 'lost' ? steel : p.get(graphite)
   const paint = open ? speedPaint(p, fine, rail) :
     (s: number) => k === 'lost' && Math.floor(s / 13.5) % 2 ? dark : rail
   const short = F.at(-1)!.s < 400,
@@ -898,7 +759,7 @@ function coaster(k: Key, fine: boolean) {
   else if (sampled.at(-1) !== F.at(-1)) sampled.push(F.at(-1)!)
   const sign = inv ? 1 : -1
   if (fine) section(k, F, sampled, rail, paint)
-  else if (open) paintRuns(sampled, paint, (q, frames) => sweep(q, frames, 0, -0.24, 1.55, 0.51))
+  else if (open || k === 'lost') paintRuns(sampled, paint, (q, frames) => sweep(q, frames, 0, -0.24, 1.55, 0.51))
   else sweep(rail, sampled, 0, (single ? 0.34 : 0.24) * sign, single ? 0.88 : 1.55, single ? 0.72 : 0.51)
   // Each bent is placed against the local spine. Check alternate feet before
   // drawing it to keep supports out of riders' clearance on lower passes.
@@ -1177,22 +1038,25 @@ function coaster(k: Key, fine: boolean) {
       }
       b = f
     }
-    if (open) {
-      const pipe = p.get(slate)
-      for (let i = 1; i < sampled.length; i++) {
-        const a = sampled[i - 1],
-          b = sampled[i]
-        if (b.s > 12 && b.s < 43)
-          for (let j = 0; j < 10; j++) {
-            const v = (j * pi) / 5,
-              w = ((j + 1) * pi) / 5
-            const Q = (f: Frame, t: number) => point(f, 2.1 * Math.cos(t), 1 + 2.1 * Math.sin(t))
-            pipe.quad(Q(a, v), Q(a, w), Q(b, w), Q(b, v))
-          }
-      }
-    }
   }
-  station(k, p, fine, steel, open && !fine ? rail : p.get(finish('station', spec[9])))
+  // The great grey tube round the first spike, hooped at every joint.
+  if (open) {
+    const pipe = p.get(slate),
+      n = fine ? 12 : 8,
+      run = F.filter((f) => f.s > 12 && f.s < 43),
+      step = fine ? 4 : 10
+    const Q = (f: Frame, t: number, r = 2.1) => point(f, r * Math.cos(t), 1 + r * Math.sin(t))
+    for (let i = 0; i + step < run.length; i += step)
+      for (let j = 0; j < n; j++) {
+        const v = (j * 2 * pi) / n,
+          w = ((j + 1) * 2 * pi) / n,
+          [a, b] = [run[i], run[i + step]]
+        pipe.quad(Q(a, w), Q(a, v), Q(b, v), Q(b, w))
+        pipe.quad(Q(a, v, 2), Q(a, w, 2), Q(b, w, 2), Q(b, v, 2))
+        if (fine && i % (step * 2) === 0) rod(dark, Q(a, v, 2.14), Q(a, w, 2.14), 0.07, 3)
+      }
+  }
+  station(k, p, fine, steel, rail)
   return { parts: p.list(), motion: fine ? run(k, F) : undefined }
 }
 // La Grande Roue. The 2026 cloud resolves the plane of the wheel and
@@ -1346,11 +1210,11 @@ function wheel(fine: boolean) {
 function river(fine: boolean) {
   const p = parts(),
     steel = finish('trestles', 0x486658),
-    teal = finish('flume', 0x619c99),
+    teal = finish('flume', 0x6f9c92),
     water = finish('water', 0x49acca),
-    bark = finish('boards', 0x935e3c),
-    shingle = finish('shingles', 0x56413a),
-    belt = finish('conveyor', 0x314047)
+    bark = finish('boards', 0x93806c),
+    shingle = finish('shingles', 0xada39b),
+    belt = finish('conveyor', 0x4a5357)
   const frame = p.get(steel),
     sides = p.get(teal),
     stream = p.get(water),
@@ -1501,13 +1365,12 @@ function river(fine: boolean) {
   }
   // Gabled sheds, open portals and boarded side walls. Keep both turntable
   // approaches open below the eaves, including the oblique exit.
-  function shed(s: number, length: number, width: number, station = false) {
+  function shed(s: number, length: number, width: number, h: number, rise: number) {
+    const station = false
     const f = section(s),
       t = unit(cross(section(station ? s : s === first ? s - 4 : s + 4).l, Z)),
-      l = cross(Z, t),
-      h = station ? 4.1 : 3.18
+      l = cross(Z, t)
     const at = (x: number, y: number, z: number) => offset(f.c, t, x, l, y, z)
-    const rise = width * 0.213
     if (!station) {
       box(roof, at(0, 0, -0.96), length, width, 0.42, t, l)
       if (fine) {
@@ -1526,7 +1389,7 @@ function river(fine: boolean) {
       }
     }
     for (const side of [-1, 1]) {
-      const r = unit(add(l, mul(Z, -side * 0.426))),
+      const r = unit(add(l, mul(Z, (-side * rise) / (width / 2)))),
         n = cross(t, r)
       box(roof, at(0, width * 0.25 * side, h + rise * 0.5), length + 0.94, width * 0.56 + 0.39, 0.25, t, r, n)
       if (fine) {
@@ -1558,9 +1421,9 @@ function river(fine: boolean) {
             box(roof, at(x, y + side * 0.13, 1.77), 0.08, 0.12, 4.14, t, l)
             if (i % 3 === 1) box(chain, at(x, y + side * 0.17, 2.38), 1.35, 0.17, 1.01, t, l)
           }
-      } else box(oak, at(0, y, h - 0.66), length, 0.22, 1.41, t, l)
+      } else box(oak, at(0, y, h - 0.22), length, 0.22, 0.44, t, l)
       const x = length * 0.5 * side
-      box(oak, at(x, 0, h - 0.47), 0.21, width, 0.99, t, l)
+      box(oak, at(x, 0, h - 0.08), 0.21, width, 0.2, t, l)
       if (side > 0) oak.tri(at(x, -width / 2, h), at(x, width / 2, h), at(x, 0, h + rise))
       else oak.tri(at(x, width / 2, h), at(x, -width / 2, h), at(x, 0, h + rise))
       if (fine) {
@@ -1570,12 +1433,14 @@ function river(fine: boolean) {
       }
     }
   }
-  shed(16, 20, 10.48, true)
+  riverStation(p, fine, sample.filter((f) => f.s < 34 || f.s > total - 8).map((f) => f.c), oak, roof, chain)
   for (const s of [first, second]) {
     const c = pos(s)
     rod(frame, add(c, [0, 0, -0.96]), add(c, [0, 0, -0.1]), 2.97, 24, true)
     rod(stream, add(c, [0, 0, -0.1]), c, 2.96, 24, true)
-    shed(s, 7.55, 7.2)
+    // Ridges 13.0 and 8.9 m over the ground, eaves 10.8 and 7.1 (AHN).
+    if (s === first) shed(s, 7.55, 7.2, 2.5, 2.1)
+    else shed(s, 7.55, 7.2, 1.75, 1.5)
   }
   // Weathered barrel roofs over the two transfer runs.
   for (const [a, b] of [
@@ -1824,10 +1689,8 @@ function street(key: string, fine: boolean) {
       block(white, -10.65, 100.5 + 3.1 * i, 15.7, 0.16, 8.85, 0.15)
       block(white, 6.3, 100.5 + 3.1 * i, 18.05, 0.16, 6.8, 0.15)
     }
-    for (const [y, s] of [
-      [99, -1],
-      [144.6, 1],
-    ]) {
+    hallFront(P, fine, (x, z, d) => uv(-1.6 - x, 144.55 + d, z), mul(A, -1), B, stone, red, white, roof, (x, w) => window(uv(-1.6 - x, 145.07, 0.25), mul(A, -1), w, 2.75))
+    for (const [y, s] of [[99, -1]]) {
       const along = mul(A, -s)
       for (let i = 0; i < 5; i++) {
         let x = -13.6 + i * 6
@@ -1844,7 +1707,6 @@ function street(key: string, fine: boolean) {
       }
       block(roof, -1.6, y + s * 0.44, 30.5, 1.3, 3.2, 0.46)
       block(white, -1.6, y, 31, 0.85, 8.8, 0.5)
-      if (fine) letters(light, 'HALL OF FAME', uv(-1.6, y + s * 0.78, 3.93), along, 0.95)
     }
     for (let j = 0; j < 8; j++) window(uv(-49 + j * 4, 18.88, 1), A, 2.6, 1.9)
     block(roof, -4, 21.8, 12, 5.9, 5.5, 0.65)
@@ -1860,14 +1722,34 @@ function street(key: string, fine: boolean) {
       arch(3.62 * side, 0, 2.24, 4.55, 0, 13.8)
       arch(4.65 * side, -0.04, 0.74, 4.85, 0, 9.55)
       arch(5.2 * side, 0, 0.62, 4.62, 0, 7.95)
-      arch(8.1 * side, 0.25, 5.4, 4.05, 0, 5.2)
-      arch(8.1 * side, 0.25, 5.6, 4.4, 5.2, 0.48, roof)
-      arch(8.1 * side, -1.9, 5.42, 0.42, 2.7, 0.58, red)
-      window(at(8.1 * side, -1.81, 0.18), X, 4.81, 2.47)
+      // Ticket wings: a dark barrel roof behind, 5.1 m at its crown by AHN, and
+      // a low canopy with a poster board and a chrome edge in front at 2.9 m.
+      const x0 = 5.5 * side,
+        x1 = 12.2 * side,
+        cx = (x0 + x1) / 2
+      arch(cx, 1.45, 6.7, 2.5, 0, 3.5)
+      const m = fine ? 8 : 4,
+        vault = (j: number, x: number) => at(x, 1.45 - 1.4 * Math.cos((j * pi) / m), 3.5 + 1.65 * Math.sin((j * pi) / m))
+      for (let j = 0; j < m; j++) {
+        const q = [vault(j, Math.min(x0, x1)), vault(j, Math.max(x0, x1)), vault(j + 1, Math.max(x0, x1)), vault(j + 1, Math.min(x0, x1))] as const
+        roof.quad(...q)
+      }
+      for (const x of [x0, x1]) {
+        const ring = Array.from({ length: m + 1 }, (_, j) => vault(j, x))
+        roof.cap(ring, x > cx)
+      }
+      arch(cx, -1.05, 6.9, 2.6, 2.75, 0.22, roof)
+      arch(cx, -2.38, 6.9, 0.1, 2.72, 0.28, white)
+      arch(cx - 0.3 * side, -0.05, 5.4, 0.2, 2.97, 1.25, red)
+      window(at(cx, 0.19, 0.5), X, 6, 1.9)
+      // Red pylons with a yellow fin close the wing.
+      arch(11.9 * side, 0.1, 0.8, 1.6, 0, 5.5, red)
+      arch(11.9 * side, -0.78, 0.3, 0.2, 3.2, 2.6)
       if (fine) {
         arch(side * 4.11, -2.34, 0.27, 0.25, 0, 9.1, red)
-        arch(side * 3.0, -2.31, 0.33, 0.15, 0, 3.53, white)
-        for (let i = 0; i < 5; i++) arch(side * (5.8 + i * 1.14), -1.89, 0.1, 0.18, 0, 2.75, roof)
+        for (const x of [6, 8, 10]) rod(roof, at(x * side, -2.2, 0), at(x * side, -2.2, 2.75), 0.09, 6)
+        arch(cx - 0.3 * side, -0.17, 5, 0.06, 3.12, 0.95, white)
+        for (let i = 1; i < 5; i++) arch(x0 + ((x1 - x0) * i) / 5, 0.13, 0.1, 0.12, 0.5, 1.9, roof)
       }
     }
     // Fill the spandrel with a real curved soffit, open end to end.
@@ -1892,22 +1774,15 @@ function street(key: string, fine: boolean) {
     for (let j = 0; j < 3; j++) arch(0, 0, 7.85 - j * 1.81, 4.55, 13.8 + 0.65 * j, 0.65)
     rod(yellow, at(0, -2.275, 15.1), at(0, 2.275, 15.1), 1.61, 24, true)
     for (const side of [-1, 1]) {
-      const W = [
-        [-2.35, 12.55],
-        [-1, 9.35],
-        [0, 10.64],
-        [1, 9.35],
-        [2.35, 12.55],
-      ]
-      for (let i = 1; i < W.length; i++)
-        rod(red, at(W[i - 1][0], side * 2.52, W[i - 1][1]), at(W[i][0], side * 2.52, W[i][1]), 0.76, 6, true)
-      if (fine) letters(red, 'WALIBI', at(0, side * 2.55, 7.05), mul(X, -side), 1.26)
+      const face: V3 = [0, side, 0]
+      bigW(red, at(0, side * 2.27, 9.05), mul(X, -side), face, 3.9, 0.5)
+      if (fine) walibi(red, at(0, side * 2.27, 7), mul(X, -side), face, 1.2, { depth: 0.4, bend: (u, v) => [u, v + 0.05 * u] })
     }
   }
   if (key === 'globe') {
     const center = add(plaza, [0, 0, 3.54])
     rod(yellow, plaza, add(plaza, [0, 0, 0.58]), 3.83, 32, true)
-    rod(P.get(pal.glass), add(plaza, [0, 0, 0.58]), add(plaza, [0, 0, 0.61]), 3.43, 32, true)
+    rod(P.get(finish('water', 0x62aebf)), add(plaza, [0, 0, 0.58]), add(plaza, [0, 0, 0.61]), 3.43, 32, true)
     rod(blue, add(plaza, [0, 0, 0.59]), add(plaza, [0, 0, 1.49]), 0.87, 12, true)
     const globe = (a: number, b: number) =>
       add(center, [2.06 * Math.cos(a) * Math.cos(b), 2.06 * Math.sin(a) * Math.cos(b), 2.06 * Math.sin(b)])
@@ -1920,8 +1795,9 @@ function street(key: string, fine: boolean) {
         if (j % 3 === 0 && j) rod(blue, globe(a, b), globe(a + (2 * pi) / n, b), 0.071, 4)
       }
     if (fine) {
-      letters(red, 'WALIBI', add(center, [0, -2.12, -0.25]), X, 0.69)
-      letters(red, 'HOLLAND', add(center, [0, -2.06, -0.83]), X, 0.39)
+      const south: V3 = [0, -1, 0]
+      walibi(red, add(center, [0, -2.14, -0.3]), X, south, 0.82, { depth: 0.14, wrap: 2.14 })
+      word(red, 'HOLLAND', add(center, [0, -2.06, -0.82]), X, south, { h: 0.36, weight: 0.1, depth: 0.12, gap: 0.34, wrap: 2.06, back: true })
       for (let j = 0; j < 24; j++) {
         const a = (2 * pi * j) / 24,
           at = (t: number) =>
@@ -1932,47 +1808,24 @@ function street(key: string, fine: boolean) {
   }
   if (key === 'kiosk') {
     const b = uv(22.15, 47.46)
-    rod(roof, b, add(b, [0, 0, 6.8]), 4.72, 24, true)
+    rod(stone, b, add(b, [0, 0, 6.8]), 4.72, 24, true)
+    rod(roof, add(b, [0, 0, 4.3]), add(b, [0, 0, 6.5]), 4.78, 24)
     for (let j = 0; j < 14; j++) {
       const a = (j * 2 * pi) / 14,
         x: V3 = [Math.cos(a), Math.sin(a), 0],
         t = cross(Z, x)
       window(add(add(b, mul(x, 4.76)), [0, 0, 0.65]), t, 1.81, 2.8)
-      if (fine) rod(white, add(b, mul(x, 4.74)), add(add(b, mul(x, 4.74)), [0, 0, 4]), 0.08, 4)
+      if (fine) {
+        const k = a + pi / 14,
+          post = add(b, [4.76 * Math.cos(k), 4.76 * Math.sin(k), 0])
+        rod(white, post, add(post, [0, 0, 3.7]), 0.12, 4)
+      }
     }
     for (let h of [3.7, 6.7]) rod(white, add(b, [0, 0, h]), add(b, [0, 0, h + 0.25]), 4.98, 24, true)
     rod(roof, add(b, [0, 0, 6.95]), add(b, [0, 0, 7.6]), 3.71, 24, true)
   }
   return { parts: P.list() }
 }
-function letters(p: Part, str: string, c: V3, x: V3, h: number) {
-  const font: Record<string, string> = {
-    D: '07003041463707',
-    R: '07003041432303 2347',
-    K: '0007 400447',
-    N: '07004740',
-    A: '072047 1545',
-    B: '07003041433203434707',
-    E: '40000747 0333',
-    F: '400007 0333',
-    H: '0007 4047 0343',
-    I: '2027',
-    L: '000747',
-    M: '0700234047',
-    O: '1030414637160110',
-    W: '0017243740',
-  }
-  for (let i = 0; i < str.length; i++) {
-    const pos = (n: string, j: number) =>
-      add(
-        c,
-        add(mul(x, (((i - (str.length - 1) / 2) * 6 + Number(n[j]) - 2) * h) / 7), mul(Z, ((7 - Number(n[j + 1])) * h) / 7)),
-      )
-    for (const seq of (font[str[i]] || '').split(' '))
-      for (let j = 2; j < seq.length; j += 2) rod(p, pos(seq, j - 2), pos(seq, j), h * 0.106, 6, true)
-  }
-}
-
 export function generate(k:Key|'wheel'|'river'|'main'|'gate'|'globe'|'kiosk',name:string,anchor:number[],datum:number,extra:Record<string,unknown>){
   const make = (fine:boolean): { parts: CarParts; motion?: GlbOptions & { report: string } } => {
     if (k === 'wheel') return wheel(fine)
