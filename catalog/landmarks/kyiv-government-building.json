@@ -1,0 +1,21 @@
+{
+  "id": "kyiv-government-building",
+  "name": "Government Building",
+  "model": "kyiv-government-building",
+  "place": "kyiv",
+  "lng": 30.533693,
+  "lat": 50.447885,
+  "bearing": 215.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q122728614",
+  "replaces": [
+    "way/963009179",
+    "way/963009177",
+    "way/963009178",
+    "way/62805184",
+    "way/62805187",
+    "way/161051076",
+    "way/161050543"
+  ]
+}
