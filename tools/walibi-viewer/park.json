@@ -1,0 +1,256 @@
+[
+  {
+    "k": "chill",
+    "anchor": [
+      146,
+      -64
+    ],
+    "datum": 1.8,
+    "maker": "Rocky Mountain Construction",
+    "height": 29,
+    "length": 655,
+    "speed": 80,
+    "inversions": 0,
+    "cars": 8,
+    "color": 2131929,
+    "style": "Single rail",
+    "trackProfile": "RMC Raptor · single box rail with running flanges",
+    "measured": 699.1,
+    "peak": 29.5
+  },
+  {
+    "k": "thrill",
+    "anchor": [
+      151,
+      -64
+    ],
+    "datum": 1.8,
+    "maker": "Rocky Mountain Construction",
+    "height": 29,
+    "length": 655,
+    "speed": 82,
+    "inversions": 6,
+    "cars": 8,
+    "color": 5290578,
+    "style": "Single rail",
+    "trackProfile": "RMC Raptor · single box rail with running flanges",
+    "measured": 692.9,
+    "peak": 29.5
+  },
+  {
+    "k": "goliath",
+    "anchor": [
+      68,
+      -154
+    ],
+    "datum": 1.15,
+    "maker": "Intamin",
+    "height": 46.8,
+    "length": 1214,
+    "speed": 106,
+    "inversions": 0,
+    "cars": 8,
+    "color": 3427486,
+    "style": "Mega coaster",
+    "trackProfile": "Intamin Mega · box truss from lift start to two-thirds down the first drop, triangular truss elsewhere",
+    "measured": 1248.5,
+    "peak": 46.8
+  },
+  {
+    "k": "untamed",
+    "anchor": [
+      14,
+      352
+    ],
+    "datum": 1.45,
+    "maker": "Rocky Mountain Construction",
+    "height": 36.5,
+    "length": 1085,
+    "speed": 92,
+    "inversions": 4,
+    "cars": 6,
+    "color": 13330736,
+    "style": "Hybrid IBox",
+    "trackProfile": "RMC IBox · paired rectangular rails on timber bents",
+    "measured": 1072.4,
+    "peak": 36.5
+  },
+  {
+    "k": "lost",
+    "anchor": [
+      422,
+      267
+    ],
+    "datum": 0,
+    "maker": "Mack Rides",
+    "height": 32,
+    "length": 680,
+    "speed": 87,
+    "inversions": 2,
+    "cars": 1,
+    "color": 16104742,
+    "style": "BigDipper",
+    "trackProfile": "Mack BigDipper · triangular lattice with alternating black and yellow sections",
+    "measured": 676,
+    "peak": 32.2
+  },
+  {
+    "k": "condor",
+    "anchor": [
+      106,
+      46
+    ],
+    "datum": 1.3,
+    "maker": "Vekoma",
+    "height": 31,
+    "length": 662,
+    "speed": 80,
+    "inversions": 5,
+    "cars": 8,
+    "color": 15622964,
+    "style": "Suspended looping coaster",
+    "trackProfile": "Vekoma SLC · overhead tube and inverted U-shaped ties",
+    "measured": 649.4,
+    "peak": 31
+  },
+  {
+    "k": "speed",
+    "anchor": [
+      551,
+      63
+    ],
+    "datum": 0,
+    "maker": "Vekoma",
+    "height": 35.5,
+    "length": 285,
+    "speed": 75.6,
+    "inversions": 3,
+    "cars": 7,
+    "color": 16081967,
+    "style": "Boomerang",
+    "trackProfile": "Vekoma Boomerang · tubular spine, U-shaped ties and spike stringers",
+    "measured": 283.9,
+    "peak": 36.5
+  },
+  {
+    "k": "xpress",
+    "anchor": [
+      301,
+      -67
+    ],
+    "datum": 2,
+    "maker": "Vekoma",
+    "height": 25.8,
+    "length": 996,
+    "speed": 90,
+    "inversions": 3,
+    "cars": 6,
+    "color": 4409686,
+    "style": "LSM launch",
+    "trackProfile": "Vekoma LSM · tubular spine and raised rail seats",
+    "measured": 1002.8,
+    "peak": 24.8
+  },
+  {
+    "k": "dust",
+    "anchor": [
+      24,
+      112
+    ],
+    "datum": 0,
+    "maker": "Zamperla",
+    "height": 11.8,
+    "length": 200,
+    "speed": 40,
+    "inversions": 0,
+    "cars": 7,
+    "color": 11969912,
+    "style": "Family coaster",
+    "trackProfile": "Zamperla · twin rails with plate webs and a central beam",
+    "measured": 194.1,
+    "peak": 10.6
+  },
+  {
+    "k": "drako",
+    "anchor": [
+      511,
+      336
+    ],
+    "datum": 0,
+    "maker": "Zierer",
+    "height": 6,
+    "length": 199,
+    "speed": 32,
+    "inversions": 0,
+    "cars": 13,
+    "color": 12800827,
+    "style": "Tivoli",
+    "trackProfile": "Zierer Tivoli · narrow twin rails with ladder ties",
+    "measured": 196.6,
+    "peak": 6.3
+  },
+  {
+    "k": "wheel",
+    "anchor": [
+      284,
+      129
+    ],
+    "datum": 0.7,
+    "style": "Ferris wheel",
+    "maker": "Vekoma",
+    "height": 45,
+    "peak": 45,
+    "color": 1472446,
+    "cabins": 40
+  },
+  {
+    "k": "river",
+    "anchor": [
+      312,
+      266
+    ],
+    "datum": 1.65,
+    "style": "Log flume",
+    "maker": "Mack Rides",
+    "peak": 16,
+    "color": 2589590,
+    "watercourse": 524,
+    "drops": 3
+  },
+  {
+    "k": "gate",
+    "anchor": [
+      444,
+      -87
+    ],
+    "datum": 0,
+    "style": "Main Street"
+  },
+  {
+    "k": "globe",
+    "anchor": [
+      445,
+      -108
+    ],
+    "datum": 0,
+    "style": "Main Street"
+  },
+  {
+    "k": "main",
+    "anchor": [
+      391,
+      -48
+    ],
+    "datum": 0,
+    "style": "Main Street"
+  },
+  {
+    "k": "kiosk",
+    "anchor": [
+      436,
+      -56
+    ],
+    "datum": 0,
+    "style": "Main Street"
+  }
+]

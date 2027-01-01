@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Walibi Holland · Model review</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <canvas
+        id="canvas"
+        aria-label="Interactive 3D view of Walibi Holland. Drag to orbit, right-drag to pan and scroll to zoom."
+      ></canvas>
+      <div id="labels"></div>
+      <div id="toolbar" class="row">
+        <div class="group row"><button id="detail">Detail</button><button id="low">Low</button></div>
+        <button id="isolate" aria-label="Isolate model" title="Isolate model" data-icon="Box"></button>
+        <button id="night" aria-label="Switch lighting" title="Switch lighting" data-icon="Moon"></button>
+        <button id="help" aria-label="Controls and credits" title="Controls and credits" data-icon="Info"></button>
+      </div>
+      <div id="maptools">
+        <button id="north" title="Face north" aria-label="Face north">
+          <svg viewBox="0 0 42 46" width="38" height="42" id="compass">
+            <text x="21" y="10" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">N</text>
+            <path d="M21 13 L14 37 L21 31Z" fill="#ec6538" />
+            <path d="M21 13 L28 37 L21 31Z" fill="#233853" />
+          </svg>
+        </button>
+        <div class="group">
+          <button id="plus" title="Zoom in" aria-label="Zoom in" data-icon="Plus"></button
+          ><button id="minus" title="Zoom out" aria-label="Zoom out" data-icon="Minus"></button>
+        </div>
+        <button id="home" data-icon="Scan" title="Fit model" aria-label="Fit model"></button>
+        <button id="top" data-icon="Map" title="Top view" aria-label="Top view"></button>
+      </div>
+      <div id="player" class="row surface" hidden>
+        <button id="play" aria-label="Pause" title="Play or pause"></button>
+        <div id="progress">
+          <svg viewBox="0 0 400 48" preserveAspectRatio="none" id="profile"></svg>
+          <div id="cursor"></div>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Animation time" />
+        </div>
+        <output id="time"></output><button id="rate" title="Playback speed">1×</button>
+        <button id="follow" title="Follow train" aria-label="Follow train" data-icon="Focus"></button>
+      </div>
+      <div id="credits">
+        ©
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a> ·
+        AHN6 · PDOK
+      </div>
+      <div id="loading" role="status">Loading the park…</div>
+    </main>
+    <aside>
+      <header>
+        <button id="park" class="row" title="Show park overview">
+          <svg
+            width="40"
+            height="38"
+            viewBox="0 0 44 40"
+            fill="none"
+            stroke="#2351ae"
+            stroke-linecap="round"
+            stroke-width="3"
+          >
+            <path d="M3 31h38M9 29V17M15 29V10M21 29V15M30 29v-7M36 29V17" stroke-width="1.8" />
+            <path d="M2 25C8 23 9 8 15 8s9 15 14 15 6-7 12-9" />
+            <rect x="22" y="1" width="11" height="6" rx="1" fill="#f1743c" stroke="none" transform="rotate(39 22 1)" />
+          </svg>
+          <span><strong>Walibi Holland</strong><small>Model review</small></span>
+        </button>
+        <button id="list" class="row">
+          <i data-icon="Layers"></i><span id="listText">Browse models</span><i data-icon="ChevronDown"></i>
+        </button>
+      </header>
+      <div id="body">
+        <section id="heading"></section>
+        <div class="tabs row">
+          <button id="details">Details</button><button id="review">Review</button><button id="sources">Sources</button>
+        </div>
+        <div id="content"></div>
+      </div>
+      <footer>
+        <button id="export" class="row"><i data-icon="Download"></i>Export review</button><small id="summary"></small>
+      </footer>
+      <div id="menu" hidden></div>
+    </aside>
+    <dialog id="modal">
+      <button id="close" aria-label="Close" data-icon="X"></button>
+      <div id="dialogText"></div>
+    </dialog>
+    <script type="module" src="viewer.js"></script>
+  </body>
+</html>
