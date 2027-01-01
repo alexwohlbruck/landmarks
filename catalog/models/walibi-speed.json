@@ -2,7 +2,7 @@
   "id": "walibi-speed",
   "file": "models/walibi-speed.glb",
   "detail": "models/walibi-speed.detail.glb",
-  "detailZoom": 17,
+  "detailZoom": 16,
   "license": "CC-BY-4.0",
   "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
   "source": "generators/walibi-speed.ts",
@@ -23,6 +23,12 @@
       "name": "Codex",
       "kind": "ai",
       "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
       "role": "procedural modeling"
     },
     {
@@ -72,6 +78,24 @@
       "author": "Alex Wohlbruck and contributors",
       "license": "CC0 1.0",
       "url": "https://github.com/alexwohlbruck/landmarks/blob/6090cd7fd59f5cc99b9d8477ec16609a3da2b0d0/generators/carowinds-flying-cobras.ts"
+    },
+    {
+      "title": "Speed of Sound Walibi Holland sign.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Speed_of_Sound_Walibi_Holland_sign.JPG",
+      "author": "TBloemink",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Speed of Sound Walibi Holland 4.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Speed_of_Sound_Walibi_Holland_4.jpeg",
+      "author": "TBloemink",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Walibi Holland Speed of Sound.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_Speed_of_Sound.jpg",
+      "author": "Rémih",
+      "license": "CC BY-SA 4.0"
     },
     {
       "title": "Mapterhorn · local foundation levels",
