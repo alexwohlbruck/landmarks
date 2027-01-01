@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-arch-of-freedom",
+  "name": "Arch of Freedom of the Ukrainian People",
+  "model": "kyiv-arch-of-freedom",
+  "place": "kyiv",
+  "lng": 30.5298903,
+  "lat": 50.4544744,
+  "bearing": 40.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2469034",
+  "replaces": [
+    "way/23692782"
+  ]
+}

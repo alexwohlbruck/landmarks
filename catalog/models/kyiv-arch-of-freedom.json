@@ -1,0 +1,97 @@
+{
+  "id": "kyiv-arch-of-freedom",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "arch",
+    "titanium",
+    "soviet-modernism",
+    "khreshchatyi-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/kyiv-arch-of-freedom.detail.glb",
+  "detailZoom": 16,
+  "description": "Titanium arch of 1982 above the Dnipro, 35 m high, called People's Friendship Arch until 2022. Shown as in November 2025: the sculptures under it are gone (removed in 2022 and 2024), the black \"crack\" sticker of 2018 is still on it. Architects: Ihor Ivanov, Serhii Myrhorodskyi and Kostiantyn Sydorov.",
+  "references": [
+    {
+      "title": "Arch of Freedom of the Ukrainian people 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arch_of_Freedom_of_the_Ukrainian_people_2025.jpg",
+      "author": "Venzz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Арка Свободи українського народу 2020 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%BA%D0%B0_%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8_%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D1%83_2020_03.jpg",
+      "author": "Володимир Сороколат",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kyiv - Arch of Freedom of the Ukrainian People - 20140830151938.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_-_Arch_of_Freedom_of_the_Ukrainian_People_-_20140830151938.jpg",
+      "author": "Ccangul",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Арка Свободи українського народу 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%BA%D0%B0_%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8_%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D1%83_1.jpg",
+      "author": "ViktoriaLi",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Арка дружбы народов, Киев, Украина.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%BA%D0%B0_%D0%B4%D1%80%D1%83%D0%B6%D0%B1%D1%8B_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BE%D0%B2%2C_%D0%9A%D0%B8%D0%B5%D0%B2%2C_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0.jpg",
+      "author": "SAKRI",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Anastasiia Parkhimovych Photo 25.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Anastasiia_Parkhimovych_Photo_25.jpg",
+      "author": "Anastasiia Parkhimovych",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Anastasiia Parkhimovych photography.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Anastasiia_Parkhimovych_photography.jpg",
+      "author": "Anastasiia Parkhimovych",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Anastasiia Parkhimovych photo blackout2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Anastasiia_Parkhimovych_photo_blackout2.jpg",
+      "author": "Anastasiia Parkhimovych",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Night view to UA-RU friendship monument. Kiev, September, 2009 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Night_view_to_UA-RU_friendship_monument._Kiev%2C_September%2C_2009_-_panoramio.jpg",
+      "author": "Ivars Indāns",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Арка Свободи українського народу, Wikipedia",
+      "url": "https://uk.wikipedia.org/wiki/%D0%90%D1%80%D0%BA%D0%B0_%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8_%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D1%83"
+    },
+    {
+      "title": "Arch of Freedom of the Ukrainian People, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arch_of_Freedom_of_the_Ukrainian_People"
+    }
+  ],
+  "wikidata": "Q2469034",
+  "file": "models/kyiv-arch-of-freedom.glb",
+  "source": "generators/kyiv-arch-of-freedom.ts"
+}
