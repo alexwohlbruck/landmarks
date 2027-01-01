@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-national-bank",
+  "name": "National Bank of Ukraine",
+  "model": "kyiv-national-bank",
+  "place": "kyiv",
+  "lng": 30.5319776,
+  "lat": 50.4473041,
+  "bearing": 25.105,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2687273",
+  "replaces": [
+    "way/62805198"
+  ]
+}
