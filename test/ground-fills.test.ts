@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { fillPixels, standOn, tilesUnder } from '../web/ground-fills'
 import { planCoverage } from '../tools/parchment/landmark-coverage'
-import { mercator, toLngLat } from '../web/terrain-patch'
+import { Dem, mercator, toLngLat } from '../web/terrain-patch'
 import type { Contact } from '../web/landmark-ground'
 
 const SIZE = 512
@@ -63,4 +63,14 @@ test('the tiles under a fill are found at every zoom', () => {
 test('level ground needs no fill', async () => {
   const level = async () => new Float32Array(SIZE * SIZE).fill(200)
   expect((await standOn(model, level)).fill).toBeNull()
+})
+
+test('a pit under a model stays, unless the landmark says it is not there', async () => {
+  const pit: ReturnType<typeof mound> = async (z, x, y) => (await mound(15)(z, x, y)).map(h => 400 - h)
+  expect((await standOn(model, pit)).fill).toBeNull()
+  const { fill } = await standOn({ ...model, fillHoles: true }, pit)
+  const at = mercator(anchor.lng, anchor.lat), ground = new Dem(pit, 15)
+  await ground.load([at])
+  expect(ground.height(at)).toBe(188)
+  expect(ground.height(at, fill)).toBeCloseTo(200, 1)
 })

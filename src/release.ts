@@ -123,6 +123,8 @@ export type Asset = {
    * and omitted when 0, which is what a reader should assume when it is absent.
    */
   elevation?: number
+  /** The terrain under it has a hole that is not there, for the map to fill. */
+  fillHoles?: true
   /**
    * Not in Open Landmarks' schema: for a bridge, the heights of the roadways,
    * paths and tracks it was built round, which the model leaves for the map to
@@ -304,6 +306,7 @@ export function buildRelease(root: string, catalog: Catalog = readCatalog(root),
       ...(l.wikidata ? { wikidata: l.wikidata } : {}),
       ...(model.attribution ? { attribution: model.attribution } : {}),
       ...(elevation ? { elevation } : {}),
+      ...(l.fillHoles ? { fillHoles: true as const } : {}),
       ...(roads ? { roadways: roads } : {}),
       authors: creditsFor(model).map(c => c.name),
       credits: creditsFor(model),

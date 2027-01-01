@@ -13,11 +13,11 @@
  * bakePlacement), x east, y up, z south, metres. Free of Node.
  */
 import { parseGlb, writeGlb } from '../src/glb'
-import { fillAt, groundFill, type GroundFill } from '../tools/parchment/fill'
+import { fillAt, groundFill, laid, type GroundFill } from '../tools/parchment/fill'
 import { planCoverage } from '../tools/parchment/landmark-coverage'
 import { groundContacts, groundModel, groundSink, modelGround } from './landmark-ground'
 
-export type Anchor = { lng: number; lat: number; elevation?: number }
+export type Anchor = { lng: number; lat: number; elevation?: number; fillHoles?: boolean }
 /** A DEM tile's heights in metres, SIZE x SIZE; null where there is no tile, as over open sea. */
 export type TileSource = (z: number, x: number, y: number) => Promise<Float32Array | null>
 
@@ -90,7 +90,7 @@ export class Dem {
       if (tile === undefined) return null
       const raw = tile ? tile[(gy - ty * SIZE) * SIZE + (gx - tx * SIZE)] : 0
       const f = fill ? fillAt(fill, [(gx + 0.5) / SIZE / n, (gy + 0.5) / SIZE / n]) : null
-      return f === null ? raw : Math.min(raw, f)
+      return f === null ? raw : laid(fill!, raw, f)
     }
     const v = [at(x0, y0), at(x0 + 1, y0), at(x0, y0 + 1), at(x0 + 1, y0 + 1)]
     if (v.some(h => h === null)) return null
@@ -199,7 +199,7 @@ export async function terrainPatch(glb: Uint8Array, anchor: Anchor, source: Tile
   const own = modelGround(contacts, contacts.map(([x, , z]) => bare(x, z)), 1)
   // No fill under a raised model, nor under one built on the DEM.
   const coverage = planCoverage({ min: [minX, minY, minZ], max: [maxX, maxY, maxZ], primitives: prims.map(p => ({ ...p, node: -1 })) })
-  const fill = (anchor.elevation ?? 0) <= 0 && !own.follows ? groundFill(coverage, at, 1, p => dem.height(p)) : null
+  const fill = (anchor.elevation ?? 0) <= 0 && !own.follows ? groundFill(coverage, at, 1, p => dem.height(p), anchor.fillHoles) : null
   const ground = (x: number, z: number) => dem.height(at(x, z), fill) ?? 0
 
   const n = GROUND_GRID - 1

@@ -38,7 +38,7 @@ for (const [id, file] of readRoadways(ROOT)) {
   if ((ids.size && !ids.has(id)) || !file.roadways.length) continue
   const l = marks.get(id)!, m = models.get(l.model)!
   const placement = { bearing: l.bearing ?? 0, scale: l.scale ?? 1 }
-  const zero = Number((await standingHeight(readGlb(read(m.file)), { lng: l.lng, lat: l.lat, bearing: placement.bearing, elevation: l.elevation ?? 0 })).toFixed(2))
+  const zero = Number((await standingHeight(readGlb(read(m.file)), { lng: l.lng, lat: l.lat, bearing: placement.bearing, elevation: l.elevation ?? 0, fillHoles: l.fillHoles })).toFixed(2))
   if (write && file.zero !== zero) {
     const path = join(ROOT, ROADWAYS_DIR, `${id}.json`)
     const text = readFileSync(path, 'utf8').replace(/\n {2}"zero": [-\d.]+,/, '').replace(/(\n {2}"source": .*,)/, `$1\n  "zero": ${zero},`)
