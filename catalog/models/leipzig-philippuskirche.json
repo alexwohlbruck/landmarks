@@ -1,0 +1,171 @@
+{
+  "id": "leipzig-philippuskirche",
+  "file": "models/leipzig-philippuskirche.glb",
+  "source": "generators/leipzig-philippuskirche.ts",
+  "detail": "models/leipzig-philippuskirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "protestant",
+    "art-nouveau",
+    "baroque-revival",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Alfred Müller",
+      "kind": "person",
+      "role": "architect of the church with its parsonage and parish house (1907-1910)"
+    },
+    {
+      "name": "Architektenbüro Domke",
+      "kind": "organization",
+      "role": "architects of the conversion of the parsonage into a hotel, with the glass lift tower (opened 2018)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Philippuskirche Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippuskirche_Leipzig.jpg",
+      "author": "Lumu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Philippus-Kirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Philippus-Kirche.jpg",
+      "author": "Palauenc05",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aurelienstraße 52; 54 Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Aurelienstra%C3%9Fe_52;_54_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aurelienstraße 52; 54-5 Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Aurelienstra%C3%9Fe_52;_54-5_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aurelienstraße 52; 54-6 Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Aurelienstra%C3%9Fe_52;_54-6_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippuskirche-Leipzig-September-2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippuskirche-Leipzig-September-2012.jpg",
+      "author": "Acediscovery",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2020-09-22 Leipzig 1DX 1491 by Stepro",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-09-22_Leipzig_1DX_1491_by_Stepro.jpg",
+      "author": "Steffen Prößdorf",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LindenauPhilippus1",
+      "url": "https://commons.wikimedia.org/wiki/File:LindenauPhilippus1.JPG",
+      "author": "Jwaller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LindenauPhilippus2",
+      "url": "https://commons.wikimedia.org/wiki/File:LindenauPhilippus2.JPG",
+      "author": "Jwaller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippus Leipzig Lindenau 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippus_Leipzig_Lindenau_1.JPG",
+      "author": "Ghostwriter123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippuskirche Leipzig Lindenau 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippuskirche_Leipzig_Lindenau_2.JPG",
+      "author": "Ghostwriter123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippuskirche Leipzig Lindenau 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippuskirche_Leipzig_Lindenau_3.JPG",
+      "author": "Ghostwriter123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippus-aussen1",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippus-aussen1.jpg",
+      "author": "Ghostwriter123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippus-aussen3",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippus-aussen3.jpg",
+      "author": "Ghostwriter123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippus-aussen4",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippus-aussen4.jpg",
+      "author": "Ghostwriter123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippus-aussen5",
+      "url": "https://commons.wikimedia.org/wiki/File:Philippus-aussen5.jpg",
+      "author": "Ghostwriter123",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Philippus-Kirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Philippus-Kirche.jpg",
+      "author": "W.pseudon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "(20230323) Inklusionshotel PHILIPPUS Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:(20230323)_Inklusionshotel_PHILIPPUS_Leipzig.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Philippuskirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Philippuskirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way/96992640, way/96992625, way/189238326",
+      "url": "https://www.openstreetmap.org/way/96992640",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "wikidata": "Q23922250"
+}
