@@ -342,7 +342,7 @@ function dome(k: K, fine: boolean) {
     const n = 20, R = (r: number, z: number, i: number) => pt(r, z, (i * 2 * Math.PI) / n)
     for (let i = 0; i < n; i++) for (const [r, z, w] of [[1.5, 30.05, 0.06], [1.22, 29.2, 0.05]]) { k.A.quad(R(r + w, z - w, i), R(r + w, z - w, i + 1), R(r + w, z + w, i + 1), R(r + w, z + w, i)); k.A.quad(R(r + w, z + w, i), R(r + w, z + w, i + 1), R(r - w, z + w, i + 1), R(r - w, z + w, i)); k.A.quad(R(r - w, z - w, i + 1), R(r - w, z - w, i), R(r - w, z + w, i), R(r - w, z + w, i + 1)); k.A.quad(R(r - w, z - w, i), R(r - w, z - w, i + 1), R(r + w, z - w, i + 1), R(r + w, z - w, i)) }
     for (let i = 0; i < n; i++) { const a = ((i + 0.5) * 2 * Math.PI) / n; limb(k.A, pt(1.22, 29.22, a), pt(1.4, 29.6, a), 0.03, 0.03, 3); limb(k.A, pt(1.4, 29.6, a), pt(1.5, 30.0, a), 0.03, 0.03, 3) }
-  } else lathe(k.A, DC, [[1.15, 29.05], [1.5, 30.05], [1.0, 30.05]], 10, true)
+  } else lathe(k.A, DC, [[1.15, 29.05], [1.5, 30.05], [0, 30.06]], 10, true)
   // the flag, blue over yellow, blowing to the right
   const fz = 34.6, fh = 3.1, L = 4.1, nf = fine ? 8 : 2, w = (t: number) => Math.sin(t * 7) * 0.28 * t, drop = (t: number) => -0.9 * t * t, F = (t: number, v: number, e: number): V3 => [DC[0] + 0.08 + t * L * 0.94, DC[1] + w(t) + e, fz + v * fh + drop(t)]
   for (const [p, v0, v1] of [[k.Y, 0, 0.5], [k.U, 0.5, 1]] as [Part, number, number][]) {
