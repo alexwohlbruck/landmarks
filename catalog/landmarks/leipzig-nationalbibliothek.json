@@ -1,0 +1,32 @@
+{
+  "id": "leipzig-nationalbibliothek",
+  "name": "Deutsche Nationalbibliothek",
+  "model": "leipzig-nationalbibliothek",
+  "place": "leipzig",
+  "lng": 12.396585,
+  "lat": 51.322246,
+  "bearing": 40.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/15637",
+    "way/23181605",
+    "way/32923860",
+    "way/207472832",
+    "way/207472839",
+    "way/207472842",
+    "way/207472845",
+    "way/207472847",
+    "way/207472851",
+    "way/207472852",
+    "way/207472853",
+    "way/207472854",
+    "way/207472855",
+    "way/207472856",
+    "way/207472857",
+    "way/207472858",
+    "way/207472859",
+    "way/865397728"
+  ],
+  "wikidata": "Q28657233"
+}

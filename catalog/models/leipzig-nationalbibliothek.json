@@ -1,0 +1,258 @@
+{
+  "id": "leipzig-nationalbibliothek",
+  "file": "models/leipzig-nationalbibliothek.glb",
+  "source": "generators/leipzig-nationalbibliothek.ts",
+  "detail": "models/leipzig-nationalbibliothek.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "national-library",
+    "historicism",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Oskar Pusch",
+      "kind": "person",
+      "role": "architect of the library (1914-1916)",
+      "url": "https://de.wikipedia.org/wiki/Oskar_Pusch_%28Architekt%29"
+    },
+    {
+      "name": "Gabriele Glöckler",
+      "kind": "person",
+      "role": "architect of the extension and of the new book tower facade (2007-2011)"
+    },
+    {
+      "name": "Dieter Seidlitz",
+      "kind": "person",
+      "role": "architect of the book tower (1977-1982)"
+    },
+    {
+      "name": "Adolf Lehnert",
+      "kind": "person",
+      "role": "sculptor of the female figures over the portal",
+      "url": "https://de.wikipedia.org/wiki/Adolf_Lehnert"
+    },
+    {
+      "name": "Felix Pfeifer",
+      "kind": "person",
+      "role": "sculptor of the male figures over the portal",
+      "url": "https://de.wikipedia.org/wiki/Felix_Pfeifer"
+    },
+    {
+      "name": "Johannes Hartmann",
+      "kind": "person",
+      "role": "sculptor of the bearers of the two coats of arms (1916)",
+      "url": "https://de.wikipedia.org/wiki/Johannes_Hartmann_%28Bildhauer%29"
+    },
+    {
+      "name": "Fritz Kretzschmar",
+      "kind": "person",
+      "role": "sculptor of the head of Goethe over the portal"
+    },
+    {
+      "name": "Hermann Kayser",
+      "kind": "person",
+      "role": "locksmith, maker of the clock on the front"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Deutsche Bücherei",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutsche_B%C3%BCcherei.jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Deutsche-Bücherei-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche-B%C3%BCcherei-1.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Deutsche Nationalbibliothek Leipzig 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche_Nationalbibliothek_Leipzig_04.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Deutscher Platz + Deutsche Nationalbibliothek 03 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutscher_Platz_+_Deutsche_Nationalbibliothek_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Deutscher Platz - Deutsche Nationalbibliothek 14 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutscher_Platz_-_Deutsche_Nationalbibliothek_14_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig-Deutsche-Nationalbibliothek-vSüdWest-IMG 1911-8x3B-360x180G-PanoS-22-03-2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Deutsche-Nationalbibliothek-vS%C3%BCdWest-IMG_1911-8x3B-360x180G-PanoS-22-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Deutsche-Nationalbibliothek-vSüdOst-IMG 1962-8x3B-360x180G-PanoS-22-03-2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Deutsche-Nationalbibliothek-vS%C3%BCdOst-IMG_1962-8x3B-360x180G-PanoS-22-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Deutsche-Nationalbibliothek-Neubau-vSüdWest-IMG 2094-8x3B-360x180G-PanoS-22-03-2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Deutsche-Nationalbibliothek-Neubau-vS%C3%BCdWest-IMG_2094-8x3B-360x180G-PanoS-22-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Deutsche-Nationalbibliothek-vSüden-IMG 2010-8x3B-360x180G-PanoS-22-03-2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Deutsche-Nationalbibliothek-vS%C3%BCden-IMG_2010-8x3B-360x180G-PanoS-22-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Deutsche Bücherei Bücherturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutsche_B%C3%BCcherei_B%C3%BCcherturm.jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Deutsche Buecherei (German Library) 2008-Feb",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche_Buecherei_(German_Library)_2008-Feb.jpg",
+      "author": "Diarb2008",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Deutsche Bücherei Leipzig-Luftaufnahme",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche_B%C3%BCcherei_Leipzig-Luftaufnahme.jpg",
+      "author": "--Uwe Gille 16:52, 14 May 2006 (UTC)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Deutsche-Bücherei-3",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche-B%C3%BCcherei-3.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Deutsche-Bücherei-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche-B%C3%BCcherei-2.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Leipzig - Deutsche Bücherei Magazinturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutsche_B%C3%BCcherei_Magazinturm.jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Mit Schriftzug am Bücherturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Mit_Schriftzug_am_B%C3%BCcherturm.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Deutscher Platz Deutsche Nationalbibliothek",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Deutscher_Platz_Deutsche_Nationalbibliothek.jpg",
+      "author": "Dirk Bindmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Deutscher Platz + Deutsche Nationalbibliothek 04 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutscher_Platz_+_Deutsche_Nationalbibliothek_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Deutscher Platz - Deutsche Nationalbibliothek 15 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutscher_Platz_-_Deutsche_Nationalbibliothek_15_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Deutscher Platz - Deutsche Nationalbibliothek 16 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutscher_Platz_-_Deutsche_Nationalbibliothek_16_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Deutsche Bücherei Vierte Erweiterung (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutsche_B%C3%BCcherei_Vierte_Erweiterung_(1).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Leipzig - Deutsche Bücherei Vierte Erweiterung",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Deutsche_B%C3%BCcherei_Vierte_Erweiterung.jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Leipzig - Straße des 18. Oktober + Deutsche Nationalbibliothek 03 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Stra%C3%9Fe_des_18._Oktober_+_Deutsche_Nationalbibliothek_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Deutsche-Buecherei-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche-Buecherei-1.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Deutsche-Buecherei-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche-Buecherei-2.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Leipzig - Philipp-Rosenthal-Straße - Deutsche Nationalbibliothek 08 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Philipp-Rosenthal-Stra%C3%9Fe_-_Deutsche_Nationalbibliothek_08_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Deutsche Nationalbibliothek Leipzig 2024 Innenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsche_Nationalbibliothek_Leipzig_2024_Innenhof.jpg",
+      "author": "Onkel Tomm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Deutsche Bücherei (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Deutsche_B%C3%BCcherei",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap relation 15637 and its parts",
+      "url": "https://www.openstreetmap.org/relation/15637",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "wikidata": "Q28657233"
+}
