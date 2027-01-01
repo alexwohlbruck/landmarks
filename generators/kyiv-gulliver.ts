@@ -202,7 +202,12 @@ const CAPS: Record<string, [number, () => Pt[][]]> = {
 }
 /** A word in plain capitals: width per cap height, and its strokes set out by `place`. */
 const width = (w: string) => [...w].reduce((s, c) => s + CAPS[c][0] + 0.06, 0)
-function word(part: Part, w: string, h: number, place: (u: number, v: number, o: number) => V3, flat: boolean, u0 = 0) { let u = u0; for (const c of w) { const [adv, p] = CAPS[c], x = u; strokes(part, p(), { width: 0.17, depth: 0.22, back: !flat, flat, place: (a, b, o) => place((x + a) * h, b * h, o) }); u += adv + 0.06 } return u }
+function word(part: Part, w: string, h: number, place: (u: number, v: number, o: number) => V3, flat: boolean, u0 = 0) {
+  let u = u0
+  const paths = [...w].flatMap((c) => { const [adv, p] = CAPS[c], x = u; u += adv + 0.06; return p().map((l) => l.map(([a, b]): Pt => [x + a, b])) })
+  strokes(part, paths, { width: 0.17, depth: 0.22, back: !flat, flat, place: (a, b, o) => place(a * h, b * h, o) })
+  return u
+}
 
 export function model(fine: boolean) {
   const P = () => new Part(), low = !fine; storeyBase = 0; wallNo = 0

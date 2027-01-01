@@ -495,7 +495,7 @@ function shield(p: Part, emblem: Part, detail: boolean) {
   const place = (u: number, v: number, w: number): V3 => [SHIELD - u, faceY(u, Zc + v) - 0.06 + w, FEET + Zc + v]
   const m = (f: (s: number) => void) => { f(1); f(-1) }, n = detail ? 6 : 2, W = detail ? 0.34 : 0.42
   const Q = (s: number, px: number, py: number): Pt => P(460 + s * (px - 460), py)
-  const draw = (pen: Pen) => strokes(emblem, pen.paths, { width: W, depth: h, place })
+  const draw = (pen: Pen) => strokes(emblem, pen.paths, { width: W, depth: h, place, figure: true })
   m((s) => {
     draw(new Pen().moveTo(Q(s, 778, 190)).lineTo(Q(s, 778, 500)).lineTo(Q(s, 778, 1000)).lineTo(Q(s, 610, 1000)))
     draw(new Pen().moveTo(Q(s, 790, 205)).quadTo(Q(s, 635, 330), Q(s, 628, 672), n + 1).quadTo(Q(s, 696, 690), Q(s, 696, 768), n).quadTo(Q(s, 690, 852), Q(s, 575, 852), n)) // wing and hook

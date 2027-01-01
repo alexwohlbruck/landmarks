@@ -297,15 +297,15 @@ function lobby(m: M, fine: boolean) {
 
 // ------------------------------------------------------------------ lettering, traced from [A]: bold serif capitals
 
-type Stroke = { p: Pt[]; w: number }
+type Stroke = { p: Pt[]; w: number; square?: boolean } // square: ends inside its letter, so not cut level
 const arcs = (c: Pt, rx: number, ry: number, a0: number, a1: number, n: number): Pt[] => Array.from({ length: n + 1 }, (_, i) => { const t = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180; return [c[0] + rx * Math.cos(t), c[1] + ry * Math.sin(t)] })
 /** One letter in a box of width w and height 1; stems k thick. */
 function letter(ch: string, w: number, fine: boolean): Stroke[] {
-  const k = 0.17, t = 0.075, n = fine ? 8 : 5, o: Stroke[] = [], s = (width: number, ...p: Pt[]) => o.push({ p, w: width })
+  const k = 0.17, t = 0.075, n = fine ? 8 : 5, o: Stroke[] = [], s = (width: number, ...p: Pt[]) => o.push({ p, w: width }), arm = (...p: Pt[]) => o.push({ p, w: k, square: true })
   const foot = (x: number, z: number, r = 0.15) => { if (fine) s(0.055, [x - r, z ? 0.9725 : 0.0275], [x + r, z ? 0.9725 : 0.0275]) }, stem = (x: number) => { s(k, [x, 0], [x, 1]); foot(x, 0); foot(x, 1) }
   const a = k / 2 + 0.06, b = w - a
-  if (ch === 'У') { s(k, [a, 0.97], [w * 0.52, 0.36]); s(t, [b, 0.97], [w * 0.52, 0.36], [w * 0.36, 0.08], [w * 0.2, 0.04], [w * 0.1, 0.12]); foot(a, 1); foot(b, 1, 0.12); s(0.13, [w * 0.08, 0.1], [w * 0.2, 0.1]) }
-  if (ch === 'К') { stem(a); s(t, [a, 0.48], [b - 0.02, 0.97]); s(k, [a + 0.16, 0.56], [b, 0.03]); foot(b - 0.02, 1, 0.12); foot(b, 0, 0.13) }
+  if (ch === 'У') { arm([a, 0.97], [w * 0.52, 0.36]); s(t, [b, 0.97], [w * 0.52, 0.36], [w * 0.36, 0.08], [w * 0.2, 0.04], [w * 0.1, 0.12]); foot(a, 1); foot(b, 1, 0.12); s(0.13, [w * 0.08, 0.1], [w * 0.2, 0.1]) }
+  if (ch === 'К') { stem(a); s(t, [a, 0.48], [b - 0.02, 0.97]); arm([a + 0.16, 0.56], [b, 0.065]); foot(b - 0.02, 1, 0.12); foot(b, 0, 0.13) }
   if (ch === 'Р') { stem(a); o.push({ p: [[a, 0.955], ...arcs([w - 0.36, 0.7], 0.28, 0.255, 90, -90, n), [a, 0.445]], w: 0.1 }); s(0.13, [w - 0.09, 0.82], [w - 0.09, 0.58]) }
   if (ch === 'А') { s(t, [a - 0.03, 0], [w * 0.47, 0.96]); s(k, [w * 0.47, 0.97], [b, 0]); s(t, [w * 0.24, 0.33], [w * 0.7, 0.33]); foot(a - 0.02, 0, 0.12); foot(b, 0) }
   if (ch === 'Ї') { stem(w / 2); for (const x of [-0.13, 0.13]) s(0.13, [w / 2 + x, 1.1], [w / 2 + x, 1.23]) }
@@ -320,7 +320,7 @@ function letter(ch: string, w: number, fine: boolean): Stroke[] {
   return o
 }
 function word(p: Part, text: [string, number, number][], h: number, z: number, y: number, depth: number, fine: boolean) {
-  for (const [ch, x0, x1] of text) for (const s of letter(ch, (x1 - x0) / h, fine)) strokes(p, [s.p], { width: s.w, depth, back: true, flat: !fine, place: (u, v, w) => [x0 + u * h, y - w, z + v * h] })
+  for (const [ch, x0, x1] of text) for (const s of letter(ch, (x1 - x0) / h, fine)) strokes(p, [s.p], { width: s.w, depth, back: true, flat: !fine, lines: [s.w / 2, 1 - s.w / 2], figure: s.square, place: (u, v, w) => [x0 + u * h, y - w, z + v * h] })
 }
 
 function signs(m: M, fine: boolean) {

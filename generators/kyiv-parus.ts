@@ -184,7 +184,9 @@ const LETTER: Record<string, [number, () => Pen]> = {
 function sign(m: Kit, place: (u: number, v: number, w: number) => V3, h: number, fine: boolean) {
   let u = 0
   for (const [word, part] of [['SPORT', m.RED], ['LIFE', m.BLU]] as [string, Part][]) {
-    for (const c of word) { const [adv, pen] = LETTER[c]; const u0 = u; strokes(part, pen().paths, { width: W, depth: 0.3, back: fine, flat: !fine, place: (a, b, w) => place((u0 + a) * h, b * h, w) }); u += adv + 0.06 }
+    const paths: Pt[][] = []
+    for (const c of word) { const [adv, pen] = LETTER[c]; const u0 = u; paths.push(...pen().paths.map((l) => l.map(([a, b]): Pt => [u0 + a, b]))); u += adv + 0.06 }
+    strokes(part, paths, { width: W, depth: 0.3, back: fine, flat: !fine, lines: [W / 2, 1 - W / 2], place: (a, b, w) => place(a * h, b * h, w) })
     u += 0.2
   }
   return u * h

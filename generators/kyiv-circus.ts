@@ -347,10 +347,12 @@ const GLYPH: Record<string, { w: number; p: Pt[][] }> = {
   Д: { w: 1, p: [[[0.04, -0.12], [0.04, 0.1], [0.9, 0.1], [0.9, -0.12]], [[0.2, 0.1], [0.3, 0.92], [0.74, 0.92], [0.74, 0.1]]] },
 }
 function letter(p: Part, c: string, P: Plane, z: number, h: number, width: number, d0: number, depth: number) {
-  const g = GLYPH[c]; strokes(p, g.p, { width: width / h, depth: depth - d0, back: true, place: (u, v, w) => on(P, (u - g.w / 2) * h, z + v * h, d0 + w) })
+  const g = GLYPH[c]; strokes(p, g.p, { width: width / h, depth: depth - d0, back: true, lines: [], place: (u, v, w) => on(P, (u - g.w / 2) * h, z + v * h, d0 + w) })
 }
 function word(p: Part, text: string, P: Plane, u: number, z: number, h: number, width: number) {
-  for (const c of text) { const g = GLYPH[c], x = u; strokes(p, g.p, { width: width / h, depth: 0.05, back: true, place: (a, b, w) => on(P, x + a * h, z + b * h, -0.06 + w) }); u += g.w * h * 0.95 }
+  let x = 0
+  const paths = [...text].flatMap((c) => { const g = GLYPH[c], x0 = x; x += g.w * 0.95; return g.p.map((l) => l.map(([a, b]): Pt => [x0 + a, b])) })
+  strokes(p, paths, { width: width / h, depth: 0.05, back: true, place: (a, b, w) => on(P, u + a * h, z + b * h, -0.06 + w) })
 }
 
 if (import.meta.main) for (const fine of [false, true]) save('kyiv-circus', 'National Circus of Ukraine', model(fine), fine)

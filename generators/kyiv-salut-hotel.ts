@@ -146,8 +146,10 @@ function glyph(ch: string, slab: boolean): { w: number; p: Pt[][] } {
 /** A word along a baseline of `len` metres centred on `u = 0`; `place` takes metres. */
 function word(p: Part, text: string, h: number, len: number, weight: number, depth: number, slab: boolean, fine: boolean, place: (u: number, v: number, w: number) => V3) {
   const g = [...text].map((c) => glyph(c, slab)), sum = g.reduce((s, q) => s + q.w * h, 0), gap = (len - sum) / (g.length - 1)
+  // one call for the word, in letter heights, so every letter ends up equally tall
   let x = -len / 2
-  for (const q of g) { const x0 = x; strokes(p, q.p, { width: weight, depth, back: true, flat: !fine, place: (u, v, w) => place(x0 + u * h, v * h, w) }); x += q.w * h + gap }
+  const paths = g.flatMap((q) => { const x0 = x / h; x += q.w * h + gap; return q.p.map((l) => l.map(([u, v]): Pt => [x0 + u, v])) })
+  strokes(p, paths, { width: weight, depth, back: true, flat: !fine, place: (u, v, w) => place(u * h, v * h, w) })
 }
 /** Place metres round an upright cylinder; `mid` is the bearing it faces. */
 const round = (c: P2, r: number, mid: number, z: number) => (u: number, v: number, w: number): V3 => { const a = mid * D - u / r; return [c[0] + Math.sin(a) * (r + w), c[1] + Math.cos(a) * (r + w), z + v] }
