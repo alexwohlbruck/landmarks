@@ -24,6 +24,12 @@
       "kind": "ai",
       "model": "GPT-6.3-Astra",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -38,6 +44,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Hollywood_The_Main_Street_Walibi_World.jpg",
       "author": "Mezelf14",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi Holland view 2015.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_view_2015.JPG",
+      "author": "Steven Lek",
+      "license": "CC BY-SA 4.0"
     },
     {
       "title": "Mapterhorn · local foundation levels",
