@@ -1,0 +1,195 @@
+{
+  "id": "leipzig-bayerischer-bahnhof",
+  "detail": "models/leipzig-bayerischer-bahnhof.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "historic",
+    "restaurant",
+    "19th-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Eduard Pötzsch",
+      "kind": "person",
+      "role": "architect of the station, 1841-1844",
+      "url": "https://de.wikipedia.org/wiki/Eduard_P%C3%B6tzsch"
+    }
+  ],
+  "references": [
+    {
+      "title": "Portail Ancienne Gare Bavière - Leipzig (DED5) - 2025-11-24 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Portail_Ancienne_Gare_Bavi%C3%A8re_-_Leipzig_(DED5)_-_2025-11-24_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Portail Ancienne Gare Bavière - Leipzig (DED5) - 2025-11-24 - 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Portail_Ancienne_Gare_Bavi%C3%A8re_-_Leipzig_(DED5)_-_2025-11-24_-_5.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Portail Ancienne Gare Bavière - Leipzig (DED5) - 2025-11-28 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Portail_Ancienne_Gare_Bavi%C3%A8re_-_Leipzig_(DED5)_-_2025-11-28_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Portail Ancienne Gare Bavière - Leipzig (DED5) - 2025-11-28 - 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Portail_Ancienne_Gare_Bavi%C3%A8re_-_Leipzig_(DED5)_-_2025-11-28_-_2.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Portail Ancienne Gare Bavière - Leipzig (DED5) - 2025-11-28 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Portail_Ancienne_Gare_Bavi%C3%A8re_-_Leipzig_(DED5)_-_2025-11-28_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 724 Bahnhof Leipzig Bayer Bf, Portikus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_724_Bahnhof_Leipzig_Bayer_Bf,_Portikus.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 728 Bf Leipzig Bayer Bf, Portikus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_728_Bf_Leipzig_Bayer_Bf,_Portikus.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 734 Portikus Le Bayer Bf, Landeswappen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_734_Portikus_Le_Bayer_Bf,_Landeswappen.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 775 Bf Le Bayer Bf, Portikus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_775_Bf_Le_Bayer_Bf,_Portikus.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 776 Bf Le Bayer Bf, Portikus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_776_Bf_Le_Bayer_Bf,_Portikus.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "I12 475 Bf Le Bayer Bf, ex Bahnsteighalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:I12_475_Bf_Le_Bayer_Bf,_ex_Bahnsteighalle.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "I12 476 Bf Le Bayer Bf, ex Bahnsteighalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:I12_476_Bf_Le_Bayer_Bf,_ex_Bahnsteighalle.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Bayerischer Bahnhof 107.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Bayerischer_Bahnhof_107.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Bayerischer Bahnhof 111.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Bayerischer_Bahnhof_111.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Bayerischer Bahnhof 112.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Bayerischer_Bahnhof_112.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Bayerischer Bahnhof 113.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Bayerischer_Bahnhof_113.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Bayerischer Bahnhof 115.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Bayerischer_Bahnhof_115.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Bayerischer Bahnhof Gasthaus Gosebrauerei 108.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Bayerischer_Bahnhof_Gasthaus_Gosebrauerei_108.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Bayerischer Bahnhof Gasthaus Gosebrauerei 109.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Bayerischer_Bahnhof_Gasthaus_Gosebrauerei_109.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bayrischer Platz 1, Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayrischer_Platz_1,_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig - Bayrischer Platz - Bayerischer Bahnhof 17 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Bayrischer_Platz_-_Bayerischer_Bahnhof_17_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way 41311573",
+      "url": "https://www.openstreetmap.org/way/41311573",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 41311576",
+      "url": "https://www.openstreetmap.org/way/41311576",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Leipzig Bayerischer Bahnhof",
+      "url": "https://de.wikipedia.org/wiki/Leipzig_Bayerischer_Bahnhof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Eduard Pötzsch",
+      "url": "https://de.wikipedia.org/wiki/Eduard_P%C3%B6tzsch",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-bayerischer-bahnhof.glb",
+  "source": "generators/leipzig-bayerischer-bahnhof.ts"
+}
