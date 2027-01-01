@@ -1,0 +1,15 @@
+{
+  "id": "nyc-goethals-bridge",
+  "name": "Goethals Bridge",
+  "model": "nyc-goethals-bridge",
+  "lng": -74.197320349,
+  "lat": 40.635448745,
+  "bearing": 304.98,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/9815722"
+  ],
+  "wikidata": "Q1534090",
+  "place": "new-york-area"
+}

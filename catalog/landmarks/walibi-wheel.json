@@ -1,0 +1,15 @@
+{
+  "id": "walibi-wheel",
+  "name": "La Grande Roue",
+  "model": "walibi-wheel",
+  "lng": 5.7641851,
+  "lat": 52.4411588,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q13746855",
+  "place": "walibi-holland",
+  "replaces": [
+    "way/1229505759"
+  ]
+}

@@ -26,6 +26,18 @@ export type Credit = {
   model?: string
 }
 export type Reference = { title: string; url: string; author?: string; license?: string }
+/** Somebody's picture that a model shows or is drawn with, under a licence of its own. */
+export type Artwork = {
+  title: string
+  author: string
+  /** With its version, as `CC BY-SA 4.0`. */
+  license: string
+  licenseUrl: string
+  /** The page of the original. */
+  url: string
+  /** What was done to it, which Creative Commons licences ask to be said. */
+  changes?: string
+}
 export type Place = {
   /** Permanent catalog key; names may change without breaking references. */
   id: string
@@ -66,6 +78,16 @@ export type CatalogModel = {
   detail?: string
   /** Smallest zoom the detail model is drawn at; 17 when absent. */
   detailZoom?: number
+  /**
+   * A model of a kind of thing, not of one place: maps draw it from their own
+   * data. It has no placement, so it is in no release and on no map, only on
+   * the website's page of generic models. Needs a `name`.
+   */
+  generic?: true
+  /** What a generic model is called; a placed one is named by its landmark. */
+  name?: string
+  /** Pictures by others. `license` is the model's own and does not cover them. */
+  artwork?: Artwork[]
   /** For a model with something below the ground: a pool, a pit, a stair down. */
   opening?: Opening
 }
@@ -116,6 +138,7 @@ export type CatalogLandmark = {
 export type Catalog = { places?: Place[]; models: CatalogModel[]; landmarks: CatalogLandmark[] }
 export const creditsFor = (model: CatalogModel): Credit[] => model.credits ?? (model.author ? [{ name: model.author, kind: 'organization' }] : [])
 export const licenseFor = (model: CatalogModel) => model.license ?? DEFAULT_LICENSE
+export const genericModels = (catalog: Catalog) => catalog.models.filter(m => m.generic)
 const webUrl = (value: string) => { try { return ['https:', 'http:'].includes(new URL(value).protocol) } catch { return false } }
 const safePath = (file: string) => !file.includes('..') && !file.startsWith('/') && !file.includes('\\') && !file.includes(':')
 
@@ -205,9 +228,16 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (m.license && !/^(CC0-1\.0|CC-BY(-SA|-NC|-NC-SA|-ND|-NC-ND)?-(1\.0|2\.0|2\.5|3\.0|4\.0)|MIT|Apache-2\.0)$/.test(m.license) && !m.licenseUrl) problems.push(`model "${m.id}": custom license needs licenseUrl`)
     if (m.reviewStatus && !['unreviewed', 'draft', 'reviewed'].includes(m.reviewStatus)) problems.push(`model "${m.id}": invalid reviewStatus`)
     for (const ref of m.references ?? []) if (!ref.title?.trim() || !webUrl(ref.url)) problems.push(`model "${m.id}": reference needs a title and http(s) URL`)
+    if (m.generic !== undefined && m.generic !== true) problems.push(`model "${m.id}": generic is true or left out`)
+    if (m.generic && !m.name?.trim()) problems.push(`model "${m.id}": a generic model needs a name`)
+    if (!m.generic && m.name !== undefined) problems.push(`model "${m.id}": name is for generic models; a landmark has its own`)
+    for (const art of m.artwork ?? [])
+      if (![art.title, art.author, art.license].every(v => v?.trim()) || !webUrl(art.url) || !webUrl(art.licenseUrl))
+        problems.push(`model "${m.id}": artwork "${art.title ?? ''}" needs a title, author, license, licenseUrl and url`)
     if (/^CC-BY/i.test(m.license ?? '') && !m.attribution)
       problems.push(`model "${m.id}": a ${m.license} model needs an attribution`)
   }
+  const generic = new Set(genericModels({ ...catalog, models: catalog.models ?? [] }).map(m => m.id))
   const ids = new Set<string>()
   for (const l of catalog.landmarks ?? []) {
     const at = `landmark "${l.id}"`
@@ -216,6 +246,7 @@ export function validateCatalog(catalog: Catalog): string[] {
     ids.add(l.id)
     if (!l.name) problems.push(`${at}: name is required`)
     if (!models.has(l.model)) problems.push(`${at}: unknown model "${l.model}"`)
+    if (generic.has(l.model)) problems.push(`${at}: "${l.model}" is a generic model, which has no place`)
     if (l.place && !places.has(l.place)) problems.push(`${at}: unknown place "${l.place}"`)
     if (catalog.places && !l.place) problems.push(`${at}: place is required when the catalog defines places`)
     if (!(Math.abs(l.lng) <= 180 && Math.abs(l.lat) <= 85)) problems.push(`${at}: lng/lat out of range`)
@@ -230,6 +261,6 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (new Set(l.replaces ?? []).size !== (l.replaces ?? []).length) problems.push(`${at}: replaces lists a ref twice`)
   }
   for (const id of models)
-    if (!(catalog.landmarks ?? []).some((l) => l.model === id)) problems.push(`model "${id}": not placed anywhere`)
+    if (!generic.has(id) && !(catalog.landmarks ?? []).some((l) => l.model === id)) problems.push(`model "${id}": not placed anywhere`)
   return problems
 }

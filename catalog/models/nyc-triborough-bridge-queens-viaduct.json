@@ -1,0 +1,71 @@
+{
+  "id": "nyc-triborough-bridge-queens-viaduct",
+  "file": "models/nyc-triborough-bridge-queens-viaduct.glb",
+  "detail": "models/nyc-triborough-bridge-queens-viaduct.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-triborough-bridge-queens-viaduct.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    },
+    {
+      "name": "Aymar Embury II",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Aymar_Embury_II"
+    }
+  ],
+  "tags": [
+    "viaduct",
+    "road",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Triborough Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Triborough_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Triborough Bridge viewed from Astoria Blvd",
+      "url": "https://commons.wikimedia.org/wiki/File:Triborough_Bridge_viewed_from_Astoria_Blvd.jpg",
+      "author": "Sashimi-b",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TRIBOROUGH SUSPENSION BRIDGE, QUEENS APPROACH. HAER NY,41-QUE,2-4",
+      "url": "https://commons.wikimedia.org/wiki/File:TRIBOROUGH_SUSPENSION_BRIDGE,_QUEENS_APPROACH._-_Triborough_Bridge,_Passing_through_Queens,_Manhattan_and_the_Bronx,_Queens_(subdivision),_Queens_County,_NY_HAER_NY,41-QUE,2-4.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

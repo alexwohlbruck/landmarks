@@ -1,0 +1,21 @@
+{
+  "id": "walibi-thrill",
+  "name": "YOY · Thrill",
+  "model": "walibi-thrill",
+  "lng": 5.7622252,
+  "lat": 52.4394251,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "walibi-holland",
+  "replaces": [
+    "way/1427966326",
+    "way/1427966327",
+    "way/1443252581",
+    "way/1443252582",
+    "way/1427966328",
+    "way/1427966329",
+    "way/1427966330",
+    "way/1427932069"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "nyc-bayonne-bridge",
+  "file": "models/nyc-bayonne-bridge.glb",
+  "detail": "models/nyc-bayonne-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-bayonne-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "description": "The arch span as rebuilt in 2013-2019 with its roadway raised, and both approach viaducts.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    },
+    {
+      "name": "Cass Gilbert",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Cass_Gilbert"
+    }
+  ],
+  "tags": [
+    "arch-bridge",
+    "road",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Bayonne Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bayonne_Bridge"
+    },
+    {
+      "title": "Bayonne Bridge, ASPIRE, Summer 2017",
+      "url": "https://www.aspirebridge.com/magazine/2017Summer/Project-BayonneBridge.pdf",
+      "author": "Joseph LoBuono and Chester Werts"
+    },
+    {
+      "title": "USGS 3DEP lidar, NJ_NE6County_B23 (flown March 2025)",
+      "url": "https://www.sciencebase.gov/catalog/item/6aab3c581ba49b8ae256f28d",
+      "license": "Public domain"
+    },
+    {
+      "title": "2017 NYC Topobathy Lidar, NOAA Digital Coast 9306",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "author": "NOAA Office for Coastal Management",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "High BB from Bayonne jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:High_BB_from_Bayonne_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Bayonne Bridge from Trantor Pl jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Bayonne_Bridge_from_Trantor_Pl_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Beneath BB Bayonne approach jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Beneath_BB_Bayonne_approach_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Bayonne Br southern walkway jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Bayonne_Br_southern_walkway_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "North pier BB and tower jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:North_pier_BB_and_tower_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "North arch meets decks BB uncut jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:North_arch_meets_decks_BB_uncut_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bayonne Bridge nb approaching arch, Oct. 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayonne_Bridge_nb_approaching_arch,_Oct._2024.jpg",
+      "author": "Mr. Matté",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bayonne Bridge nb exiting arch, Oct. 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayonne_Bridge_nb_exiting_arch,_Oct._2024.jpg",
+      "author": "Mr. Matté",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "July 2026 - View of the Bayonne Bridge 1",
+      "url": "https://commons.wikimedia.org/wiki/File:July_2026_-_View_of_the_Bayonne_Bridge_1.jpg",
+      "author": "Salmonsquared",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "July 2026 - View of the Bayonne Bridge 2",
+      "url": "https://commons.wikimedia.org/wiki/File:July_2026_-_View_of_the_Bayonne_Bridge_2.jpg",
+      "author": "Salmonsquared",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Bayonne Bridge from the Dennis P Collins Park",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayonne_Bridge_from_the_Dennis_P_Collins_Park.jpg",
+      "author": "Antonio Martinez",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bayonne Bridge under construction roadbed-raising 2017",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayonne_Bridge_under_construction_roadbed-raising_2017.jpg",
+      "author": "Worldwidewebb77",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bayonne Bridge new column detail.agr",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayonne_Bridge_new_column_detail.agr.jpg",
+      "author": "ArnoldReinhold",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "New York State orthoimagery, 2014 to 2024",
+      "url": "https://orthos.its.ny.gov/",
+      "author": "NYS ITS GIS Program Office"
+    },
+    {
+      "title": "New Jersey orthoimagery, 2015 to 2020",
+      "url": "https://img.nj.gov/imagerywms/Natural2020",
+      "author": "NJ Office of GIS"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

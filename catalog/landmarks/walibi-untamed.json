@@ -1,0 +1,27 @@
+{
+  "id": "walibi-untamed",
+  "name": "UNTAMED",
+  "model": "walibi-untamed",
+  "lng": 5.7602063,
+  "lat": 52.4431621,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q60729793",
+  "place": "walibi-holland",
+  "replaces": [
+    "way/689699450",
+    "way/1097019120",
+    "way/1103391952",
+    "way/1103391951",
+    "way/1101297920",
+    "way/1101297919",
+    "way/1101297923",
+    "way/689699452",
+    "way/1103391950",
+    "way/1101297922",
+    "way/1101297921",
+    "way/1094632939",
+    "way/1103397059"
+  ]
+}

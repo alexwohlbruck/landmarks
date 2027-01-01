@@ -1,0 +1,130 @@
+{
+  "id": "walibi-river",
+  "file": "models/walibi-river.glb",
+  "detail": "models/walibi-river.detail.glb",
+  "detailZoom": 16,
+  "license": "CC-BY-4.0",
+  "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
+  "source": "generators/walibi-river.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Anne van der Veen",
+      "kind": "person",
+      "role": "creator",
+      "github": "vdveen"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Mack Rides",
+      "kind": "organization",
+      "role": "ride manufacturer",
+      "url": "https://www.walibi.nl/en/park/attractions/crazy-river"
+    }
+  ],
+  "references": [
+    {
+      "title": "Crazy River",
+      "url": "https://www.walibi.nl/en/park/attractions/crazy-river",
+      "author": "Walibi Holland"
+    },
+    {
+      "title": "Crazy River 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Crazy_River_2026.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Crazy River Walibi Holland 2.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Crazy_River_Walibi_Holland_2.JPG",
+      "author": "Steven Lek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Walibi World - 2015 - panoramio (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_World_-_2015_-_panoramio_(1).jpg",
+      "author": "StevenL",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi World - Crazy River 3.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_World_-_Crazy_River_3.JPG",
+      "author": "JZ85",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi World - Crazy River 4.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_World_-_Crazy_River_4.JPG",
+      "author": "JZ85",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi World - Crazy River lifthill.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_World_-_Crazy_River_lifthill.JPG",
+      "author": "JZ85",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Crazy River mechanism",
+      "url": "https://www.looopings.nl/weblog/20411/Video-de-techniek-achter-waterbaan-Crazy-River-in-Walibi-Holland.html",
+      "author": "Looopings"
+    },
+    {
+      "title": "Crazy River operating cycle",
+      "url": "https://walibi24.nl/parkinformatie/attracties/325-2/crazy-river/",
+      "author": "Walibi24"
+    },
+    {
+      "title": "Crazy-River.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Crazy-River.JPG",
+      "author": "Nesjrien",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi World - Crazy River 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_World_-_Crazy_River_1.JPG",
+      "author": "JZ85",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mapterhorn · local foundation levels",
+      "author": "Mapterhorn contributors",
+      "url": "https://mapterhorn.com/attribution/"
+    },
+    {
+      "title": "AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000",
+      "url": "https://www.ahn.nl/dataroom",
+      "author": "Actueel Hoogtebestand Nederland",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026 orthophoto · 8 cm RGB",
+      "author": "Beeldmateriaal / PDOK",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities",
+      "license": "CC BY"
+    },
+    {
+      "title": "Flevoland · track and building geometry",
+      "url": "https://download.geofabrik.de/europe/netherlands/flevoland.html",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "author": "Anne van der Veen"
+}

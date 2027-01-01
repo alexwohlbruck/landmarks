@@ -37,37 +37,41 @@
  * north side of the tallest hill; overlooks at the NW, SW and SE corners;
  * trees to 35 ft (11 m).
  *
- * No lidar: the USGS 3DEP NYC flight (2017) predates the island, so every
+ * No lidar: the USGS 3DEP NYC flight (2014) predates the island, so every
  * height here is from the published range and the photos.
- * Estimated from the photos against the 4.6-18.9 m range:
- *   pot-top heights: SW 18.9 m (the tallest hill, the high stilts in
- *     "Little Island Pier 55 NYC.JPG" and Mike Peel's 050/060), NW 12 m,
- *     SE and NE 7.5 m (the east edge about 8 m in Epicgenius's photo from
- *     the South Bridge). The SW corner lifts sharply: a narrow plateau
- *     falling off within about 40 m. The south edge sags to pots at the
- *     waterline (4.6 m) east of its middle, as in Jakub Hałun's photo from
- *     New Jersey, the north edge dips 2 m, and the rim waves by ±1.2 m;
- *   The Amph: a bowl on the west edge, the stage at 5.5 m (the low pots
- *     under it in "Little Island Pier 55 NYC.JPG"), the seats rising 0.45 m
- *     per metre inland to meet the hill;
- *   the pots on a 12 x 11 grid (8.1 x 8.8 m), which gives the published
- *     132 and the OSM outline, jittered up to 0.6 m in plan (inner pots)
- *     and 0.7 m down in height; each pot's head 3 m + 15% of its height
- *     deep (a third of the tallest, most of the shortest, as in Mike Peel's
- *     056 and 060), a chalice
- *     a trumpet opening to a rounded-square head whose rim meets its
- *     neighbours', on a stem tapering from 1.8 m across at the water to
- *     3 m at the throat;
- *   the South Bridge passes level, 3.9 m up, through the east edge under
- *     an arch: that pot has no stem, its head a shallow bowl (1.8 m deep,
- *     top 8.6 m) carried by its neighbours, as in Epicgenius's photo;
- *   soil 0.4 m over the pot tops, two broad rises (2.5 m, the larger south
- *     of the Amph) and five planted mounds 3.5-5.5 m high and 7-11 m
- *     across, rounded earth hills in the deck's grass;
- *     the weathering-steel railing 1.1 m, drawn a little inside the edge
- *     pots' centres so their pale lips show as the scalloped rim;
- *   the gangways 3.5 m above the water at the shore, rising to the deck
- *     at the island, on pairs of columns every 10-12 m.
+ *
+ * Reworked December 2026 (second time): the pots, the edge's heights, the
+ * South Bridge's passage and the ground.
+ * Read off the photos, scaled by the island's 97 m width or a pot's:
+ *   the rims round the edge (GROUND): the west edge 12.7 m at the NW corner,
+ *     down to 4.6 under the Amph's stage, 8.6-9.4 south of it and up to the
+ *     SW corner (Gross, about 10 px a metre; it gives 19 m there against the
+ *     published 18.9); the north edge level at about 12 m, then a steep pair
+ *     of pots down to 5.8 m at the North Bridge (Peel 050, 16 px a metre);
+ *     the east edge 9.6 m at the SE corner, 11.5 over the South Bridge, 6.7
+ *     at its lowest and 8.4 at the NE corner (Barnes 42 and 24, scale
+ *     estimated from the bridge deck and a figure on it, so +/- 1 m);
+ *   a pot's shape, over nine pots: Barnes 24 (px) widths 77, 98, 133, 167 with
+ *     heads 97, 111, 100, 109 deep and columns 14, 17, 15, 18 across; Peel
+ *     050 widths 99, 100, 152, 173 with heads 102, 103, 103, 98 and columns
+ *     17; Gross's corner pot 60, 53 and 9. So a head's depth doesn't follow
+ *     its own width: it is 0.8 of the mean pot width (8.2 m), 6.4 m at Peel's
+ *     16 px a metre, a third of the tallest pots, half of a 12 m one and all
+ *     of the shortest. The column is 0.13 of the mean width, 1.1 m. The
+ *     upright lip is the top 0.25 of the head, 1.6 m; below it the bowl's
+ *     half-width falls to 0.65 half-way down, 0.4 at 0.6, 0.2 at 0.75. Drawn:
+ *     head 6.6 m, column 1.2 in the detail model; 7.4 and 1.7 in the low one;
+ *   the plan: wide heads alternating with narrow ones, five-sided. A grid
+ *     shifted by turns gives the published 132; which pot stands exactly
+ *     where is not surveyed;
+ *   the South Bridge runs in level, 3.9 m up, between two columns and under
+ *     two pots that meet above it, into an open cutting (Barnes 42);
+ *   the Amph's rows climb about 0.27 m a metre to 9.5 m (Gross).
+ * Estimated: the south edge's sag (4.7 m, from an older reading of the New
+ *   Jersey photo), every height inside the edge, the terraces at OSM's
+ *   retaining walls (0.8 of OSM's height, or of 1.5 m where untagged), the
+ *   lighting masts' places, the boardwalk's extent under the NW pots, the
+ *   gangways' columns, the kiosks (3 m) and the booth behind the Amph (2.8 m).
  *
  * Photos (Wikimedia Commons, all EVIDENCE):
  *   "At New York City 2023 060 - Little Island at Pier 55.jpg", Mike Peel,
@@ -99,34 +103,30 @@
  *     Jakub Hałun, CC BY-SA 4.0 (The Amph's seats)
  *     https://commons.wikimedia.org/wiki/File:Little_Island_Amphitheater,_New_York_City,_20231001_1824_1523.jpg
  *
- * Style: pale concrete pots, each a trumpet flaring from a tapered stem to
- * a rounded-square head, the heads meeting, so the edge reads as the row
- * of tulips and scalloped arches it is; the deck grass, its edge a weathering-
- * steel band; The Amph's seats as stepped timber rows. The deck and its
- * mounds (`grass`) and the gangways' walking surface (`path`) are
- * map-painted materials: the map draws them in
- * its own grass, tree and footway colours, so the gangways carry the
- * promenade's path out to the island and the planting matches the park
- * beside it. No trees or shrubs are baked in: the map stands OSM's trees
- * and its scrub areas' shrubs on the deck's grass, mounds included. The low model draws the edge pots in full and the inner
- * ones as plain columns and cones; the detail model (models/
- * nyc-little-island.detail.glb, from zoom 17) draws every pot round, the
- * gangways' handrails. Night: the pots' undersides are
- * floodlit, as the underlit pots are in night photos; nothing else glows.
+ *   Elvert Barnes, June 2021, CC BY-SA 2.0, on Flickr: "24.LittleIsland.NYC.
+ *     25June2021" (the east edge's pots, their lips, slats and planting)
+ *     https://www.flickr.com/photos/95413346@N00/51321452404
+ *     "42.LittleIsland.NYC.25June2021" (along the South Bridge, through the
+ *     arch) https://www.flickr.com/photos/95413346@N00/51321805435
+ *     "72a.LittleIsland.NYC.25June2021" (columns and necks close up)
+ *     https://www.flickr.com/photos/95413346@N00/51321576061
+ *     "12a.LittleIsland.HRP.NYC.24June2021" (dusk: the pots lit from below)
+ *     https://www.flickr.com/photos/95413346@N00/51391186969
  *
- * Doubts: no lidar, so the corner heights are photo estimates within the
- * published range (the SE corner, at 7.5 m, is lower than some
- * descriptions suggest, following the New Jersey photo). The deck is one
- * smooth surface: the paths (OSM's footways and steps, widths estimated)
- * are draped on it rather than cut into terraces, and the retaining walls
- * (OSM's, heights from OSM where tagged) stand about half their height out
- * of it rather than holding the ground up a storey. The rock outcrops are
- * OSM's bare_rock, as low humps. OSM's stage runs 13 m inland; it is drawn
- * only on the bowl's floor, as Bernd Gross's photo shows a small stage with
- * the seats filling the bowl. The kiosks (3 m) and the FOH booth (3.2 m)
- * have estimated heights. The railing stands inside the pot lips rather
- * than on them. The real pots are irregular and tilted, and staggered more
- * than the jitter here.
+ * Style: pale concrete pots whose stepped, tilted lips make the island's
+ * rolling edge; the deck in grass to just inside the lips, with a
+ * weathering-steel railing (a band in the low model, slats in the detail
+ * one); the Amph's seats as stepped timber rows. The deck (`grass`) and the
+ * paths and gangways (`path`) are map-painted, so they match the map, and
+ * the map stands OSM's trees and shrubs on them; none are baked in. The low
+ * model draws the edge pots in full and the next row in as plain columns.
+ * Night: the pots are lit from below; nothing else glows.
+ *
+ * Doubts: no photo shows the south edge well, or the ground from above. The
+ * paths are draped on the ground. The rock outcrops are OSM's bare_rock, as
+ * low humps. OSM's stage runs 13 m inland; it is drawn only on the bowl's
+ * floor, as Gross's photo shows. The white pot lips that hold up the hills
+ * inside the park (Peel 060, Gross) are not drawn, as no photo places them.
  *
  * Landings: each gangway runs on past OSM's coastline onto a slab that
  * holds its height until the map's terrain is back up at the esplanade
@@ -142,13 +142,10 @@ import { finish } from './palette'
 import { qf, tf } from './dc-white-house'
 
 const BEARING = 28.6
-const S = 48.6 // half-size of the island square, to the pots' outer lips
-const NU = 12, NV = 11
+const S = 49 // half-size of the island square, to the pots' outer lips
+const NU = 11, NV = 12 // 132 pots
 const PU = (2 * S) / NU, PV = (2 * S) / NV
-const AX = PU / 2 + 0.05, AY = PV / 2 + 0.05 // a pot head's half-widths: the rims meet
-const RC = 1.1 // the stem's radius at its waist
-const EDGE = -0.1 // the deck's edge, as a share of the edge pots' half-width beyond their centres
-const XB = S - PU / 2 + EDGE * AX, YB = S - PV / 2 + EDGE * AY
+let XB = S - 1.7, YB = S - 1.7 // the planted deck's edge, inside the lips; further in in the low model
 
 // OSM (metres east, north of the anchor) to the model's grid frame.
 const rad = (BEARING * Math.PI) / 180
@@ -159,63 +156,114 @@ const toModel = (e: number, n: number): [number, number] => [
 
 // ------------------------------------------------------------- heights ----
 const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t))
-const C_SW = 18.9, C_SE = 7.5, C_NW = 12.0, C_NE = 7.5
-const AMPH: [number, number] = [-45.5, 17.5] // the middle of the Amph's chord on the west edge (OSM way/963397721)
-const AMPH_Z = 5.5, AMPH_R0 = 5, AMPH_R1 = 21.5, AMPH_HALF = (80 * Math.PI) / 180
-const amphZ = (d: number) => AMPH_Z + 0.45 * Math.max(0, d - AMPH_R0)
-const amphD = (x: number, y: number) => Math.hypot(x - AMPH[0], (y - AMPH[1]) * 0.85)
-const ARCH_TOP = 8.6
-const S_LAND = toModel(35.2, -39.0) // where the South Bridge meets the east edge
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v))
-const gauss = (x: number, y: number, cx: number, cy: number, r: number) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (r * r))
+const S_LAND = toModel(35.2, -39.0) // where the South Bridge meets the east edge
+/** The South Bridge's passage: its middle, half-width, floor, and where the pots stop roofing it. */
+const PASS = { y: S_LAND[1], h: 4.0, z: 3.9, x: 39.5, end: 33 }
+const AMPH: [number, number] = [-46, 17.3] // the middle of the Amph's chord on the west edge (OSM way/963397721)
+const AMPH_Z = 5.2, AMPH_R0 = 5, AMPH_R1 = 21.5, AMPH_HALF = (80 * Math.PI) / 180
+const amphZ = (d: number) => AMPH_Z + 0.27 * Math.max(0, d - AMPH_R0)
 
 /**
- * Pot-top height above the water. The SW corner lifts sharply out of a low
- * island (a narrow plateau, falling off within 40 m), the rim waves, and the
- * south edge sags to pots at the waterline east of its middle.
+ * The ground's height above the water at known places, [x, y, z]. Round the
+ * edge these are the pots' rims, read off the photos (west: Gross; north:
+ * Peel 050; east: Barnes 24 and 42; south: the older New Jersey photo).
+ * Inside they are estimates: what the paths climb between, the photos'
+ * skylines and the published range.
  */
-function H(x: number, y: number) {
-  const t = (x + S) / (2 * S), s = (y + S) / (2 * S)
-  const tt = smooth(clamp01((t - 0.08) / 0.5)), ss = smooth(clamp01((s - 0.08) / 0.55))
-  let h = (1 - tt) * (1 - ss) * C_SW + tt * (1 - ss) * C_SE + (1 - tt) * ss * C_NW + tt * ss * C_NE
-  h -= 3.0 * gauss(x, y, 14, -S, 13) // the south edge's sag
-  h -= 2.0 * gauss(x, y, -12, S, 11) // a dip in the north edge
-  h += 1.2 * Math.sin(x / 7.5) * Math.cos(y / 8.5) // the rim's wave
-  h = Math.max(h, (ARCH_TOP - 0.2) * smooth(1 - Math.hypot(x - S_LAND[0], y - S_LAND[1]) / 12)) // over the South Bridge's arch
-  return Math.max(4.6, Math.min(18.9, h, amphZ(amphD(x, y))))
-}
+const GROUND: Array<[number, number, number]> = [
+  // west edge, from the north
+  [-49, 49, 12.7], [-49, 38, 12.4], [-49, 32, 9.6], [-49, 26.5, 6.4], [-49, 21, 4.8], [-49, 13, 4.6], [-49, 7, 5.2], [-49, 1.5, 7.2], [-49, -5, 8.6], [-49, -13, 9.4], [-49, -19, 12.2], [-49, -27, 15.0], [-49, -36, 17.4], [-49, -49, 18.8],
+  // north edge, from the west
+  [-38, 49, 12.5], [-25, 49, 12.3], [-12, 49, 11.8], [-7, 49, 10.2], [-1, 49, 7.2], [4, 49, 5.9], [12, 49, 5.7], [22, 49, 6.4], [35, 49, 8.0], [49, 49, 8.4],
+  // east edge, from the north
+  [49, 38, 7.8], [49, 27, 6.7], [49, 18, 7.4], [49, 6, 9.2], [49, -6, 10.7], [49, -17, 11.5], [49, -30, 10.0], [49, -49, 9.6],
+  // south edge, from the west
+  [-38, -49, 17.6], [-26, -49, 14.6], [-13, -49, 10.6], [-1, -49, 7.0], [8, -49, 5.2], [15, -49, 4.7], [22, -49, 5.3], [33, -49, 7.6],
+  // the south-west hill and its overlook
+  [-40, -40, 18.9], [-31, -32, 18.4], [-21, -25, 15.4], [-28, -14, 13.6], [-12, -21, 11.8], [-38, -5, 10.6], [-14, -36, 12.6], [-10, -6, 8.6],
+  // behind the Amph, up to the north-west overlook
+  [-24, 17, 9.8], [-26, 2, 10.0], [-18, 31, 10.2], [-30, 39, 12.2], [-10, 20, 8.0],
+  // the plaza and lawn: a valley between the two bridges
+  [8, 40, 5.8], [15, 8, 5.6], [2, 12, 6.2], [25, 28, 5.8], [17, -5, 5.2], [0, -9, 7.4], [30, 6, 6.6], [38, 34, 6.8], [40, 5, 8.6],
+  // the south-east hill, over the passage
+  [38, -7, 9.6], [28, -8, 6.6], [36, -29, 10.4], [27, -34, 9.6], [18, -30, 7.6], [4, -34, 7.4],
+]
+/** A thin-plate spline through GROUND. */
+const spline = (() => {
+  const n = GROUND.length, U = (r2: number) => (r2 < 1e-9 ? 0 : 0.5 * r2 * Math.log(r2)), N = n + 3
+  const A = Array.from({ length: N }, () => new Array<number>(N + 1).fill(0))
+  GROUND.forEach(([x, y, z], i) => {
+    GROUND.forEach(([u, v], j) => { A[i][j] = U((x - u) ** 2 + (y - v) ** 2) })
+    A[i][i] += 12 // relaxed a little, so near points don't ripple
+    ;[1, x, y].forEach((c, k) => { A[i][n + k] = c; A[n + k][i] = c })
+    A[i][N] = z
+  })
+  for (let c = 0; c < N; c++) {
+    let q = c
+    for (let r = c + 1; r < N; r++) if (Math.abs(A[r][c]) > Math.abs(A[q][c])) q = r
+    ;[A[c], A[q]] = [A[q], A[c]]
+    for (let r = 0; r < N; r++) if (r !== c) {
+      const f = A[r][c] / A[c][c]
+      if (f) for (let k = c; k <= N; k++) A[r][k] -= f * A[c][k]
+    }
+  }
+  const w = A.map((r, i) => r[N] / r[i])
+  return (x: number, y: number) => GROUND.reduce((h, [u, v], i) => h + w[i] * U((x - u) ** 2 + (y - v) ** 2), w[n] + w[n + 1] * x + w[n + 2] * y)
+})()
+/** Pot-top height above the water, within the published 4.6 to 18.9 m. */
+const H = (x: number, y: number) => Math.max(4.6, Math.min(18.9, spline(x, y)))
 /** How far (x, y) is inside the Amph's seating fan: 1 inside, 0 beyond 3 m out. */
 function inAmph(x: number, y: number) {
   const r = Math.hypot(x - AMPH[0], y - AMPH[1]), a = Math.abs(Math.atan2(y - AMPH[1], x - AMPH[0]))
   const out = Math.max(r - AMPH_R1, (a - AMPH_HALF) * r, 0)
   return 1 - smooth(out / 3)
 }
-/** The deck's planted surface: soil over the pots, sunk under the Amph's seats. */
-const Z = (x: number, y: number) => H(x, y) + 0.4 - 1.2 * inAmph(x, y) + hills(x, y)
-/**
- * The planted hills over the pots (estimated from the photos): the tallest
- * south of the Amph, lower mounds east of the Main Lawn. Gone by the edges,
- * where the railing stands on the pot lips.
- */
-function hills(x: number, y: number) {
-  const bump = (cx: number, cy: number, a: number, r: number) => a * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (r * r))
-  const edge = smooth(Math.min(XB - Math.abs(x), YB - Math.abs(y)) / 10)
-  return edge * (bump(-28, -22, 2.5, 16) + bump(14, 26, 1.5, 13) + mounds(x, y)) * (1 - inAmph(x, y))
+/** The cutting the South Bridge runs into past the pots over it: 1 on its floor, 0 outside. */
+function inPass(x: number, y: number) {
+  if (x > PASS.x + 0.01) return 0
+  const along = smooth((x - 20) / 12)
+  return along * (1 - smooth((Math.abs(y - PASS.y) - 3.6) / 4.5))
 }
-/** Planted mounds on the deck: centre, radius, height (estimated from the photos). */
-const MOUNDS: Array<[number, number, number, number]> = [
-  [-26, -26, 11, 5.5], [-9, 33, 8, 4.5], [18, 23, 8.5, 4.5], [31, -27, 8, 4.5], [2, -8, 7, 3.5],
-]
-/** How far past its planted top a mound's slope runs out into the lawn, as a share of its radius. */
-const MOUND_FOOT = 1.35
-/** The mounds as rounded earth hills in the deck, so the map's trees and shrubs stand on their slopes. */
-function mounds(x: number, y: number) {
-  let h = 0
-  for (const [mx, my, mr, mh] of MOUNDS) {
-    const d = Math.hypot(x - mx, y - my) / (mr * MOUND_FOOT)
-    if (d < 1) h += mh * 0.5 * (1 + Math.cos(Math.PI * d))
+/** The nearest point of a wall to (x, y): signed distance (left of its run positive), and whether it is abreast of it. */
+function wallSide(x: number, y: number, pts: Array<[number, number]>) {
+  let best = 1e9, side = 0
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1], [bx, by] = pts[i], dx = bx - ax, dy = by - ay
+    const t = clamp01(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))
+    const d = Math.hypot(x - ax - t * dx, y - ay - t * dy)
+    if (d < best) { best = d; side = Math.sign(dx * (y - ay) - dy * (x - ax)) }
   }
+  return best * side
+}
+/** Which side of each wall is uphill: +1 left of its run. */
+let uphill: number[] | null = null
+/** The banks at the retaining walls: the ground stands higher behind each and lower before it. */
+function terraces(x: number, y: number) {
+  uphill ??= WALLS.map(([, , pts]) => {
+    let up = 0
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i], l = Math.hypot(bx - ax, by - ay) || 1
+      const mx = (ax + bx) / 2, my = (ay + by) / 2, nx = -(by - ay) / l, ny = (bx - ax) / l
+      up += l * (spline(mx + 4 * nx, my + 4 * ny) - spline(mx - 4 * nx, my - 4 * ny))
+    }
+    return Math.sign(up) || 1
+  })
+  let h = 0
+  WALLS.forEach(([, wh, pts], i) => {
+    const d = wallSide(x, y, pts) * uphill![i], a = Math.abs(d)
+    if (a < 7) h += (wh / 2) * 0.8 * Math.sign(d) * Math.min(1, a / 0.7) * (1 - a / 7) ** 2
+  })
   return h
+}
+/** The planted surface: soil over the pots, the Amph's bowl and the South Bridge's cutting taken out of it. */
+function Z(x: number, y: number) {
+  const edge = smooth(Math.min(XB - Math.abs(x), YB - Math.abs(y)) / 7)
+  let z = Math.max(4.4, spline(x, y) + 0.35 + edge * terraces(x, y))
+  const a = inAmph(x, y)
+  z = z * (1 - a) + (amphZ(Math.hypot(x - AMPH[0], y - AMPH[1])) - 0.8) * a
+  const p = inPass(x, y)
+  return z * (1 - p) + (PASS.z - 0.12) * p
 }
 
 // OSM footways and steps on the deck (way id, kind, width in m, points in the model frame). Widths estimated
@@ -356,18 +404,94 @@ function rng(seed: number) {
   }
 }
 
-/** A superellipse ring, counter-clockwise from above. */
-function ring(cx: number, cy: number, ax: number, ay: number, n: number, z: number, seg: number): V3[] {
-  const out: V3[] = []
-  for (let k = 0; k < seg; k++) {
-    const a = (2 * Math.PI * (k + 0.5)) / seg, c = Math.cos(a), s = Math.sin(a)
-    out.push([cx + ax * Math.sign(c) * Math.abs(c) ** (2 / n), cy + ay * Math.sign(s) * Math.abs(s) ** (2 / n), z])
+/** A round ring, counter-clockwise from above. */
+function ring(cx: number, cy: number, r: number, z: number, seg: number): V3[] {
+  return Array.from({ length: seg }, (_, k): V3 => {
+    const a = (2 * Math.PI * (k + 0.5)) / seg
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a), z]
+  })
+}
+
+/** OSM's outline scallops between about 47.5 and 50.2 m from the middle: a pot's lip bows out by BOW between its corners. */
+const SI = S - 1.4, BOW = 2.5
+type Pot = { cx: number; cy: number; edge: boolean; cell: Array<[number, number]> }
+/**
+ * The pots in plan. The real ones are five-sided tiles of a Cairo-like
+ * pattern: along the edge a wide head with its column set back alternates
+ * with a narrower one nearer the water. A 11 x 12 grid with its rows and
+ * columns shifted by turns, and the ground split between the nearest
+ * columns, gives that pattern and the published 132.
+ */
+const POTS: Pot[] = (() => {
+  const rnd = rng(132), site: Array<{ x: number; y: number; edge: boolean }> = []
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+    const edge = i === 0 || i === NU - 1 || j === 0 || j === NV - 1
+    let x = -S + PU * (i + 0.5) + 1.15 * (j % 2 ? 1 : -1) + (rnd() - 0.5) * 0.7
+    let y = -S + PV * (j + 0.5) + 1.15 * (i % 2 ? 1 : -1) + (rnd() - 0.5) * 0.7
+    // Two pots meet over the South Bridge, a column either side of it (Barnes 42).
+    if (x > 28 && Math.abs(y - PASS.y) < 5) y = PASS.y + (y > PASS.y - 0.6 ? 4.7 : -4.7)
+    site.push({ x, y, edge })
   }
-  return out
+  return site.map((p) => {
+    let c: Array<[number, number]> = [[-SI, -SI], [SI, -SI], [SI, SI], [-SI, SI]]
+    for (const q of site) {
+      if (q === p || Math.hypot(q.x - p.x, q.y - p.y) > 26) continue
+      const nx = q.x - p.x, ny = q.y - p.y, l = Math.hypot(nx, ny), d = (nx * (p.x + q.x)) / 2 + (ny * (p.y + q.y)) / 2 - 0.14 * l
+      const out: Array<[number, number]> = []
+      c.forEach((a, k) => {
+        const b = c[(k + 1) % c.length], sa = nx * a[0] + ny * a[1] - d, sb = nx * b[0] + ny * b[1] - d
+        if (sa <= 0) out.push(a)
+        if (sa * sb < 0) { const t = sa / (sa - sb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) }
+      })
+      c = out
+    }
+    c = c.filter((a, k) => { const b = c[(k + 1) % c.length]; return Math.hypot(a[0] - b[0], a[1] - b[1]) > 0.5 })
+    // Each lip on the water bows out a little, the scallops of OSM's outline.
+    const cell: Array<[number, number]> = []
+    c.forEach((a, k) => {
+      const b = c[(k + 1) % c.length]
+      cell.push(a)
+      for (const ax of [0, 1]) if (Math.abs(a[ax]) > SI - 0.01 && Math.abs(a[ax] - b[ax]) < 0.01) {
+        for (const f of [0.22, 0.5, 0.78]) {
+          const m: [number, number] = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]
+          m[ax] += Math.sign(m[ax]) * BOW * (1 - (2 * f - 1) ** 2)
+          cell.push(m)
+        }
+      }
+    })
+    return { cx: p.x, cy: p.y, edge: p.edge, cell }
+  })
+})()
+/** `n` points round a cell, seen from the column, its corners rounded a little; all rings share the same bearings. */
+function cellRing(q: Pot, n: number): Array<[number, number]> {
+  const hit = (a: number) => {
+    const dx = Math.cos(a), dy = Math.sin(a)
+    let best = 1e9
+    q.cell.forEach((p, k) => {
+      const r = q.cell[(k + 1) % q.cell.length], ex = r[0] - p[0], ey = r[1] - p[1], det = dx * ey - dy * ex
+      if (Math.abs(det) < 1e-9) return
+      const t = ((p[0] - q.cx) * ey - (p[1] - q.cy) * ex) / det, u = ((p[0] - q.cx) * dy - (p[1] - q.cy) * dx) / det
+      if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6) best = Math.min(best, t)
+    })
+    return best
+  }
+  // The cell's own corners first, then the widest gaps halved until there are n.
+  const an = q.cell.map((p) => Math.atan2(p[1] - q.cy, p[0] - q.cx)).sort((a, b) => a - b)
+  while (an.length > n) {
+    let k = 0, g = 9
+    an.forEach((a, i) => { const d = (an[(i + 1) % an.length] - a + 2 * Math.PI) % (2 * Math.PI); if (d < g) { g = d; k = i } })
+    an.splice(k, 1)
+  }
+  while (an.length < n) {
+    let k = 0, g = 0
+    an.forEach((a, i) => { const d = (an[(i + 1) % an.length] - a + 2 * Math.PI) % (2 * Math.PI); if (d > g) { g = d; k = i } })
+    an.splice(k + 1, 0, an[k] + g / 2)
+  }
+  return an.map((a) => { const r = hit(a) * 0.985; return [Math.cos(a) * r, Math.sin(a) * r] })
 }
 
 /** `Part.loft`, smooth-shaded: each corner's normal from its ring and profile neighbours. */
-function smoothLoft(p: Part, rings: V3[][]) {
+function smoothLoft(p: Part, rings: V3[][], skip?: (k: number, i: number) => boolean) {
   const n = rings[0].length
   const N = rings.map((r, k) => r.map((_, i) => {
     const t = sub(r[(i + 1) % n], r[(i + n - 1) % n])
@@ -377,6 +501,7 @@ function smoothLoft(p: Part, rings: V3[][]) {
   for (let k = 0; k < rings.length - 1; k++)
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n
+      if (skip?.(k, i)) continue
       const a = rings[k][i], b = rings[k][j], c = rings[k + 1][j], d = rings[k + 1][i]
       p.tri(a, b, c, [0, 0], [0, 0], [0, 0], [N[k][i], N[k][j], N[k + 1][j]])
       p.tri(a, c, d, [0, 0], [0, 0], [0, 0], [N[k][i], N[k + 1][j], N[k + 1][i]])
@@ -384,28 +509,55 @@ function smoothLoft(p: Part, rings: V3[][]) {
 }
 
 /**
- * One tulip: a stem tapering up from the water to a wide throat, then a
- * chalice flaring over its head depth to a rounded-square head
- * whose rim meets its neighbours'. With no stem (`stem` false) the head is a
- * shallow bowl spanning a passage, as over the South Bridge.
+ * One tulip (Barnes 24 and 72, Peel 050): a round column that opens in one
+ * curve into a deep bowl, and an upright lip whose rim is a tilted plane
+ * following the ground, so that neighbours step up a hill. See the header
+ * for the measured ratios. The low model's are bolder, to hold at 200 px.
  */
-function pot(p: Part, cx: number, cy: number, top: number, seg: number, ts: number[], colSeg: number, cap: boolean, k = 1, D0?: number) {
-  // The head: a third of the tallest pots, on long stems, and most of the shortest (Mike Peel's 056 and 060).
-  const D = D0 ?? Math.min(top - 0.6, 3.0 + 0.15 * top)
-  const z0 = top - D
-  const r1 = RC * 1.35 // the throat, wider than the stem's foot
-  const rings = ts.map((t) => {
-    const u = Math.min(1, t / 0.9), f = u ** 2.6 // a trumpet opening into a wide bowl, then an upright lip
-    return ring(cx, cy, r1 + (AX * k - r1) * f, r1 + (AY * k - r1) * f, 2 + 2 * t, z0 + D * t, seg)
-  })
-  smoothLoft(p, rings)
-  if (cap) p.cap(rings[rings.length - 1], true)
-  if (D0 !== undefined) {
-    p.cap(rings[0], false)
-    return
+const SHAPE = {
+  fine: { col: 0.6, head: 6.6, lip: 0.86 },
+  low: { col: 0.85, head: 7.4, lip: 0.72 },
+}
+function pot(p: Part, q: Pot, seg: number, lod: keyof typeof SHAPE, jitter: number) {
+  const { col: COL, head, lip } = SHAPE[lod], prof = HEAD[q.edge ? lod : 'inner']
+  const e = 1.5, gx = (H(q.cx + e, q.cy) - H(q.cx - e, q.cy)) / (2 * e), gy = (H(q.cx, q.cy + e) - H(q.cx, q.cy - e)) / (2 * e)
+  const pts = cellRing(q, seg)
+  const g = Math.min(1, 0.75 / (Math.hypot(gx, gy) || 1)) * 0.9
+  let top = H(q.cx, q.cy) + jitter
+  const rim = pts.map(([x, y]) => g * (gx * x + gy * y))
+  // Inside the island the rims stay under the soil.
+  if (!q.edge) top = Math.min(top, ...pts.map(([x, y], k) => Z(q.cx + x * 0.95, q.cy + y * 0.95) - 0.5 - rim[k]))
+  if (!q.edge && q.cx > 24 && Math.abs(q.cy - PASS.y) < 10) { rim.fill(0); top = Math.min(top, PASS.z - 0.8) } // under the cutting's floor
+  top = Math.max(top, 2.2 - Math.min(...rim))
+  const roof = (x: number) => (q.cx > PASS.x && Math.abs(q.cy - PASS.y) < 9 ? Math.max(x, PASS.x + 1) : x) // over the passage, not down into its cutting
+  // An edge pot's inland side dips under the soil: only its lip on the water shows.
+  const inland = pts.map(([x, y]) => Math.abs(q.cx + x) < XB - 0.3 && Math.abs(q.cy + y) < YB - 0.3)
+  pts.forEach(([x, y], k) => { if (q.edge && inland[k]) rim[k] = Math.min(rim[k], ...[0.7, 0.85, 1].map((f) => Z(roof(q.cx + x * f), q.cy + y * f) - 0.9 - top)) })
+  const D = Math.min(top - 0.3, head)
+  const rings = prof.map(([t, f]) => pts.map(([x, y], k): V3 => {
+    const l = Math.hypot(x, y), r = COL + (l - COL) * f, tilt = rim[k] * smooth(1 - t / 0.85)
+    return [q.cx + (x / l) * r, q.cy + (y / l) * r, Math.max(0.05, top - D * t + tilt)]
+  }))
+  rings.unshift(pts.map(([x, y]): V3 => { const l = Math.hypot(x, y); return [q.cx + (x / l) * COL, q.cy + (y / l) * COL, 0] }))
+  // Far off, the inland side of a bowl, behind the lip and under the soil, is left out.
+  smoothLoft(p, rings, lod === 'low' ? (k, i) => k >= rings.length - 3 && inland[i] && inland[(i + 1) % seg] : undefined)
+  if (!q.edge) return
+  // The lip's top and its inner face, down into the soil.
+  const out = rings[rings.length - 1], inn = out.map((v): V3 => [q.cx + (v[0] - q.cx) * lip, q.cy + (v[1] - q.cy) * lip, v[2]])
+  for (let k = 0; k < seg; k++) {
+    const j = (k + 1) % seg, m = out[k], face: V3 = [q.cx - m[0], q.cy - m[1], 0]
+    if (inland[k] && inland[j]) continue
+    qf(p, out[k], out[j], inn[j], inn[k], [0, 0, 1])
+    if (lod === 'low') continue // the soil hides the inner face from far off
+    const lo = (v: V3): V3 => [q.cx + (v[0] - q.cx) * (lip - 0.1), q.cy + (v[1] - q.cy) * (lip - 0.1), v[2] - 1.6]
+    qf(p, inn[k], inn[j], lo(inn[j]), lo(inn[k]), [face[0], face[1], 6])
   }
-  const col = (z: number, r: number) => ring(cx, cy, r, r, 2, z, colSeg)
-  smoothLoft(p, colSeg === seg ? [col(0, RC * 0.8), rings[0]] : [col(0, RC * 0.8), col(z0, r1)])
+}
+/** Down the head from the rim: share of its depth, share of its half-width past the column's. */
+const HEAD: Record<'low' | 'fine' | 'inner', Array<[number, number]>> = {
+  low: [[1, 0], [0.74, 0.22], [0.52, 0.66], [0.27, 1], [0, 1]],
+  fine: [[1, 0], [0.88, 0.07], [0.75, 0.2], [0.63, 0.4], [0.52, 0.64], [0.4, 0.86], [0.27, 0.98], [0, 1]],
+  inner: [[1, 0], [0.75, 0.2], [0.52, 0.64], [0.27, 0.98], [0, 1]],
 }
 
 /** A deck slab along a straight leg, top rising from za to zb, with a column pair every `step`. */
@@ -441,7 +593,7 @@ function gangway(M: Mats, a: [number, number], b: [number, number], w: number, z
     const s = (k * L) / n
     for (const side of [-0.6, 0.6]) {
       const c = P(s, side, 0)
-      const sq = (z: number) => ring(c[0], c[1], 0.45, 0.45, 2, z, 4)
+      const sq = (z: number) => ring(c[0], c[1], 0.45, z, 4)
       M.pot.loft([sq(0), sq(zt(s) - T)])
     }
   }
@@ -467,75 +619,62 @@ function landing(M: Mats, from: [number, number], width: number, profile: Array<
   qf(M.pot, c(dB, -1, 0), c(dB, 1, 0), c(dB, 1, zB), c(dB, -1, zB), [1, 0, 0])
 }
 
-/** The grid cell of the edge pot nearest (x, y). */
-function nearestEdgePot(x: number, y: number): [number, number] {
-  const i = Math.max(0, Math.min(NU - 1, Math.floor((x + S) / PU))), j = Math.max(0, Math.min(NV - 1, Math.floor((y + S) / PV)))
-  return [i, j]
-}
-
 function build(detail: boolean): Mats {
+  XB = YB = detail ? S - 1.7 : S - 2.5
   const M: Mats = { pot: new Part(), plant: new Part(), steel: new Part(), amph: new Part(), walk: new Part(), rock: new Part() }
 
-  // ---- The pots. The low model draws the edge pots round and the inner
-  // ones, mostly hidden under the deck, as plain columns and cones.
-  // Positions and heights are jittered a little (fixed seed), as the real
-  // pots are staggered and each sits at its own height; edge pots move only
-  // along the edge, and only down, so the rim stays on the outline.
-  const jit = rng(132)
-  const arch = nearestEdgePot(S_LAND[0], S_LAND[1])
-  for (let i = 0; i < NU; i++)
-    for (let j = 0; j < NV; j++) {
-      const ex = i === 0 || i === NU - 1, ey = j === 0 || j === NV - 1, edge = ex || ey
-      const cx = -S + PU * (i + 0.5) + (ex ? 0 : (jit() - 0.5) * 1.2)
-      const cy = -S + PV * (j + 0.5) + (ey ? 0 : (jit() - 0.5) * 1.2)
-      const top = H(cx, cy) - jit() * 0.7, k = 0.95 + jit() * 0.08
-      if (i === arch[0] && j === arch[1]) {
-        // The South Bridge passes through the island's edge under this pot:
-        // its head is a shallow bowl carried by its neighbours, 2.9 m clear.
-        pot(M.pot, cx, cy, ARCH_TOP, detail ? 12 : 8, [0, 0.5, 1], 0, true, 1, 1.8)
-        continue
-      }
-      if (detail) pot(M.pot, cx, cy, top, 12, [0, 0.2, 0.4, 0.55, 0.7, 0.82, 0.92, 1], 12, edge, k)
-      else if (edge) pot(M.pot, cx, cy, top, 8, [0, 0.55, 0.85, 1], 6, true, k)
-      else {
-        // Inner pots far off: the stem only, up into the shadow under the deck; the heads above are hidden by the edge's.
-        const col = (z: number, r: number) => ring(cx, cy, r, r, 2, z, 4)
-        M.pot.loft([col(0, RC * 0.8), col(top - Math.min(top - 0.6, 3.0 + 0.15 * top) + 1.5, RC * 1.6)])
-      }
+  // ---- The pots. The low model draws the edge pots in full and the inner
+  // ones, seen only as shadowed columns between them, as plain columns.
+  const jit = rng(7)
+  for (const q of POTS) {
+    const j = (jit() - 0.5) * 0.7
+    // The inner pots stand in the deck's shadow: a darker concrete, which
+    // sets the edge pots off and leaves the gaps under their lips dark.
+    if (detail) pot(q.edge ? M.pot : M.rock, q, q.edge ? 14 : 9, 'fine', j)
+    else if (q.edge) pot(M.pot, q, 8, 'low', j)
+    else {
+      const top = Math.min(H(q.cx, q.cy), Z(q.cx, q.cy)) - 1
+      if (Math.max(Math.abs(q.cx), Math.abs(q.cy)) > S - 2 * PU) M.rock.loft([ring(q.cx, q.cy, 0.85, 0, 3), ring(q.cx, q.cy, 1.5, top - 1, 3)])
     }
+  }
+  // The boardwalk under the north-west pots, behind the columns (Peel 050 and 060).
+  {
+    const c = (z: number): V3[] => [[-42, 28, z], [-3, 28, z], [-3, 42.5, z], [-42, 42.5, z]]
+    M.rock.loft([c(2.9), c(3.7)])
+    M.rock.cap(c(3.7), true)
+    M.rock.cap(c(2.9), false)
+  }
 
   // ---- The deck: a smooth planted surface over the pot grid, finer around
   // the Amph so the bowl keeps its shape.
-  const fine = detail ? 2 : 1
-  const xs: number[] = [-XB], ys: number[] = [-YB]
-  for (let i = 0; i < NU; i++) {
-    const c = -S + PU * (i + 0.5)
-    for (let k = 0; k < fine; k++) xs.push(c + (k * PU) / fine)
-    if (!detail && c < -20) xs.push(c + PU / 2)
-  }
-  for (let j = 0; j < NV; j++) {
-    const c = -S + PV * (j + 0.5)
-    for (let k = 0; k < fine; k++) ys.push(c + (k * PV) / fine)
-    if (!detail && c > -6 && c < 36) ys.push(c + PV / 2)
-  }
-  // Lines through each mound, so its top and slopes keep their shape.
-  for (const [mx, my, mr] of MOUNDS)
-    for (const f of detail ? [-0.9, -0.45, 0, 0.45, 0.9] : [0]) {
-      xs.push(mx + f * mr * MOUND_FOOT)
-      ys.push(my + f * mr * MOUND_FOOT)
-    }
-  // Lines closer than a metre are one line; the edges are always kept.
-  const clampSorted = (v: number[], lim: number) => [...new Set(v.map((a) => Math.max(-lim, Math.min(lim, a))))]
-    .sort((a, b) => a - b)
-    .filter((a, i, all) => a === -lim || a === lim || (a - all[i - 1] >= 1 && lim - a >= 1))
-  const X = clampSorted([...xs, XB], XB), Y = clampSorted([...ys, YB], YB)
+  const stepG = detail ? 1.7 : 6
+  const xs: number[] = [], ys: number[] = []
+  for (let a = -XB; a <= XB + 0.01; a += (2 * XB) / Math.round((2 * XB) / stepG)) { xs.push(a); ys.push(a) }
+  // The passage's own lines: its sides, and the drop where the pots stop roofing it.
+  const keepX = [PASS.x, PASS.x + 1.2], keepY = [PASS.y - PASS.h, PASS.y + PASS.h]
+  const near = (v: number[], keep: number[]) => [...v.filter((a) => keep.every((k) => Math.abs(a - k) > (detail ? 0.8 : 2))), ...keep]
+  const X = near(xs, keepX).sort((a, b) => a - b), Y = near(ys, keepY).sort((a, b) => a - b)
   const nrm = (x: number, y: number): V3 => {
     const e = 0.5, gx = (Z(x + e, y) - Z(x - e, y)) / (2 * e), gy = (Z(x, y + e) - Z(x, y - e)) / (2 * e)
     return [-gx, -gy, 1]
   }
   const v = (x: number, y: number): V3 => [x, y, Z(x, y)]
+  // The passage: floor, side walls, and the head wall over its mouth.
+  {
+    const y0 = keepY[0], y1 = keepY[1], xe = S - 1, x0 = PASS.x + 1.2, zf = PASS.z
+    qf(M.walk, [PASS.end, PASS.y - 3.25, zf], [xe, PASS.y - 3.25, zf], [xe, PASS.y + 3.25, zf], [PASS.end, PASS.y + 3.25, zf], [0, 0, 1])
+    const tops = Y.filter((q) => q >= y0 && q <= y1)
+    for (let k = 1; k < tops.length; k++) {
+      const a = tops[k - 1], b = tops[k]
+      qf(M.pot, [x0, a, Z(x0, a) - 1.3], [x0, b, Z(x0, b) - 1.3], [x0, b, Z(x0, b)], [x0, a, Z(x0, a)], [-1, 0, 0])
+    }
+    for (const [y, d] of [[y0, 1], [y1, -1]] as Array<[number, number]>) for (const o of [1, -1]) // steel sides, from the mouth in to the cutting
+      qf(M.steel, [PASS.x - 0.2, y, zf - 1], [x0 + 0.6, y, zf - 1], [x0 + 0.6, y, Z(x0, y)], [PASS.x - 0.2, y, Z(x0, y) + 0.4], [0, d * o, 0])
+  }
   for (let i = 0; i < X.length - 1; i++)
     for (let j = 0; j < Y.length - 1; j++) {
+      // the mouth of the passage under the pots stays open
+      if (X[i] === PASS.x && Y[j] >= keepY[0] && Y[j + 1] <= keepY[1]) continue
       const a = v(X[i], Y[j]), b = v(X[i + 1], Y[j]), c = v(X[i + 1], Y[j + 1]), d = v(X[i], Y[j + 1])
       const na = nrm(a[0], a[1]), nb = nrm(b[0], b[1]), nc = nrm(c[0], c[1]), nd = nrm(d[0], d[1])
       M.plant.tri(a, b, c, [0, 0], [0, 0], [0, 0], [na, nb, nc])
@@ -544,9 +683,8 @@ function build(detail: boolean): Mats {
 
   // ---- The edge: a weathering-steel band from the pot lips to the railing,
   // broken where the two gangways land.
-  const landings: Array<[number, number]> = []
   const [sbx, sby] = toModel(35.2, -39.0), [nbx, nby] = toModel(29.9, 37.4)
-  landings.push([sbx, sby], [nbx, nby])
+  const rail = detail ? 1.1 : 0.8
   const loop: [number, number][] = []
   for (const x of X) loop.push([x, -YB])
   for (const y of Y.slice(1)) loop.push([XB, y])
@@ -555,17 +693,32 @@ function build(detail: boolean): Mats {
   for (let k = 0; k < loop.length - 1; k++) {
     const [x0, y0] = loop[k], [x1, y1] = loop[k + 1]
     const mx = (x0 + x1) / 2, my = (y0 + y1) / 2
-    if (landings.some(([lx, ly]) => Math.hypot(mx - lx, my - ly) < 4.2)) continue
+    const open = Math.hypot(mx - nbx, my - nby) < 4.6 || (mx < 0 && Math.abs(mx) > XB - 0.1 && my > 12 && my < 23) // the North Bridge lands here; the Amph's stage looks over the river
     const out: V3 = [y1 - y0, -(x1 - x0), 0]
-    const p0: V3 = [x0, y0, H(x0, y0) - 1.0], p1: V3 = [x1, y1, H(x1, y1) - 1.0]
-    const t0: V3 = [x0, y0, Z(x0, y0) + 1.1], t1: V3 = [x1, y1, Z(x1, y1) + 1.1]
-    qf(M.steel, p0, p1, t1, t0, out)
-    qf(M.steel, p0, p1, t1, t0, [-out[0], -out[1], 0])
+    const p0: V3 = [x0, y0, Z(x0, y0) - 1.3], p1: V3 = [x1, y1, Z(x1, y1) - 1.3]
+    const t0: V3 = [x0, y0, Z(x0, y0) + rail], t1: V3 = [x1, y1, Z(x1, y1) + rail]
+    // Soil from the lawn's edge out to the lips, so no gap shows between them.
+    const lip = (x: number, y: number): V3 => [Math.abs(x) > XB - 0.01 ? Math.sign(x) * (S - 1.5) : x, Math.abs(y) > YB - 0.01 ? Math.sign(y) * (S - 1.5) : y, Z(x, y) - 0.8]
+    if (Math.abs(my) < YB - 0.1 || Math.abs(mx - nbx) > 3.9 || my < 0) qf(M.plant, [x0, y0, Z(x0, y0) - 0.8], lip(x0, y0), lip(x1, y1), [x1, y1, Z(x1, y1) - 0.8], [0, 0, 1])
+    const wall = (z: (v: V3, t: V3) => V3) => {
+      const a = z(p0, t0), b = z(p1, t1)
+      qf(M.steel, p0, p1, b, a, out)
+      qf(M.steel, p0, p1, b, a, [-out[0], -out[1], 0])
+    }
+    // Far off, one rust band. Close up, a kerb and the railing's upright slats (Barnes 24 and 108).
+    if (!detail) { wall((v, t) => [t[0], t[1], open ? t[2] - 1.1 : t[2] - 0.1]); continue }
+    wall((v, t) => [t[0], t[1], t[2] - 0.95])
+    if (open) continue
+    const L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(L / 0.62)), o = [out[0] / L, out[1] / L]
+    for (let i = 0; i < n; i++) {
+      const at = (u: number, z: number): V3 => { const f = (i + u) / n; return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, t0[2] + (t1[2] - t0[2]) * f + z] }
+      for (const d of [1, -1]) qf(M.steel, at(0.3, -0.95), at(0.65, -0.95), at(0.65, 0.05), at(0.3, 0.05), [d * o[0], d * o[1], 0])
+    }
   }
 
   // ---- The Amph: stepped timber rows in a fan facing the stage at the
   // water's edge, inside OSM's outline and round OSM's stage.
-  const rows = detail ? 12 : 8, aseg = detail ? 22 : 10
+  const rows = detail ? 12 : 5, aseg = detail ? 22 : 10
   const arcPt = (r: number, k: number, z: number): V3 => {
     const a = -AMPH_HALF + (2 * AMPH_HALF * k) / aseg
     return [AMPH[0] + r * Math.cos(a), AMPH[1] + r * Math.sin(a), z]
@@ -600,13 +753,19 @@ function build(detail: boolean): Mats {
   // ---- The paths: OSM's footways and steps, a ribbon on the deck in the
   // map's footway colour, so the island's paths are the map's paths. Left
   // out over the Amph, whose aisles are its seats, and off the deck.
-  const lift = detail ? 0.12 : 0.25, step = detail ? 1.5 : 6
+  const lift = detail ? 0.12 : 0.25, step = detail ? 1.5 : 10
   for (const [, , w, pts] of PATHS) {
-    const line = densify(pts, step)
+    // Far off, corners closer than 1.7 m to the last one kept are left out.
+    const kept = detail ? pts : pts.filter(((last) => (q: [number, number], i: number) => {
+      if (i && i < pts.length - 1 && Math.hypot(q[0] - last[0], q[1] - last[1]) < 1.7) return false
+      last = q
+      return true
+    })(pts[0]))
+    const line = densify(kept, step)
     const ok = (x: number, y: number) => Math.abs(x) < XB - 0.4 && Math.abs(y) < YB - 0.4 && inAmph(x, y) < 0.3
     let prev: [V3, V3] | null = null
     for (let i = 0; i < line.length; i++) {
-      const [x, y] = line[i]
+      const x = line[i][0], y = Math.min(line[i][1], YB - 0.45) // the North Bridge's path runs to the deck's edge
       const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)]
       const dl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
       const nx = (-(b[1] - a[1]) / dl) * (w / 2), ny = ((b[0] - a[0]) / dl) * (w / 2)
@@ -631,11 +790,15 @@ function build(detail: boolean): Mats {
   // half their height out of the deck, as the lawn behind each is the deck's
   // own smooth surface rather than a terrace.
   for (const [, h, pts] of WALLS) {
-    const line = detail ? densify(pts, 2) : pts, up = Math.max(0.6, Math.min(1.6, h * 0.45))
+    if (!detail && h < 2) continue // the low ones show only close up
+    const line = detail ? densify(pts, 2) : pts, up = 0.25
     for (let i = 1; i < line.length; i++) {
       const [x0, y0] = line[i - 1], [x1, y1] = line[i]
-      if (inAmph((x0 + x1) / 2, (y0 + y1) / 2) > 0.5) continue
-      const zb0 = Z(x0, y0) - 0.5, zb1 = Z(x1, y1) - 0.5, zt0 = Z(x0, y0) + up, zt1 = Z(x1, y1) + up
+      if (inAmph((x0 + x1) / 2, (y0 + y1) / 2) > 0.5 || inPass((x0 + x1) / 2, (y0 + y1) / 2) > 0.4) continue // open where the South Bridge's path runs through
+      // From the ground before it to just over the ground behind it.
+      const l = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / l, ny = (x1 - x0) / l
+      const ends = (x: number, y: number) => { const a = Z(x + nx * 1.4, y + ny * 1.4), b = Z(x - nx * 1.4, y - ny * 1.4); return [Math.min(a, b) - 0.4, Math.max(a, b, Z(x, y)) + up] }
+      const [zb0, zt0] = ends(x0, y0), [zb1, zt1] = ends(x1, y1)
       const out: V3 = [y1 - y0, -(x1 - x0), 0]
       qf(M.steel, [x0, y0, zb0], [x1, y1, zb1], [x1, y1, zt1], [x0, y0, zt0], out)
       qf(M.steel, [x0, y0, zb0], [x1, y1, zb1], [x1, y1, zt1], [x0, y0, zt0], [-out[0], -out[1], 0])
@@ -665,8 +828,15 @@ function build(detail: boolean): Mats {
     for (let i = 0; i < top.length; i++) part.tri([cx, cy, z1], top[i], top[(i + 1) % top.length])
   }
   for (const k of KIOSKS) block(M.steel, k, 3)
-  block(M.pot, FOH[0], 3.2)
+  block(M.steel, FOH[0], 2.8)
   block(M.amph, BLEACHERS[0], 0.9)
+
+  // The Amph's lighting masts round its rim (Peel 060; places estimated).
+  if (detail) for (const a of [-62, -30, 6, 38, 68]) {
+    const t = (a * Math.PI) / 180, x = AMPH[0] + 22.6 * Math.cos(t), y = AMPH[1] + 22.6 * Math.sin(t), z = Z(x, y)
+    M.steel.loft([ring(x, y, 0.2, z - 0.5, 5), ring(x, y, 0.16, z + 7.5, 5)])
+    M.steel.cap(ring(x, y, 0.16, z + 7.5, 5), true)
+  }
 
   // ---- No trees. OSM maps the island's trees (115 natural=tree nodes on
   // way/833335529, 2026), and the map draws them as its own, standing on the
@@ -676,10 +846,9 @@ function build(detail: boolean): Mats {
   // ---- The gangways, from OSM.
   // The South Bridge runs level into the island under the arch pot, to a
   // wall where the path turns up inside.
-  const sShore = toModel(85.3, -66.3), sIn = XB - 5, sIsland: [number, number] = [sIn, sby]
-  gangway(M, sShore, sIsland, 6.5, 3.5, 3.9, detail)
-  qf(M.pot, [sIn, sby - 4, 2.9], [sIn, sby + 4, 2.9], [sIn, sby + 4, Z(sIn, sby + 4)], [sIn, sby - 4, Z(sIn, sby - 4)], [1, 0, 0])
-  const nShore = toModel(106.2, 24.4), nCorner = toModel(42.0, 59.5), nIsland: [number, number] = [nbx, YB - 0.3]
+  const sShore = toModel(85.3, -66.3), sIsland: [number, number] = [S - 1, sby]
+  gangway(M, sShore, sIsland, 6.5, 3.5, PASS.z, detail)
+  const nShore = toModel(106.2, 24.4), nCorner = toModel(42.0, 59.5), nIsland: [number, number] = [nbx, YB - 0.4]
   const zCorner = 3.5 + (Z(nIsland[0], nIsland[1]) - 3.5) * 0.75
   gangway(M, nShore, [nCorner[0] + 3.75, nCorner[1]], 7.5, 3.5, zCorner, detail)
   gangway(M, [nCorner[0], nCorner[1] + 3.75], nIsland, 7.5, zCorner, Z(nIsland[0], nIsland[1]), detail)
@@ -703,7 +872,7 @@ function build(detail: boolean): Mats {
 // grey concrete pots and gangways; a muted green deck; the
 // rust-brown weathering steel of the railings and retaining walls; The
 // Amph's warm timber seats.
-const underlit = (_p: V3, n: V3) => (n[2] < -0.15 ? 0.7 : n[2] < 0.3 ? 0.35 : 0)
+const underlit = (_p: V3, n: V3) => (n[2] < -0.15 ? 0.85 : n[2] < 0.3 ? 0.4 : 0)
 function materials(M: Mats): Array<{ part: Part; material: MaterialSpec }> {
   return [
     { part: M.pot, material: { ...finish('little-island-concrete', 0xdcd9d1), floodlight: underlit } },
@@ -711,12 +880,13 @@ function materials(M: Mats): Array<{ part: Part; material: MaterialSpec }> {
     { part: M.steel, material: finish('little-island-weathering-steel', 0x93694f) },
     { part: M.amph, material: finish('little-island-amph-timber', 0xb98f71) },
     { part: M.walk, material: finish('path', 0xe8e4dc) },
-    { part: M.rock, material: finish('little-island-rock', 0x8e8b85) },
+    { part: M.rock, material: { ...finish('little-island-shaded-concrete', 0x8b8984), floodlight: underlit } },
   ]
 }
 
 async function write(file: string, parts: Array<{ part: Part; material: MaterialSpec }>, maxTris: number, maxBytes: number) {
   const triangles = parts.reduce((t, { part }) => t + part.triangles, 0)
+  if (process.env.TRIS) console.log(parts.map((x) => `${x.material.name}:${x.part.triangles}`).join(' '))
   if (triangles > maxTris) throw new Error(`${file}: triangle budget exceeded: ${triangles}`)
   const glb = writeGlb('Little Island', parts, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',

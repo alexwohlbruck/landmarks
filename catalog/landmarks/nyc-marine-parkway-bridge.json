@@ -1,0 +1,15 @@
+{
+  "id": "nyc-marine-parkway-bridge",
+  "name": "Marine Parkway–Gil Hodges Memorial Bridge",
+  "model": "nyc-marine-parkway-bridge",
+  "lng": -73.8849161,
+  "lat": 40.5734781,
+  "bearing": 335.318,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q2487804",
+  "replaces": [
+    "way/614126776"
+  ],
+  "place": "new-york-area"
+}

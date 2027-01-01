@@ -1,0 +1,29 @@
+{
+  "id": "walibi-lost",
+  "name": "Lost Gravity",
+  "model": "walibi-lost",
+  "lng": 5.7662187,
+  "lat": 52.4423985,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "walibi-holland",
+  "replaces": [
+    "way/1103396231",
+    "way/1090678108",
+    "way/504089933",
+    "way/1090678107",
+    "way/643466084",
+    "way/1103396233",
+    "way/1103396232",
+    "way/643466089",
+    "way/643466087",
+    "way/643466086",
+    "way/1103396235",
+    "way/1090678106",
+    "way/1103396234",
+    "way/643466085",
+    "way/1103396236",
+    "way/712500060"
+  ]
+}

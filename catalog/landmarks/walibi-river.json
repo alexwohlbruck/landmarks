@@ -1,0 +1,23 @@
+{
+  "id": "walibi-river",
+  "name": "Crazy River",
+  "model": "walibi-river",
+  "lng": 5.7645977,
+  "lat": 52.4423895,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q2900524",
+  "place": "walibi-holland",
+  "replaces": [
+    "way/644429742",
+    "way/643466091",
+    "way/644429744",
+    "way/643466132",
+    "way/643466093",
+    "way/643466092",
+    "way/279641852",
+    "way/279643987",
+    "way/279641566"
+  ]
+}
