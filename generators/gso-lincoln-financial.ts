@@ -306,8 +306,12 @@ function build(detail: boolean) {
     }
   }
   // Its east wall, against the older tower, shows only above that one's cornice.
-  for (const [x, a, b] of [[E1, LS, EJ], [E2, EJ, LN]]) k.wall([x + CX, a + CY], [x + CX, b + CY]).rect('stone', 0, b - a, 0, 66.1)
-  k.wall([E1 + CX, EJ + CY], [E2 + CX, EJ + CY]).rect('stone', 0, E2 - E1, 0, 66.1)
+  for (const [x, a, b] of [[E1, LS, EJ], [E2, EJ, LN]]) {
+    const w = k.wall([x + CX, a + CY], [x + CX, b + CY])
+    w.rect('granite', 0, b - a, 0, 9.5); w.rect('stone', 0, b - a, 9.5, 66.1) // granite where the tower's base meets it
+  }
+  const step = k.wall([E1 + CX, EJ + CY], [E2 + CX, EJ + CY])
+  step.rect('granite', 0, E2 - E1, 0, 9.5); step.rect('stone', 0, E2 - E1, 9.5, 66.1)
 
   // ---- Courses, lower cornice, attic: each breaks off at the glass slots
   const runs = (ring: XY[]) => {
