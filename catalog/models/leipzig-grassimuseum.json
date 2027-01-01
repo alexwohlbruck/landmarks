@@ -1,0 +1,260 @@
+{
+  "id": "leipzig-grassimuseum",
+  "file": "models/leipzig-grassimuseum.glb",
+  "source": "generators/leipzig-grassimuseum.ts",
+  "detail": "models/leipzig-grassimuseum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-deco",
+    "new-objectivity"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Carl William Zweck",
+      "kind": "person",
+      "role": "architect of the building, with Hans Voigt (1925-1929)",
+      "url": "https://de.wikipedia.org/wiki/Carl_William_Zweck"
+    },
+    {
+      "name": "Hans Voigt",
+      "kind": "person",
+      "role": "architect of the building, with Carl William Zweck (1925-1929)",
+      "url": "https://de.wikipedia.org/wiki/Hans_Voigt_(Architekt)"
+    },
+    {
+      "name": "Hubert Ritter",
+      "kind": "person",
+      "role": "head of the overall planning and author of its urban design draft (1925-1929)",
+      "url": "https://de.wikipedia.org/wiki/Hubert_Ritter"
+    },
+    {
+      "name": "Josef Albers",
+      "kind": "person",
+      "role": "stained-glass windows of the main stair hall (1920s, lost in the war, remade 2011)",
+      "url": "https://de.wikipedia.org/wiki/Josef_Albers"
+    }
+  ],
+  "references": [
+    {
+      "title": "J40 915 Johannisplatz, Grassimuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J40_915_Johannisplatz,_Grassimuseum.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J40 916 Johannisplatz, Grassimuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J40_916_Johannisplatz,_Grassimuseum.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J40 917 Grassimuseum, Eingangsbau.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J40_917_Grassimuseum,_Eingangsbau.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Außenansicht vom Grassimuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Au%C3%9Fenansicht_vom_Grassimuseum.jpg",
+      "author": "Esther Hoyer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 04 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 06 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_06_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 08 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_08_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 10 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_10_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 12 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_12_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 13 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_13_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 18 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_18_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Grassimuseum 19 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Grassimuseum_19_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Täubchenweg + Grassimuseum 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_T%C3%A4ubchenweg_%2B_Grassimuseum_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Täubchenweg + Grassimuseum 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_T%C3%A4ubchenweg_%2B_Grassimuseum_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Johannisplatz + Grassimuseum 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Johannisplatz_%2B_Grassimuseum_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grassimuseum 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grassimuseum_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Johannisplatz 5; 7; 9; 11-2.Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johannisplatz_5%3B_7%3B_9%3B_11-2.Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Johannisplatz 5; 7; 9; 11-3.Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johannisplatz_5%3B_7%3B_9%3B_11-3.Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Johannisplatz 5; 7; 9; 11-4.Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Johannisplatz_5%3B_7%3B_9%3B_11-4.Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Grassimuseum, 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Grassimuseum,_03.JPG",
+      "author": "sailko",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Rabensteinplatz Leipzig 2017 010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rabensteinplatz_Leipzig_2017_010.jpg",
+      "author": "Don-kun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig jm5734.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_jm5734.jpg",
+      "author": "joergens.mi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig jm5774.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_jm5774.jpg",
+      "author": "joergens.mi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig 22 50 12 439000.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_22_50_12_439000.jpeg",
+      "author": "Robot8A",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "StadtAL 0522 BA 13207.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:StadtAL_0522_BA_13207.jpg",
+      "author": "Eberhard Mai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026-05-Leipzig-Grassi-Museum-zur-Nacht-der-Museen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-05-Leipzig-Grassi-Museum-zur-Nacht-der-Museen.jpg",
+      "author": "Oliver Kloss",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grassimuseum am Abend.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grassimuseum_am_Abend.jpg",
+      "author": "Gunter Binsack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Grassimuseum-Innenhof-Ostseite-IMG 2704-7x5B-360x180G-PanoS-27-04-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Grassimuseum-Innenhof-Ostseite-IMG_2704-7x5B-360x180G-PanoS-27-04-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Grassimuseum-Innenhof-Ostseite-IMG 3292-8x3B-360x180G-PanoS-20-04-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Grassimuseum-Innenhof-Ostseite-IMG_3292-8x3B-360x180G-PanoS-20-04-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Grassimuseum-Innenhof-Westseite-IMG 2434-9x5B-360x180G-PanoS-27-04-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Grassimuseum-Innenhof-Westseite-IMG_2434-9x5B-360x180G-PanoS-27-04-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Grassimuseum, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Grassimuseum",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
