@@ -647,8 +647,8 @@ function build(detail: boolean) {
   for (const x of [31.5, 41]) dormer(southE, ex(x), 2.2, EAVE, EAVE + 4.2, EAVE + 7.4, 4.5, [dw(0, EAVE)])
   for (const [y, h, t] of [[-36.7, 3.8, 9.2], [-28.1, 2.3, 7.2], [-20, 3.8, 9.2]]) dormer(east, ey(y), h, EAVE, EAVE + 4.7, EAVE + t, 5, h > 3 ? [dw(-1.7, EAVE + 0.3), dw(1.7, EAVE + 0.3)] : [dw(0, EAVE + 0.3)], 1.6, h > 3)
   for (const s of [wb[3], wb[6]]) dormer(west, s, 2.7, EAVE_N, EAVE_N + 4, EAVE_N + 6.6, 4.75, [{ ...dw(0, EAVE_N), w: 2.8, v: 2 }])
-  if (detail) for (const x of [-28.2, -18.8, -9.9]) shed(south, sx(x), 2.8, EAVE + 0.2, EAVE + 2.8, 4.6, 0.5, EAVE + 4.6)
-  if (detail) for (const x of [27.6, 36.2, 45.4]) shed(southE, ex(x), 2.8, EAVE + 0.2, EAVE + 2.8, 4.6, 0.5, EAVE + 4.9)
+  if (detail) for (const x of [-28.2, -18.8]) shed(south, sx(x), 2.8, EAVE + 0.2, EAVE + 2.8, 4.6, 0.5, EAVE + 4.6)
+  if (detail) for (const x of [27.6, 36.2]) shed(southE, ex(x), 2.8, EAVE + 0.2, EAVE + 2.8, 4.6, 0.5, EAVE + 4.9)
   for (const s of [wb[1], wb[8]]) shed(west, s, 3.6, EAVE_N + 0.2, EAVE_N + 3, 5, 0.6, EAVE_N + 4.1)
   // the north front carries a stone attic storey west of its gable and single dormers east of it
   if (detail) for (const s of nb.slice(12, 17)) shed(north, s, 3.9, EAVE_N + 0.1, EAVE_N + 2.5, 4.6, 0.7, EAVE_N + 3.9)
@@ -704,7 +704,7 @@ function build(detail: boolean) {
       const R2 = R + 0.75, o = faces(ring(x, y, R2, 8, a)).filter((f) => f.n[0] + f.n[1] > 1.2)
       o.forEach((f) => { f.wall(stone, 0, f.w, Z1 + 0.4, 17, [{ c: f.w / 2, w: 1.5, b: 13, t: 16, arch: true, dep: 0.3, v: 1, h: 1, frame: 0.15 }]); f.prism(trim, [[0, 17], [f.w, 17], [f.w / 2, 18]], -0.7, 0.1) })
       const e0 = o[0], e1 = o[o.length - 1], q0 = e0.P(0, 0), q1 = e1.P(e1.w, 0)
-      for (const [q, f, s] of [[q0, e0, 0], [q1, e1, 1]] as [V3, Face, number][]) { const m: XY = [x + (q[0] - x) * (R / R2), y + (q[1] - y) * (R / R2)]; poly(stone, [[q[0], q[1], Z1 + 0.4], [m[0], m[1], Z1 + 0.4], [m[0], m[1], 17], [q[0], q[1], 17]], [f.u[0] * (s ? 1 : -1), f.u[1] * (s ? 1 : -1), 0]); poly(stone, [[q[0], q[1], Z1 + 0.4], [m[0], m[1], Z1 + 0.4], [m[0], m[1], 17], [q[0], q[1], 17]], [f.u[0] * (s ? -1 : 1), f.u[1] * (s ? -1 : 1), 0]) }
+      for (const [q, f, s] of [[q0, e0, 0], [q1, e1, 1]] as [V3, Face, number][]) { const m: XY = [x + (q[0] - x) * (R / R2), y + (q[1] - y) * (R / R2)]; poly(stone, [[q[0], q[1], Z1 + 0.4], [m[0], m[1], Z1 + 0.4], [m[0], m[1], 17], [q[0], q[1], 17]], [f.u[0] * (s ? 1 : -1), f.u[1] * (s ? 1 : -1), 0]); poly(stone, [[q[0], q[1], Z1 + 0.4], [m[0], m[1], Z1 + 0.4], [m[0], m[1], 17], [q[0], q[1], 17]], [f.u[0] * (s ? -1 : 1), f.u[1] * (s ? -1 : 1), 0]); const w: XY = [x + (q[0] - x) * ((R - 0.05) / R2), y + (q[1] - y) * ((R - 0.05) / R2)]; for (const e of [-1, 1]) { poly(stone, [[q[0], q[1], Z1 + 0.4], [w[0], w[1], Z1 + 0.4], [w[0], w[1], 9.8]], [f.u[0] * e, f.u[1] * e, 0]); poly(copper, [[q[0], q[1], 17], [w[0], w[1], 17], [w[0], w[1], 18]], [f.u[0] * e, f.u[1] * e, 0]) } } // the cheeks of the corbel and of the little roof
       o.forEach((f) => { const g0 = f.P(0, 0), g1 = f.P(f.w, 0), k = (q: V3, z: number, r: number): V3 => [x + (q[0] - x) * (r / R2), y + (q[1] - y) * (r / R2), z]; poly(stone, [k(g0, Z1 + 0.4, R2), k(g1, Z1 + 0.4, R2), k(g1, 9.8, R - 0.05), k(g0, 9.8, R - 0.05)], [f.n[0], f.n[1], -1]); poly(copper, [k(g0, 17, R2), k(g1, 17, R2), k(g1, 18, R - 0.05), k(g0, 18, R - 0.05)], [f.n[0], f.n[1], 1]) })
     }
   }
@@ -723,7 +723,7 @@ function build(detail: boolean) {
       for (const q of [-10, -6, -2, 2, 6, 10]) { f.block(trim, c + q - 0.35, c + q + 0.35, 15.7, 23.4, 0, 0.4, 'lrb'); f.block(trim, c + q - 0.3, c + q + 0.3, 24.2, 24.9, 0.1, 0.65, 'lrtk') }
       f.block(trim, c - 10.4, c + 10.4, 15.2, 15.7, 0, 0.5)
       f.block(trim, c - 11.4, c + 11.4, 25.3, 25.6, 0, 0.2); f.block(trim, c - 11.4, c + 11.4, 26.5, 26.75, 0, 0.2)
-      for (const q of [-3.7, 3.7]) { f.block(copper, c + q - 0.8, c + q + 0.8, 5.9, 7.9, 0, 0.12); f.block(trim, c + q - 1.15, c + q + 1.15, 7.9, 8.3, 0, 0.35); f.prism(trim, [[c + q - 1.15, 8.3], [c + q + 1.15, 8.3], [c + q, 9.2]], 0, 0.3, false); f.block(trim, c + q - 1.1, c + q + 1.1, 5.35, 5.9, 0, 0.3) }
+      for (const q of [-3.7, 3.7]) { f.block(copper, c + q - 0.8, c + q + 0.8, 5.95, 7.9, 0, 0.12); f.block(trim, c + q - 1.15, c + q + 1.15, 7.9, 8.3, 0, 0.35); f.prism(trim, [[c + q - 1.15, 8.3], [c + q + 1.15, 8.3], [c + q, 9.2]], 0, 0.3, false); f.block(trim, c + q - 1.1, c + q + 1.1, 5.35, 5.9, 0, 0.3) }
       for (const q of [-7.4, 0, 7.4]) {
         f.block(trim, c + q - 0.45, c + q + 0.45, 9.4, 11, 0, 0.45)
         for (const i of range(3)) f.block(trim, c + q - 0.85 + i * 0.85 - 0.06, c + q - 0.85 + i * 0.85 + 0.06, 5.3, 8.1, -1.6, -1.45, 'lr') // the iron gates
@@ -761,7 +761,7 @@ function build(detail: boolean) {
       f.prism(stone, [[c - 1.3, 51], [c + 1.3, 51], [c + 1.1, 51.7], [c + 0.95, 52.4], [c + 0.98, 53.1], [c - 0.98, 53.1], [c - 0.95, 52.4], [c - 1.1, 51.7]], -1.15, -0.4) // robe and hair
       const face1 = at(0, -0.4); lathe(trim, face1[0], face1[1], [[0.5, 51], [0.42, 51.35], [0.3, 51.45], [0.55, 51.8], [0.7, 52.3], [0.7, 52.8], [0.6, 53.15]], 8, F + Math.PI / 8)
       f.prism(trim, [[c - 0.13, 52.05], [c + 0.13, 52.05], [c, 52.6]], 0.2, 0.42, false) // nose
-      lathe(stone, q[0], q[1], [[0.95, 53], [1.1, 53.1], [1, 53.5], [1.05, 53.65], [0, 53.7]], 8, F + Math.PI / 8)
+      lathe(stone, q[0], q[1], [[0, 53], [0.95, 53], [1.1, 53.1], [1, 53.5], [1.05, 53.65], [0, 53.7]], 8, F + Math.PI / 8)
       for (const k of range(5)) { const t = F + ((k - 2) * Math.PI) / 4, m: XY = [q[0] + 0.85 * Math.cos(t), q[1] + 0.85 * Math.sin(t)]; lathe(stone, m[0], m[1], [[0.24, 53.6], [0.24, 54.05], [0, 54.15]], 4, t + Math.PI / 4, true) }
       for (const e of [-1, 1]) { const b = at(e * 1.25, -0.45); lathe(stone, b[0], b[1], [[0.3, 51], [0.36, 51.6], [0.26, 52.3], [0.14, 52.4], [0.27, 52.65], [0.22, 52.95], [0, 53.05]], 5) }
     } else { const q = f.P(c, 0, -0.65); lathe(stone, q[0], q[1], [[1.04, 50.4], [0.7, 51.4], [1.1, 53.1], [1.1, 54.1], [0, 54.1]], 4, Math.PI / 4) }

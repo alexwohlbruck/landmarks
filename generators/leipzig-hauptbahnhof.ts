@@ -613,7 +613,7 @@ function build(detail: boolean) {
         const x = 149.15, zs = z0 + (G - x) * k - 0.05, zw = 19.25, w = 1.12, back = (z: number) => G - (z - z0) / k
         const d = W([x, y - w], [x, y + w], [1, 0])
         if (!detail) plate(d, w, 1.25, { z0: zs + 0.12, z1: 19.05 }, 0.08)
-        wall(d, steel, 0, 2 * w, zs, zw, !detail ? [] : [{ s: w, w: 1.25, ops: [{ z0: zs + 0.12, z1: 19.05, dep: 0.2, v: 1, h: 0, bar: 0.1 }] }])
+        wall(d, steel, 0, 2 * w, zs, zw, !detail ? [] : [{ s: w, w: 1.25, ops: [{ z0: zs + 0.12 + 0.2 * k, z1: 19.05, dep: 0.2, v: 1, h: 0, bar: 0.1 }] }])
         for (const s of [-1, 1]) poly(steel, [P(x, y + s * w, zs), P(x, y + s * w, zw), P(back(zw), y + s * w, zw)], [0, s, 0])
         const cap: [number, number][] = detail ? [[-1.35, 19.2], [-0.95, 19.75], [-0.35, 20.02], [0.35, 20.02], [0.95, 19.75], [1.35, 19.2]] : [[-1.3, 19.2], [0, 20.1], [1.3, 19.2]]
         const front = x + 0.22
