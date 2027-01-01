@@ -4,10 +4,12 @@
  * Detail loop lasts 123.8 s. Timing and colours are estimated.
  * One empty train. Unseen car details follow simplified manufacturer layouts. Hidden profiles and supports are estimates.
  * Two half-loops enclose a full corkscrew. The track inside the launch building is inferred.
+ * Station outline from OSM and the orthophoto. No open photo shows its walls.
  * Open evidence
  * Xpress Platform 13 rollercoaster 2015.JPG · Steven Lek · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Xpress_Platform_13_rollercoaster_2015.JPG
  * Xpress Platform 13 rollercoaster.JPG · Steven Lek · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Xpress_Platform_13_rollercoaster.JPG
  * Xpress Walibi Holland from path to entrance.jpg · TBloemink · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Xpress_Walibi_Holland_from_path_to_entrance.jpg
+ * Walibi World - Xpress overview cropped.JPG · JZ85 · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Walibi_World_-_Xpress_overview_cropped.JPG
  * Mapterhorn · local foundation levels · Mapterhorn contributors · https://mapterhorn.com/attribution/
  * AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000 · Actueel Hoogtebestand Nederland · CC BY 4.0 · https://www.ahn.nl/dataroom
  * 2026 orthophoto · 8 cm RGB · Beeldmateriaal / PDOK · CC BY · https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities

@@ -4,6 +4,7 @@
  * Detail loop lasts 74.7 s. Timing and colours are estimated.
  * One empty train. Unseen car details follow simplified manufacturer layouts. Hidden profiles and supports are estimates.
  * Clearance at the two close passes required local height adjustments of 0.35 m and 0.32 m. Immelmann exit timing and portal positions are estimates.
+ * Station roof from AHN and the orthophoto. Statue placed from the orthophoto, about 5 m high by the people beside it. The entrance arch is placed by eye.
  * Open evidence
  * Biddinghuizen (Dronten) - Walibi Holland, Condor (A02).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A02).JPG
  * Biddinghuizen (Dronten) - Walibi Holland, Condor (A08).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A08).JPG
@@ -12,6 +13,11 @@
  * Biddinghuizen (Dronten) - Walibi Holland, Condor (A20).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A20).JPG
  * Biddinghuizen (Dronten) - Walibi Holland, Condor (A24).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A24).JPG
  * Biddinghuizen (Dronten) - Walibi Holland, Condor (A38).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A38).JPG
+ * Biddinghuizen (Dronten) - Walibi Holland, Condor (A01).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A01).JPG
+ * Biddinghuizen (Dronten) - Walibi Holland, Condor (A10).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A10).JPG
+ * Biddinghuizen (Dronten) - Walibi Holland, Condor (A15).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A15).JPG
+ * Biddinghuizen (Dronten) - Walibi Holland, Condor (A28).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A28).JPG
+ * Biddinghuizen (Dronten) - Walibi Holland, Condor (A33).JPG · Jérémy-Günther-Heinz Jähnick · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A33).JPG
  * Mapterhorn · local foundation levels · Mapterhorn contributors · https://mapterhorn.com/attribution/
  * AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000 · Actueel Hoogtebestand Nederland · CC BY 4.0 · https://www.ahn.nl/dataroom
  * 2026 orthophoto · 8 cm RGB · Beeldmateriaal / PDOK · CC BY · https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities

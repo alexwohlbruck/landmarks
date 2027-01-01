@@ -4,11 +4,16 @@
  * Detail loop lasts 75.6 s. Timing and colours are estimated.
  * One empty train. Unseen car details follow simplified manufacturer layouts. Hidden profiles and supports are estimates.
  * The hairpin above Crazy River is level across the rails. Colour boundaries and station cladding are approximate.
+ * Station 6.2 m over the ground (AHN), its stripes from the orthophoto. Container, plinth and dish mast: plan from the orthophoto, heights scaled from a photo against the 32 m lift. The yellow columns in some photos are drawn dark.
  * Open evidence
  * Eingang von Lost Gravity mit Thematisierung.jpg · Fuerst Fred · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Eingang_von_Lost_Gravity_mit_Thematisierung.jpg
  * Inversion mit fahrendem Zug.jpg · Fuerst Fred · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Inversion_mit_fahrendem_Zug.jpg
  * Lost Gravity (Walibi Holland) 1.jpg · Martin Lewison · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Lost_Gravity_(Walibi_Holland)_1.jpg
  * Panoramaansicht Lost Gravity.jpg · Fuerst Fred · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Panoramaansicht_Lost_Gravity.jpg
+ * Lost Gravity (28177924400).jpg · Martin Lewison · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28177924400).jpg
+ * Lost Gravity (28391725921).jpg · Martin Lewison · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28391725921).jpg
+ * Lost Gravity (28459013685).jpg · Martin Lewison · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28459013685).jpg
+ * Walibi Holland Lost Gravity.jpg · Rémih · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Walibi_Holland_Lost_Gravity.jpg
  * Mapterhorn · local foundation levels · Mapterhorn contributors · https://mapterhorn.com/attribution/
  * AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000 · Actueel Hoogtebestand Nederland · CC BY 4.0 · https://www.ahn.nl/dataroom
  * 2026 orthophoto · 8 cm RGB · Beeldmateriaal / PDOK · CC BY · https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities

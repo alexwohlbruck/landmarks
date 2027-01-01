@@ -4,6 +4,7 @@
  * Detail loop lasts 105.0 s. Timing and colours are estimated.
  * The references below document the visible features.
  * The boarding plinth, colours of individual cabins and 105-second cycle are approximations.
+ * The wheel is unchanged from the first version apart from its catalog entry.
  * Open evidence
  * La Grande Roue Walibi Holland 2018.jpg · Laurensvanheerde · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:La_Grande_Roue_Walibi_Holland_2018.jpg
  * La Grande Roue Walibi Holland.JPG · Steven Lek · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:La_Grande_Roue_Walibi_Holland.JPG

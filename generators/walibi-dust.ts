@@ -4,6 +4,7 @@
  * Detail loop lasts 36.4 s. Timing and colours are estimated.
  * One empty train. Unseen car details follow simplified manufacturer layouts. Hidden profiles and supports are estimates.
  * The fitted peak is 10.6 m versus the published 11.8 m. The quad bikes are simplified. One licensed photograph is available.
+ * Patchwork station roof from the orthophoto; its height and posts are estimated. A grey shed beside it is left out.
  * Open evidence
  * Eat My Dust.jpg · Thijslandsmeer · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Eat_My_Dust.jpg
  * Mapterhorn · local foundation levels · Mapterhorn contributors · https://mapterhorn.com/attribution/

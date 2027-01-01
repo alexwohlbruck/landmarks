@@ -24,6 +24,12 @@
       "kind": "ai",
       "model": "GPT-6.3-Astra",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
     }
   ],
   "references": [
@@ -37,6 +43,24 @@
       "title": "Walibi Holland - Maingate.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_-_Maingate.jpg",
       "author": "SGeerlings",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Walibi Holland entrance.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_entrance.JPG",
+      "author": "Christophe95",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi Holland Maingate.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_Maingate.jpg",
+      "author": "SGeerlings",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Walibi Holland entrance 2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_entrance_2016.jpg",
+      "author": "Naranjon",
       "license": "CC BY-SA 4.0"
     },
     {

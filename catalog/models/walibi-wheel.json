@@ -2,7 +2,7 @@
   "id": "walibi-wheel",
   "file": "models/walibi-wheel.glb",
   "detail": "models/walibi-wheel.detail.glb",
-  "detailZoom": 17,
+  "detailZoom": 16,
   "license": "CC-BY-4.0",
   "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
   "source": "generators/walibi-wheel.ts",

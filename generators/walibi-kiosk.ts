@@ -4,6 +4,7 @@
  * Static in both files. Facade details and colours are estimated.
  * The references below document the visible features.
  * The footprint and roof height are surveyed. No dedicated open photograph was available. Window spacing and finishes are estimates.
+ * Dark roofs from the orthophoto. Wall colour is estimated.
  * Open evidence
  * Mapterhorn · local foundation levels · Mapterhorn contributors · https://mapterhorn.com/attribution/
  * AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000 · Actueel Hoogtebestand Nederland · CC BY 4.0 · https://www.ahn.nl/dataroom

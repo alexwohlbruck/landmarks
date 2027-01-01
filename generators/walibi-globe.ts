@@ -4,6 +4,7 @@
  * Static in both files. Facade details and colours are estimated.
  * The references below document the visible features.
  * The fountain jets are static. The globe omits the continents.
+ * Letters traced from the 2026 photograph, laid round the globe.
  * Open evidence
  * Entree Walibi Holland.jpg · Thijslandsmeer · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Entree_Walibi_Holland.jpg
  * Mapterhorn · local foundation levels · Mapterhorn contributors · https://mapterhorn.com/attribution/
