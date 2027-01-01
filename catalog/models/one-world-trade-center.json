@@ -16,6 +16,12 @@
       "github": "alexwohlbruck"
     },
     {
+      "name": "Colin",
+      "kind": "person",
+      "role": "separate office floors",
+      "github": "colindm"
+    },
+    {
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
