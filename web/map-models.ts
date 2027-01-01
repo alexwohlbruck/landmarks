@@ -107,7 +107,7 @@ function groundOf(scene: Object3D, animations: readonly AnimationClip[]): { foot
 }
 
 /** One ground per placed model, whichever LOD is drawn. */
-const groundKey = (asset: Asset) => `${asset.id} ${asset.anchor} ${asset.elevation ?? 0} ${asset.lods.low.url}`
+const groundKey = (asset: Asset) => `${asset.id} ${asset.anchor} ${asset.elevation ?? 0} ${asset.fillHoles ?? false} ${asset.lods.low.url}`
 
 type Model = {
   asset: Asset; url: string; root: Group; mixer?: AnimationMixer; size: Vector3
@@ -299,7 +299,7 @@ export class LandmarkModels implements CustomLayerInterface {
       if (old) this.dispose(old)
       this.models.set(asset.id, model)
       if (this.map.getTerrain())
-        void this.fills.add(groundKey(asset), { anchor: asset.anchor, elevation: asset.elevation, contacts: model.contacts, coverage }).then(this.schedule)
+        void this.fills.add(groundKey(asset), { anchor: asset.anchor, elevation: asset.elevation, fillHoles: asset.fillHoles, contacts: model.contacts, coverage }).then(this.schedule)
       this.scene.add(root)
       this.position(model)
       this.frameModel(model)

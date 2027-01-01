@@ -86,6 +86,7 @@ describe('the release', () => {
       const a = release.assets.find((x) => x.id === l.id)!
       if (l.elevation) expect(a.elevation).toBe(l.elevation)
       else expect('elevation' in a).toBe(false)
+      expect(a.fillHoles).toBe(l.fillHoles)
     }
   })
 

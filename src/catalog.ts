@@ -127,6 +127,12 @@ export type CatalogLandmark = {
    * doesn't map, a field below the street. Absent means 0.
    */
   elevation?: number
+  /**
+   * The terrain has a hole under this landmark that is not there: its lidar
+   * caught the site still dug out. The map then fills the ground up as well
+   * as down. Leave it out wherever the hole is real, as a sunk field is.
+   */
+  fillHoles?: true
   /** Smallest zoom a client should draw it at. */
   minzoom?: number
   replaces?: string[]
@@ -254,6 +260,8 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (l.scale !== undefined && !(l.scale > 0)) problems.push(`${at}: scale must be positive`)
     if (l.elevation !== undefined && !(Number.isFinite(l.elevation) && Math.abs(l.elevation) <= MAX_ELEVATION_M))
       problems.push(`${at}: elevation must be a number of metres within ±${MAX_ELEVATION_M}`)
+    if (l.fillHoles !== undefined && l.fillHoles !== true) problems.push(`${at}: fillHoles is true or left out`)
+    if (l.fillHoles && (l.elevation ?? 0) > 0) problems.push(`${at}: fillHoles does nothing under a raised landmark`)
     if (l.minzoom !== undefined && !(l.minzoom >= 0 && l.minzoom <= 24)) problems.push(`${at}: minzoom must be 0-24`)
     if (l.wikidata !== undefined && !WIKIDATA_RE.test(l.wikidata)) problems.push(`${at}: "${l.wikidata}" is not a Wikidata id like Q243`)
     for (const ref of l.replaces ?? [])

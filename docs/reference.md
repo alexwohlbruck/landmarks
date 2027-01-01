@@ -258,6 +258,17 @@ stands on. On a slope the uphill side of the base runs into the hill; read
 the ground with `bun tools/terrain.ts grid` and build terraces, steps,
 abutments and the ends of a bridge to the ground's real height there.
 
+### Fill holes
+
+The map takes bumps out of the terrain under a flat model but leaves holes,
+since most are real: a sunk field, a moat, a dock. Where the lidar caught a
+site still dug out and it has since been built over, the model would drop to
+the bottom of that hole. `"fillHoles": true` has the map fill it from the
+ground just outside. The Oculus has it: the 2014 survey shows the half-built
+hall as a pit up to 14 m deep. Set it only where photos show the ground is
+closed today. It does nothing with a positive `elevation`, or under a model
+built over the terrain.
+
 ### The frame contract
 
 Every model uses the same frame, so a client can place it from a position, a
@@ -515,7 +526,8 @@ has its vertices turned and scaled, and moving parts have the same transform
 folded into their node and keyframes, so they still move. A placement with
 nothing to bake keeps the model's bytes exactly, and identical bytes are
 stored once. `replaces` becomes `osm` (the first ref) and `additionalOsm`
-(the rest). Additive fields include `wikidata`, non-zero `elevation`, `model` and
+(the rest). Additive fields include `wikidata`, non-zero `elevation`,
+`fillHoles` where set, `model` and
 `placement` (what was baked), structured `credits`, `collection`, `place` and
 `placeParents`, `type`, `tags`, `reviewStatus`, and `height`. Optional model
 fields such as `description`, `references`, `licenseUrl`, and `sourcePage` are

@@ -18,7 +18,8 @@
  * DEM (its feet built down to the terrain, as a coaster's or a bridge's
  * are) with landmark-ground.ts. Under a flat model it replaces the terrain
  * inside the footprint (its plan coverage, grown by 2 m) with a smooth fill
- * from the ground just outside, never higher than the real ground, so
+ * from the ground just outside, never higher than the real ground (unless
+ * the placement has `fillHoles`), so
  * podiums, steps and rockwork that lidar counts as ground don't poke through
  * the model. It puts y = 0 0.3 m under the lowest ground under the model's
  * contacts (its lowest vertex in each cell of a plan grid), and reads the
@@ -51,7 +52,7 @@ import { entranceThresholds } from './entrances'
 import { groundContacts, groundModel, groundSink, modelGround } from '../web/landmark-ground'
 import type { Catalog } from '../src/catalog'
 // Parchment's own fill and coverage, so this mirrors the map exactly.
-import { fillAt, groundFill, type GroundFill } from './parchment/fill'
+import { fillAt, groundFill, laid, type GroundFill } from './parchment/fill'
 import type { Coverage } from './parchment/landmark-coverage'
 import { planCoverage } from './parchment/landmark-coverage'
 import { readCatalog } from '../src/catalog-files'
@@ -113,7 +114,7 @@ const mercator = (lng: number, lat: number): [number, number] => {
 /** The fill the map lays under a model, once the ground round it has loaded. */
 async function fillUnder(coverage: Coverage, place: Place): Promise<GroundFill | null> {
   for (let tries = 0; tries < 20; tries++) {
-    const fill = groundFill(coverage, (x, z) => mercator(...toLngLat(place, x, z)), 1, heightNow)
+    const fill = groundFill(coverage, (x, z) => mercator(...toLngLat(place, x, z)), 1, heightNow, place.fillHoles)
     if (fill) return fill
     await Promise.all([...tiles].filter(([key]) => key.startsWith(`${Z}/`)).map(([, t]) => t))
     await new Promise(r => setTimeout(r, 0))
@@ -132,7 +133,7 @@ async function filledHeight(lng: number, lat: number, fill: GroundFill | null): 
     const tx = Math.floor(gx / SIZE), ty = Math.floor(gy / SIZE)
     const raw = (await tile(tx, ty))[(gy - ty * SIZE) * SIZE + (gx - tx * SIZE)]
     const f = fillAt(fill, [(gx + 0.5) / SIZE / n, (gy + 0.5) / SIZE / n])
-    return f === null ? raw : Math.min(raw, f)
+    return f === null ? raw : laid(fill, raw, f)
   }
   const [a, b, c, d] = await Promise.all([at(x0, y0), at(x0 + 1, y0), at(x0, y0 + 1), at(x0 + 1, y0 + 1)])
   const fx = px - x0, fy = py - y0
@@ -208,7 +209,7 @@ export async function height(lng: number, lat: number): Promise<number> {
   return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
 }
 
-export type Place = { lng: number; lat: number; bearing: number; elevation: number }
+export type Place = { lng: number; lat: number; bearing: number; elevation: number; fillHoles?: boolean }
 
 /** As `modelToLngLat` in Parchment: x east, z south, turned clockwise by the bearing. */
 export function toLngLat({ lng, lat, bearing }: Place, x: number, z: number): [number, number] {
@@ -372,7 +373,7 @@ async function check() {
     const placed: any = catalog.landmarks.find((l) => l.id === what) ?? catalog.landmarks.find((l) => l.model === what)
     const model = catalog.models.find((m) => m.id === (placed?.model ?? what))
     file = join(ROOT, model?.file ?? `models/${what}.glb`)
-    if (placed) place = { lng: placed.lng, lat: placed.lat, bearing: placed.bearing ?? 0, elevation: placed.elevation ?? 0 }
+    if (placed) place = { lng: placed.lng, lat: placed.lat, bearing: placed.bearing ?? 0, elevation: placed.elevation ?? 0, fillHoles: placed.fillHoles }
   }
   if (lngO) place.lng = Number(lngO)
   if (latO) place.lat = Number(latO)

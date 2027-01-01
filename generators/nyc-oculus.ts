@@ -79,14 +79,9 @@
  * as both glow at night.
  *
  * The map's terrain (Mapterhorn) still has the 2014 construction pit here, 12
- * to 15 m below the plaza, under the hall. With terrain on, a flat model goes
- * on the lowest ground under it, so the map sets this one on the pit's
- * floor. Feet built to the streets (a plane falling 2.6%, 2.8 m end to end)
- * were tried, to have the map fit them as it does a bridge's
- * (web/landmark-ground.ts): only 11 of its 256 contacts line up on the
- * streets where it asks for 1.25 times the flat reading's 15 to 22, since
- * half the feet stand over the pit; and without the fill that a flat model
- * gets, those would hang up to 14 m over an open hole.
+ * to 15 m below the plaza, under the hall. The catalog's `fillHoles` has the
+ * map fill it from the streets round the hall, so the model stands at the
+ * plaza's low end rather than on the pit's floor.
  *
  * Doubts: the south flank, close to 3 WTC, is drawn as the north one; no
  * photo shows it whole. The ribs stand in parallel planes; the end ones may
