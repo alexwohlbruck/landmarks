@@ -373,7 +373,8 @@ function build(detail: boolean): Mat[] {
     else if (open === 'up') { o = [x1, y1, 0]; u = [-1, 0, 0]; n = [0, 1, 0] }
     else if (open === 'right') { o = [x1, y0, 0]; u = [0, 1, 0]; n = [1, 0, 0] }
     else { o = [x0, y1, 0]; u = [0, -1, 0]; n = [-1, 0, 0] }
-    arcade(stone, o, u, n, 1, span, 0.001, F, zs, RT, 'pointed', seg(6, 12), depth, { reveal: plaster })
+    // the jambs stand 6 cm inside the iwan's side walls, never in their plane
+    arcade(stone, o, u, n, 1, span, 0.12, F, zs, RT, 'pointed', seg(6, 12), depth, { reveal: plaster })
     // a frame round the arch, proud of the face (the iwan's stone border)
     if (detail) {
       const P = (s: number, z: number, d: number): V3 => [o[0] + u[0] * s + n[0] * d, o[1] + u[1] * s + n[1] * d, z]
@@ -394,7 +395,6 @@ function build(detail: boolean): Mat[] {
   }
   // the outer muqarnas cornice (1.5 m published), parapet top
   muqarnasCornice(trim, body, RT, COR, 2.0, seg(3, 4), detail, 1.2)
-  slab(plaster, offset(body, 2.0), [body], TOP)
 
   // ── The mausoleum: the square block, cornice, cresting, the transition
   // zone, the drum with its ring of pinnacles, the pointed dome.
@@ -431,7 +431,7 @@ function build(detail: boolean): Mat[] {
     }
   }
   muqarnasCornice(trim, mz, RT, COR, 2.0, seg(3, 4), detail, 1.2)
-  slab(plaster, offset(mz, 2.0), [], TOP)
+  slab(plaster, mz, [], TOP + 0.06) // 6 cm up: the body's cornice top runs in under it
   cresting(trim, offset(mz, 1.9), TOP, 0.9, CRT, 0.45, seg(2.2, 1.35), detail)
   // transition zone: an octagonal stepped base with its shoulders, then the drum
   const TZ0 = TOP, TZ1 = TOP + 3.2, DR0 = TZ1, DR1 = TZ1 + 4.2, DRR = 11.2
