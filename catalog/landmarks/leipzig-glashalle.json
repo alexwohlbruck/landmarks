@@ -1,0 +1,21 @@
+{
+  "id": "leipzig-glashalle",
+  "name": "Glashalle Leipziger Messe",
+  "model": "leipzig-glashalle",
+  "place": "leipzig",
+  "lng": 12.401479,
+  "lat": 51.396805,
+  "bearing": 7.85,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/19729965",
+    "way/58255204",
+    "way/58255209",
+    "way/58255210",
+    "way/58255212",
+    "way/58255213",
+    "way/58255216",
+    "way/58255217"
+  ]
+}
