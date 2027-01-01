@@ -2,7 +2,7 @@
   "id": "walibi-river",
   "file": "models/walibi-river.glb",
   "detail": "models/walibi-river.detail.glb",
-  "detailZoom": 17,
+  "detailZoom": 16,
   "license": "CC-BY-4.0",
   "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
   "source": "generators/walibi-river.ts",
@@ -23,6 +23,12 @@
       "name": "Codex",
       "kind": "ai",
       "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
       "role": "procedural modeling"
     },
     {
@@ -83,6 +89,18 @@
       "title": "Crazy River operating cycle",
       "url": "https://walibi24.nl/parkinformatie/attracties/325-2/crazy-river/",
       "author": "Walibi24"
+    },
+    {
+      "title": "Crazy-River.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Crazy-River.JPG",
+      "author": "Nesjrien",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi World - Crazy River 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_World_-_Crazy_River_1.JPG",
+      "author": "JZ85",
+      "license": "CC BY-SA 3.0"
     },
     {
       "title": "Mapterhorn · local foundation levels",
