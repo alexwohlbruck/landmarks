@@ -1,0 +1,14 @@
+{
+  "id": "walibi-gate",
+  "name": "Main Street · Entrance arch",
+  "model": "walibi-gate",
+  "lng": 5.7665429,
+  "lat": 52.4392185,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "place": "walibi-holland",
+  "replaces": [
+    "way/179896384"
+  ]
+}

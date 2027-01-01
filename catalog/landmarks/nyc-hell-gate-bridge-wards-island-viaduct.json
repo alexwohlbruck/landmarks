@@ -1,0 +1,14 @@
+{
+  "id": "nyc-hell-gate-bridge-wards-island-viaduct",
+  "name": "Hell Gate Bridge, Wards Island viaduct",
+  "model": "nyc-hell-gate-bridge-wards-island-viaduct",
+  "lng": -73.9254654,
+  "lat": 40.7885823,
+  "bearing": 314.79,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/1256780010"
+  ],
+  "place": "new-york-area"
+}

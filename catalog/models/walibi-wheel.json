@@ -1,0 +1,89 @@
+{
+  "id": "walibi-wheel",
+  "file": "models/walibi-wheel.glb",
+  "detail": "models/walibi-wheel.detail.glb",
+  "detailZoom": 16,
+  "license": "CC-BY-4.0",
+  "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
+  "source": "generators/walibi-wheel.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Anne van der Veen",
+      "kind": "person",
+      "role": "creator",
+      "github": "vdveen"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "ride manufacturer",
+      "url": "https://www.walibi.nl/nl/park/attracties/la-grande-roue"
+    }
+  ],
+  "references": [
+    {
+      "title": "La Grande Roue",
+      "url": "https://www.walibi.nl/nl/park/attracties/la-grande-roue",
+      "author": "Walibi Holland"
+    },
+    {
+      "title": "La Grande Roue Walibi Holland 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Grande_Roue_Walibi_Holland_2018.jpg",
+      "author": "Laurensvanheerde",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "La Grande Roue Walibi Holland.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Grande_Roue_Walibi_Holland.JPG",
+      "author": "Steven Lek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ferris wheel, Walibi (8132164498).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ferris_wheel,_Walibi_(8132164498).jpg",
+      "author": "Alias 0591 from the Netherlands",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "La Grande Roue maintenance and manufacturer",
+      "url": "https://www.looopings.nl/weblog/3187/Bizar-gezicht-Walibi-Holland-breekt-reuzenrad-af-voor-onderhoudsbeurt.html",
+      "author": "Looopings"
+    },
+    {
+      "title": "Mapterhorn · local foundation levels",
+      "author": "Mapterhorn contributors",
+      "url": "https://mapterhorn.com/attribution/"
+    },
+    {
+      "title": "AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000",
+      "url": "https://www.ahn.nl/dataroom",
+      "author": "Actueel Hoogtebestand Nederland",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026 orthophoto · 8 cm RGB",
+      "author": "Beeldmateriaal / PDOK",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities",
+      "license": "CC BY"
+    },
+    {
+      "title": "Flevoland · track and building geometry",
+      "url": "https://download.geofabrik.de/europe/netherlands/flevoland.html",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "author": "Anne van der Veen"
+}

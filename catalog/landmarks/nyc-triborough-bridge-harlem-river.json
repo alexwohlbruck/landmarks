@@ -1,0 +1,17 @@
+{
+  "id": "nyc-triborough-bridge-harlem-river",
+  "name": "Triborough Bridge, Harlem River lift bridge",
+  "model": "nyc-triborough-bridge-harlem-river",
+  "lng": -73.9281849,
+  "lat": 40.8004819,
+  "bearing": 119.12,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/576003316",
+    "relation/5891266",
+    "way/1016646456",
+    "way/1016646459"
+  ],
+  "place": "new-york-area"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "nyc-madison-avenue-bridge",
+  "name": "Madison Avenue Bridge",
+  "model": "nyc-madison-avenue-bridge",
+  "lng": -73.933151,
+  "lat": 40.8141274,
+  "bearing": 92.31,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q3751430",
+  "replaces": [
+    "way/576006514"
+  ],
+  "place": "new-york-area"
+}

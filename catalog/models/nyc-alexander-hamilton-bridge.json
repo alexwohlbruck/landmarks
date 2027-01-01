@@ -1,0 +1,102 @@
+{
+  "id": "nyc-alexander-hamilton-bridge",
+  "file": "models/nyc-alexander-hamilton-bridge.glb",
+  "detail": "models/nyc-alexander-hamilton-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-alexander-hamilton-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "arch-bridge",
+    "road",
+    "interstate",
+    "steel"
+  ],
+  "references": [
+    {
+      "title": "Alexander Hamilton Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alexander_Hamilton_Bridge"
+    },
+    {
+      "title": "2017 NYC Topobathy Lidar (NOAA Digital Coast 9306), flown 4 to 16 May 2017 here",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "2024-05-30 13 45 41 View south along the Harlem River from the Washington Bridge along the border of Manhattan and the Bronx in New York City, New Yor",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-05-30_13_45_41_View_south_along_the_Harlem_River_from_the_Washington_Bridge_along_the_border_of_Manhattan_and_the_Bronx_in_New_York_City,_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-05-30 12 51 23 View north along the Harlem River from the High Bridge along the border of Manhattan and the Bronx in New York City, New York",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-05-30_12_51_23_View_north_along_the_Harlem_River_from_the_High_Bridge_along_the_border_of_Manhattan_and_the_Bronx_in_New_York_City,_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alexander Hamilton Bridge 20090530-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_Hamilton_Bridge_20090530-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alexander Hamilton Bridge from river jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Alexander_Hamilton_Bridge_from_river_jeh.jpg",
+      "author": "Jim.henderson at English Wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hamilton Br Circle Line boat jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamilton_Br_Circle_Line_boat_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hamilton Br Harlem bottom jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Hamilton_Br_Harlem_bottom_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Under Hamilton Br Harlem jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Under_Hamilton_Br_Harlem_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Bridge Park south",
+      "url": "https://commons.wikimedia.org/wiki/File:Bridge_Park_south.jpg",
+      "author": "Doodle77",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hambritrafficjeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Hambritrafficjeh.jpg",
+      "author": "User:Jim.henderson",
+      "license": "Public domain"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

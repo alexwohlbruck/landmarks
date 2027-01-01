@@ -1,0 +1,25 @@
+{
+  "id": "walibi-speed",
+  "name": "Speed of Sound",
+  "model": "walibi-speed",
+  "lng": 5.7681197,
+  "lat": 52.4405659,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2584850",
+  "place": "walibi-holland",
+  "replaces": [
+    "way/1103848122",
+    "way/1103393836",
+    "way/1103848123",
+    "way/679298218",
+    "way/1103393835",
+    "way/235711552",
+    "way/679298217",
+    "way/679298220",
+    "way/1103393832",
+    "way/679298219",
+    "way/279641737"
+  ]
+}

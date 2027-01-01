@@ -26,7 +26,7 @@ const KEPT_TILES = 24
  * a fill waits: a city's models load a few at a time and share their tiles.
  */
 const GATHER = 400, GATHER_MOST = 2500
-/** Metres a fill must lower the ground somewhere to be worth reading its tiles again. */
+/** Metres a fill must move the ground somewhere to be worth reading its tiles again. */
 const WORTH = 0.05
 /** Published tiles kept as downloaded, so filling one again needs no request. */
 const KEPT_BYTES = 48
@@ -68,7 +68,7 @@ export function fillPixels(data: Uint8ClampedArray, dim: number, { z, x, y }: Ti
 }
 
 /** What standing a model takes: where, and its plan. */
-export type Standing = { anchor: [number, number]; elevation?: number; contacts: Contact[]; coverage: Coverage }
+export type Standing = { anchor: [number, number]; elevation?: number; fillHoles?: boolean; contacts: Contact[]; coverage: Coverage }
 
 /** Which ground a model was built on, and the fill under it: none under a raised model, nor one built on the DEM. */
 export async function standOn(model: Standing, source: TileSource): Promise<{ own: ModelGround; fill: GroundFill | null }> {
@@ -80,18 +80,18 @@ export async function standOn(model: Standing, source: TileSource): Promise<{ ow
   const room = 4 * model.coverage.cell + 8
   await dem.load([at(minX - room, minZ - room), at(maxX + room, maxZ + room)], 0)
   const own = modelGround(model.contacts, model.contacts.map(([x, , z]) => dem.height(at(x, z)) ?? NaN), 1)
-  const fill = (model.elevation ?? 0) <= 0 && !own.follows ? groundFill(model.coverage, at, 1, p => dem.height(p)) : null
-  return { own, fill: fill && lowers(fill, p => dem.height(p)) ? fill : null }
+  const fill = (model.elevation ?? 0) <= 0 && !own.follows ? groundFill(model.coverage, at, 1, p => dem.height(p), model.fillHoles) : null
+  return { own, fill: fill && moves(fill, p => dem.height(p)) ? fill : null }
 }
 
-/** Whether a fill brings the ground down anywhere. */
-function lowers({ cols, inside, heights, toCell: [a, b, c, d, e, f] }: GroundFill, bare: (p: [number, number]) => number | null): boolean {
+/** Whether a fill moves the ground anywhere: down, or up as well where it fills holes. */
+function moves({ cols, inside, heights, holes, toCell: [a, b, c, d, e, f] }: GroundFill, bare: (p: [number, number]) => number | null): boolean {
   const det = a * e - b * d
   for (let k = 0; k < inside.length; k++) {
     if (!inside[k]) continue
     const u = (k % cols) + 0.5 - c, v = Math.floor(k / cols) + 0.5 - f
     const h = bare([(e * u - b * v) / det, (a * v - d * u) / det])
-    if (h !== null && h - heights[k] > WORTH) return true
+    if (h !== null && (holes ? Math.abs(h - heights[k]) : h - heights[k]) > WORTH) return true
   }
   return false
 }

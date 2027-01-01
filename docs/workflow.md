@@ -368,6 +368,8 @@ Barrelman imports the release; Parchment draws what Barrelman serves.
 
 - **Barrelman 0.10.5 or later** is needed for `elevation`. Older versions
   import every landmark at elevation 0.
+- **Barrelman 0.10.107 or later** is needed for `fillHoles`, and a map that
+  reads it. Older ones stand the model at the bottom of the hole.
 - New models need no Barrelman release. When a change to Barrelman itself is
   about landmarks, its release bumps only the patch number (0.10.5 to
   0.10.6).

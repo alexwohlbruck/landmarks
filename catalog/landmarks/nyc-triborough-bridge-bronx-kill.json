@@ -1,0 +1,14 @@
+{
+  "id": "nyc-triborough-bridge-bronx-kill",
+  "name": "Triborough Bridge, Bronx Kill crossing",
+  "model": "nyc-triborough-bridge-bronx-kill",
+  "lng": -73.9183734,
+  "lat": 40.7997523,
+  "bearing": 28.99,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/5891266"
+  ],
+  "place": "new-york-area"
+}

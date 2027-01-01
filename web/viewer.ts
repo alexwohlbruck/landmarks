@@ -160,7 +160,7 @@ function mapAsset({ landmark: l }: Placed, from: Levels, replacementFootprint?: 
   const radius = Math.max(from.low?.radius ?? 0, from.detail?.radius ?? 0)
   // Only what the map reads: the rest of a published asset describes its release.
   return {
-    id: l.id, name: l.name, anchor: [l.lng, l.lat], elevation: l.elevation, minZoom: 0, osm, additionalOsm,
+    id: l.id, name: l.name, anchor: [l.lng, l.lat], elevation: l.elevation, fillHoles: l.fillHoles, minZoom: 0, osm, additionalOsm,
     bounds: placementBounds(l.lng, l.lat, radius), replacementFootprint,
   } as Asset
 }

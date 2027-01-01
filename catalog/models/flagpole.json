@@ -1,0 +1,197 @@
+{
+  "id": "flagpole",
+  "name": "Flagpole",
+  "generic": true,
+  "file": "models/flagpole.glb",
+  "license": "CC0-1.0",
+  "source": "generators/flagpole.ts",
+  "type": "infrastructure",
+  "collection": "landmarks",
+  "description": "A 9 m flagpole. Its cloth is plain here; a map hangs the flag its data names on it. Most of those flags need no credit; the ones below do.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "tags": [],
+  "reviewStatus": "unreviewed",
+  "artwork": [
+    {
+      "title": "Flag of Andalucía",
+      "author": "Miguillen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Andaluc%C3%ADa.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Aragon",
+      "author": "Willtron",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Aragon.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Brittany",
+      "author": "Lexicon and GwenofGwened",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Brittany.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Cantabria",
+      "author": "HansenBCN",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Cantabria.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Castile and León",
+      "author": "Rastrojo",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Castile_and_Le%C3%B3n.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Ceuta",
+      "author": "Ulaidh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Ceuta.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Kagawa Prefecture",
+      "author": "Zscout370, Mike Rohsopht",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Kagawa_Prefecture.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Madeira",
+      "author": "Original: Brian Boru, Vector: Nuno Tavares",
+      "license": "CC BY-SA 1.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Melilla",
+      "author": "SanchoPanzaXXI",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Melilla.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of New York City",
+      "author": "Zscout370",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_New_York_City.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Pays de la Loire",
+      "author": "Burjkh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Pays_de_la_Loire.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Provence-Alpes-Côte d'Azur",
+      "author": "Diades",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Provence-Alpes-C%C3%B4te_d%27Azur.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of Région Occitanie Perpinyà variation",
+      "author": "Jfblanc",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_R%C3%A9gion_Occitanie_Perpiny%C3%A0_variation.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of the Assyrians (gold and blue Assur)",
+      "author": "Thespoondragon",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Assyrians_(gold_and_blue_Assur).svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of the Basque Country",
+      "author": "Daniele Schirmo aka Frankie688",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Basque_Country.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of the Province of Liège",
+      "author": "Ch1902, Min's",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Province_of_Li%C3%A8ge.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of the Province of Manitoba",
+      "author": "Echando una mano",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Province_of_Manitoba.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of the Royal National Lifeboat Institution",
+      "author": "Sodacan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Royal_National_Lifeboat_Institution.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flag of the United Tribes of New Zealand",
+      "author": "Greentubing",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Tribes_of_New_Zealand.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Flemish Brabant flag",
+      "author": "SEPB66",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Flemish_Brabant_flag.png",
+      "changes": "Scaled down and reduced to a few colours"
+    },
+    {
+      "title": "Maryjna flag of Poland",
+      "author": "Zscout370",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Maryjna_flag_of_Poland.svg",
+      "changes": "Scaled down and reduced to a few colours"
+    }
+  ]
+}

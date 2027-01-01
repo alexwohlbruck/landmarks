@@ -1,0 +1,14 @@
+{
+  "id": "nyc-pulaski-skyway-kearny",
+  "name": "Pulaski Skyway, Kearny viaduct",
+  "model": "nyc-pulaski-skyway-kearny",
+  "lng": -74.105858404,
+  "lat": 40.734547105,
+  "bearing": 89.812,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/988384680"
+  ],
+  "place": "new-york-area"
+}

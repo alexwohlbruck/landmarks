@@ -1,0 +1,14 @@
+{
+  "id": "nyc-pulaski-skyway-passaic",
+  "name": "Pulaski Skyway, Passaic River crossing",
+  "model": "nyc-pulaski-skyway-passaic",
+  "lng": -74.117313968,
+  "lat": 40.734984292,
+  "bearing": 92.935,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/988384680"
+  ],
+  "place": "new-york-area"
+}

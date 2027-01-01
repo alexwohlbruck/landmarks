@@ -1,0 +1,138 @@
+{
+  "id": "nyc-macombs-dam-bridge",
+  "file": "models/nyc-macombs-dam-bridge.glb",
+  "detail": "models/nyc-macombs-dam-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-macombs-dam-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Alfred Pancoast Boller",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Alfred_P._Boller"
+    }
+  ],
+  "tags": [
+    "swing-bridge",
+    "truss",
+    "road",
+    "footway",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Macombs Dam Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Macombs_Dam_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Macombs Dam Bridge, Historic American Engineering Record NY-269, sheets 73 and 74",
+      "url": "https://www.loc.gov/item/ny1732/",
+      "license": "Public domain"
+    },
+    {
+      "title": "Elevation of swing span at pivot pier, looking north - Macombs Dam Bridge, Spanning Harlem River Between 155th Street Viaduct, Jerome Avenue, and East 162nd Street, Bronx, Bronx HAER NY,31-NEYO,175-31",
+      "url": "https://commons.wikimedia.org/wiki/File:Elevation_of_swing_span_at_pivot_pier,_looking_north_-_Macombs_Dam_Bridge,_Spanning_Harlem_River_Between_155th_Street_Viaduct,_Jerome_Avenue,_and_East_162nd_Street,_Bronx,_Bronx_HAER_NY,31-NEYO,175-31.tif",
+      "author": "Weinstein, Gerald",
+      "license": "Public domain"
+    },
+    {
+      "title": "Elevation of swing span pivot pier - Macombs Dam Bridge, Spanning Harlem River Between 155th Street Viaduct, Jerome Avenue, and East 162nd Street, Bronx, Bronx County, NY HAER NY,31-NEYO,175-38",
+      "url": "https://commons.wikimedia.org/wiki/File:Elevation_of_swing_span_pivot_pier_-_Macombs_Dam_Bridge,_Spanning_Harlem_River_Between_155th_Street_Viaduct,_Jerome_Avenue,_and_East_162nd_Street,_Bronx,_Bronx_County,_NY_HAER_NY,31-NEYO,175-38.tif",
+      "author": "Weinstein, Gerald",
+      "license": "Public domain"
+    },
+    {
+      "title": "Detail of finial on swing span - Macombs Dam Bridge, Spanning Harlem River Between 155th Street Viaduct, Jerome Avenue, and East 162nd Street, Bronx, Bronx County, NY HAER NY,31-NEYO,175-37",
+      "url": "https://commons.wikimedia.org/wiki/File:Detail_of_finial_on_swing_span_-_Macombs_Dam_Bridge,_Spanning_Harlem_River_Between_155th_Street_Viaduct,_Jerome_Avenue,_and_East_162nd_Street,_Bronx,_Bronx_County,_NY_HAER_NY,31-NEYO,175-37.tif",
+      "author": "Weinstein, Gerald",
+      "license": "Public domain"
+    },
+    {
+      "title": "Elevation view of deck trusses at pier 38 - Macombs Dam Bridge, Spanning Harlem River Between 155th Street Viaduct, Jerome Avenue, and East 162nd Street, Bronx, Bronx County, NY HAER NY,31-NEYO,175-56",
+      "url": "https://commons.wikimedia.org/wiki/File:Elevation_view_of_deck_trusses_at_pier_38_-_Macombs_Dam_Bridge,_Spanning_Harlem_River_Between_155th_Street_Viaduct,_Jerome_Avenue,_and_East_162nd_Street,_Bronx,_Bronx_County,_NY_HAER_NY,31-NEYO,175-56.tif",
+      "author": "Weinstein, Gerald",
+      "license": "Public domain"
+    },
+    {
+      "title": "Macombs Dam Bridge 20160917-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Bridge_20160917-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macombs Dam Bridge from Harlem River Drive walkway",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Bridge_from_Harlem_River_Drive_walkway.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macombs Dam Bridge NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Bridge_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macombs Dam Bridge tower New York NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Bridge_tower_New_York_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macombs Dam Bridge pier from Harlem River Drive walkway",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Bridge_pier_from_Harlem_River_Drive_walkway.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Macombs Dam bridge Bx entry jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_bridge_Bx_entry_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0"
+    },
+    {
+      "title": "Macombs Dam Bridge March 2026 003",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Bridge_March_2026_003.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Macombs Dam Bridge March 2026 010",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Bridge_March_2026_010.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Macombs Dam Bridge 2007 jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Macombs_Dam_Bridge_2007_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

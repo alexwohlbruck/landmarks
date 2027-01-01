@@ -1,0 +1,15 @@
+{
+  "id": "nyc-spuyten-duyvil-bridge",
+  "name": "Spuyten Duyvil Bridge",
+  "model": "nyc-spuyten-duyvil-bridge",
+  "lng": -73.9255135,
+  "lat": 40.8783587,
+  "bearing": 39.69,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q7581637",
+  "replaces": [
+    "way/393475105"
+  ],
+  "place": "new-york-area"
+}

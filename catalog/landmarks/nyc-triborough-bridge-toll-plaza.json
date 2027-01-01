@@ -1,0 +1,14 @@
+{
+  "id": "nyc-triborough-bridge-toll-plaza",
+  "name": "Triborough Bridge, toll plaza",
+  "model": "nyc-triborough-bridge-toll-plaza",
+  "lng": -73.9238254,
+  "lat": 40.7984933,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/5891266"
+  ],
+  "place": "new-york-area"
+}

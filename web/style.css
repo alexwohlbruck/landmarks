@@ -474,3 +474,15 @@ body.dropping .model-page .viewer-wrap { border-color: var(--primary); box-shado
   }
   .maplibregl-ctrl-top-right .maplibregl-ctrl-group button:not(.maplibregl-ctrl-compass) { display: none }
 }
+
+/* The page of generic models */
+.generic-link { padding: 8px 16px 10px; border-top: 1px solid var(--border) }
+.generic-page { overflow: auto; height: auto; min-height: 100% }
+.generic-page main { max-width: 680px; margin: 0 auto; padding: 28px 20px 64px; display: grid; gap: 14px }
+.generic-page h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em }
+.generic-page h2 { font-size: 19px; font-weight: 600 }
+.generic-page h3 { font-size: 13px; font-weight: 600; color: var(--muted-foreground) }
+.generic-model { display: grid; gap: 16px; padding-top: 20px; border-top: 1px solid var(--border) }
+.generic-model model-viewer { height: 340px; background: var(--viewer); border-radius: var(--radius) }
+.artwork-list { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 13.5px; line-height: 1.45 }
+.artwork-list a { text-underline-offset: 2px }

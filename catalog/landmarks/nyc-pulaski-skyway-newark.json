@@ -1,0 +1,14 @@
+{
+  "id": "nyc-pulaski-skyway-newark",
+  "name": "Pulaski Skyway, Newark viaduct",
+  "model": "nyc-pulaski-skyway-newark",
+  "lng": -74.124171728,
+  "lat": 40.734816389,
+  "bearing": 77.205,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/988384680"
+  ],
+  "place": "new-york-area"
+}
