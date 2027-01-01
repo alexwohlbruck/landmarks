@@ -2,7 +2,7 @@
   "id": "walibi-chill",
   "file": "models/walibi-chill.glb",
   "detail": "models/walibi-chill.detail.glb",
-  "detailZoom": 17,
+  "detailZoom": 16,
   "license": "CC-BY-4.0",
   "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
   "source": "generators/walibi-chill.ts",
@@ -23,6 +23,12 @@
       "name": "Codex",
       "kind": "ai",
       "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
       "role": "procedural modeling"
     },
     {
@@ -67,6 +73,24 @@
       "url": "https://commons.wikimedia.org/wiki/File:YOY_Thrill_inversion.jpg",
       "author": "Thijslandsmeer",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "YOY logo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_logo.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "YOY 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_2025.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Walibi-holland-yoy-chill.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi-holland-yoy-chill.jpg",
+      "author": "WouterTermaat",
+      "license": "CC0 1.0"
     },
     {
       "title": "Mapterhorn · local foundation levels",
