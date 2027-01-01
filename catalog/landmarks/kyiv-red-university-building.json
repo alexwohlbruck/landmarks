@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-red-university-building",
+  "name": "Red University Building",
+  "model": "kyiv-red-university-building",
+  "place": "kyiv",
+  "lng": 30.510526456623445,
+  "lat": 50.442125619748964,
+  "bearing": 284.78,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2075319",
+  "replaces": [
+    "relation/31531"
+  ]
+}
