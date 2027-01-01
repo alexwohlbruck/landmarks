@@ -2,7 +2,7 @@
   "id": "walibi-goliath",
   "file": "models/walibi-goliath.glb",
   "detail": "models/walibi-goliath.detail.glb",
-  "detailZoom": 17,
+  "detailZoom": 16,
   "license": "CC-BY-4.0",
   "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
   "source": "generators/walibi-goliath.ts",
@@ -23,6 +23,12 @@
       "name": "Codex",
       "kind": "ai",
       "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
       "role": "procedural modeling"
     },
     {
@@ -61,6 +67,18 @@
       "url": "https://commons.wikimedia.org/wiki/File:Goliath_at_Walibi_Holland_(27853711494).jpg",
       "author": "Martin Lewison",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Goliath (Walibi Holland).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Goliath_(Walibi_Holland).JPG",
+      "author": "Christophe95",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Goliath at night.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Goliath_at_night.JPG",
+      "author": "TBloemink",
+      "license": "CC BY 3.0"
     },
     {
       "title": "Mapterhorn · local foundation levels",
