@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-olimpiyskiy-stadium",
+  "name": "Olimpiyskiy National Sports Complex",
+  "model": "kyiv-olimpiyskiy-stadium",
+  "place": "kyiv",
+  "lng": 30.521859,
+  "lat": 50.433371,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q183529",
+  "replaces": [
+    "relation/1641145"
+  ]
+}

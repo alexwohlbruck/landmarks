@@ -1,0 +1,161 @@
+{
+  "id": "kyiv-olimpiyskiy-stadium",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "football",
+    "athletics",
+    "membrane-roof",
+    "euro-2012",
+    "landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/kyiv-olimpiyskiy-stadium.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "gmp · von Gerkan, Marg und Partner",
+      "kind": "organization",
+      "role": "architects of the 2008-2011 rebuilding and roof",
+      "url": "https://en.wikipedia.org/wiki/Gerkan,_Marg_and_Partners"
+    },
+    {
+      "name": "schlaich bergermann partner",
+      "kind": "organization",
+      "role": "structural engineers of the roof and facade",
+      "url": "https://www.sbp.de/en/project/national-sports-complex-olimpiyskiy/"
+    },
+    {
+      "name": "Mykhailo Hrechyna",
+      "kind": "person",
+      "role": "architect of the earlier stadium",
+      "url": "https://en.wikipedia.org/wiki/Mykhailo_Hrechyna"
+    }
+  ],
+  "wikidata": "Q183529",
+  "description": "The Olimpiyskiy national stadium in Kyiv, rebuilt 2008-2011 for the Euro 2012 final: a two-tier bowl of gold and blue seats round a running track, under a white membrane roof of 640 domes hung in a ring of 80 leaning steel columns.",
+  "references": [
+    {
+      "title": "OpenStreetMap relation 1641145",
+      "url": "https://www.openstreetmap.org/relation/1641145",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Aerial view of NSC Olimpiyskiy (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_NSC_Olimpiyskiy_%281%29.jpg",
+      "author": "Vasyatka1",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Aerial view of NSC Olimpiyskiy (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_NSC_Olimpiyskiy_%282%29.jpg",
+      "author": "Vasyatka1",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "НСК Олімпійський",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%A1%D0%9A_%D0%9E%D0%BB%D1%96%D0%BC%D0%BF%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9.jpg",
+      "author": "Ягайло Хмельницький",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "P80720-123549 (43532345721)",
+      "url": "https://commons.wikimedia.org/wiki/File:P80720-123549_%2843532345721%29.jpg",
+      "author": "Sasha India",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "2018 05 26 Olympiastadion Kiew TVN Mobile Production",
+      "url": "https://commons.wikimedia.org/wiki/File:2018_05_26_Olympiastadion_Kiew_TVN_Mobile_Production.jpg",
+      "author": "TVN Group",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "2018 05 26 Olympiastadion Kiew Luftperspektive TVN Mobile Production",
+      "url": "https://commons.wikimedia.org/wiki/File:2018_05_26_Olympiastadion_Kiew_Luftperspektive_TVN_Mobile_Production.jpg",
+      "author": "TVN Group",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kyiv NSC Olimpiyskyi 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_NSC_Olimpiyskyi_1.jpg",
+      "author": "Валерий Дед",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Kyiv NSC Olimpiyskyi 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_NSC_Olimpiyskyi_2.jpg",
+      "author": "Валерий Дед",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Kyiv NSC Olimpiyskyi 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_NSC_Olimpiyskyi_5.jpg",
+      "author": "Валерий Дед",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Kyiv NSC Olimpiyskyi 9",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_NSC_Olimpiyskyi_9.jpg",
+      "author": "Валерий Дед",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "2012 Olimpiysky - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:2012_Olimpiysky_-_panoramio.jpg",
+      "author": "Валерий Дед",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Panorama 2012-05-05 stadium - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_2012-05-05_stadium_-_panoramio.jpg",
+      "author": "Валерий Дед",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "НСК Olimpijski",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%A1%D0%9A_Olimpijski.jpg",
+      "author": "Анатолій Гончаров",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Olimpiyskiy National Sports Complex",
+      "url": "https://commons.wikimedia.org/wiki/File:Olimpiyskiy_National_Sports_Complex.jpg",
+      "author": "CivArmy",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Okean Elzy at NSC Olimpiyskiy. Panorama 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Okean_Elzy_at_NSC_Olimpiyskiy._Panorama_2.jpg",
+      "author": "Aleksandr Andreiko",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "NSC Olympic Stadium / НСК Олимпийский",
+      "url": "https://www.flickr.com/photos/15267882@N06/22165376239",
+      "author": "Aleksandr Osipov",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "National Sports Complex Olimpiyskiy, schlaich bergermann partner",
+      "url": "https://www.sbp.de/en/project/national-sports-complex-olimpiyskiy/"
+    }
+  ],
+  "file": "models/kyiv-olimpiyskiy-stadium.glb",
+  "source": "generators/kyiv-olimpiyskiy-stadium.ts"
+}
