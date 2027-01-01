@@ -55,7 +55,7 @@ const COURT: XY[] = [[3.0, -5.4], [35.6, -5.4], [35.6, 6.9], [3.0, 6.9]]
 const PENT: XY[] = [[-7.25, -11.3], [3.8, -11.3], [3.8, 0.3], [-7.25, 0.3]]
 const Z_BASE = 8.5, Z_TOPF = 50, Z_CORN = 56.5, Z_ROOF = 58, Z_PENT = 64.3
 
-prism(wall, TOWER, 0, Z_ROOF)
+prism(wall, TOWER, Z_BASE, Z_ROOF) // below Z_BASE the tower is the pale base
 prism(wall, WING, 0, 12)
 prism(roof, COURT, 0, 5)
 // Base: pale stone, string course over it; cornice; band under the top storeys.
