@@ -2,7 +2,7 @@
   "id": "walibi-lost",
   "file": "models/walibi-lost.glb",
   "detail": "models/walibi-lost.detail.glb",
-  "detailZoom": 17,
+  "detailZoom": 16,
   "license": "CC-BY-4.0",
   "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
   "source": "generators/walibi-lost.ts",
@@ -23,6 +23,12 @@
       "name": "Codex",
       "kind": "ai",
       "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
       "role": "procedural modeling"
     },
     {
@@ -60,6 +66,30 @@
       "title": "Panoramaansicht Lost Gravity.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Panoramaansicht_Lost_Gravity.jpg",
       "author": "Fuerst Fred",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lost Gravity (28177924400).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28177924400).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Lost Gravity (28391725921).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28391725921).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Lost Gravity (28459013685).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28459013685).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Walibi Holland Lost Gravity.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_Lost_Gravity.jpg",
+      "author": "Rémih",
       "license": "CC BY-SA 4.0"
     },
     {
