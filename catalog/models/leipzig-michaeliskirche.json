@@ -1,0 +1,159 @@
+{
+  "id": "leipzig-michaeliskirche",
+  "file": "models/leipzig-michaeliskirche.glb",
+  "source": "generators/leipzig-michaeliskirche.ts",
+  "detail": "models/leipzig-michaeliskirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historicism",
+    "sandstone",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Heinrich Rust",
+      "kind": "person",
+      "role": "architect (1901-1904)",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Rust_(Architekt)"
+    },
+    {
+      "name": "Alfred Müller",
+      "kind": "person",
+      "role": "architect (1901-1904)"
+    },
+    {
+      "name": "Arthur Trebst",
+      "kind": "person",
+      "role": "sculptor of the Archangel Michael on the south front",
+      "url": "https://de.wikipedia.org/wiki/Arthur_Trebst"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig Michaeliskirche 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Michaeliskirche_1.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Michaeliskirche 137",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Michaeliskirche_137.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Michaeliskirche 138",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Michaeliskirche_138.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Michaeliskirche 139",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Michaeliskirche_139.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig, Michaeliskirche, von Nordosten",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Michaeliskirche,_von_Nordosten.jpg",
+      "author": "LostArtilleryMan",
+      "license": "Public domain"
+    },
+    {
+      "title": "Leipzig, Michaeliskirche, von Osten",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Michaeliskirche,_von_Osten.jpg",
+      "author": "LostArtilleryMan",
+      "license": "Public domain"
+    },
+    {
+      "title": "Leipzig, Michaeliskirche, von Süden",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Michaeliskirche,_von_S%C3%BCden.jpg",
+      "author": "LostArtilleryMan",
+      "license": "Public domain"
+    },
+    {
+      "title": "Leipzig, Michaeliskirche, von Westen",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Michaeliskirche,_von_Westen.jpg",
+      "author": "LostArtilleryMan",
+      "license": "Public domain"
+    },
+    {
+      "title": "Michaeliskirche Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Michaeliskirche_Leipzig.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Michaeliskirche Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Michaeliskirche_Eingang.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kirchturm der Michaeliskirche am Nordplatz - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirchturm_der_Michaeliskirche_am_Nordplatz_-_panoramio.jpg",
+      "author": "Appaloosa LE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "L-MichaelisPortal",
+      "url": "https://commons.wikimedia.org/wiki/File:L-MichaelisPortal.JPG",
+      "author": "Jwaller",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "ArthurTrebstErzengelMichael",
+      "url": "https://commons.wikimedia.org/wiki/File:ArthurTrebstErzengelMichael.JPG",
+      "author": "Exspe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig-Nordplatz-Michaeliskirche-vNordWest-IMG 4775-5x5B-360x180G-PanoS-22-07-2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Nordplatz-Michaeliskirche-vNordWest-IMG_4775-5x5B-360x180G-PanoS-22-07-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zentrum-Nord, Leipzig, Germany - panoramio (32)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zentrum-Nord,_Leipzig,_Germany_-_panoramio_(32).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Michaelis-SWL",
+      "url": "https://commons.wikimedia.org/wiki/File:Michaelis-SWL.jpg",
+      "author": "Tnemtsoni",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Michaeliskirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Michaeliskirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2, DOM1, DGM1 and orthophoto of Saxony",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "wikidata": "Q1524695"
+}
