@@ -1,0 +1,119 @@
+{
+  "id": "kyiv-central-railway-station",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "train-station",
+    "constructivism",
+    "ukrainian-baroque",
+    "landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/kyiv-central-railway-station.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Oleksandr Verbytskyi",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://en.wikipedia.org/wiki/Oleksandr_Verbytskyi"
+    },
+    {
+      "name": "Pavlo Alyoshyn",
+      "kind": "person",
+      "role": "architect, competition design with Verbytskyi",
+      "url": "https://uk.wikipedia.org/wiki/%D0%90%D0%BB%D1%8C%D0%BE%D1%88%D0%B8%D0%BD_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE_%D0%A4%D0%B5%D0%B4%D0%BE%D1%82%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q2105249",
+  "description": "The Central Station building of Kyiv-Pasazhyrskyi, 1927-32: a tall hall whose gable frames a parabolic window with a clock, between two long wings under mansard roofs, in simplified Ukrainian Baroque with Constructivist plainness.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 182584465",
+      "url": "https://www.openstreetmap.org/way/182584465",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Вокзал залізничний. Вид з готелю \"Експрес\"",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%B7%D0%B0%D0%BB%D1%96%D0%B7%D0%BD%D0%B8%D1%87%D0%BD%D0%B8%D0%B9._%D0%92%D0%B8%D0%B4_%D0%B7_%D0%B3%D0%BE%D1%82%D0%B5%D0%BB%D1%8E_%22%D0%95%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%22.jpg",
+      "author": "Педагог Світлана",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Вокзал залізничний 5",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%B7%D0%B0%D0%BB%D1%96%D0%B7%D0%BD%D0%B8%D1%87%D0%BD%D0%B8%D0%B9_5.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Вокзал залізничний 6",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%B7%D0%B0%D0%BB%D1%96%D0%B7%D0%BD%D0%B8%D1%87%D0%BD%D0%B8%D0%B9_6.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ-Пасажирський DSC 5417",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2-%D0%9F%D0%B0%D1%81%D0%B0%D0%B6%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_DSC_5417.jpg",
+      "author": "Posterrr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київський вокзал 07",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_07.jpg",
+      "author": "Kon v ant",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kyiv - Railway Stations",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_-_Railway_Stations.JPG",
+      "author": "Віктор Полянко",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "2018-07-10 Aerial photograph of Solomianka Raion 2",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-07-10_Aerial_photograph_of_Solomianka_Raion_2.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Центральний вокзал",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB.jpg",
+      "author": "Wlados1991",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Вокзал у м. Київ 02",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%83_%D0%BC._%D0%9A%D0%B8%D1%97%D0%B2_02.jpg",
+      "author": "Skype87",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Вокзал залізничний 15",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%B7%D0%B0%D0%BB%D1%96%D0%B7%D0%BD%D0%B8%D1%87%D0%BD%D0%B8%D0%B9_15.jpg",
+      "author": "Antonina Vyshnevska",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ-Пасажирський, Вікіпедія",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%B8%D1%97%D0%B2-%D0%9F%D0%B0%D1%81%D0%B0%D0%B6%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kyiv-central-railway-station.glb",
+  "source": "generators/kyiv-central-railway-station.ts"
+}
