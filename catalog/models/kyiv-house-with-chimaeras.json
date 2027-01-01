@@ -1,0 +1,161 @@
+{
+  "id": "kyiv-house-with-chimaeras",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "house",
+    "art-nouveau",
+    "sculpture",
+    "landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Vladyslav Horodetskyi",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Emilio Sala",
+      "kind": "person",
+      "role": "sculptor",
+      "url": "https://en.wikipedia.org/wiki/Emilio_Sala_(sculptor)"
+    }
+  ],
+  "wikidata": "Q1440653",
+  "description": "The House with Chimaeras in Kyiv: the house Vladyslav Horodetskyi built for himself on a slope in 1901-1903, three storeys on Bankova Street and six behind, its roof edge crowded with concrete sea monsters, mermaids and frogs.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 23708614",
+      "url": "https://www.openstreetmap.org/way/23708614",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "House with Chimaeras (Plan)",
+      "url": "https://commons.wikimedia.org/wiki/File:House_with_Chimaeras_(Plan).JPG",
+      "author": "Vladislav Gorodetsky (1900s drawing)",
+      "license": "Public domain"
+    },
+    {
+      "title": "House with Chimaeras, Kyiv (2019-06-29) 01",
+      "url": "https://commons.wikimedia.org/wiki/File:House_with_Chimaeras,_Kyiv_(2019-06-29)_01.jpg",
+      "author": "Oleh Kushch",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "House with Chimaeras, Kyiv (2019-06-29) 02",
+      "url": "https://commons.wikimedia.org/wiki/File:House_with_Chimaeras,_Kyiv_(2019-06-29)_02.jpg",
+      "author": "Oleh Kushch",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Будинок із химерами 04",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D1%96%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_04.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 272",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_272.JPG",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 704",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_704.JPG",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 268",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_268.JPG",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "House with Chimeras. - Pechersk Raion, Kiev. - 28 09 13 687",
+      "url": "https://commons.wikimedia.org/wiki/File:House_with_Chimeras._-_Pechersk_Raion,_Kiev._-_28_09_13_687.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Обратная сторона Дома с химерами",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0_%D0%94%D0%BE%D0%BC%D0%B0_%D1%81_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8.jpg",
+      "author": "Mycitykiev",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Будинок із химерами сзаду",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D1%96%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_%D1%81%D0%B7%D0%B0%D0%B4%D1%83.jpg",
+      "author": "Anastasiia Chu",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "PзХимерами",
+      "url": "https://commons.wikimedia.org/wiki/File:P%D0%B7%D0%A5%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8.jpg",
+      "author": "Kostya Holoborodov",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Будинок із химерами (Київ) 02",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D1%96%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_(%D0%9A%D0%B8%D1%97%D0%B2)_02.jpg",
+      "author": "Valchuk Taisiia",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "House with Chimaeras (6 levels)",
+      "url": "https://commons.wikimedia.org/wiki/File:House_with_Chimaeras_(6_levels).JPG",
+      "author": "Dima Sergiyenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "House with Chimaeras (Side view)",
+      "url": "https://commons.wikimedia.org/wiki/File:House_with_Chimaeras_(Side_view).JPG",
+      "author": "Dima Sergiyenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Скульптурний квартет жаб на будинку з химерами (будинок Городецького)",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D1%83%D0%BB%D1%8C%D0%BF%D1%82%D1%83%D1%80%D0%BD%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B5%D1%82_%D0%B6%D0%B0%D0%B1_%D0%BD%D0%B0_%D0%B1%D1%83%D0%B4%D0%B8%D0%BD%D0%BA%D1%83_%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_(%D0%B1%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%B5%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE).jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Elephant on House with Chimaeras",
+      "url": "https://commons.wikimedia.org/wiki/File:Elephant_on_House_with_Chimaeras.JPG",
+      "author": "Dima Sergiyenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Підсвічений Будинок з химерами в Києві вночі",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%96%D0%B4%D1%81%D0%B2%D1%96%D1%87%D0%B5%D0%BD%D0%B8%D0%B9_%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_%D0%B2_%D0%9A%D0%B8%D1%94%D0%B2%D1%96_%D0%B2%D0%BD%D0%BE%D1%87%D1%96.jpg",
+      "author": "Vadiko~ruwiki",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Будинок з химерами вночі",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_%D0%B2%D0%BD%D0%BE%D1%87%D1%96.jpg",
+      "author": "Larmarphoto",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-house-with-chimaeras.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-house-with-chimaeras.glb",
+  "source": "generators/kyiv-house-with-chimaeras.ts"
+}
