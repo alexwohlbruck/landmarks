@@ -247,6 +247,11 @@ placement on the terrain the way `terrain.ts check` does, keeps only what
 could be seen without the ground, and writes a ranked report to
 `preview/below-ground/`.
 
+To find models that flicker (faces of two colours in one plane) or can be
+seen through, run `bun tools/flicker-holes.ts`, or give it landmark ids.
+`--images` adds a picture of each listed model's worst view. It writes a
+ranked report to `preview/flicker-holes/`.
+
 ### The frame contract
 
 Every model uses the same frame, so a client can place it from a position, a
