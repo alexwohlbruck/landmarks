@@ -101,6 +101,15 @@ export function readPullLink(page: string): { pr: number; landmark?: string } | 
   return { pr: Number(pr), ...(landmark !== null ? { landmark } : {}) }
 }
 
+/** `?landmark=<id>` on its own, which opens that landmark's model as main has it. */
+export function readLandmarkLink(page: string): string | undefined {
+  const params = new URL(page).searchParams
+  const landmark = params.get('landmark')
+  if (landmark === null || params.get('model')?.trim() || params.get('pr')?.trim()) return undefined
+  if (!SLUG.test(landmark)) throw new Error('The landmark must be an id from the catalog.')
+  return landmark
+}
+
 /**
  * What a pull request's changed files may have changed, by id: placements it
  * adds or changes, and models whose entry or GLB it changes. A model's
