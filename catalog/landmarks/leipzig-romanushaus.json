@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-romanushaus",
+  "name": "Romanushaus",
+  "model": "leipzig-romanushaus",
+  "place": "leipzig",
+  "lng": 12.37461274,
+  "lat": 51.34290504,
+  "bearing": 6.06,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/1431918"
+  ],
+  "wikidata": "Q2164978"
+}
