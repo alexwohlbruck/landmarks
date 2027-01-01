@@ -173,13 +173,14 @@ for (const [s, d] of [[low, false], [det, true]] as [Set, boolean][]) {
   }
 
   // ---- the lower petal (hotel wing) ----
-  prism(s.wing, WING, 0, WZ, { top: false })
+  prism(s.wing, WING, PZ, WZ - 1.2, { top: false }) // below PZ it is inside the podium; above, the parapet
   for (const [a, b, c] of polyTris(WING)) face(s.roof, [[a[0], a[1], WZ + 0.5], [b[0], b[1], WZ + 0.5], [c[0], c[1], WZ + 0.5]], [0, 0, 1])
   // its pale parapet band at the top (k6)
   prism(s.white, WING, WZ - 1.2, WZ + 0.6, { top: false, bottom: true })
 
   // ---- the podium: glazing behind two tiers of white V-columns ----
-  prism(s.pod, PODIUM, 0, PZ - 1.2, { top: false })
+  prism(s.pod, PODIUM, 0, 14.2, { top: false })
+  prism(s.pod, PODIUM, 15.0, PZ - 1.2, { top: false })
   prism(s.white, PODIUM, PZ - 1.2, PZ, { top: false, bottom: true })
   for (const [a, b, c] of polyTris(PODIUM)) face(s.roof, [[a[0], a[1], PZ], [b[0], b[1], PZ], [c[0], c[1], PZ]], [0, 0, 1])
   prism(s.white, PODIUM, 14.2, 15.0, { top: false, bottom: false })
