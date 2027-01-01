@@ -1,0 +1,130 @@
+{
+  "id": "kyiv-parkovyi-bridge",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "suspension-bridge",
+    "footbridge",
+    "steel",
+    "dnipro",
+    "1950s"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Oleksii Zavarov",
+      "kind": "person",
+      "role": "architect of the bridge, with Vsevolod Suvorov",
+      "url": "https://uk.wikipedia.org/wiki/%D0%97%D0%B0%D0%B2%D0%B0%D1%80%D0%BE%D0%B2_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D1%96%D0%B9_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "detail": "models/kyiv-parkovyi-bridge.detail.glb",
+  "detailZoom": 16,
+  "description": "Pedestrian and cycle suspension bridge of 1957 from the city to Trukhaniv Island, 429 m long with a main span of 180 m: two steel portals, stiff steel chains in place of cables, hangers every 10 m and red cast-iron railings. Blue light lines at night, as photographed up to 2021.",
+  "references": [
+    {
+      "title": "Парковий пішохідний міст через Дніпро 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BF%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_1.jpg",
+      "author": "Волтарс",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Парковий пішохідний міст через Дніпро 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BF%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_3.jpg",
+      "author": "Волтарс",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kyiv - Trukhaniv bridge.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_-_Trukhaniv_bridge.jpg",
+      "author": "Віктор Полянко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Парковий пішохідний міст - детальна панорама.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BF%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_-_%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg",
+      "author": "Alexey laa",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Парковий пішохідний міст DJI 0210.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BF%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_DJI_0210.jpg",
+      "author": "Brizhnichenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Парковий пішохідний міст DJI 0218.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BF%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_DJI_0218.jpg",
+      "author": "Brizhnichenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Парковий пішохідний міст DJI 0227.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BF%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_DJI_0227.jpg",
+      "author": "Brizhnichenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Симетрія пішоходного мосту.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B8%D0%BC%D0%B5%D1%82%D1%80%D1%96%D1%8F_%D0%BF%D1%96%D1%88%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D1%81%D1%82%D1%83.jpg",
+      "author": "KyivMax",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Мішт пішохідний знизу вигляд.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%96%D1%88%D1%82_%D0%BF%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%B7%D0%BD%D0%B8%D0%B7%D1%83_%D0%B2%D0%B8%D0%B3%D0%BB%D1%8F%D0%B4.jpg",
+      "author": "Ольжич Мушинський",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kyiv - Pedestrian bridge support.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_-_Pedestrian_bridge_support.jpg",
+      "author": "Віктор Полянко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kyiv - Pedestrian bridge from the bank.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_-_Pedestrian_bridge_from_the_bank.jpg",
+      "author": "Віктор Полянко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Парковий міст вночі.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_%D0%B2%D0%BD%D0%BE%D1%87%D1%96.jpg",
+      "author": "Богдан Русінко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Пішохідний міст Київ 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_%D0%9A%D0%B8%D1%97%D0%B2_05.jpg",
+      "author": "Kon v ant",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Пішохідний міст у сутінках.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%96%D1%88%D0%BE%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_%D1%83_%D1%81%D1%83%D1%82%D1%96%D0%BD%D0%BA%D0%B0%D1%85.jpg",
+      "author": "Сергієнко Олексій",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Парковий міст через Дніпро (Київ), Wikipedia",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BC%D1%96%D1%81%D1%82_%D1%87%D0%B5%D1%80%D0%B5%D0%B7_%D0%94%D0%BD%D1%96%D0%BF%D1%80%D0%BE_%28%D0%9A%D0%B8%D1%97%D0%B2%29"
+    }
+  ],
+  "wikidata": "Q4362165",
+  "file": "models/kyiv-parkovyi-bridge.glb",
+  "source": "generators/kyiv-parkovyi-bridge.ts"
+}
