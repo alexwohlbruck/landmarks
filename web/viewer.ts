@@ -12,7 +12,7 @@ import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } f
 import { reflectSky } from './metal'
 import { lightPreview, nightGlb } from './night-model'
 import { terrainPatch, withTerrain } from './terrain-patch'
-import { commitFile, commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink, REPO } from './viewer-source'
+import { commitFile, commitModelQuery, modelName, pairFiles, pullChanges, readLandmarkLink, readModelLink, readPlacement, readPullLink, REPO } from './viewer-source'
 
 type Lod = 'low' | 'detail'
 type Level = { bytes: Uint8Array; radius: number; triangles: number; stats: string; base?: string }
@@ -382,6 +382,26 @@ async function openLink(page = location.href) {
   }
 }
 
+/** Open a landmark named on its own, as main has it. The address stays short, so it keeps opening the newest. */
+async function openLandmark(id: string) {
+  const current = ++request
+  notify('files', '')
+  $('start').hidden = true
+  $('model-status').textContent = 'Loading 3D model…'
+  try {
+    const response = await fetch(commitFile('main', `catalog/landmarks/${id}.json`))
+    if (response.status === 404) throw new Error(`There is no landmark "${id}" in the catalog.`)
+    if (!response.ok) throw new Error(`${id} could not load: HTTP ${response.status}`)
+    const { model } = await response.json() as { model?: unknown }
+    if (typeof model !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(model)) throw new Error(`${id} is not a valid catalog/landmarks entry.`)
+    const loaded = await loadLink(`${location.origin}${location.pathname}?${commitModelQuery('main', model, id)}`)
+    if (current !== request || !loaded) return
+    show(loaded.name, loaded.levels, loaded.placed, loaded.problems)
+  } catch (err) {
+    if (current === request) fail(err)
+  }
+}
+
 /** Read GitHub's API, which allows 60 requests an hour to each visitor who isn't signed in. */
 async function github<T>(path: string): Promise<T> {
   const response = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { headers: { Accept: 'application/vnd.github+json' } })
@@ -494,11 +514,16 @@ async function openPull(pr: number, key?: string) {
   }
 }
 
-/** Open what the address names: a pull request, or a model link. */
+/** Open what the address names: a pull request, a landmark, or a model link. */
 function openPage() {
   try {
     const link = readPullLink(location.href)
     if (link) return void openPull(link.pr, link.landmark)
+    const landmark = readLandmarkLink(location.href)
+    if (landmark) {
+      showPicker(undefined)
+      return void openLandmark(landmark)
+    }
   } catch (err) {
     return fail(err)
   }

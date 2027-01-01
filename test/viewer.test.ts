@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { placementBounds } from '../src/placement'
 import { pullLink, viewerLink } from '../src/viewer-link'
-import { commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink } from '../web/viewer-source'
+import { commitModelQuery, modelName, pairFiles, pullChanges, readLandmarkLink, readModelLink, readPlacement, readPullLink } from '../web/viewer-source'
 
 const PAGE = 'https://landmarks.barrelman.dev/viewer.html'
 const RAW = 'https://raw.githubusercontent.com/o/r/abc/models'
@@ -86,4 +86,12 @@ test('a pull request\'s model opens as a link to its commit would', () => {
 test('a pull request link reads back as the pull request and landmark it names', () => {
   expect(readPullLink(pullLink(307))).toEqual({ pr: 307 })
   expect(readPullLink(pullLink(307, 'arch-east'))).toEqual({ pr: 307, landmark: 'arch-east' })
+})
+
+test('a landmark named on its own is opened, but not beside a model or a pull request', () => {
+  expect(readLandmarkLink(`${PAGE}?landmark=arch-east`)).toBe('arch-east')
+  for (const other of ['', '?pr=307&landmark=arch', `?model=${encodeURIComponent(`${RAW}/arch.glb`)}&landmark=arch`])
+    expect(readLandmarkLink(`${PAGE}${other}`)).toBeUndefined()
+  for (const bad of ['?landmark=', '?landmark=..%2Fx'])
+    expect(() => readLandmarkLink(`${PAGE}${bad}`)).toThrow()
 })
