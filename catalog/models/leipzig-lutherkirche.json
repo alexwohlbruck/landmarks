@@ -1,0 +1,153 @@
+{
+  "id": "leipzig-lutherkirche",
+  "file": "models/leipzig-lutherkirche.glb",
+  "source": "generators/leipzig-lutherkirche.ts",
+  "detail": "models/leipzig-lutherkirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic-revival",
+    "brick",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Julius Zeißig",
+      "kind": "person",
+      "role": "architect (1883-1886)",
+      "url": "https://de.wikipedia.org/wiki/Julius_Zei%C3%9Fig"
+    },
+    {
+      "name": "Gustav Mucke",
+      "kind": "person",
+      "role": "site management (1884-1886)",
+      "url": "https://de.wikipedia.org/wiki/Gustav_Mucke"
+    },
+    {
+      "name": "Hermann Christian Möller",
+      "kind": "person",
+      "role": "sculptor of the portal statues of Peter and Paul"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Ferdinand-Lasalle-Straße - Lutherkirche 01 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Ferdinand-Lasalle-Stra%C3%9Fe_-_Lutherkirche_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Ferdinand-Lasalle-Straße - Lutherkirche 02 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Ferdinand-Lasalle-Stra%C3%9Fe_-_Lutherkirche_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Ferdinand-Lasalle-Straße - Lutherkirche 04 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Ferdinand-Lasalle-Stra%C3%9Fe_-_Lutherkirche_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Ferdinand-Lasalle-Straße - Lutherkirche 05 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Ferdinand-Lasalle-Stra%C3%9Fe_-_Lutherkirche_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Ferdinand-Lasalle-Straße - Lutherkirche 06 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Ferdinand-Lasalle-Stra%C3%9Fe_-_Lutherkirche_06_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Ferdinand-Lasalle-Straße - Lutherkirche 08 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Ferdinand-Lasalle-Stra%C3%9Fe_-_Lutherkirche_08_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Ferdinand-Lasalle-Straße - Lutherkirche 09 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Ferdinand-Lasalle-Stra%C3%9Fe_-_Lutherkirche_09_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Lutherkirche lub 2025-03-22",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Lutherkirche_lub_2025-03-22.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Lutherkirche Leipzig Apsis",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_Leipzig_Apsis.jpg",
+      "author": "DerHHO",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Lutherkirche Leipzig Front",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_Leipzig_Front.jpg",
+      "author": "DerHHO",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Lutherkirche Leipzig Turm 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_Leipzig_Turm_1.jpg",
+      "author": "DerHHO",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Lutherkirche, Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche,_Leipzig.jpg",
+      "author": "Florian Koppe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Lutherkirche Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutherkirche_Leipzig.jpg",
+      "author": "Nico Schneidereit",
+      "license": "Public domain"
+    },
+    {
+      "title": "LutherkircheTypanon",
+      "url": "https://commons.wikimedia.org/wiki/File:LutherkircheTypanon.JPG",
+      "author": "Concord",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Lutherkirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Lutherkirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lutherkirche, Bach-Archiv Leipzig",
+      "url": "https://www.bach-leipzig.de/de/node/39867",
+      "author": "Bach-Archiv Leipzig",
+      "license": "All rights reserved (facts only)"
+    },
+    {
+      "title": "LoD2, DOM1, DGM1 and orthophoto of Saxony",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "wikidata": "Q1877952"
+}
