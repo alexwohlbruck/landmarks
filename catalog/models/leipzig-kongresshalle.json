@@ -1,0 +1,136 @@
+{
+  "id": "leipzig-kongresshalle",
+  "detail": "models/leipzig-kongresshalle.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "event-venue",
+    "concert-hall",
+    "tower",
+    "historic",
+    "art-nouveau"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Heinrich Rust",
+      "kind": "person",
+      "role": "architect of the building, 1899-1900",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Rust_(Architekt)"
+    },
+    {
+      "name": "Gerd Heise",
+      "kind": "person",
+      "role": "architect of the rebuilding and northern tract, HPP Architekten, 2010-2015",
+      "url": "https://de.wikipedia.org/wiki/Gerd_Heise"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kongresshalle (Leipzig).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kongresshalle_(Leipzig).jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig Kongresshalle 130.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Kongresshalle_130.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Kongresshalle 131.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Kongresshalle_131.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Kongresshalle132.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Kongresshalle132.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig, die Kongresshalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_die_Kongresshalle.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Kongresshalle Leipzig (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kongresshalle_Leipzig_(2).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kongresshalle Leipzig (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kongresshalle_Leipzig_(4).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Zoo - Gründer-Garten - Kongresshalle (Parkhaus) 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Zoo_-_Gr%C3%BCnder-Garten_-_Kongresshalle_(Parkhaus)_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Zoo - Gründer-Garten - Eingang + Kongresshalle (Parkhaus) 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Zoo_-_Gr%C3%BCnder-Garten_-_Eingang_%2B_Kongresshalle_(Parkhaus)_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zoo Leipzig April 2018 (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoo_Leipzig_April_2018_(2).jpg",
+      "author": "Frank Lehmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kongresshalle Zoo Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kongresshalle_Zoo_Leipzig.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way/32459480",
+      "url": "https://www.openstreetmap.org/way/32459480",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Kongreßhalle Leipzig, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Kongre%C3%9Fhalle_Leipzig",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heinrich Rust (Architekt), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Rust_(Architekt)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-kongresshalle.glb",
+  "source": "generators/leipzig-kongresshalle.ts"
+}
