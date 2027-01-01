@@ -84,6 +84,12 @@
  * garden fence it has north of Pineapple Street. The big trees of the gardens
  * are in neither: OSM has none south of Pineapple Street.
  *
+ * Benches and lamps are the map's own street furniture (street-furniture-kit.ts),
+ * so the walk matches the parks round it: OSM has none mapped here, and the map
+ * can't stand its own on a deck it cuts the ground from under. Places, bench
+ * length (2.45 m) and lamp height are the real ones; the shapes are not. The
+ * real benches are the 1939 World's Fair ones, grey slats on iron hoop arms.
+ *
  * Style: the walk is `path`, so it meets the map's paths without a seam, with
  * its flagstone border in bluestone. Pickets are drawn at five a bay for the
  * real eight or so, a little stout. The low model keeps the railing as rails
@@ -94,6 +100,7 @@ import { join } from 'node:path'
 import { Part, cross, sub, writeGlb, type MaterialSpec, type V3 } from './mesh'
 import { face, stations } from './bridge-kit'
 import { finish } from './palette'
+import { BENCH_COLOR, BENCH_DEPTH, LAMP_HEIGHT, benchRow, benchRowFar, streetLamp } from './street-furniture-kit'
 
 const ID = 'nyc-brooklyn-heights-promenade'
 /** How far under the walk the back wall's foot runs: 6 m at the south end, 6.8 at the north, always under the upper roadway (5.29 m). */
@@ -177,7 +184,7 @@ const M = {
   soffit: finish('sooty-concrete', 0x6d6a66, 0.95),
   fascia: finish('rusted-steel', 0x86594e, 0.85),
   iron: finish('iron', 0x4a4b4e, 0.7),
-  wood: finish('bench-wood', 0x8d8071, 0.9),
+  bench: finish('bench', BENCH_COLOR, 0.9),
   foliage: finish('foliage-beds', 0x6f8a57, 0.95),
   lamp: finish('neon-lantern', 0xe8e6da, 0.5),
 }
@@ -377,66 +384,24 @@ function gardenEdge(k: Kit) {
 }
 
 // ---------------------------------------------------- benches and lamps ----
-/** A row of 1939 World's Fair benches: slats on iron frames with hoop arms. `t` is the line of their backs; all face the harbour. */
+/** A row of the map's benches, as long as the real ones: 2.45 m each. `t` is the line of their backs; all face the harbour. */
 function benches(k: Kit, [a, b]: ST, t: (s: number) => number, up: number) {
-  const UNIT = 2.45, n = Math.max(1, Math.round((b - a) / UNIT)), step = (b - a) / n
-  const floor = (s: number) => deckAt(s) + up
-  if (!k.detail) {
-    // One long seat and back for the whole group, cut where the edge bends.
-    const ss = stations(a, b, 12)
-    for (let i = 1; i < ss.length; i++) {
-      beam(k.iron, [ss[i - 1], t(ss[i - 1]) - 0.3], [ss[i], t(ss[i]) - 0.3], 0.5, 0.34, 0.46, floor, { ends: true, under: false })
-      beam(k.iron, [ss[i - 1], t(ss[i - 1])], [ss[i], t(ss[i])], 0.1, 0.46, 0.86, floor, { ends: true, under: false })
-    }
-    return
-  }
-  for (let i = 0; i < n; i++) {
-    const [s0, s1] = [a + i * step + 0.06, a + (i + 1) * step - 0.06], t0 = t(s0), t1 = t(s1)
-    beam(k.wood, [s0, t0 - 0.28], [s1, t1 - 0.28], 0.46, 0.4, 0.45, floor, { under: false })
-    // Two back slats, leaning.
-    for (const [z0, z1, o0, o1] of [[0.54, 0.64, 0, 0.03], [0.72, 0.84, 0.05, 0.08]]) 
-      quad(k.wood, at(s0, t0 + o0, floor(s0) + z0), at(s1, t1 + o0, floor(s1) + z0), at(s1, t1 + o1, floor(s1) + z1), at(s0, t0 + o1, floor(s0) + z1), dir(0, -1))
-    // One frame between every two benches, where the real ones have one each, and a hoop half way along each.
-    for (const [s, legs] of [...(i ? [] : [[a + 0.09, true]]), [(s0 + s1) / 2, false], [i === n - 1 ? b - 0.09 : a + (i + 1) * step, true]] as [number, boolean][]) {
-      const at0 = t(s), zf = floor(s), side = dir(1, 0), HALF = 0.024
-      // A flat iron strap in the plane of the frame, its pieces mitred.
-      const strap = (pts: ST[]) => {
-        const two = pts.map((_, j) => {
-          const [a, b] = [pts[Math.max(0, j - 1)], pts[Math.min(pts.length - 1, j + 1)]], l = Math.hypot(b[0] - a[0], b[1] - a[1])
-          const o: ST = [(-(b[1] - a[1]) / l) * HALF, ((b[0] - a[0]) / l) * HALF]
-          return [-1, 1].map((e) => at(s, at0 + pts[j][0] + o[0] * e, zf + pts[j][1] + o[1] * e))
-        })
-        for (let j = 1; j < two.length; j++) quad(k.iron, two[j - 1][0], two[j][0], two[j][1], two[j - 1][1], side)
-      }
-      strap([0, 1, 2, 3, 4, 5, 6, 7].map((j) => { const g = (-0.25 + (j * 1.5) / 7) * Math.PI; return [-0.28 + 0.235 * Math.cos(g), 0.6 + 0.2 * Math.sin(g)] as ST }))
-      if (legs) { strap([[-0.56, 0], [-0.44, 0.24], [-0.26, 0.39]]); strap([[0.12, 0], [-0.03, 0.3], [0.08, 0.86]]) }
-    }
-  }
+  const place = (x: number, y: number, z: number) => at(x, t(x) - BENCH_DEPTH.back + z, deckAt(x) + up + y)
+  if (k.detail) benchRow(k.bench, place, a, b, 2.45)
+  else benchRowFar(k.bench, place, stations(a, b, 12))
 }
 const edgeAt = (s: number) => { let i = 1; while (i < EDGE.length - 1 && EDGE[i][0] < s) i++; const [a, b] = [EDGE[i - 1], EDGE[i]]; return a[1] + ((b[1] - a[1]) * (s - a[0])) / (b[0] - a[0]) }
 /** Park lamps just inside the garden fence, 33 m apart. */
 const LAMPS = Array.from({ length: 13 }, (_, i) => (i ? (i === 11 ? 181.5 : -187 + 33 * i) : -181.5))
 function lamps(k: Kit) {
-  const turn = (p: Part, c: V3, rings: ST[], sides: number) => {
-    for (let i = 1; i < rings.length; i++) for (let j = 0; j < sides; j++) {
-      const q = ([r, z]: ST, m: number): V3 => [c[0] + r * Math.cos((m * 2 * Math.PI) / sides), c[1] + r * Math.sin((m * 2 * Math.PI) / sides), c[2] + z]
-      const [u, v] = [rings[i - 1], rings[i]], g = ((j + 0.5) * 2 * Math.PI) / sides, n: V3 = [Math.cos(g), Math.sin(g), v[0] < u[0] ? 0.5 : v[0] > u[0] ? -0.5 : 0]
-      if (u[0] < 1e-6 || v[0] < 1e-6) { const [a, b, d] = u[0] < 1e-6 ? [q(u, 0), q(v, j), q(v, j + 1)] : [q(v, 0), q(u, j), q(u, j + 1)], f = cross(sub(b, a), sub(d, a)); if (f[0] * n[0] + f[1] * n[1] > 0) p.tri(a, b, d); else p.tri(a, d, b) }
-      else quad(p, q(u, j), q(u, j + 1), q(v, j + 1), q(v, j), n)
-    }
-  }
-  for (const s of LAMPS) {
-    const c = at(s, BACK + 0.75, deckAt(s)), d = k.detail
-    turn(k.iron, c, d ? [[0.17, -0.4], [0.17, 0.35], [0.11, 0.75], [0.065, 0.85], [0.05, 2.85], [0.13, 2.95]] : [[0.13, -0.4], [0.1, 2.9]], d ? 8 : 4)
-    turn(k.lamp, c, d ? [[0.13, 2.95], [0.23, 3.38]] : [[0.16, 2.9], [0.3, 3.4]], d ? 8 : 4)
-    turn(k.iron, c, d ? [[0.26, 3.38], [0.17, 3.52], [0.05, 3.6], [0, 3.72]] : [[0.32, 3.4], [0, 3.7]], d ? 8 : 4)
-  }
+  const size = 3.6 / LAMP_HEIGHT
+  for (const s of LAMPS) streetLamp(k.iron, k.lamp, (x, y, z) => at(s + x * size, BACK + 0.75 + z * size, deckAt(s) + 0.05 + y * size), !k.detail)
 }
 /** The garden beds right behind the fence: shrubs of uneven height, drawn in the map's tree greens. Behind the fence only, so the entrances stay open. */
 function beds(k: Kit) {
   const noise = (i: number) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v) }
   for (const [a, b] of FENCES) {
-    const ss = stations(a + 1.2, b - 1.2, k.detail ? 2.8 : 8.4)
+    const ss = stations(a + 1.2, b - 1.2, k.detail ? 3.4 : 8.4)
     const ring = (s: number, last: boolean): V3[] => {
       const key = Math.round(s / 2.8), h = last ? 0.15 : 0.5 + 0.85 * noise(key) * (0.6 + 0.4 * Math.sin(s / 19)), o = 0.25 * noise(key + 500), z = deckAt(s)
       return [at(s, BACK + 0.42, z - 0.9), at(s, BACK + 0.38 + o * 0.5, z + h * 0.7), at(s, BACK + 0.85 + o, z + h), at(s, BACK + 1.9 + o, z + h * 0.85), at(s, BACK + 2.7, z - 1.3)]
@@ -455,11 +420,11 @@ function beds(k: Kit) {
 // ---------------------------------------------------------------- write ----
 export function build(detail: boolean) {
   const k = { detail, ...Object.fromEntries(Object.keys(M).map((n) => [n, new Part()])) } as Kit
-  if (!detail) k.flags = k.concrete // six materials and the light
+  if (!detail) { k.flags = k.concrete; k.bench = k.concrete } // six materials and the light
   structure(k); paving(k); railing(k); gardenEdge(k); beds(k); lamps(k)
-  for (const g of HARBOUR) benches(k, g, (s) => edgeAt(s) + 2.42, 0.03)
-  for (const g of GARDEN) benches(k, g, () => BACK - 0.16, 0.1)
-  return (Object.keys(M) as (keyof typeof M)[]).filter((n) => k[n].triangles && (detail || n !== 'flags')).map((n) => ({ part: k[n], material: { ...M[n], doubleSided: n === 'iron' || n === 'wood' } as MaterialSpec }))
+  for (const g of HARBOUR) benches(k, g, (s) => edgeAt(s) + 2.54, 0.03)
+  for (const g of GARDEN) benches(k, g, () => BACK - 0.04, 0.1)
+  return (Object.keys(M) as (keyof typeof M)[]).filter((n) => k[n].triangles && (detail || (n !== 'flags' && n !== 'bench'))).map((n) => ({ part: k[n], material: { ...M[n], doubleSided: n === 'iron' } as MaterialSpec }))
 }
 
 if (import.meta.main) for (const detail of [false, true]) {
