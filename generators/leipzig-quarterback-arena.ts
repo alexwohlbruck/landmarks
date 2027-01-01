@@ -309,7 +309,7 @@ export function build(hi: boolean) {
   if (hi) for (const i of range(6)) { const y = mix(-38.9, -47.1, i / 5); box(dark, CW + 0.55, CW + 0.7, y - 0.04, y + 0.04, CAN - 0.1, CAN + 0.7, 'b') }
   const gable = plane([-4.4, GS, 9.05], [1, 0, 0], UP, [0, -1, 0])
   const two = plane(gable.at(0, 1.62), gable.u, UP, gable.n); signs(teal, 'QUARTERBACK', two, 1.12, 0.22, 11.8, 0.02, 0.09); signs(dark, 'IMMOBILIEN ARENA', gable, 1.12, 0.22, 15.5, 0.02, 0.09)
-  { const L = plane([-7.9, GS, 9.05], [1, 0, 0], UP, [0, -1, 0]), o = { width: 0.3, depth: 0.07, place: (u: number, v: number, w: number): V3 => { const q = L.at(u, v, 0.02 + w); return [q[0], q[1], q[2] + LIFT] } }; strokes(teal, [[[1.9, 0.15], [0.15, 0.15], [0.15, 2.6], [2.75, 2.6], [2.75, -0.4], [1.9, 0.45]], [[0.75, 1.9], [2.1, 1.9]], [[0.75, 1.3], [2.1, 1.3]], [[0.75, 0.75], [1.6, 0.75]]], o) }
+  { const L = plane([-7.9, GS, 9.05], [1, 0, 0], UP, [0, -1, 0]), o = { width: 0.3, depth: 0.07, figure: true, place: (u: number, v: number, w: number): V3 => { const q = L.at(u, v, 0.02 + w); return [q[0], q[1], q[2] + LIFT] } }; strokes(teal, [[[1.9, 0.15], [0.15, 0.15], [0.15, 2.6], [2.75, 2.6], [2.75, -0.4], [1.9, 0.45]], [[0.75, 1.9], [2.1, 1.9]], [[0.75, 1.3], [2.1, 1.3]], [[0.75, 0.75], [1.6, 0.75]]], o) }
 
   return [{ part: pale, material: PALE }, { part: green, material: GREEN }, { part: dark, material: DARK }, { part: red, material: RED }, { part: glass, material: GLASS }, { part: teal, material: TEAL }]
 }

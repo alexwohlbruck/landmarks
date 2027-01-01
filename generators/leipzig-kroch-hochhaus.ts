@@ -97,21 +97,22 @@ function ring(p: Part, f: Facet, s: number, z: number, r0: number, r1: number, d
   for (let i = 0; i < n; i++) { const j = (i + 1) % n; quad(p, f.at(...b[i], d1), f.at(...a[i], d1), f.at(...a[j], d1), f.at(...b[j], d1)) }
 }
 /** Strokes on a wall, in wall metres. */
-const draw = (p: Part, f: Facet, paths: Pt[][], w: number, d0: number, d1: number, closedBack = false) => strokes(p, paths, { width: w, depth: d1 - d0, back: closedBack, place: (u: number, v: number, o: number) => f.at(u, v, d0 + o) })
+const draw = (p: Part, f: Facet, paths: Pt[][], w: number, d0: number, d1: number, closedBack = false, figure = true) => strokes(p, paths, { width: w, depth: d1 - d0, back: closedBack, figure, place: (u: number, v: number, o: number) => f.at(u, v, d0 + o) })
 
 // Inscription capitals as centre lines, cap height 1.
 const CAP: Record<string, [number, (g: Pen) => Pen]> = {
-  O: [0.95, (g) => g.moveTo([0.47, 0.5]).circle([0.47, 0.5], 0.46)], M: [0.95, (g) => g.moveTo([0.05, 0]).lineTo([0.15, 1]).moveTo([0.17, 1]).lineTo([0.47, 0.1]).moveTo([0.47, 0.1]).lineTo([0.78, 1]).moveTo([0.8, 1]).lineTo([0.9, 0])],
+  O: [0.95, (g) => g.moveTo([0.47, 0.5]).circle([0.47, 0.5], 0.46)], M: [0.95, (g) => g.moveTo([0.05, 0]).lineTo([0.16, 1]).lineTo([0.47, 0.1]).lineTo([0.79, 1]).lineTo([0.9, 0])],
   N: [0.8, (g) => g.moveTo([0.06, 0]).lineTo([0.06, 1]).moveTo([0.1, 0.97]).lineTo([0.68, 0.03]).moveTo([0.72, 0]).lineTo([0.72, 1])], I: [0.16, (g) => g.moveTo([0.08, 0]).lineTo([0.08, 1])],
-  A: [0.8, (g) => g.moveTo([0, 0]).lineTo([0.38, 1]).moveTo([0.42, 1]).lineTo([0.8, 0]).moveTo([0.16, 0.36]).lineTo([0.64, 0.36])], V: [0.8, (g) => g.moveTo([0, 1]).lineTo([0.38, 0]).moveTo([0.42, 0]).lineTo([0.8, 1])],
+  A: [0.8, (g) => g.moveTo([0, 0]).lineTo([0.4, 1]).lineTo([0.8, 0]).moveTo([0.16, 0.36]).lineTo([0.64, 0.36])], V: [0.8, (g) => g.moveTo([0, 1]).lineTo([0.4, 0]).lineTo([0.8, 1])],
   C: [0.8, (g) => { let q = g; for (let i = 0; i <= 7; i++) { const a = ((45 + i * 38.6) * Math.PI) / 180, x: Pt = [0.47 + 0.46 * Math.cos(a), 0.5 + 0.47 * Math.sin(a)]; q = i ? q.lineTo(x) : q.moveTo(x) } return q }],
   T: [0.7, (g) => g.moveTo([0, 0.95]).lineTo([0.7, 0.95]).moveTo([0.35, 0.95]).lineTo([0.35, 0])], L: [0.55, (g) => g.moveTo([0.06, 1]).lineTo([0.06, 0.05]).lineTo([0.55, 0.05])],
   B: [0.62, (g) => g.moveTo([0.06, 0.05]).lineTo([0.06, 0.95]).lineTo([0.4, 0.95]).lineTo([0.52, 0.75]).lineTo([0.4, 0.54]).lineTo([0.06, 0.54]).moveTo([0.4, 0.54]).lineTo([0.6, 0.3]).lineTo([0.42, 0.05]).lineTo([0.06, 0.05])],
   R: [0.68, (g) => g.moveTo([0.06, 0]).lineTo([0.06, 0.95]).lineTo([0.42, 0.95]).lineTo([0.56, 0.72]).lineTo([0.42, 0.48]).lineTo([0.06, 0.48]).moveTo([0.34, 0.48]).lineTo([0.66, 0])], ' ': [0.45, (g) => g],
 }
 function text(p: Part, f: Facet, s: string, c: number, z: number, h: number, w: number, d: number) {
-  const gap = 0.24, W = [...s].reduce((a, ch) => a + CAP[ch][0] + gap, -gap) * h; let u = c - W / 2
-  for (const ch of s) { const g = new Pen(); CAP[ch][1](g); if (g.paths.length) draw(p, f, g.paths.map((q) => q.map(([x, y]): Pt => [u + x * h, z + y * h])), w, 0, d); u += (CAP[ch][0] + gap) * h }
+  const gap = 0.24, W = [...s].reduce((a, ch) => a + CAP[ch][0] + gap, -gap) * h, all: Pt[][] = []; let u = c - W / 2
+  for (const ch of s) { const g = new Pen(); CAP[ch][1](g); all.push(...g.paths.map((q) => q.map(([x, y]): Pt => [u + x * h, z + y * h]))); u += (CAP[ch][0] + gap) * h }
+  draw(p, f, all, w, 0, d, false, false)
   return W
 }
 

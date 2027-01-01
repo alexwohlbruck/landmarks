@@ -95,7 +95,7 @@
 import { Part, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
 import { closeUp, roomFor } from './close-backs'
-import { Pen, strokes } from './lettering'
+import { Pen, strokes, type Pt } from './lettering'
 import { cullHidden, fill, moulding, plate, quad, rect, ribbon, tri, walls, type Contour, type Facet, type XY } from './leipzig-thomaskirche'
 
 const LIFT = 2.6, h = (z: number) => z + LIFT
@@ -461,8 +461,9 @@ if (hi) plate(dk, walls([[...f.at(f.w, 0, -0.7)].slice(0, 2) as XY, [...f.at(0, 
         P1('M', (q) => q.moveTo([0, 0]).lineTo([0.14, 1]).lineTo([0.45, 0.2]).lineTo([0.76, 1]).lineTo([0.9, 0]), 0.9)
         P1('U', (q) => q.moveTo([0, 1]).lineTo([0, 0.35]).cubicTo([0, -0.12], [0.62, -0.12], [0.62, 0.35], 5).lineTo([0.62, 1]), 0.62)
         P1('E', (q) => q.moveTo([0.48, 1]).lineTo([0, 1]).lineTo([0, 0]).lineTo([0.5, 0]).moveTo([0, 0.52]).lineTo([0.42, 0.52]), 0.5)
-        const text = 'GRASSIMUSEUM', H0 = 0.78, gap = 1.72; let s = m - (gap * 11) / 2
-        for (const ch of text) { const [q, adv] = A[ch], s0 = s - (adv * H0) / 2; strokes(go, q.paths, { width: 0.13, depth: 1, flat: !hi, place: (u, v, e3) => f.at(s0 + u * H0, h(6.55) + v * H0, e3 * 0.09) }); s += gap }
+        const text = 'GRASSIMUSEUM', H0 = 0.78, gap = 1.72, all: Pt[][] = []; let s = m - (gap * 11) / 2
+        for (const ch of text) { const [q, adv] = A[ch], s0 = s - (adv * H0) / 2; all.push(...q.paths.map((r) => r.map(([x, y]): Pt => [s0 / H0 + x, y]))); s += gap }
+        strokes(go, all, { width: 0.13, depth: 1, flat: !hi, place: (u, v, e3) => f.at(u * H0, h(6.55) + v * H0, e3 * 0.09) })
       }
       if (o > 0) B.forEach((s, i) => (i < 2 || i > 4) && gate(f, s, w, h(4.05), -0.35, false))
     }

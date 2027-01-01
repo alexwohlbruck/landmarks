@@ -397,8 +397,8 @@ function build(detail: boolean) {
     dark.moveTo([W * 0.83, h * 0.9]).lineTo([cx + 0.12, cy]).lineTo([W * 0.83, h * 0.1])
     // cut the long strokes, so that they follow the face's folds
     const cut = (p: Pt[]): Pt[] => !detail ? p : p.flatMap((q, i) => { if (!i) return [q]; const o = p[i - 1], n = Math.ceil(Math.hypot(q[0] - o[0], q[1] - o[1]) / 0.45); return Array.from({ length: n }, (_, j): Pt => [o[0] + ((q[0] - o[0]) * (j + 1)) / n, o[1] + ((q[1] - o[1]) * (j + 1)) / n]) })
-    strokes(slate, dark.paths.map(cut), { width: 0.36, depth: 0.4, place })
-    strokes(red, [cut([[W * 0.6, h * 0.9], [cx - 0.12, cy], [W * 0.6, h * 0.1]])], { width: 0.38, depth: 0.47, place })
+    strokes(slate, dark.paths.map(cut), { width: 0.36, depth: 0.4, figure: true, place })
+    strokes(red, [cut([[W * 0.6, h * 0.9], [cx - 0.12, cy], [W * 0.6, h * 0.1]])], { width: 0.38, depth: 0.47, figure: true, place })
   }
   eex(sw); eex(nw)
 

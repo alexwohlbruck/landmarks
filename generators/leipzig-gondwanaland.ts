@@ -195,8 +195,9 @@ export function build(detail: boolean) {
     if (detail) { // the name in the plinth, letters half a metre high
       const o8 = (x: number, r: number, a0 = 0, a1 = 360): Pt[] => range(9).map((i) => { const a = ((a0 + ((a1 - a0) * i) / 8) * Math.PI) / 180; return [x + r * Math.cos(a), 0.3 + 0.28 * Math.sin(a)] })
       const G: Record<string, [number, Pt[][]]> = { G: [0.72, [[...range(8).map((i): Pt => { const a = ((45 + i * 40) * Math.PI) / 180; return [0.32 + 0.25 * Math.cos(a), 0.5 + 0.46 * Math.sin(a)] }), [0.56, 0.46], [0.36, 0.46]]]], o: [0.58, [o8(0.27, 0.2)]], n: [0.56, [[[0.08, 0], [0.08, 0.6]], [[0.08, 0.42], [0.25, 0.58], [0.42, 0.42], [0.42, 0]]]], d: [0.58, [o8(0.25, 0.18), [[0.45, 0], [0.45, 1]]]], w: [0.74, [[[0.05, 0.6], [0.2, 0.02], [0.35, 0.5], [0.5, 0.02], [0.65, 0.6]]]], a: [0.58, [o8(0.25, 0.18), [[0.45, 0], [0.45, 0.6]]]], l: [0.24, [[[0.1, 0], [0.1, 1]]]] }
-      const word = [...'Gondwanaland'], total = word.reduce((t, c) => t + G[c][0], 0), k = 2.55 / total; let u = -total / 2
-      for (const c of word) { const u0 = u; strokes(grey, G[c][1], { width: 0.13, depth: 0.07, place: (x, y, d) => at((u0 + x) * k, 1.5 + y * 0.46, 0.42 + d) }); u += G[c][0] }
+      const word = [...'Gondwanaland'], total = word.reduce((t, c) => t + G[c][0], 0), k = 2.55 / total, all: Pt[][] = []; let u = -total / 2
+      for (const c of word) { all.push(...G[c][1].map((q) => q.map(([x, y]): Pt => [u + x, y]))); u += G[c][0] }
+      strokes(grey, all, { width: 0.13, depth: 0.07, place: (x, y, d) => at(x * k, 1.5 + y * 0.46, 0.42 + d) })
     }
     if (detail) { const S = range(15).map((i) => { const w = i * 0.5, r = 0.16 + i * 0.033; return at(-0.1 + r * Math.cos(w), 2.95 + r * Math.sin(w), 0.34) }); limb(wall, S, S.map((_, i) => 0.05 + i * 0.008), 5); limb(wall, [at(0.45, 2.7, 0.34), at(0.35, 3.4, 0.38), at(0.5, 3.95, 0.4), at(0.85, 4.05, 0.4)], [0.1, 0.17, 0.14, 0.05], 6)
       for (const [u, z, x, y] of [[0.4, 3.0, 0.95, 2.85], [0.36, 3.6, 0.95, 3.5], [0.34, 3.4, -0.3, 3.75]]) limb(wall, [at(u, z, 0.36), at(x, y, 0.34)], [0.07, 0.05], 4) }

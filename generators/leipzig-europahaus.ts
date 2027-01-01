@@ -42,10 +42,10 @@ const GLYPH: Record<string, [number, Pt[][]]> = {
   U: [0.72, [[[0.06, 1], [0.06, 0.32], ...A(0.35, 0.32, 0.29, 0.25, 180, 360, 5), [0.64, 1]]]],
   R: [0.68, [[[0.06, 0], [0.06, 1]], [[0.06, 0.93], [0.36, 0.93], ...A(0.38, 0.7, 0.22, 0.23, 90, -90, 4), [0.06, 0.47]], [[0.36, 0.47], [0.64, 0]]]],
   O: [0.84, [A(0.42, 0.5, 0.36, 0.44, 0, 360, 10)]], P: [0.64, [[[0.06, 0], [0.06, 1]], [[0.06, 0.93], [0.34, 0.93], ...A(0.36, 0.69, 0.22, 0.24, 90, -90, 4), [0.06, 0.45]]]],
-  A: [0.78, [[[0.02, 0], [0.37, 1]], [[0.41, 1], [0.76, 0]], [[0.17, 0.32], [0.61, 0.32]]]], H: [0.74, [[[0.06, 0], [0.06, 1]], [[0.68, 0], [0.68, 1]], [[0.06, 0.52], [0.68, 0.52]]]],
+  A: [0.78, [[[0.02, 0], [0.39, 1], [0.76, 0]], [[0.17, 0.32], [0.61, 0.32]]]], H: [0.74, [[[0.06, 0], [0.06, 1]], [[0.68, 0], [0.68, 1]], [[0.06, 0.52], [0.68, 0.52]]]],
   S: [0.62, [[...A(0.31, 0.71, 0.24, 0.22, 30, 270, 5), ...A(0.31, 0.27, 0.25, 0.22, 90, -150, 5)]]], L: [0.56, [[[0.07, 1], [0.07, 0.07], [0.52, 0.07]]]],
   e: [0.6, [[[0.05, 0.36], [0.53, 0.36], ...A(0.29, 0.36, 0.24, 0.3, 0, 315, 7).slice(1)]]], i: [0.2, [[[0.08, 0], [0.08, 0.68]], [[0.08, 0.82], [0.08, 0.95]]]],
-  p: [0.62, [[[0.07, 0.68], [0.07, -0.28]], A(0.3, 0.35, 0.23, 0.29, 150, -150, 6)]], z: [0.5, [[[0.04, 0.62], [0.44, 0.62]], [[0.42, 0.6], [0.06, 0.08]], [[0.04, 0.06], [0.46, 0.06]]]],
+  p: [0.62, [[[0.07, 0.68], [0.07, -0.28]], A(0.3, 0.35, 0.23, 0.29, 150, -150, 6)]], z: [0.5, [[[0.04, 0.62], [0.42, 0.62], [0.08, 0.06], [0.46, 0.06]]]],
   g: [0.62, [[[0.53, 0.68], [0.53, -0.08], ...A(0.3, -0.08, 0.23, 0.18, 0, -150, 4).slice(1)], A(0.3, 0.35, 0.23, 0.29, 30, 330, 6)]], r: [0.38, [[[0.07, 0], [0.07, 0.68]], [[0.07, 0.45], [0.18, 0.62], [0.36, 0.63]]]],
   t: [0.4, [[[0.15, 0.9], [0.15, 0.12], [0.36, 0.06]], [[0.02, 0.63], [0.36, 0.63]]]], a: [0.58, [[[0.08, 0.58], [0.28, 0.64], [0.48, 0.52], [0.48, 0]], A(0.27, 0.2, 0.2, 0.16, 60, 330, 5)]],
   d: [0.62, [[[0.53, 1], [0.53, 0]], A(0.3, 0.33, 0.23, 0.29, 30, 330, 6)]], w: [0.84, [[[0.03, 0.67], [0.2, 0]], [[0.22, 0], [0.4, 0.62]], [[0.42, 0.62], [0.58, 0]], [[0.6, 0], [0.79, 0.67]]]],
@@ -53,14 +53,14 @@ const GLYPH: Record<string, [number, Pt[][]]> = {
 }
 /** A word of free-standing letters along a facet from s0, fitted to `len`: closed on all sides. */
 function word(p: Part, f: Facet, s: string, s0: number, len: number, z: number, h: number, w: number, d0: number, d1: number, low = false) {
-  const adv = [...s].reduce((a, c) => a + GLYPH[c][0] * h, 0), gap = (len - adv) / (s.length - 1); let u = s0
-  for (const c of s) {
-    if (low && d0 < 0) strokes(p, GLYPH[c][1].map((q) => q.map(([x, y]): Pt => [u + x * h, z + y * h])), { width: w, depth: 0, flat: true, place: (a, b, o) => f.at(a, b, d1 - 0.005 - o) }) // the low model's letters are thin: face and back
-    strokes(p, GLYPH[c][1].map((q) => q.map(([x, y]): Pt => [u + x * h, z + y * h])), { width: w, depth: d1 - d0, back: d0 < 0, flat: low, place: (a, b, o) => f.at(a, b, d0 + o) }); u += GLYPH[c][0] * h + gap }
+  const adv = [...s].reduce((a, c) => a + GLYPH[c][0] * h, 0), gap = (len - adv) / (s.length - 1), all: Pt[][] = []; let u = s0
+  for (const c of s) { all.push(...GLYPH[c][1].map((q) => q.map(([x, y]): Pt => [u + x * h, z + y * h]))); u += GLYPH[c][0] * h + gap }
+  if (low && d0 < 0) strokes(p, all, { width: w, depth: 0, flat: true, place: (a, b, o) => f.at(a, b, d1 - 0.005 - o) }) // the low model's letters are thin: face and back
+  strokes(p, all, { width: w, depth: d1 - d0, back: true, flat: low, place: (a, b, o) => f.at(a, b, d0 + o) })
 }
 
 export function build(hi: boolean) {
-  const st = new Part(), fr = new Part(), gl = new Part(), dk = new Part(), inner = new Part(), back = new Part(), ro = new Part(), or = new Part(), flat = !hi, m = { wall: st, frame: fr, glass: gl }, IN = -0.28
+  const st = new Part(), fr = new Part(), gl = new Part(), dk = new Part(), inner = new Part(), back = new Part(), ro = new Part(), or = new Part(), name = new Part(), flat = !hi, m = { wall: st, frame: fr, glass: gl }, IN = -0.28
   const [TW, TSo, , TNo] = walls([[XF, TN], [XF, TS], [XT, TS], [XT, TN]], true)
   /**
    * One front: fields set back 0.2 between piers, a window in every field and row, ledge and parapet on top. `cs` window centres; `a`, `b` the front's ends;
@@ -140,9 +140,12 @@ export function build(hi: boolean) {
   // string course over the arcade
   moulding(st, [[XE, YN], [XF, YN], [XF, YS], [XE, YS]], false, (hi ? [[0, zb - 0.6], [0.1, zb - 0.55], [0.1, zb - 0.4], [0.24, zb - 0.3], [0.34, zb - 0.14], [0.34, zb], [-0.5, zb + 0.06]] : [[0, zb - 0.6], [0.34, zb - 0.2], [0.34, zb], [-0.5, zb + 0.06]]) as XY[])
 
-  // ---- letters on the ring front, on a rail in front of the piers
-  bx(st, TW, 1.2, TW.w - 1.2, H(22.76), H(22.79), IN, 0.2)
-  word(or, TW, 'EUROPAHAUS', 1.25, 15.35, H(22.35), 0.88, 0.17, 0.14, 0.36, flat)
+  // ---- letters on the ring front, each on a short holder hidden behind a stroke; they skip the culling, or the closing step spans the gap behind them
+  if (hi) {
+    const NAME = 'EUROPAHAUS', h = 0.88, gap = (15.35 - [...NAME].reduce((a, c) => a + GLYPH[c][0] * h, 0)) / (NAME.length - 1); let u = 1.25
+    for (const c of NAME) { const [x, y] = c === 'A' ? [0.39, 0.32] : c === 'S' ? [0.31, 0.49] : [0.06, 0.5]; bx(st, TW, u + x * h - 0.04, u + x * h + 0.04, H(22.35) + y * h - 0.04, H(22.35) + y * h + 0.04, IN, 0.2); u += GLYPH[c][0] * h + gap }
+  }
+  word(name, TW, 'EUROPAHAUS', 1.25, 15.35, H(22.35), 0.88, 0.17, 0.14, 0.36, flat)
   // ---- roof signs on posts behind the parapet
   const post = (f: Facet, s: number, z: number, d: number) => { limb(dk, [f.at(s, H(46.2), d), f.at(s, z, d)], [0.05, 0.05], 4); if (hi) limb(dk, [f.at(s, H(46.2), d - 1), f.at(s, z - 0.6, d)], [0.045, 0.045], 4) }
   const zs = H(TOP + 0.75)
@@ -173,7 +176,7 @@ export function build(hi: boolean) {
     { part: gl, material: { ...PALETTE.window, color: 0x55616d } },
     { part: dk, after: inner, material: finish('europahaus-dark-metal', 0x3f4650) },
     { part: ro, material: finish('europahaus-weathered-grey', 0x837d74) },
-    { part: or, material: finish('europahaus-orange-letters', 0xe2952e) },
+    { part: or, after: name, material: finish('europahaus-orange-letters', 0xe2952e) },
   ]
 }
 if (import.meta.main) await write('leipzig-europahaus', 'Europahaus Leipzig', build)

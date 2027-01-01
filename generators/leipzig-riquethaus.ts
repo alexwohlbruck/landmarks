@@ -150,7 +150,7 @@ export function build(hi: boolean) {
     { const m = hi ? 10 : 6, c = range(m).map((i) => { const t = (2 * Math.PI * i) / m; return [0.24 * Math.cos(t), 5.62 + 0.24 * Math.sin(t)] }); poly(cu, c.map(([s, z]) => cv(s, z, 0.78)), cn(0)); c.forEach(([s, z], i) => { const [s1, z1] = c[(i + 1) % m], e = cn(0); poly(cu, [cv(s, z, 0.25), cv(s1, z1, 0.25), cv(s1, z1, 0.78), cv(s, z, 0.78)], [-e[1] * (s + s1), e[0] * (s + s1), z + z1 - 11.24]) }); if (hi) egg(cu, cv(0, 5.62, 0.78), [0.11, 0.11, 0.11], 6, 4) }
     // RIQUET in the art-nouveau hand of the original
     const pen = new Pen(), C = (q: Pt[]) => { pen.moveTo(q[0]); for (const p of q.slice(1)) pen.lineTo(p) }
-    C([[0.02, 0], [0.1, 0.35], [0.1, 1.02]]); pen.moveTo([0, 0.94]).cubicTo([0.3, 1.12], [0.62, 0.98], [0.55, 0.74], 4).cubicTo([0.5, 0.58], [0.34, 0.54], [0.22, 0.52], 3); pen.moveTo([0.3, 0.52]).cubicTo([0.38, 0.3], [0.45, 0.08], [0.66, 0], 3) // R
+    C([[0.02, 0], [0.1, 0.35], [0.1, 0.93]]); pen.moveTo([0, 0.94]).cubicTo([0.3, 1.12], [0.62, 0.98], [0.55, 0.74], 4).cubicTo([0.5, 0.58], [0.34, 0.54], [0.22, 0.52], 3); pen.moveTo([0.3, 0.52]).cubicTo([0.38, 0.3], [0.45, 0.08], [0.66, 0], 3) // R
     C([[0.92, 0], [0.9, 0.62]]); C([[0.9, 0.86], [0.91, 0.99]]) // i
     pen.circle([1.48, 0.55], 0.32, 0.45, hi ? 12 : 8); pen.moveTo([1.5, 0.28]).quadTo([1.66, 0.02], [1.96, -0.08], 2) // Q
     pen.moveTo([2.14, 1]).lineTo([2.12, 0.3]).cubicTo([2.12, -0.04], [2.3, -0.02], [2.46, 0.08], 3); pen.moveTo([2.56, 1]).lineTo([2.54, 0.3]).cubicTo([2.54, -0.02], [2.68, -0.02], [2.8, 0.06], 2) // U

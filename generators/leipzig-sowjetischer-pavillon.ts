@@ -348,7 +348,7 @@ function roman(p: Part, text: string, width: number, h: number, z: number, y: nu
   let u = -total / 2
   for (const c of text) {
     const [w, list] = G[c], at = u
-    for (const [width, path] of list) strokes(p, [path], { width, depth: 1, place: (a, b, d) => [(at + a) * s, y - d * 0.12, z + b * h], flat: !detail })
+    for (const [width, path] of list) strokes(p, [path], { width, depth: 1, lines: [width / 2, 1 - width / 2], place: (a, b, d) => [(at + a) * s, y - d * 0.12, z + b * h], flat: !detail })
     u += w
   }
 }
