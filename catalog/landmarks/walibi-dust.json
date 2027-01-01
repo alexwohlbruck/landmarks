@@ -1,0 +1,22 @@
+{
+  "id": "walibi-dust",
+  "name": "Eat My Dust",
+  "model": "walibi-dust",
+  "lng": 5.7603537,
+  "lat": 52.4410061,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q122459760",
+  "place": "walibi-holland",
+  "replaces": [
+    "way/1181445946",
+    "way/1181445944",
+    "way/1181445943",
+    "way/1181445949",
+    "way/1181445945",
+    "way/1181445947",
+    "way/1181445948",
+    "way/1308007027"
+  ]
+}
