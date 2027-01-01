@@ -249,10 +249,10 @@ function build(detail: boolean) {
     const r = ray(th)
     const c = at(r, r.r1 - 8, 0)
     const ex: V3 = [1, 0, 0], ey: V3 = [0, 1, 0]
-    obox(brick, c, ex, ey, -17, 17, -7, 7, 0, 12) // the scoreboard building (its face into the field is the board)
+    obox(brick, c, ex, ey, -17, 17, -7, 7, 0, 12.06) // the scoreboard building (its face into the field is the board)
     obox(dark, c, ex, ey, -15.8, 15.8, 4.5, 6.2, 12, 25) // the board, 31.6 x 13 m
     obox(dark, c, ex, ey, -3.5, 3.5, 1, 5, 25, 29) // the clock housing on top (zk)
-    obox(silver, c, ex, ey, -17, 17, -7, 7, 11.4, 12)
+    obox(silver, c, ex, ey, -17.06, 17.06, -7.06, 7.06, 11.4, 12.12) // 6 cm clear of the brick under it
   }
 
   // --- four light towers, 44 m (published): behind left- and right-centre, and behind the alps
