@@ -6,7 +6,7 @@
   "lat": 52.4431621,
   "bearing": 0,
   "elevation": 0,
-  "minzoom": 14,
+  "minzoom": 15,
   "wikidata": "Q60729793",
   "place": "walibi-holland",
   "replaces": [
@@ -21,6 +21,7 @@
     "way/1103391950",
     "way/1101297922",
     "way/1101297921",
-    "way/1094632939"
+    "way/1094632939",
+    "way/1103397059"
   ]
 }
