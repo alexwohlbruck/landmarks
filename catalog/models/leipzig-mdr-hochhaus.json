@@ -1,0 +1,96 @@
+{
+  "id": "leipzig-mdr-hochhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "detail": "models/leipzig-mdr-hochhaus.detail.glb",
+  "detailZoom": 16,
+  "tags": [
+    "office",
+    "high-rise",
+    "broadcaster",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The office tower of the broadcaster MDR (2000): a curved glass skin with the white \"mdr\" on it before storeys with wooden windows, a dish mast on the roof, and the glazed and tiled entrance building at its foot.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Gondesen Plachnow Staack (GPS)",
+      "kind": "organization",
+      "role": "architects of the building (opened 2000)"
+    },
+    {
+      "name": "Struhk & Partner",
+      "kind": "organization",
+      "role": "architects of the building (opened 2000), with GPS"
+    }
+  ],
+  "references": [
+    {
+      "title": "131008-MDR-Leipzig.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:131008-MDR-Leipzig.JPG",
+      "author": "Gunnar Richter Namenlos.net",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Leipzig Ri.-Le.-Str 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Ri.-Le.-Str_6.jpg",
+      "author": "Martin Geisler",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "MDR-Hochhaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MDR-Hochhaus.jpg",
+      "author": "Martin Geisler",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "MDR - Alt und Neu.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MDR_-_Alt_und_Neu.jpg",
+      "author": "Geisler Martin",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "MDR haltestelle- leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MDR_haltestelle-_leipzig.jpg",
+      "author": "Bettenburg",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bayerischer bhf. Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bayerischer_bhf._Leipzig.jpg",
+      "author": "Bettenburg",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leipzig Ehemaliger Schlachthof 101.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Ehemaliger_Schlachthof_101.jpg",
+      "author": "GFreihalter",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "List of tallest buildings in Leipzig (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Leipzig"
+    },
+    {
+      "title": "DOM1, DGM1 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/leipzig-mdr-hochhaus.glb",
+  "source": "generators/leipzig-mdr-hochhaus.ts"
+}
