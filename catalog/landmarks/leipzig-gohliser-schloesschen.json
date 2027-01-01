@@ -1,0 +1,17 @@
+{
+  "id": "leipzig-gohliser-schloesschen",
+  "name": "Gohliser Schlösschen",
+  "model": "leipzig-gohliser-schloesschen",
+  "place": "leipzig",
+  "lng": 12.364272,
+  "lat": 51.35673,
+  "bearing": 4.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1534379",
+  "replaces": [
+    "way/36232476",
+    "way/36232479",
+    "way/36232481"
+  ]
+}
