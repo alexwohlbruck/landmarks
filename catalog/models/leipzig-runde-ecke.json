@@ -1,0 +1,214 @@
+{
+  "id": "leipzig-runde-ecke",
+  "detail": "models/leipzig-runde-ecke.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "office",
+    "museum",
+    "memorial",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Hugo Licht",
+      "kind": "person",
+      "role": "architect of the building, 1911-1913",
+      "url": "https://de.wikipedia.org/wiki/Hugo_Licht"
+    },
+    {
+      "name": "Georg Weidenbach",
+      "kind": "person",
+      "role": "architect of the building with the office Weidenbach & Tschammer, 1911-1913",
+      "url": "https://de.wikipedia.org/wiki/Georg_Weidenbach"
+    },
+    {
+      "name": "Richard Tschammer",
+      "kind": "person",
+      "role": "architect of the building with the office Weidenbach & Tschammer, 1911-1913",
+      "url": "https://de.wikipedia.org/wiki/Richard_Tschammer"
+    },
+    {
+      "name": "Karl Poser",
+      "kind": "person",
+      "role": "architect on the building with Hugo Licht, 1911-1913",
+      "url": "https://de.wikipedia.org/wiki/Karl_Poser"
+    }
+  ],
+  "references": [
+    {
+      "title": "Runde Ecke Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Runde_Ecke_Leipzig.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dittrichring 22; 24.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dittrichring_22;_24.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dittrichring 22; 24-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dittrichring_22;_24-2.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Musée Runde Ecke - Leipzig (DED5) - 2025-11-25 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Runde_Ecke_-_Leipzig_(DED5)_-_2025-11-25_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Musée Runde Ecke - Leipzig (DED5) - 2025-11-25 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Runde_Ecke_-_Leipzig_(DED5)_-_2025-11-25_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Musée Runde Ecke - Leipzig (DED5) - 2025-11-25 - 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Runde_Ecke_-_Leipzig_(DED5)_-_2025-11-25_-_4.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20200913 Gedenkstätte Museum Runde Ecke 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200913_Gedenkst%C3%A4tte_Museum_Runde_Ecke_01.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20200913 Gedenkstätte Museum Runde Ecke 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200913_Gedenkst%C3%A4tte_Museum_Runde_Ecke_02.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20200913 Gedenkstätte Museum Runde Ecke 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200913_Gedenkst%C3%A4tte_Museum_Runde_Ecke_03.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "BV Leipzig Innenhof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BV_Leipzig_Innenhof.jpg",
+      "author": "Bettenburg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Dittrichring - Runde Ecke 05 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Dittrichring_-_Runde_Ecke_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Dittrichring - Runde Ecke 06 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Dittrichring_-_Runde_Ecke_06_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Dittrichring - Runde Ecke 07 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Dittrichring_-_Runde_Ecke_07_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Dittrichring - Runde Ecke 08 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Dittrichring_-_Runde_Ecke_08_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dittrichring Leipzig 2024 Runde Ecke Eingang Stasi-Gedenkstätte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dittrichring_Leipzig_2024_Runde_Ecke_Eingang_Stasi-Gedenkst%C3%A4tte.jpg",
+      "author": "Onkel Tomm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Matthäikirchhof-SüdWest-Ecke-genannt-Runde-Ecke-IMG 3366-7x5B-360x180G-PanoS-10-02-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Matth%C3%A4ikirchhof-S%C3%BCdWest-Ecke-genannt-Runde-Ecke-IMG_3366-7x5B-360x180G-PanoS-10-02-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Dittrichring-Runde-Ecke-IMG 3455-8x3B-360x180G-PanoS-26-04-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Dittrichring-Runde-Ecke-IMG_3455-8x3B-360x180G-PanoS-26-04-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-BVfS-Innenhof-IMG 4503-6x3B-360Gx180G-PanoS-12-04-2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-BVfS-Innenhof-IMG_4503-6x3B-360Gx180G-PanoS-12-04-2023.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-BVfS-Innenhof-IMG 4827-6x3B-360Gx180G-PanoS-12-04-2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-BVfS-Innenhof-IMG_4827-6x3B-360Gx180G-PanoS-12-04-2023.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Matthäikirchhof-SüdOst-Ecke-innen-IMG 3118-7x5B-360x180G-PanoS-10-02-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Matth%C3%A4ikirchhof-S%C3%BCdOst-Ecke-innen-IMG_3118-7x5B-360x180G-PanoS-10-02-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way/24606672",
+      "url": "https://www.openstreetmap.org/way/24606672",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Liste der Kulturdenkmale in Leipzig-Zentrum, A–M, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Liste_der_Kulturdenkmale_in_Leipzig-Zentrum,_A%E2%80%93M",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Gedenkstätte Museum in der „Runden Ecke“, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Gedenkst%C3%A4tte_Museum_in_der_%E2%80%9ERunden_Ecke%E2%80%9C",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hugo Licht, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Hugo_Licht",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Karl Poser, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Karl_Poser",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-runde-ecke.glb",
+  "source": "generators/leipzig-runde-ecke.ts"
+}
