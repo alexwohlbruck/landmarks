@@ -321,7 +321,7 @@ function build(R: number) {
   cap(stone, U, SOC)
   // A cornice band on the socle's court faces and fronts.
   for (const [a, b, c, d] of [[XB1 + 0.0, YS1, XB1 + 0.25, YN0], [XB1, YS1 - 0.0, XE, YS1 + 0.25], [XB1, YN0 - 0.25, XE, YN0]] as number[][]) {
-    boxAt(trim, (a + c) / 2 + (a === XB1 && c === XB1 + 0.25 ? 0.0 : 0), (b + d) / 2, Math.abs(c - a) / 2 + 0.1, Math.abs(d - b) / 2 + 0.1, SOC - 0.4, SOC, 0, 0, 0.06)
+    boxAt(trim, (a + c) / 2 + (a === XB1 && c === XB1 + 0.25 ? 0.0 : 0), (b + d) / 2, Math.abs(c - a) / 2 + 0.1, Math.abs(d - b) / 2 + 0.1, SOC - 0.4, SOC + 0.06, 0, 0, 0.06)
   }
   // The central stair up the socle in front of the back range.
   {
@@ -337,9 +337,9 @@ function build(R: number) {
   // Back range: the solid back wall, the red inner wall, the colonnade, the roof.
   boxAt(stone, (XB0 + XB0 + 1.2) / 2, (YS0 + YN1) / 2, 0.6, (YN1 - YS0) / 2, SOC, EAVE)
   // Red inner walls (pompeian red) behind the columns: back range and wings.
-  quadN(red, [XB0 + 1.2, YS1, STY], [XB0 + 1.2, YN0, STY], [XB0 + 1.2, YN0, ARCH], [XB0 + 1.2, YS1, ARCH], [1, 0, 0])
-  quadN(red, [XB0 + 1.2, YN0 + 9.2, STY], [XE - 5.0, YN0 + 9.2, STY], [XE - 5.0, YN0 + 9.2, ARCH], [XB0 + 1.2, YN0 + 9.2, ARCH], [0, -1, 0])
-  quadN(red, [XB0 + 1.2, YS1 - 9.2, STY], [XE - 5.0, YS1 - 9.2, STY], [XE - 5.0, YS1 - 9.2, ARCH], [XB0 + 1.2, YS1 - 9.2, ARCH], [0, 1, 0])
+  quadN(red, [XB0 + 1.26, YS1, STY], [XB0 + 1.26, YN0, STY], [XB0 + 1.26, YN0, ARCH], [XB0 + 1.26, YS1, ARCH], [1, 0, 0])
+  quadN(red, [XB0 + 1.2, YN0 + 9.14, STY], [XE - 5.0, YN0 + 9.14, STY], [XE - 5.0, YN0 + 9.14, ARCH], [XB0 + 1.2, YN0 + 9.14, ARCH], [0, -1, 0])
+  quadN(red, [XB0 + 1.2, YS1 - 9.14, STY], [XE - 5.0, YS1 - 9.14, STY], [XE - 5.0, YS1 - 9.14, ARCH], [XB0 + 1.2, YS1 - 9.14, ARCH], [0, 1, 0])
   // Wings' outer walls.
   boxAt(stone, (XB0 + XE) / 2, YN1 - 0.6, (XE - XB0) / 2, 0.6, SOC, EAVE)
   boxAt(stone, (XB0 + XE) / 2, YS0 + 0.6, (XE - XB0) / 2, 0.6, SOC, EAVE)
@@ -367,7 +367,7 @@ function build(R: number) {
   const ent = (x0: number, y0: number, x1: number, y1: number) => {
     boxAt(stone, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, COL, ARCH)
     boxAt(stone, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 - 0.05, (y1 - y0) / 2 - 0.05, ARCH, FRZ)
-    boxAt(trim, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + 0.35, (y1 - y0) / 2 + 0.35, FRZ, EAVE, 0, 0, 0.15)
+    boxAt(trim, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + 0.35, (y1 - y0) / 2 + 0.35, FRZ, EAVE + 0.06, 0, 0, 0.15) // over the wall tops
   }
   ent(XB0, YS1, XB1, YN0)
   ent(XB0, YN0, XE, YN1)
