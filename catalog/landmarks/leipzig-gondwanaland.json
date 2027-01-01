@@ -1,0 +1,20 @@
+{
+  "id": "leipzig-gondwanaland",
+  "name": "Gondwanaland",
+  "model": "leipzig-gondwanaland",
+  "place": "leipzig",
+  "lng": 12.3713,
+  "lat": 51.3505,
+  "bearing": 357.95,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1537069",
+  "replaces": [
+    "way/760560327",
+    "way/760560295",
+    "way/760560306",
+    "way/760560314",
+    "way/760560317",
+    "way/760560318"
+  ]
+}
