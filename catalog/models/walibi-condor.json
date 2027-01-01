@@ -2,7 +2,7 @@
   "id": "walibi-condor",
   "file": "models/walibi-condor.glb",
   "detail": "models/walibi-condor.detail.glb",
-  "detailZoom": 17,
+  "detailZoom": 16,
   "license": "CC-BY-4.0",
   "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
   "source": "generators/walibi-condor.ts",
@@ -23,6 +23,12 @@
       "name": "Codex",
       "kind": "ai",
       "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
       "role": "procedural modeling"
     },
     {
@@ -89,6 +95,36 @@
       "title": "Look only · Condor before repainting",
       "author": "Pretparken.be",
       "url": "https://www.pretparken.be/NL/Attractie/201/El%20Condor"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Condor (A01).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A01).JPG",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Condor (A10).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A10).JPG",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Condor (A15).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A15).JPG",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Condor (A28).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A28).JPG",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Biddinghuizen (Dronten) - Walibi Holland, Condor (A33).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Biddinghuizen_(Dronten)_-_Walibi_Holland,_Condor_(A33).JPG",
+      "author": "Jérémy-Günther-Heinz Jähnick",
+      "license": "CC BY-SA 3.0"
     },
     {
       "title": "Mapterhorn · local foundation levels",
