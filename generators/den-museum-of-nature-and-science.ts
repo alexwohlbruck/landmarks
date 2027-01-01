@@ -125,7 +125,7 @@ export function build() {
   const BASE = Z(20.8)
 
   // the main body: the whole outline up to the main roofs
-  walls(wall, OUT, 0, BASE)
+  walls(wall, OUT, 0, BASE - 0.8) // the coping takes it from here up
   cap(roof, OUT, BASE)
   walls(cope, OUT.map(([x, y]) => [x, y] as P2), BASE - 0.8, BASE + 0.05)
 
