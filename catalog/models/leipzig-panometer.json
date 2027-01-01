@@ -1,0 +1,134 @@
+{
+  "id": "leipzig-panometer",
+  "file": "models/leipzig-panometer.glb",
+  "source": "generators/leipzig-panometer.ts",
+  "detail": "models/leipzig-panometer.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "gasometer",
+    "industrial",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "August Friedrich Viehweger",
+      "kind": "person",
+      "role": "architect of the gasometer (1909-1910)",
+      "url": "https://de.wikipedia.org/wiki/August_Friedrich_Viehweger"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Richard-Lehmann-Straße 114 - Panometer 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Richard-Lehmann-Stra%C3%9Fe_114_-_Panometer_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Richard-Lehmann-Straße 114 - Panometer 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Richard-Lehmann-Stra%C3%9Fe_114_-_Panometer_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Richard-Lehmann-Straße 114 - Panometer 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Richard-Lehmann-Stra%C3%9Fe_114_-_Panometer_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Richard-Lehmann-Straße 114 - Panometer + Arena 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Richard-Lehmann-Stra%C3%9Fe_114_-_Panometer_%2B_Arena_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Richard-Lehmann-Straße 114 - Panometer + Arena 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Richard-Lehmann-Stra%C3%9Fe_114_-_Panometer_%2B_Arena_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Richard-Lehmann-Straße 114 - Panometer + Arena 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Richard-Lehmann-Stra%C3%9Fe_114_-_Panometer_%2B_Arena_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Richard-Lehmann-Straße + Panometer 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Richard-Lehmann-Stra%C3%9Fe_%2B_Panometer_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "LE-Connewitz Gasometer I Panometer-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:LE-Connewitz_Gasometer_I_Panometer-01.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LE-Connewitz Gasometer I Panometer-02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:LE-Connewitz_Gasometer_I_Panometer-02.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Panometer 094.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Panometer_094.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Panometer 095.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Panometer_095.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig, Gasometer und Panometer.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Gasometer_und_Panometer.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Panometer Leipzig 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Panometer_Leipzig_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "(c) asisi Arena am Panometer.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:(c)_asisi_Arena_am_Panometer.jpg",
+      "author": "Katja Etzold",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Panometer Leipzig, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Panometer_Leipzig",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
