@@ -333,7 +333,7 @@ function build(detail: boolean) {
   }
   // The screens' inner face, glazed like the faces, down into the solid tower
   // so every tread below meets it.
-  walls(glass, [...inner].reverse(), flat(LOW_E - 6), rim)
+  walls(glass, [...inner].reverse(), flat(LOW_E - 6), under) // the coping takes it from there
 
   // The roof inside the screens: two stepped slopes rising from the low corners
   // to a flat deck. Clip the convex inner ring into convex pieces.
