@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-lavra-far-caves-bell-tower",
+  "name": "Bell Tower of the Far Caves",
+  "model": "kyiv-lavra-far-caves-bell-tower",
+  "place": "kyiv",
+  "lng": 30.562388974,
+  "lat": 50.431946391,
+  "bearing": 347.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q12100911",
+  "replaces": [
+    "way/81247824"
+  ]
+}
