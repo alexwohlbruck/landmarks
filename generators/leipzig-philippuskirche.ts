@@ -369,7 +369,7 @@ export function build(hi: boolean) {
     const r = walls([[xe, yg], [xe, TY - TB + 0.1]])[0], Hr: Contour[] = []
     for (const s of [2.0, 6.2]) { open(r, Hr, { c: s, w: 1.5, z0: h(116.4), z1: h(118.6), round: true, bars: [2, 2] }); pair(r, Hr, s, F1[0], F1[1], 1.0); pair(r, Hr, s, F2[0], F2[1], 1.0) }
     face(r, level(r, ZE), Hr); strings(r); rubble(r, h(115.7)); eaves([[xe, yg + 0.1], [xe, TY - TB]])
-    for (const y of [-29.75, -27.4, -25.0]) dormer([xe - 0.25, y], [1, 0], 0.85, h(127.85), h(129.3), 1.6)
+    for (const y of [-29.75, -27.4, -25.0]) dormer([xe + 0.05, y], [1, 0], 0.85, h(128.2), h(129.3), 1.6)
   }
   {
     // the main roof, hipped at its south end, and the north gable
@@ -394,8 +394,13 @@ export function build(hi: boolean) {
     const yc = (yb1 + yb2) / 2; for (const k of [-1, 1]) { const q: V3[] = [[xb + 0.1, yc + k * 1.85, h(129.0)], [-20, yc + k * 1.85, h(129.0)], [-20, yc, h(133.5)], [xb + 0.1, yc, h(133.5)]]; if (k < 0) quad(m.ti, q[0], q[1], q[2], q[3]); else quad(m.ti, q[3], q[2], q[1], q[0]) }
     // the hipped roof over the middle
     const t: V3 = [-20.4, -31, h(137.0)], E = (k: number, z: number): V3[] => [[-19, yb0 + k, z], [xb - k, yb0 + k, z], [xb - k, yb2 - k, z], [-19, yb2 - k, z]], e = E(0.35, ZE - 0.05), u = E(-1.2, ZB)
-    for (let i = 0; i < 3; i++) { quad(m.ti, e[i], e[i + 1], u[i + 1], u[i]); tri(m.ti, u[i], u[i + 1], t) }
-    dormer([xb + 0.25, -29.3], [-1, 0], 1.7, h(127.85), h(129.3), 1.6, { n: 2 }); dormer([xw + 0.25, -24.3], [-1, 0], 0.85, h(127.85), h(129.3), 1.6)
+    for (let i = 0; i < 3; i++) tri(m.ti, u[i], u[i + 1], t)
+    quad(m.ti, e[0], e[1], u[1], u[0])
+    // below the stair gable's eaves the slopes stop at the stair, so no tiles cross its windows
+    const zm = h(129.1), g = e.map((p, i): V3 => { const q = (zm - p[2]) / (u[i][2] - p[2]); return [mix(p[0], u[i][0], q), mix(p[1], u[i][1], q), zm] })
+    quad(m.ti, e[1], [e[1][0], yb1, e[1][2]], [g[1][0], yb1, zm], g[1]); quad(m.ti, g[1], g[2], u[2], u[1])
+    quad(m.ti, [xw, e[2][1], e[2][2]], e[3], g[3], [xw, g[2][1], zm]); quad(m.ti, g[2], g[3], u[3], u[2])
+    dormer([xb - 0.05, -29.3], [-1, 0], 1.7, h(128.2), h(129.3), 1.6, { n: 2 }); dormer([xw - 0.05, -24.3], [-1, 0], 0.85, h(128.2), h(129.3), 1.6)
     // south wing with its gable to the street
     const f = walls([[xw, -43], [-16.4, -43]])[0], Hf: Contour[] = [], L = hg(f.w / 2, f.w / 2, h(135.0)), fw = walls([[xw, yb2], [xw, -43]])[0], fe = walls([[-16.4, -43], [-16.4, ysg]])[0]
     for (const c of [2.4, 6.0]) { open(f, Hf, { c, w: 1.3, z0: F1[0], z1: F1[1], bars: [2, 2] }); open(f, Hf, { c, w: 1.3, z0: F2[0], z1: F2[1], bars: [2, 2] }); open(f, Hf, { c, w: 1.1, z0: F3[0], z1: F3[1], bars: [2, 2] }); open(f, Hf, { c, w: 1.45, z0: h(116.4), z1: h(118.6), round: true, bars: [2, 2] }) } open(f, Hf, { c: f.w / 2, w: 0.6, z0: h(131.6), z1: h(132.9), round: true })
