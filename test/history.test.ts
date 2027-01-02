@@ -100,12 +100,24 @@ test('looks again at what a commit touches, and at nothing else', () => {
     c.landmarks[1].name = 'The tower'; rmSync(join(root, 'catalog/landmarks/old-name.json')); writeCatalog(root, c)
     commit('Another name')
 
+    // A branch from before the catalog was split, merged after: back to one file, and on from there.
+    const legacy = (catalog: Catalog) => writeFileSync(join(root, 'catalog.json'), JSON.stringify(catalog))
+    legacy(c); rmSync(join(root, 'catalog'), { recursive: true })
+    commit('One file again')
+    c.landmarks[0].name = 'The hall'; legacy(c)
+    commit('Another name for the hall')
+    // With both, the single file is a leftover.
+    writeCatalog(root, c); legacy({ ...c, landmarks: [] })
+    commit('Both')
+    rmSync(join(root, 'catalog.json'))
+    commit('Only files')
+
     const release = buildRelease(root)
     buildHistory(root, release)
     const history = (id: string): AssetHistory => JSON.parse(new TextDecoder().decode(release.files.get(`api/v1/history/${id}.json`)))
     expect(history('tower').versions.map(v => v.message)).toEqual(['Another name', 'The first tower, in the renamed country', 'Rename the country both are in', 'Taller tower', 'Hall and tower'])
     expect(history('tower').unavailable).toBe(0)
-    expect(history('hall').versions.map(v => v.message)).toEqual(['Find it changed', 'Rename the country both are in', 'Hall and tower'])
+    expect(history('hall').versions.map(v => v.message)).toEqual(['Another name for the hall', 'Find it changed', 'Rename the country both are in', 'Hall and tower'])
     expect(history('hall').unavailable).toBe(1)
     // The newest version is the one published now.
     for (const { id, revision } of release.assets) expect(history(id).versions[0].asset.revision).toBe(revision)

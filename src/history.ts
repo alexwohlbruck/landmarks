@@ -48,6 +48,19 @@ function changes(root: string, commits: Commit[]): Change[][] {
   return pairs.map(pair => found.get(pair.join(' ')) ?? [])
 }
 
+/** The entries of an old catalog.json, by the path they would have now. */
+function legacyEntries(root: string, oid?: string) {
+  const entries = new Map<string, string>()
+  if (!oid) return entries
+  // Whole old catalogs are megabytes each and rarely repeat: read one at a time.
+  const once = new Map<string, string>()
+  readBlobs(root, [oid], once)
+  const catalog = JSON.parse(once.get(oid)!) as Catalog
+  for (const kind of ['places', 'models', 'landmarks'] as const)
+    for (const entry of catalog[kind] ?? []) if (!entries.has(entryPath(kind, entry.id))) entries.set(entryPath(kind, entry.id), JSON.stringify(entry))
+  return entries
+}
+
 /** Every state each of these landmarks has had, in commit order. */
 function snapshots(root: string, commits: Commit[], wanted: ReadonlySet<string>): Snapshot[] {
   const diffs = changes(root, commits)
@@ -55,12 +68,15 @@ function snapshots(root: string, commits: Commit[], wanted: ReadonlySet<string>)
   readBlobs(root, diffs.flat().filter(c => c.oid && isEntry(c.path)).map(c => c.oid!), texts)
 
   const tree = new Map<string, string>()
-  /** The catalog's entries by the path they have, or would have had in the old single file. */
-  const entries = new Map<string, unknown>()
-  /** What each entry's file is called by its id. */
-  const names = new Map<string, string>()
-  /** Old single-file entries as text, to see which of them a commit changed. */
+  /** Entries as text, by the path that goes with their id: those in files of their own, and those in the old single file. */
+  const filed = new Map<string, string>()
   let legacy = new Map<string, string>()
+  let legacyOid: string | undefined
+  /** The ones that count: a commit may have both, and then the single file is a leftover. */
+  let entries = legacy
+  /** What the path of each entry's file is by its id. A few old files were named otherwise. */
+  const names = new Map<string, string>()
+  const catalogFiles = new Set<string>()
   /** Which landmarks to look at again when a path changes, be it there yet or not. */
   const dependents = new Map<string, Set<string>>()
   const seen = new Map<string, Set<string>>()
@@ -72,34 +88,30 @@ function snapshots(root: string, commits: Commit[], wanted: ReadonlySet<string>)
       if (oid) tree.set(path, oid); else tree.delete(path)
       touched.add(path)
     }
-    if (touched.has(LEGACY)) {
-      const now = new Map<string, string>()
-      const oid = tree.get(LEGACY)
-      if (oid) {
-        // Whole old catalogs are megabytes each and rarely repeat: read one at a time.
-        const once = new Map<string, string>()
-        readBlobs(root, [oid], once)
-        const catalog = JSON.parse(once.get(oid)!) as Catalog
-        for (const kind of ['places', 'models', 'landmarks'] as const)
-          for (const entry of catalog[kind] ?? []) if (!now.has(entryPath(kind, entry.id))) now.set(entryPath(kind, entry.id), JSON.stringify(entry))
-      }
-      for (const path of legacy.keys()) if (!now.has(path)) { entries.delete(path); touched.add(path) }
-      for (const [path, text] of now) if (legacy.get(path) !== text) { entries.set(path, JSON.parse(text)); touched.add(path) }
-      legacy = now
+    for (const { path } of diffs[i]) if (names.has(path)) {
+      filed.delete(names.get(path)!)
+      touched.add(names.get(path)!)
+      names.delete(path)
     }
-    // Entries go by their id. A few old files were named otherwise.
-    const files = diffs[i].filter(c => isEntry(c.path))
-    for (const { path } of files) {
-      const named = names.get(path)
-      if (named) { entries.delete(named); names.delete(path); touched.add(named) }
-    }
-    for (const { path, oid } of files) if (oid) {
+    for (const { path, oid } of diffs[i]) {
+      if (!path.startsWith(`${CATALOG_DIR}/`)) continue
+      if (oid) catalogFiles.add(path); else catalogFiles.delete(path)
+      if (!oid || !isEntry(path)) continue
       const entry = JSON.parse(texts.get(oid)!) as { id: string }
       const named = entryPath(path.split('/')[1] as 'places', entry.id)
-      entries.set(named, entry)
-      names.set(path, named)
+      filed.set(named, JSON.stringify(entry))
       touched.add(named)
+      names.set(path, named)
     }
+    const before = entries
+    if (catalogFiles.size) entries = filed
+    else {
+      const oid = tree.get(LEGACY)
+      if (oid !== legacyOid) legacy = legacyEntries(root, oid)
+      legacyOid = oid
+      entries = legacy
+    }
+    if (entries !== before) for (const path of new Set([...before.keys(), ...entries.keys()])) if (before.get(path) !== entries.get(path)) touched.add(path)
     const again = new Set<string>()
     for (const path of touched) {
       for (const id of dependents.get(path) ?? []) again.add(id)
@@ -112,7 +124,8 @@ function snapshots(root: string, commits: Commit[], wanted: ReadonlySet<string>)
         let ids = dependents.get(path)
         if (!ids) dependents.set(path, ids = new Set())
         ids.add(id)
-        return entries.get(path) as T | undefined
+        const text = entries.get(path)
+        return text === undefined ? undefined : JSON.parse(text) as T
       }
       const landmark = look<CatalogLandmark>(entryPath('landmarks', id))
       const authored = landmark && look<CatalogModel>(entryPath('models', landmark.model))
