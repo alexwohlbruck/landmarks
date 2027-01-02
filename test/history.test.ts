@@ -63,3 +63,51 @@ test('publishes real Git versions with their original geometry, source, placemen
     expect(again.files.get('api/v1/history/tower.json')).toEqual(release.files.get('api/v1/history/tower.json'))
   } finally { rmSync(root, { recursive: true, force: true }) }
 })
+
+test('looks again at what a commit touches, and at nothing else', () => {
+  const root = mkdtempSync(join(tmpdir(), 'landmarks-history-'))
+  const git = (...args: string[]) => execFileSync('git', ['-C', root, ...args], { stdio: 'pipe' }).toString().trim()
+  try {
+    git('init')
+    for (const dir of ['models', 'generators']) mkdirSync(join(root, dir))
+    const glb = (id: string, height: number) => writeFileSync(join(root, `models/${id}.glb`), writeGlb(id, [{ part: box([-1, -1, 0], [1, 1, height]), material }]))
+    const commit = (message: string) => {
+      git('add', '-A')
+      git('-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-m', message)
+    }
+    const c: Catalog = {
+      places: [{ id: 'city', name: 'City', kind: 'city', parent: 'land' }, { id: 'land', name: 'Land', kind: 'country' }],
+      models: ['hall', 'tower'].map(id => ({ id, file: `models/${id}.glb`, author: 'me' })),
+      landmarks: ['hall', 'tower'].map(id => ({ id, name: id, model: id, lng: 2, lat: 48, place: 'city' })),
+    }
+    glb('hall', 5); glb('tower', 10); writeCatalog(root, c)
+    commit('Hall and tower')
+    c.places!.push({ id: 'elsewhere', name: 'Elsewhere', kind: 'city' }); writeCatalog(root, c)
+    commit('A place of neither')
+    glb('tower', 20)
+    commit('Taller tower')
+    c.places![1].name = 'Country'; writeCatalog(root, c)
+    commit('Rename the country both are in')
+    rmSync(join(root, 'models/hall.glb'))
+    commit('Lose the hall')
+    glb('hall', 6)
+    commit('Find it changed')
+    glb('tower', 10)
+    commit('The first tower, in the renamed country')
+    // Once a file could be named otherwise than its entry.
+    git('mv', 'catalog/landmarks/tower.json', 'catalog/landmarks/old-name.json')
+    commit('Another file name')
+    c.landmarks[1].name = 'The tower'; rmSync(join(root, 'catalog/landmarks/old-name.json')); writeCatalog(root, c)
+    commit('Another name')
+
+    const release = buildRelease(root)
+    buildHistory(root, release)
+    const history = (id: string): AssetHistory => JSON.parse(new TextDecoder().decode(release.files.get(`api/v1/history/${id}.json`)))
+    expect(history('tower').versions.map(v => v.message)).toEqual(['Another name', 'The first tower, in the renamed country', 'Rename the country both are in', 'Taller tower', 'Hall and tower'])
+    expect(history('tower').unavailable).toBe(0)
+    expect(history('hall').versions.map(v => v.message)).toEqual(['Find it changed', 'Rename the country both are in', 'Hall and tower'])
+    expect(history('hall').unavailable).toBe(1)
+    // The newest version is the one published now.
+    for (const { id, revision } of release.assets) expect(history(id).versions[0].asset.revision).toBe(revision)
+  } finally { rmSync(root, { recursive: true, force: true }) }
+})

@@ -16,17 +16,37 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# The checks and the build run side by side; only all of them together deploy.
 jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun test
+
   build:
     runs-on: ubuntu-latest
+    # It should take a few minutes. If not, find out why before raising this.
+    timeout-minutes: 25
     steps:
+      # All of Git's history: the website offers past versions of models.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run typecheck
-      - run: bun test
       - run: bun run build
       # Images bloat every clone for good; pull requests link the 3D viewer instead.
       - name: No review images
@@ -38,7 +58,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [typecheck, test, build]
     runs-on: ubuntu-latest
     permissions:
       pages: write

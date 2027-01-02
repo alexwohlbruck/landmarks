@@ -22,8 +22,10 @@ const shipped = (): Catalog => scopeCatalog(readCatalog(ROOT), inScope)
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex')
 const text = (b: Uint8Array) => JSON.parse(new TextDecoder().decode(b))
 
+/** One build of it all, for every test that only reads it: each takes half a minute. */
+const release = buildRelease(ROOT, shipped())
+
 describe('the release', () => {
-  const release = buildRelease(ROOT, shipped())
   const file = (url: string) => {
     const bytes = release.files.get(url.replace(/^\//, ''))
     if (!bytes) throw new Error(`${url} is not in the release`)
@@ -131,7 +133,7 @@ describe('the release', () => {
 
 describe('the release id', () => {
   test('is the same for the same catalog, file for file', () => {
-    const a = buildRelease(ROOT, shipped())
+    const a = release
     const b = buildRelease(ROOT, shipped())
     expect(a.release).toBe(b.release)
     expect([...a.files.keys()]).toEqual([...b.files.keys()])
@@ -140,9 +142,8 @@ describe('the release id', () => {
 
   test('moves when a placement does', () => {
     const catalog = shipped()
-    const before = buildRelease(ROOT, catalog).release
     catalog.landmarks[0] = { ...catalog.landmarks[0], bearing: (catalog.landmarks[0].bearing ?? 0) + 1 }
-    expect(buildRelease(ROOT, catalog).release).not.toBe(before)
+    expect(buildRelease(ROOT, catalog).release).not.toBe(release.release)
   })
 
   test('stores identical bytes once', () => {

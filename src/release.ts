@@ -210,10 +210,10 @@ export function checkCatalog(root: string, catalog: Catalog, readFile?: ReadFile
  * Build the release for the catalog at `root`. Throws a CatalogError listing
  * every problem rather than publishing a partial release.
  */
-export function buildRelease(root: string, catalog: Catalog = readCatalog(root), readFile: ReadFile = file => new Uint8Array(readFileSync(join(root, file)))): Release {
+export function buildRelease(root: string, catalog: Catalog = readCatalog(root), readFile: ReadFile = file => new Uint8Array(readFileSync(join(root, file))), stored = readRoadways(root)): Release {
   // Of the landmarks built: a scoped catalog leaves the others out.
   const built = new Set(catalog.landmarks.map(l => l.id))
-  const roadways = new Map([...readRoadways(root)].filter(([id]) => built.has(id)))
+  const roadways = new Map([...stored].filter(([id]) => built.has(id)))
   const problems = checkCatalog(root, catalog, readFile, roadways)
   if (problems.length) throw new CatalogError(problems)
 
