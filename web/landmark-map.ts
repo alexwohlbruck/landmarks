@@ -201,7 +201,8 @@ export class LandmarkMap {
     const metres = 40_075_016.686 * Math.cos(lat * Math.PI / 180)
     const extent = Math.max((east - west) / 360 * metres, (north - south) / 360 * 40_075_016.686, landmark.height ?? 0, 30)
     const pixels = Math.min(this.container.clientWidth, this.container.clientHeight) * 0.5
-    const zoom = Math.max(MODEL_ZOOM, landmark.minZoom, Math.min(18, Math.log2(metres / 512 * pixels / extent)))
+    // A little past where its point gives way to its model, so the two don't overlap.
+    const zoom = Math.max(MODEL_ZOOM + 0.1, landmark.minZoom + 0.1, Math.min(18, Math.log2(metres / 512 * pixels / extent)))
     this.go({ center: { lon, lat }, zoom, ...VIEW })
   }
 

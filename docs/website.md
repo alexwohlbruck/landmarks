@@ -60,8 +60,9 @@ selected LOD.
 
 The sun / moon button beside the title is the **Day / Night** switch. It controls appearance and model lighting
 as one setting. Day uses the light interface and daylight models; Night uses
-the dark interface and basemap with authored floodlights, warm windows,
-entrances, lamps, and emissive materials in both preview and map models.
+the dark interface and Parchment's night map. Previews show a model's authored
+floodlights, warm windows, entrances, lamps, and emissive materials; on the map
+the engine lights the models itself, and far more dimly.
 The switch initially follows the system's color-scheme preference, and saves
 an explicit choice in this browser. There is no separate lighting toggle.
 A model without authored lighting may simply appear dimmer. Switching modes
