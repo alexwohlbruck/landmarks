@@ -117,7 +117,7 @@ function zakomari(f: Face, L: number, n: number, depth: number) {
       const p0 = (o: number) => at(f, c + r * Math.cos(a0), o, WALL + r * 0.95 * Math.sin(a0))
       const p1 = (o: number) => at(f, c + r * Math.cos(a1), o, WALL + r * 0.95 * Math.sin(a1))
       tri(white, at(f, c, 0, WALL), p0(0), p1(0)) // the gable face
-      quad(metal, p1(0.25), p0(0.25), p0(-depth), p1(-depth)) // the vault roof behind it, its edge just proud
+      quad(metal, p1(0), p0(0), p0(-depth), p1(-depth)) // the vault roof behind it, its edge just proud
       quad(neon, p1(0.26), p0(0.26), p0(0), p1(0)) // the lit edge band
     }
   }
@@ -180,7 +180,7 @@ for (let k = 0; k < 8; k++) {
   box(white, x1 - 0.575, x1, -9.4, -7.0, 0, z)
 }
 box(white, -10.6, BX0, -2.3, 6.5, 3.0, 9.0) // narthex, north of the tower
-quad(metal, [-10.6, -2.3, 9.0], [BX0, -2.3, 9.0], [BX0, 6.5, 9.0], [-10.6, 6.5, 9.0])
+quad(metal, [-10.6, -2.3, 9.06], [BX0, -2.3, 9.06], [BX0, 6.5, 9.06], [-10.6, 6.5, 9.06])
 panel(win, { o: [-10.6, 6.5], t: [0, -1] }, 4.4, 1.8, 3.0, 6.6) // west door glazing
 const oct = (r: number, z: number): V3[] => Array.from({ length: 8 }, (_, k) => {
   const a = ((k + 0.5) * Math.PI) / 4

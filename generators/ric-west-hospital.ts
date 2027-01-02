@@ -102,7 +102,9 @@ stone.loft([offset(SET, 0.15).map(([x, y]) => [x, y, W2 - 0.2] as V3), offset(SE
 
 // ── The centre: a first stage, then the tower stage and the crown ──
 const CEN: XY[] = [[-3.4, -11.8], [11.8, -11.8], [11.8, 9.6], [-3.4, 9.6]]
-prism(brick, CEN, W2 - 0.5, C1, roof, 0.3)
+prism(brick, CEN, W2 - 0.5, C1, null, 0.3)
+// its roof, 6 cm over the stone course round it
+roof.quad([-3.1, -11.5, C1 + 0.06], [11.5, -11.5, C1 + 0.06], [11.5, 9.3, C1 + 0.06], [-3.1, 9.3, C1 + 0.06])
 box(stone, -3.6, 12.0, -12.0, 9.8, C1 - 0.4, C1, stone, 0.1)
 const TWR: XY[] = [[-2.0, -7.6], [10.4, -7.6], [10.4, 5.4], [-2.0, 5.4]]
 prism(brick, TWR, C1, C2 - 2.2, null, 0)

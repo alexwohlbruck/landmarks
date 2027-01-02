@@ -278,7 +278,7 @@ for (const [x0, x1] of BOOTHS) {
 {
   const x0 = -38.6 - O[0], x1 = 23.4 - O[0], y1 = FRONT - 0.9, y0 = FRONT - 2.4
   const P = pill(x0, x1, y0, y1, 0.75)
-  prism(aqua, P, FASCIA, PARAPET)
+  prism(aqua, P, FASCIA, PARAPET, { top: false }) // the white cap below is the top
   for (const z of [4.75, 5.15]) walls(white, inset(P, -0.06), z, z + 0.14)
   cap(white, inset(P, -0.06), PARAPET, true)
 }
@@ -290,7 +290,7 @@ for (const tx of TOWERS_X) {
   const C = pill(tx - w / 2, tx + w / 2, yB, yF, 0.9)
   prism(teal, C, BASE, CORE, { top: false })
   // The aqua face on the rounded front, above the fins and under the hood.
-  prism(aqua, pill(tx - 0.8, tx + 0.8, yF - 1.0, yF + 0.08, 0.8), 9.3, CORE + 0.4)
+  prism(aqua, pill(tx - 0.96, tx + 0.96, yF - 1.86, yF + 0.06, 0.96), 9.3, CORE + 0.4) // 6 cm round the core's front
   // Seven white fins round the body.
   for (let k = 0; k < 7; k++) {
     const z = 5.0 + k * 0.66

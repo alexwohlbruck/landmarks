@@ -98,7 +98,7 @@ function build(D: boolean) {
   // --- Terrace with the crypt inside, and the grand stair on the south.
   const terrace = rect(-18.7, 18.7, -18.6, 5.5)
   box(granite, terrace, 0, LAND)
-  ledge(trim, terrace, LAND - 0.5, 0.25, 0.5, true)
+  ledge(trim, terrace, LAND - 0.56, 0.25, 0.5) // no cap, and 6 cm under the floor and top step
   {
     const n = D ? 20 : 7, y0 = -30.0, y1 = -18.6
     for (let i = 0; i < n; i++) {

@@ -92,6 +92,7 @@ import { PALETTE, finish } from './palette'
 import { writeModel } from './london-buckingham-palace'
 import { cylinder, cbox, rect, qf, tf, hip, gable } from './dc-white-house'
 import { capPoly, wallsPoly, ccw, type XY } from './dc-national-cathedral'
+import { insetRing } from './nyc-570-lexington'
 import { lathe, ellipsoid, smooth, TAU } from './nyc-columbus-monument'
 
 export const ID = 'london-british-museum'
@@ -286,10 +287,12 @@ function build(hi: boolean) {
   // ===== Massing from the OSM parts ======================================
   for (const b of BLOCKS) {
     const zt = ZF + (b.roof ? b.eave! : b.h)
-    prismPoly(stone, b.roof ? null : roof, b.ring, 0, zt)
+    // A parapet lip so the roof edge reads: it is the wall's top, not a second face over it.
+    const lip = !b.roof && hi && b.h > 12 ? 0.6 : 0
+    prismPoly(stone, null, b.ring, 0, zt - lip)
     if (!b.roof) {
-      // A parapet lip so the roof edge reads.
-      if (hi && b.h > 12) wallsPoly(trim, b.ring, zt - 0.6, zt)
+      if (lip) wallsPoly(trim, insetRing(ccw(b.ring), -0.06), zt - lip, zt) // proud of a neighbour block's wall in the same plane
+      capPoly(roof, b.ring, zt, true)
     } else {
       const xs = b.ring.map((p) => p[0]), ys = b.ring.map((p) => p[1])
       const r = rect(Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys))
@@ -405,8 +408,8 @@ function build(hi: boolean) {
   // Portico: entablature, pediment with figures, gable roof back over the range.
   const px0 = CX - 16.975 - eo, px1 = CX + 16.975 + eo, py0 = -80.2 - eo
   cbox(stone, rect(px0, px1, py0, -70), COL, PENT - 1.5, { bottom: true, top: false })
-  cbox(trim, rect(px0 - 0.25, px1 + 0.25, py0 - 0.25, -70), PENT - 3.6, PENT - 1.5, { top: false })
-  cbox(trim, rect(px0 - 0.75, px1 + 0.75, py0 - 0.75, -70), PENT - 1.5, PENT, { bottom: true, top: roof })
+  cbox(trim, rect(px0 - 0.25, px1 + 0.25, py0 - 0.25, -69.94), PENT - 3.6, PENT - 1.5, { top: false })
+  cbox(trim, rect(px0 - 0.75, px1 + 0.75, py0 - 0.75, -69.94), PENT - 1.5, PENT, { bottom: true, top: roof })
   // Pediment: tympanum set back, raking cornices, the roof running to y = -64.
   const pyF = py0 - 0.2, rise = PAPEX - PENT
   const tymY = pyF + 0.7
@@ -440,7 +443,7 @@ function build(hi: boolean) {
   for (const ring of [RES_W, RES_E]) {
     const zt = ZF + 14.0
     prismPoly(stone, roof, ring, 0, zt)
-    wallsPoly(trim, ring, zt - 0.7, zt)
+    wallsPoly(trim, insetRing(ccw(ring), -0.06), zt - 0.7, zt)
     const xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1])
     const rr = rect(Math.min(...xs) + 1.2, Math.max(...xs) - 1.2, Math.min(...ys) + 1.2, Math.max(...ys) - 1.2)
     hip(roof, rr, zt, ZF + 16.9, (rr.x1 - rr.x0) * 0.42)
@@ -535,7 +538,7 @@ function build(hi: boolean) {
     else cbox(trim, rect(x - 0.6, x + 0.6, 110.4, 111.6), ZF + 3, ZF + 19.4, { c: 0.25, top: false })
     if (k < 19) fpanel(win, faceOf([x + 104 / 19, 110.45], [x, 110.45]), 1.0, 104 / 19 - 1.0, ZF + 6, ZF + 15, 0.06)
   }
-  cbox(trim, rect(-44.6, 72.5, 109.6, 112.4), ZF + 19.4, ZF + 21.4, { bottom: true, top: roof })
+  cbox(trim, rect(-44.66, 72.56, 109.6, 112.4), ZF + 19.4, ZF + 21.4, { bottom: true, top: roof })
 
   // ===== Materials and night ==============================================
   const front = (p: V3, n: V3) => (p[1] < -60 && p[2] < 29 && n[1] < -0.3 ? 0.9 : p[1] < -60 && p[2] < 29 && Math.abs(n[0]) > 0.6 ? 0.5 : 0)

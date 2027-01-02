@@ -122,7 +122,7 @@ block([[-64.0, -47.5], [-51.3, -44.6], [-50.0, -21.0], [-64.0, -21.0]], 14.3)
   flatShape(cream, W, rect(0.0, GW + 4.4, Y1 - Y0, GW + 5.0), 0.06)
   flatShape(win, W, rect(0.3, GW + 5.0, Y1 - Y0 - 0.3, H - 0.9), 0.05)
   // the green parapet and the hump: a vault along x over y -10..10
-  prism(green, green, ccw(rect(X0 - 0.1, Y0, X1, Y1)), H - 0.9, H, 30)
+  prism(green, green, ccw(rect(X0 - 0.1, Y0 - 0.06, X1 + 0.06, Y1 + 0.06)), H - 0.9, H + 0.06, 30) // proud of the brick block
   const n = 10, R = 10.0, rise = 4.2
   const prof: XY[] = []
   for (let k = 0; k <= n; k++) {

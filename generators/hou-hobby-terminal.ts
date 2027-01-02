@@ -135,16 +135,17 @@ type Face = (a: XY, b: XY) => 'land' | 'air'
  * A zone: walls up to its roof (white below a dark fascia on the airside,
  * tan stone on the landside), the roof itself, and window bands.
  */
-function zone(ring0: XY[], h: H, o: { cell?: number; roofPart?: Part; fascia?: number; face?: Face; bands?: [number, number][]; landBand?: [number, number]; bay?: number }) {
+function zone(ring0: XY[], h: H, o: { cell?: number; roofPart?: Part; fascia?: number; face?: Face; bands?: [number, number][]; landBand?: [number, number]; bay?: number; from?: (a: XY, b: XY) => number }) {
   const ring = clean(ring0, 0.2)
   if (ring.length < 3) return ring
   const fascia = o.fascia ?? 1.5, face = o.face ?? (() => 'air')
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i], b = ring[(i + 1) % ring.length]
     const step = o.cell ? 8 : 1e9
-    if (face(a, b) === 'land') edgeTo(tan, a, b, 0, h, step)
+    const z0 = o.from?.(a, b) ?? 0
+    if (face(a, b) === 'land') edgeTo(tan, a, b, z0, h, step)
     else {
-      edgeTo(white, a, b, 0, (x, y) => h(x, y) - fascia, step)
+      edgeTo(white, a, b, z0, (x, y) => h(x, y) - fascia, step)
       edgeTo(dark, a, b, (x, y) => h(x, y) - fascia, h, step)
     }
   }
@@ -234,9 +235,13 @@ const isOuter = (a: XY, b: XY) => {
   return n[1] < -0.2
 }
 zone(SOUTH, flat(9.8), { fascia: 1.0, bands: [[3.5, 8.4]], face: (a, b) => (isOuter(a, b) ? 'air' : 'land'), bay: 16 })
-zone(MAIN, conc, { cell: 12, fascia: 1.6, bands: [[6.0, 11.8]], bay: 16 })
+// where MAIN's wall runs along SOUTH's it starts at SOUTH's roof, not in its plane
+const onSouth = (q: XY) => lineDist(q, [...SOUTH, SOUTH[0]]) < 0.3
+zone(MAIN, conc, { cell: 12, fascia: 1.6, bands: [[6.0, 11.8]], bay: 16, from: (a, b) => (onSouth(a) && onSouth(b) && onSouth([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) ? 9.8 : 0) })
 // the hall at the apex, and its glazed hipped skylight
+// its north wall stands 6 cm proud of SOUTH's and MAIN's closing walls, not in their plane
 const APEX = clip(clip(clip(SOUTH, 1, 0, 76), -1, 0, -24), 0, -1, 117)
+  .map((q): XY => (segDist(q, R[70], R[34]) < 0.3 ? [q[0], q[1] + 0.06] : q))
 zone(APEX, flat(16.0), { bands: [[7.0, 12.0]] })
 {
   const cx = 49, cy = -89, w = 7, d = 6.5, z0 = 16.0, z1 = 17.7, r = 2

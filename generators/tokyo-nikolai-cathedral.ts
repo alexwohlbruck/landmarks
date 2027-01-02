@@ -336,7 +336,7 @@ function build(L: Lod) {
   prism(P.wall, octIn, ZE, 18.2, { bevel: 0.2, top: false })
   band(P.trim, octIn, 17.6, 18.6, 0.3)
   band(P.trim, octIn, 14.6, 14.9, 0.1)
-  capPoly(P.roof, grow(octIn, 0.3), 18.6)
+  capPoly(P.roof, grow(octIn, 0.3), 18.66) // over the band's own top
   // gablets on the diagonal faces, green roofed
   for (const [ang, rr] of [[Math.PI / 4, 11.2], [(3 * Math.PI) / 4, 11.2], [(-3 * Math.PI) / 4, 11.2], [-Math.PI / 4, 11.2]] as [number, number][]) {
     const cx = C[0] + Math.cos(ang) * (rr - 2.6), cy = C[1] + Math.sin(ang) * (rr - 2.6)

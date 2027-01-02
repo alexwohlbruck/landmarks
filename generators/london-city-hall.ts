@@ -174,7 +174,8 @@ function wind(t: [V3, V3, V3], hint: V3): [V3, V3, V3] {
 {
   const T = tops[tops.length - 1]
   const [, , cx, cy] = LEVELS[LEVELS.length - 1]
-  const inner = ring(LEVELS.length - 1, (y) => roofZ(y) + 0.6, 1.2)
+  // inside the top floor's ring, so the rim is a band round the roof and not a face under it
+  const inner = ring(LEVELS.length - 1, (y) => roofZ(y) + 0.6, 3.4)
   const c: V3 = [cx, cy, roofZ(cy) + 0.6]
   for (let i = 0; i < N; i++) {
     const j = (i + 1) % N

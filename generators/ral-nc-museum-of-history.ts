@@ -110,7 +110,7 @@ function build() {
   // ------------------------------------------------------------ the open granite grid
   const pier = (x: number, y: number) => {
     box(gran, x - 1.3, y - 1.3, x + 1.3, y + 1.3, 0, TOP, gran, 0.12)
-    for (const [z0, z1] of BEAMS) box(pink, x - 1.36, y - 1.36, x + 1.36, y + 1.36, z0, z1, pink)
+    for (const [z0, z1] of BEAMS) box(pink, x - 1.36, y - 1.36, x + 1.36, y + 1.36, z0 - 0.06, z1 + 0.06, pink) // proud of the beams on every side
   }
   const beamY = (x0: number, x1: number, y0: number, y1: number) => {
     for (const [z0, z1] of BEAMS) box(gran, x0, y0, x1, y1, z0, z1, gran)
@@ -158,7 +158,7 @@ function build() {
     box(gran, cx - h - 0.8, cy + h - 0.8, cx + h + 0.8, cy + h + 0.8, TOP - 2, TOP, gran)
     box(gran, cx - h - 0.8, cy - h + 0.8, cx - h + 0.8, cy + h - 0.8, TOP - 2, TOP, gran)
     box(gran, cx + h - 0.8, cy - h + 0.8, cx + h + 0.8, cy + h - 0.8, TOP - 2, TOP, gran)
-    for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) box(pink, cx + dx * h - 0.85, cy + dy * h - 0.85, cx + dx * h + 0.85, cy + dy * h + 0.85, TOP - 2, TOP, pink)
+    for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) box(pink, cx + dx * h - 0.85, cy + dy * h - 0.85, cx + dx * h + 0.85, cy + dy * h + 0.85, TOP - 2.06, TOP + 0.06, pink)
     void along
     // the tall glazed slot under it
     panel(win, face, s, 3.6, 5.6, WALL - 0.8, 0.05)

@@ -402,7 +402,7 @@ function build(detail: boolean) {
         if (Math.abs(off) < 0.5 && Math.abs(f2.u[0] * f.u[0] + f2.u[1] * f.u[1]) > 0.9) continue
         plate(stone, f2, [[0, 0], [f2.L, 0], [f2.L, TOP], [0, TOP]], [], 0.7, -0.35)
       }
-      prism(roof, r, TOP - 0.45, TOP, roof, 0)
+      prism(roof, inset(r, 0.06), TOP - 0.45, TOP - 0.06, roof, 0) // inside the stone, not in its faces
     }
     // the domed block at the court's north-west corner, and the portal on the west arm
     const NW: XY[] = [[-11.0, 36.4], [-4.9, 36.4], [-4.9, 43.0], [-11.0, 43.0]]
@@ -434,7 +434,7 @@ function build(detail: boolean) {
       if (L > 1.6 && k % 2 === 0) doors.push({ s0: a.s + L / 2 - 0.5, s1: a.s + L / 2 + 0.5, z0: P0, z1: P0 + 2.2, depth: 0.5, part: dark })
     }
     wallLoop(roof, rp, [[0, P0], [0, PT]], doors) // in the gallery's shade: the darker paving colour
-    flat(roof, ring, PT)
+    flat(roof, ring, PT + 0.06) // over the arcade's stone top
     for (let k = 0; k < ring.length; k++) {
       const f = face(ring[k], ring[(k + 1) % ring.length])
       plate(stone, f, [[-0.05, PT - 0.05], [f.L + 0.05, PT - 0.05], [f.L + 0.05, PT + 0.45], [-0.05, PT + 0.45]], [], 0.3, 0.0)

@@ -188,7 +188,7 @@ const stages = [
 ]
 for (const s of stages) {
   const ring = plan(s.c, s.ns)
-  walls(granite, ring, s.z0, s.z1)
+  walls(granite, ring, s.z0, s.z1 - .5) // the coping is the wall's top half metre
   facade(ring, s.z0 === 0 ? BASE : s.z0, s.z1 - .4)
   cap(roof, ring, s.z1)
   // a pale coping lip at each terrace
@@ -257,17 +257,17 @@ for (const side of [1, -1]) {
   face(windows, .02, -BAY, BAY, 0, SPRING)
   fan(windows, 0, 0, RV)
   // outer ring and its legs
-  fan(trim, .04, RV - OUT, RV)
-  face(trim, .04, RV - OUT, RV, BASE, SPRING)
-  face(trim, .04, -RV, -RV + OUT, BASE, SPRING)
+  fan(trim, .1, RV - OUT, RV)
+  face(trim, .1, RV - OUT, RV, BASE, SPRING)
+  face(trim, .1, -RV, -RV + OUT, BASE, SPRING)
   // inner ring and its legs
-  fan(trim, .04, IN0, IN1)
-  face(trim, .04, IN0, IN1, BASE, SPRING)
-  face(trim, .04, -IN1, -IN0, BASE, SPRING)
+  fan(trim, .1, IN0, IN1)
+  face(trim, .1, IN0, IN1, BASE, SPRING)
+  face(trim, .1, -IN1, -IN0, BASE, SPRING)
   // the slot, with a round top inside the inner arch
   const slotTop = SPRING + 1.2
-  face(slot, .05, -SL, SL, BASE, slotTop)
-  fan(slot, .05, 0, SL, slotTop)
+  face(slot, .11, -SL, SL, BASE, slotTop)
+  fan(slot, .11, 0, SL, slotTop)
   // a granite lintel band over the entrance, across the bay
   face(granite, .04, -BAY, BAY, 0, BASE)
 }
