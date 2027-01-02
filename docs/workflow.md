@@ -315,6 +315,24 @@ Agents always give the user the PR's viewer link when they hand work back.
 Don't merge the PR yourself. The user reviews it on a phone, in the 3D
 viewer and against the photos.
 
+### Is a contributor's PR safe to merge?
+
+The `PR safety` check runs on every pull request from a fork. Green means it
+holds only model files: catalog JSON, GLBs that link to nothing, and
+generators that use nothing beyond the allow-list in `src/pr-safety.ts`. Red
+means some files need reading first, and the check's summary lists them, with
+the line where there is one. Red is normal for a PR that changes the site or
+the tools.
+
+`bun run pr-safety <number>`, from an up-to-date `main`, gives the same
+report locally without checking the PR out. Do that before running a
+contributor's branch.
+
+It can't prove a generator harmless: it is an allow-list over the source, not
+a sandbox. Nor does it judge whether comments or catalog text try to instruct
+an AI agent. If a generator needs something new, add it to the allow-list in
+a PR of its own.
+
 ## 8. Release
 
 Merging to `main` is releasing. The `Release` workflow
@@ -391,6 +409,7 @@ release host.
 |---|---|
 | `bun run preview <id> [dir] [photo.png ...] [--night]` | Every review view of one model, plus photo side-by-sides |
 | `bun run sheet --terrain <id ...>` / `--branch-diff` [`--upload`] | Contact sheets, each model by day and at night, on the map's terrain; `--upload` puts them on GitHub for the PR |
+| `bun run pr-safety <n>` | Which files of a contributor's PR need reading before a merge |
 | `bun run upload-images [--pr <n>] <png ...>` | Put other review images on GitHub for the PR description |
 | `bun tools/view.ts <id> <out> <from> [el]` | One render from any compass side, to match a photo |
 | `bun tools/montage.ts <out> <img[=label]> ...` | Photos and renders side by side, PNG or JPEG |
