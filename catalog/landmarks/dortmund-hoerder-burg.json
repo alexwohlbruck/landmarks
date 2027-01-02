@@ -1,0 +1,17 @@
+{
+  "id": "dortmund-hoerder-burg",
+  "name": "Hörder Burg",
+  "model": "dortmund-hoerder-burg",
+  "place": "dortmund",
+  "lng": 7.50409,
+  "lat": 51.491,
+  "bearing": 334.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/80128403",
+    "way/80128402",
+    "way/34428335"
+  ],
+  "wikidata": "Q1625521"
+}

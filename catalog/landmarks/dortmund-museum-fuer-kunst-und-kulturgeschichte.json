@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-museum-fuer-kunst-und-kulturgeschichte",
+  "name": "Museum für Kunst und Kulturgeschichte",
+  "model": "dortmund-museum-fuer-kunst-und-kulturgeschichte",
+  "place": "dortmund",
+  "lng": 7.46309,
+  "lat": 51.51661,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23718610"
+  ],
+  "wikidata": "Q164887"
+}

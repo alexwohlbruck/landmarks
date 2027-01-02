@@ -1,0 +1,160 @@
+{
+  "id": "dortmund-haus-bodelschwingh",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "castle",
+    "moated-castle",
+    "historic",
+    "renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Moated Renaissance castle standing directly in the water, with three scrolled gables, two corner towers under curved slate hoods, an entrance tower with a spire and an arched stone bridge.",
+  "detail": "models/dortmund-haus-bodelschwingh.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wasserschloss-bodelschwing.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss-bodelschwing.jpg",
+      "author": "Tbachner",
+      "license": "Public domain"
+    },
+    {
+      "title": "Bodelschwingh v S1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bodelschwingh_v_S1.JPG",
+      "author": "Beckstet",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Schloßstraße - Haus Bodelschwingh 09 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Schlo%C3%9Fstra%C3%9Fe_-_Haus_Bodelschwingh_09_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Schloßstraße - Haus Bodelschwingh 10 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Schlo%C3%9Fstra%C3%9Fe_-_Haus_Bodelschwingh_10_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Schloßstraße - Haus Bodelschwingh 11 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Schlo%C3%9Fstra%C3%9Fe_-_Haus_Bodelschwingh_11_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Schloßstraße - Haus Bodelschwingh 13 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Schlo%C3%9Fstra%C3%9Fe_-_Haus_Bodelschwingh_13_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Schloßstraße - Haus Bodelschwingh 14 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Schlo%C3%9Fstra%C3%9Fe_-_Haus_Bodelschwingh_14_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Schloßstraße - Haus Bodelschwingh 18 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Schlo%C3%9Fstra%C3%9Fe_-_Haus_Bodelschwingh_18_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Grundriss Haus Bodelschwingh.svg",
+      "url": "https://commons.wikimedia.org/wiki/File:Grundriss_Haus_Bodelschwingh.svg",
+      "author": "Sir Gawain",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Haus Bodelschwingh Westansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Haus_Bodelschwingh_Westansicht.jpg",
+      "author": "Martin aka Maha",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Haus-Bodelschwingh.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Haus-Bodelschwingh.JPG",
+      "author": "Übersetzungsbüro Nastula",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HausBodelOstv3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HausBodelOstv3.jpg",
+      "author": "DerGoleb",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Bodelschwingh 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Bodelschwingh_04.jpg",
+      "author": "Hans-Peter Eckhardt at de.wikipedia",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Schloss Bodelschwingh Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Bodelschwingh_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Bodelschwingh Rückansicht.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Bodelschwingh_R%C3%BCckansicht.JPG",
+      "author": "Birgit Schultz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schloss Bodelschwingh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schloss_Bodelschwingh.jpg",
+      "author": "ThePhotographist",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Schlossbrücke Bodelschwingh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schlossbr%C3%BCcke_Bodelschwingh.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Seitenansicht Schloss Bodelschwingh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Seitenansicht_Schloss_Bodelschwingh.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserschloss Bodelschwingh Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss_Bodelschwingh_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserschloss Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserschloss_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-haus-bodelschwingh.glb",
+  "source": "generators/dortmund-haus-bodelschwingh.ts"
+}

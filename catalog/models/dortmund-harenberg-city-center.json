@@ -1,0 +1,172 @@
+{
+  "id": "dortmund-harenberg-city-center",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "office",
+    "high-rise",
+    "glass-hall",
+    "1990s"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Office tower opened in 1994, with a square grid of windows, two glass lift shafts, a glass hall and a podium that runs out to a sharp point over the forecourt.",
+  "detail": "models/dortmund-harenberg-city-center.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "HarenbergCityCenter2017 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HarenbergCityCenter2017_1.jpg",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Harenberg City Center IV.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Harenberg_City_Center_IV.jpg",
+      "author": "Bardewyk",
+      "license": "Public domain"
+    },
+    {
+      "title": "Harenberg City-Center Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Harenberg_City-Center_Dortmund.jpg",
+      "author": "The original uploader was Sven2512 at German Wikipedia.",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Dortmund Harenbergcenter Sonnenuntergang 201706.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Harenbergcenter_Sonnenuntergang_201706.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund Fußballmuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Fu%C3%9Fballmuseum.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Liebfrauen-002 Kopie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-002_Kopie.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-003 Kopie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-003_Kopie.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-013.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-013.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-014.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-014.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-016.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-016.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-020.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-020.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-022.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-022.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-027.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-027.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-028.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-028.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-037.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-037.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-038.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-038.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-039.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-039.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-041.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-041.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Liebfrauen-044.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Liebfrauen-044.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "View from Dortmunder U to Harenberg City Center and main station. - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Dortmunder_U_to_Harenberg_City_Center_and_main_station._-_panoramio.jpg",
+      "author": "Sebastian \"sebrem\" B…",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund City Panorama.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_City_Panorama.jpg",
+      "author": "DerMische",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund - Harenberg City-Center",
+      "url": "https://www.flickr.com/photos/30845644@N04/41003480961",
+      "author": "onnola",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-harenberg-city-center.glb",
+  "source": "generators/dortmund-harenberg-city-center.ts"
+}

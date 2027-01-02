@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-hoesch-museum",
+  "name": "Hoesch-Museum",
+  "model": "dortmund-hoesch-museum",
+  "place": "dortmund",
+  "lng": 7.48083,
+  "lat": 51.52963,
+  "bearing": 13,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/53753988"
+  ],
+  "wikidata": "Q1402976"
+}

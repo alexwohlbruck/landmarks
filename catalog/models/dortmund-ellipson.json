@@ -1,0 +1,94 @@
+{
+  "id": "dortmund-ellipson",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "office",
+    "high-rise",
+    "brick",
+    "1990s"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Office tower opened in 1999 on an elliptical plan, clad in violet-blue glazed brick, with a pale metal penthouse and a curved glass canopy over the entrance.",
+  "detail": "models/dortmund-ellipson.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund Ellipson.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Ellipson.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ellipsion.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ellipsion.jpg",
+      "author": "Thorsten Bachner",
+      "license": "Public domain"
+    },
+    {
+      "title": "Ellipson, Haltepunkt Dortmund Stadthaus (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ellipson,_Haltepunkt_Dortmund_Stadthaus_(1).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ellipson, Haltepunkt Dortmund Stadthaus (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ellipson,_Haltepunkt_Dortmund_Stadthaus_(2).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ellipson2017 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ellipson2017_1.jpg",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ellipson2017 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ellipson2017_2.jpg",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "S-Bahn und U-Bahnhof Stadthaus 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:S-Bahn_und_U-Bahnhof_Stadthaus_10.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sushi Kaiser im Ellipson.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sushi_Kaiser_im_Ellipson.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund City Panorama.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_City_Panorama.jpg",
+      "author": "DerMische",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-ellipson.glb",
+  "source": "generators/dortmund-ellipson.ts"
+}

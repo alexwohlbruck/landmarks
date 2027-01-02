@@ -1,0 +1,111 @@
+{
+  "id": "dortmund-petrikirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Gothic hall church begun in 1322, with rows of three side gables along both aisles and a slender copper spire, rebuilt in 1981, that rises to 105 m.",
+  "detail": "models/dortmund-petrikirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund 2010-02-12 - St. Petri - Evangelische Stadtkirche - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_2010-02-12_-_St._Petri_-_Evangelische_Stadtkirche_-_panoramio.jpg",
+      "author": "Edgar El",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dortmund, Petrikirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund,_Petrikirche.jpg",
+      "author": "Palickap",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St.Petri Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Petri_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Dortmund Petrikirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Petrikirche.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Petrikirche tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Petrikirche_tower.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "IMG 3001-Petrikirche-06.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_3001-Petrikirche-06.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "NRW, Dortmund, Altstadt - Petrikirche 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Altstadt_-_Petrikirche_01.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Petriturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Petriturm.jpg",
+      "author": "Abbatissa",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dortmund (14723140129).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_(14723140129).jpg",
+      "author": "photobeppus",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "St. Petri Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Petri_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Petrikirche-Grundriss-IMG 2468.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Petrikirche-Grundriss-IMG_2468.jpg",
+      "author": "Albert Ludorff",
+      "license": "Public domain"
+    },
+    {
+      "title": "Petrikirche (Dortmund)",
+      "url": "https://de.wikipedia.org/wiki/Petrikirche_(Dortmund)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-petrikirche.glb",
+  "source": "generators/dortmund-petrikirche.ts"
+}
