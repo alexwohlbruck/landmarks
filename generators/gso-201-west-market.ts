@@ -154,7 +154,7 @@ function build(D: boolean) {
   {
     const { thick, thin, width } = sign('GUILFORD COUNTY', D ? 6 : 3), h = 0.37, f = 4.42 / width
     const place = (u: number, v: number, t: number): V3 => west.p(on(-4.86) + u * f, 3.48 + v * h, 0.81 + t)
-    for (const [p, width] of [[thick, 0.2], [thin, 0.1]] as const) strokes(k.parts.white, p, { width, depth: D ? 0.05 : 0.02, place, flat: !D })
+    for (const [p, width] of [[thick, 0.2], [thin, 0.1]] as const) strokes(k.parts.white, p, { lines: [width / 2 - 0.02, 1.02 - width / 2], width, depth: D ? 0.05 : 0.02, place, flat: !D })
     const n = D ? 20 : 10, c = on(-5.25), disc = Array.from({ length: n }, (_, i): V3 => west.p(c + 0.26 * Math.cos((2 * Math.PI * i) / n), 3.67 + 0.27 * Math.sin((2 * Math.PI * i) / n), 0.84))
     for (let i = 1; i < n - 1; i++) k.parts.white.tri(disc[0], disc[i], disc[i + 1])
   }

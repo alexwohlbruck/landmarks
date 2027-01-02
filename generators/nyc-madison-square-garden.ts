@@ -261,7 +261,7 @@ function line(text: string, place: (u: number, v: number, w: number) => V3, u0: 
   const k = (u1 - u0) / (u - f.gap)
   for (const g of glyphs) if (g.c !== ' ') {
     const s = f.cap * g.big, sx = k * g.big
-    strokes(pale, letter(g.c, g.w, f.weight, detail ? 3 : 2), { width: f.weight * (detail ? 1 : 1.1), depth: 1, flat: !detail || f.cap < 0.7, place: (x, y, w) => place(u0 + g.u * k + x * sx, v + y * s, w) })
+    strokes(pale, letter(g.c, g.w, f.weight, detail ? 3 : 2), { lines: [f.weight / 2, 1 - f.weight / 2], width: f.weight * (detail ? 1 : 1.1), depth: 1, flat: !detail || f.cap < 0.7, place: (x, y, w) => place(u0 + g.u * k + x * sx, v + y * s, w) })
   }
 }
 

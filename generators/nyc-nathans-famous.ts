@@ -694,7 +694,7 @@ export function build(det: boolean) {
     for (const f of [B, behind(B)]) {
       const P = flat(f, 0.19)
       poly(yellow, inner, P)
-      const nathans = (p: Part, width: number, d: number) => { for (const l of letters) strokes(p, l.paths, { width, depth: 0, flat: true, place: (u, v, w) => P(u * 0.4, l.z + v * 0.35, d + w) }) }
+      const nathans = (p: Part, width: number, d: number) => { for (const l of letters) strokes(p, l.paths, { lines: [0, 0.925], width, depth: 0, flat: true, place: (u, v, w) => P(u * 0.4, l.z + v * 0.35, d + w) }) }
       nathans(red, 0.27, 0.02)
       if (!det) continue
       nathans(neonO, 0.1, 0.05)

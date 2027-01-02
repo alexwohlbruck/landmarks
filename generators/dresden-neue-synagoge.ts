@@ -174,10 +174,10 @@ export function build(hi: boolean) {
     const star = new Pen(), c = FOOT + 3.75, R = 0.5
     for (const f of [0, 1]) { for (let i = 0; i <= 3; i++) { const an = Math.PI / 2 + f * Math.PI + (i * 2 * Math.PI) / 3, p: XY = [R * Math.cos(an), R * Math.sin(an)]; if (i) star.lineTo(p); else star.moveTo(p) } const pth = star.paths[star.paths.length - 1]; pth[3] = [...pth[0]] as XY }
     star.moveTo([0, R]).lineTo([0, R + 0.3]); star.moveTo([0, -R]).lineTo([0, -R - 0.42])
-    strokes(O, star.paths, { width: 0.09, depth: 0.07, place: (u: number, v: number, w: number): V3 => [mx + u, y0 - 0.07 - w, c + v] })
+    strokes(O, star.paths, { figure: true, width: 0.09, depth: 0.07, place: (u: number, v: number, w: number): V3 => [mx + u, y0 - 0.07 - w, c + v] })
     if (hi) for (const s of [-1, 1]) { // pull handles
       const x = mx + s * 0.2, y = y0 - 0.07
-      strokes(O, [[[x, FOOT + 0.8], [x, FOOT + 1.7]]], { width: 0.05, depth: 0.07, place: (u: number, v: number, w: number): V3 => [u, y - w, v] })
+      strokes(O, [[[x, FOOT + 0.8], [x, FOOT + 1.7]]], { figure: true, width: 0.05, depth: 0.07, place: (u: number, v: number, w: number): V3 => [u, y - w, v] })
     }
   }
   if (hi) inscription(J)

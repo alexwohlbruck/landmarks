@@ -553,7 +553,7 @@ function boardWords(white: Part, red: Part, blue: Part) {
       const u0 = u
       if (q.paths.length) {
         const raw = new Part(), p = raw.pos, at = onBoard(a0 - (u0 + (q.w * WIDE) / 2) * cap, 1, 0), o = subv(at, onBoard(a0 - (u0 + (q.w * WIDE) / 2) * cap, 0, 0))
-        strokes(raw, q.paths, { width: 0.17, depth: 0.08, place: (x, y, w) => onBoard(a0 - (u0 + x * WIDE) * cap, w, Z + (y - 0.5) * cap) })
+        strokes(raw, q.paths, { lines: [0.085, 0.915], width: 0.17, depth: 0.08, place: (x, y, w) => onBoard(a0 - (u0 + x * WIDE) * cap, w, Z + (y - 0.5) * cap) })
         const v = (e: number): V3 => [p[3 * e], -p[3 * e + 2], p[3 * e + 1]]
         for (let e = 0; e < p.length / 3; e += 3) {
           const [a, b, c] = [v(e), v(e + 1), v(e + 2)]

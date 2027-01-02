@@ -417,7 +417,7 @@ function build(detail: boolean) {
           const feet: Record<string, Pt[]> = { H: [[0.06, 0.04], [0.06, 0.96], [0.66, 0.04], [0.66, 0.96]], K: [[0.06, 0.04], [0.06, 0.96], [0.58, 0.96], [0.63, 0.04]], B: [[0.04, 0.04], [0.04, 0.96]] }
           for (const [a, b] of feet[c] ?? []) q.moveTo([a - 0.13, b]).lineTo([a + 0.13, b])
         }
-        strokes(p, q.paths, { width: stroke, depth, place: (a, v, o) => f(uc - width / 2 + (u + a) * k, z + v * h, w + o) })
+        strokes(p, q.paths, { lines: [0.05, 0.95], width: stroke, depth, place: (a, v, o) => f(uc - width / 2 + (u + a) * k, z + v * h, w + o) })
         u += caps[c][0]
       }
     }

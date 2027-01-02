@@ -69,19 +69,20 @@ const STEPS: [number, number][] = [[0, 9.3], [6.12, 10.15], [11.8, 11.0], [17.4,
 const F = (s: number) => (s - 0.35) * 1.023 + 0.2
 
 // ---- Painted letters: slab-serif strokes, thick and thin, in boxes measured on the wall
-type Stroke = { p: Pt[]; w: number }
+/** A stroke along p of width w, or a face between an outer and an inner edge. */
+type Stroke = { p: Pt[]; w: number; inner?: Pt[] }
 function slab(c: string, x0: number, x1: number, y0: number, y1: number, T: number, t: number, n: number, serifs = true): Stroke[] {
   const o: Stroke[] = [], W = x1 - x0, H = y1 - y0, thick = (...p: Pt[]) => o.push({ p, w: T }), thin = (...p: Pt[]) => o.push({ p, w: t })
   const l = x0 + T / 2, r = x1 - T / 2, b = y0 + t / 2, u = y1 - t / 2, m = (y0 + y1) / 2, e = T * 0.55
   const serif = (x: number, y: number, k = T * 1.05) => serifs && thin([x - k, y], [x + k, y])
   const stem = (x: number) => { thick([x, y0], [x, y1]); serif(x, b); serif(x, u) }
-  /** An arc of the letter's oval, heavy at the sides and light at top and bottom. */
+  /** An arc of the letter's oval, heavy at the sides and light at top and bottom, as one ring without gaps. */
   const oval = (a0: number, a1: number, k: number, cx = (x0 + x1) / 2, rx = W / 2) => {
-    for (let i = 0; i < k; i++) {
-      const [p, q] = [i, i + 1].map((j) => ((a0 + ((a1 - a0) * j) / k) * Math.PI) / 180), f = Math.abs(Math.cos((p + q) / 2)), w = t + (T - t) * f
-      const at = (a: number): Pt => [cx + (rx - w / 2) * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.8, m + (H / 2 - w / 2) * Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** 0.8]
-      o.push({ p: [at(p), at(q)], w })
-    }
+    const edge = (dx: number, dy: number) => Array.from({ length: k + 1 }, (_, i): Pt => {
+      const a = ((a0 + ((a1 - a0) * i) / k) * Math.PI) / 180, C = Math.cos(a), S = Math.sin(a)
+      return [cx + (rx - dx) * Math.sign(C) * Math.abs(C) ** 0.8, m + (H / 2 - dy) * Math.sign(S) * Math.abs(S) ** 0.8]
+    })
+    o.push({ p: edge(0, 0), w: T, inner: edge(T, t) })
   }
   switch (c) {
     case 'W': { const q = W / 4.6; thick([x0 + q * 0.6, u], [x0 + q * 1.5, y0]); thin([x0 + q * 1.5, y0], [x0 + W / 2, y1 - H * 0.12]); thick([x0 + W / 2, y1 - H * 0.12], [x1 - q * 1.5, y0]); thin([x1 - q * 1.5, y0], [x1 - q * 0.6, u]); serif(x0 + q * 0.6, u); serif(x1 - q * 0.6, u); break }
@@ -96,7 +97,7 @@ function slab(c: string, x0: number, x1: number, y0: number, y1: number, T: numb
     case 'D': stem(l + e); thin([l, u], [x1 - W * 0.4, u]); thin([l, b], [x1 - W * 0.4, b]); o.push({ p: [[x1 - W * 0.42, u], [r, y1 - H * 0.26], [r, y0 + H * 0.26], [x1 - W * 0.42, b]], w: T }); break
     case 'R': stem(l + e); thin([l, u], [x1 - W * 0.4, u]); thin([l + e, m], [x1 - W * 0.4, m]); o.push({ p: [[x1 - W * 0.42, u], [r - W * 0.05, y1 - H * 0.16], [r - W * 0.05, m + H * 0.13], [x1 - W * 0.42, m]], w: T }); thick([x1 - W * 0.42, m], [r - W * 0.04, b]); serif(r - W * 0.02, b, T * 0.7); break
     case 'Y': { const a = (x0 + x1) / 2; thick([x0 + W * 0.2, u], [a, m]); thin([x1 - W * 0.17, u], [a, m]); thick([a, m], [a, y0]); serif(x0 + W * 0.2, u); serif(x1 - W * 0.17, u); serif(a, b); break }
-    case 'N': thin([x0 + W * 0.13, b], [x0 + W * 0.13, u]); thin([x1 - W * 0.13, b], [x1 - W * 0.13, u]); thick([x0 + W * 0.13, u], [x1 - W * 0.13, b]); serif(x0 + W * 0.13, b, W * 0.12); serif(x0 + W * 0.1, u, W * 0.12); serif(x1 - W * 0.13, u, W * 0.12); break
+    case 'N': thick([x0 + W * 0.13, b], [x0 + W * 0.13, u], [x1 - W * 0.13, b], [x1 - W * 0.13, u]); serif(x0 + W * 0.13, b, W * 0.12); serif(x0 + W * 0.1, u, W * 0.12); serif(x1 - W * 0.13, u, W * 0.12); break
   }
   return o
 }
@@ -151,8 +152,11 @@ function build(detail: boolean) {
     for (const [a, b] of FIELDS) front.block('stone', a, b, Z(z0), Z(z1), -back, 0.02, true)
     PIERS.forEach(([a, b], i) => front.block('stone', i ? a : -0.08, i < 2 ? b : L + 0.08, Z(z0), Z(z1), i % 2 ? 0 : -0.4, 0.09, true))
   }
-  for (const w of WORDS) for (const [c, x0, x1, y0, y1] of w.g) for (const { p, w: t } of slab(c, F(x0), F(x1), Z(y0), Z(y1), w.T, w.t, detail ? 16 : 8, detail || w.T > 0.12)) {
-    strokes(P.white, [p], { width: detail ? t : Math.max(t, 0.075), depth: 0, flat: true, place: (u, v) => field.p(u, v, 0.012) })
+  const least = detail ? 0 : 0.075, on = (q: Pt) => field.p(q[0], q[1], 0.012)
+  for (const w of WORDS) for (const [c, x0, x1, y0, y1] of w.g) for (const { p, w: t, inner } of slab(c, F(x0), F(x1), Z(y0), Z(y1), Math.max(w.T, least), Math.max(w.t, least), detail ? 16 : 8, detail || w.T > 0.12)) {
+    if (inner) for (let i = 1; i < p.length; i++) P.white.quad(on(p[i - 1]), on(p[i]), on(inner[i]), on(inner[i - 1]))
+    // Thick stems and thin bars all end at the letter's own head and foot.
+    else strokes(P.white, [p], { width: t, depth: 0, flat: true, lines: [Z(y0) + t / 2, Z(y1) - t / 2], place: (u, v) => on([u, v]) })
   }
 
   // ---- Cornice of painted metal: frieze, brackets, deep fascia and two raised blocks

@@ -432,7 +432,7 @@ function build(det: boolean) {
       quad(dark, -1.55, 1.55, 23.9, 40.2, 0.06)
       if (det) for (let i = 0; i < 10; i++) for (const s of [-1.15, 1.15]) for (const dz of [0.1, 0.7]) quad(rim, s - 0.2, s + 0.2, 38.25 - i * 1.494 + dz, 38.25 - i * 1.494 + dz + 0.4, 0.1)
       ;[...'LACKAWANNA'].forEach((ch, i) => {
-        strokes(neon, SANS[ch], { width: 0.21, depth: 0.14, flat: true, place: (x, y, w) => at((x - 0.4) * 1.16, 38.24 - i * 1.494 + y * 1.16, w) })
+        strokes(neon, SANS[ch], { lines: [0.105, 0.895], width: 0.21, depth: 0.14, flat: true, place: (x, y, w) => at((x - 0.4) * 1.16, 38.24 - i * 1.494 + y * 1.16, w) })
       })
       if (det) for (const s of [-1.75, 1.75]) quad(red, s - 0.2, s + 0.2, 21, 40.2, 0.2)
     })

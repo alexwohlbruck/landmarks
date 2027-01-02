@@ -233,7 +233,7 @@ function build(fine: boolean) {
   ;[...'REVOLUTION'].forEach((c, i) => {
     const base = 55.8 - 3.05 * i, h = 2.15, [thick, thin, width] = glyph(c)
     for (const [pen, weight] of [[thick, 0.2], [thin, 0.115]] as const)
-      strokes(k.parts[LETTER], pen.paths.map((p) => split(p, 0.2)), { width: weight, depth: 0, flat: true, place: (u, v, w) => {
+      strokes(k.parts[LETTER], pen.paths.map((p) => split(p, 0.2)), { lines: [0.1, 0.9], width: weight, depth: 0, flat: true, place: (u, v, w) => {
         const z = base + v * h, r = radius(z) * (fine ? 1 : 1.015) + 0.05 + w, t = C.turn + ((u - width / 2) * h) / radius(z)
         return [C.x + r * Math.cos(t), C.y + r * Math.sin(t), z]
       } })

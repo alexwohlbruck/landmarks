@@ -824,7 +824,7 @@ function letters(p: Part, plane: Plane, text: string, u0: number, v0: number, h:
   const tmp = new Part(), f = vsub(plane(0, 0, 1), plane(0, 0, 0))
   for (const c of text) {
     const [gw, paths] = SIGN_GLYPH[c]
-    if (paths.length) strokes(tmp, paths.map((q) => q.map(([x, y]): Pt => [u + (x + slant * (y - 0.5)) * h, v0 + (y - 0.5) * h])), { width: weight * h, depth, place: (a, b, d) => plane(a, b, w + d) })
+    if (paths.length) strokes(tmp, paths.map((q) => q.map(([x, y]): Pt => [u + (x + slant * (y - 0.5)) * h, v0 + (y - 0.5) * h])), { figure: c === '←' || c === '→', width: weight * h, depth, place: (a, b, d) => plane(a, b, w + d) })
     u += (gw + gap) * h
   }
   // only the letters' faces: their 10 cm edges are never seen

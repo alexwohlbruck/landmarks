@@ -149,7 +149,7 @@ function build() {
     (u, v, w) => [X1 + 0.35 + w * S, my - half + (u - L.left) * S, ZS + v * S], // NE face: reader's right is +y
   ]
   for (const place of faces) {
-    strokes(neon, L.stem.paths, { width: 0.125, depth: 0.04, place, back: true })
+    strokes(neon, L.stem.paths, { lines: [], width: 0.125, depth: 0.04, place, back: true })
     strokes(neon, L.fine.paths, { width: 0.06, depth: 0.04, place, back: true })
   }
 

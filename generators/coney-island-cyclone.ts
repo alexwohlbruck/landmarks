@@ -587,7 +587,7 @@ function glyph(c: string): Pt[][] {
 const WORD: [string, number][] = [['C', 0], ['Y', 1.18], ['C', 2.2], ['L', 3.52], ['O', 4.57], ['N', 5.89], ['E', 7.18]]
 type Place = (u: number, v: number, w: number) => V3
 /** Strokes; `depth` under 0.04 draws only their faces, for the low model and small signs. */
-const letter = (p: Part, paths: Pt[][], width: number, depth: number, place: Place) => strokes(p, paths, { width, depth, place, flat: depth < 0.04 })
+const letter = (p: Part, paths: Pt[][], width: number, depth: number, place: Place) => strokes(p, paths, { lines: [], width, depth, place, flat: depth < 0.04 })
 /** CYCLONE in the crest's letters, `cap` tall, from u = 0; bulbs along the strokes when given a part for them. */
 function word(p: Part, bulbs: Part | null, place: Place, cap: number, depth: number, back = p) {
   for (const [c, x] of WORD) {

@@ -342,10 +342,10 @@ function build(detail: boolean) {
     const put = (pieces: Piece[], s: number, z: number, h: number, hx = h) => { for (const q of pieces) for (let i = 1; i + 1 < q.length; i++) { const t = [q[0], q[i], q[i + 1]].map(([u, v]) => w.p(s + u * hx, z + v * h, face)); const [p0, p1, p2] = [q[0], q[i], q[i + 1]]; if ((p1[0] - p0[0]) * (p2[1] - p0[1]) - (p1[1] - p0[1]) * (p2[0] - p0[0]) > 0) P.gold.tri(t[0], t[1], t[2]); else P.gold.tri(t[2], t[1], t[0]) } }
     for (const [c, y] of SIGN) put(roman(c, detail), at(letter(y)), 4.23 - (grow - 1) * 0.26, CAP * grow, CAP)
     for (const c of diamonds) {
-      const h = detail ? 0.034 : 0.05, line = new Pen()
+      const h = detail ? 0.034 : 0.05, line = new Pen(), at0 = { width: h, depth: 0, flat: true, place: (u: number, v: number) => w.p(at(c) + u, 4.51 + v, face) }
       line.moveTo([-0.57, 0]).lineTo([0, 0.235]).lineTo([0.57, 0]).lineTo([0, -0.235]).lineTo([-0.57, 0])
-      if (detail) line.moveTo([-0.155, 0.09]).lineTo([-0.085, -0.15]).lineTo([0, 0.15]).lineTo([0.085, -0.15]).lineTo([0.155, 0.09])
-      strokes(P.gold, line.paths, { width: h, depth: 0, flat: true, place: (u, v) => w.p(at(c) + u, 4.51 + v, face) })
+      strokes(P.gold, line.paths, { ...at0, figure: true })
+      if (detail) strokes(P.gold, new Pen().moveTo([-0.155, 0.09]).lineTo([-0.085, -0.15]).lineTo([0, 0.15]).lineTo([0.085, -0.15]).lineTo([0.155, 0.09]).paths, at0)
       if (!detail) put([[[-0.17, 0.12], [-0.1, 0.12], [-0.06, -0.15], [-0.1, -0.15]], [[-0.1, -0.15], [-0.06, -0.15], [0.035, 0.15], [-0.035, 0.15]], [[-0.035, 0.15], [0.035, 0.15], [0.1, -0.15], [0.06, -0.15]], [[0.06, -0.15], [0.1, -0.15], [0.17, 0.12], [0.1, 0.12]]], at(c), 4.51, 1)
     }
     // Striped awnings, nearly closed: a short slope and a valance, white and red by turns.

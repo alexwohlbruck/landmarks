@@ -234,7 +234,7 @@ function build(detail: boolean) {
       const t = word('BOWMAN GRAY STADIUM', 0.8), h = 14.6 / t.width
       for (const l of t.letters) {
         const pen = new Pen(); GLYPHS[l.ch][1](pen)
-        strokes(k, pen.paths, { width: 0.2, depth: 0.08, place: (x, y, d) => {
+        strokes(k, pen.paths, { lines: [0.1, 0.9], width: 0.2, depth: 0.08, place: (x, y, d) => {
           const s = 2.6 + (l.x + x * l.k) * h, a = s / front
           return [P[1][0] + (P[2][0] - P[1][0]) * a + 0.03 + d, P[1][1] + (P[2][1] - P[1][1]) * a, 15.65 + y * l.k * h]
         } })
@@ -405,7 +405,7 @@ function build(detail: boolean) {
     const sign = word('BOWMAN GRAY'), H = 1.08, R = 11.4, zR = bz1 + 0.86 - R, k0 = 8.3 / (sign.width * H)
     for (const l of sign.letters) {
       const pen = new Pen(); GLYPHS[l.ch][1](pen)
-      strokes(neon, pen.paths, { width: 0.19, depth: 0.16, back: true, place: (x, y, d) => {
+      strokes(neon, pen.paths, { lines: [0.095, 0.905], width: 0.19, depth: 0.16, back: true, place: (x, y, d) => {
         const a = ((l.x + x) * k0 * H - 4.15) / R, q = R + y * H
         const local: V3 = [sc + q * Math.sin(a), fv - 0.12 - d, zR + q * Math.cos(a)]
         return local
@@ -413,7 +413,7 @@ function build(detail: boolean) {
     }
     if (detail) {
       const t = word('STADIUM'), h = 0.56, k1 = 2.95 / (t.width * h)
-      for (const l of t.letters) { const pen = new Pen(); GLYPHS[l.ch][1](pen); strokes(neon, pen.paths, { width: 0.17, depth: 0.15, place: (x, y, d) => [sc - 1.475 + (l.x + x) * k1 * h, fv - 0.05 - d, bz1 - 0.02 + y * h] }) }
+      for (const l of t.letters) { const pen = new Pen(); GLYPHS[l.ch][1](pen); strokes(neon, pen.paths, { lines: [0.085, 0.915], width: 0.17, depth: 0.15, place: (x, y, d) => [sc - 1.475 + (l.x + x) * k1 * h, fv - 0.05 - d, bz1 - 0.02 + y * h] }) }
     }
 
     // ---- Openings ----

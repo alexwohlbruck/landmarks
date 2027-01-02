@@ -203,7 +203,7 @@ function build(detail: boolean) {
     flat(white, front, disc, 0.06)
     const r = 0.5, pts: Pt[] = [[-0.12, -0.72]]
     for (let i = 0; i <= 8; i++) { const q = Math.PI * (1.18 - (1.12 * i) / 8); pts.push([r * Math.cos(q), r * Math.sin(q) + 0.08]) }
-    strokes(roof, [pts], { width: 0.24, depth: 0.12, place: (u: number, v: number, w: number): V3 => front.P(c[0] + u, c[1] + v, 0.14 + w), back: true })
+    strokes(roof, [pts], { figure: true, width: 0.24, depth: 0.12, place: (u: number, v: number, w: number): V3 => front.P(c[0] + u, c[1] + v, 0.14 + w), back: true })
     plate(roof, front, [[c[0] + 0.12, c[1] + 0.12], [c[0] + 0.92, c[1] + 0.12], [c[0] + 0.55, c[1] - 0.42]], 0.14, 0.26, true)
   }
   // flanks beside the portico

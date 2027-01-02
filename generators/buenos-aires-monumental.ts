@@ -862,16 +862,16 @@ function buildDetail() {
     plate(white, shield, -0.1, 0.28, crest)
     plate(red, [[0.05, 0.84], [0.36, 0.88], [0.56, 0.9], [0.84, 0.66], [0.56, 0.17], [0.1, 0.17]], -0.2, 0.36, crest)
     plate(red, [[-0.71, -0.3], [-0.6, -0.12], [-0.1, -0.2], [0.09, -0.5], [-0.21, -1.02], [-0.38, -0.88], [-0.6, -0.55]], -0.2, 0.36, crest)
-    const disc = Array.from({ length: 18 }, (_, i): Pt => [0.02 + 0.56 * Math.cos((i / 18) * 2 * Math.PI), 0.02 + 0.56 * Math.sin((i / 18) * 2 * Math.PI)])
+    const disc = Array.from({ length: 16 }, (_, i): Pt => [0.02 + 0.56 * Math.cos((i / 16) * 2 * Math.PI), 0.02 + 0.56 * Math.sin((i / 16) * 2 * Math.PI)])
     plate(white, disc, -0.3, 0.44, crest)
     const m = (u: number, v: number, w: number) => crest(0.02 + u * 0.52, 0.02 + v * 0.52, w)
     const pen = new Pen()
-    pen.moveTo([-0.12, 0.9]).arc([0, 0], Math.PI - 0.27, 9)
-    pen.moveTo([-0.17, -0.66]).lineTo([-0.17, 0.55]).quadTo([-0.62, 0.4], [-0.55, -0.4], 4)
+    pen.moveTo([-0.12, 0.9]).arc([0, 0], Math.PI - 0.27, 6)
+    pen.moveTo([-0.17, -0.66]).lineTo([-0.17, 0.55]).quadTo([-0.62, 0.4], [-0.55, -0.4], 3)
     pen.moveTo([-0.56, 0]).lineTo([-0.17, 0])
     pen.moveTo([0.09, -0.97]).lineTo([0.09, 0.9]).lineTo([0.38, 0.84]).lineTo([0.38, 0.02]).lineTo([0.2, -0.04]).lineTo([0.4, -0.9])
-    pen.moveTo([0.64, -0.74]).lineTo([0.64, 0.62]).quadTo([1.02, 0.36], [0.92, -0.1], 4).lineTo([0.68, -0.3])
-    strokes(seats, pen.paths, { width: 0.18, depth: 0.52, place: (u, v, w) => m(u, v, w) })
+    pen.moveTo([0.64, -0.74]).lineTo([0.64, 0.62]).quadTo([1.02, 0.36], [0.92, -0.1], 3).lineTo([0.68, -0.3])
+    strokes(seats, pen.paths, { lines: [], width: 0.18, depth: 0.52, place: (u, v, w) => m(u, v, w) })
     // the name under it
     const wall = (sc: number, x0: number, z0: number) => (u: number, v: number, w: number): V3 => [x0 + u * sc, -Y - 0.5 - w, z0 + v * sc]
     mas(white, white, wall(1.9, -2.28, 6.6), 0.16)
@@ -1018,13 +1018,13 @@ const rad2 = (deg: number) => (deg * Math.PI) / 180
 type Place = (u: number, v: number, w: number) => V3
 /** "Mâs", cap height 1, traced from logo: a heavy round grotesque. The hat has its own colour on the video wall. */
 function mas(p: Part, hat: Part, place: Place, depth: number) {
-  const st = (paths: Pt[][], width: number, q = p) => strokes(q, paths, { width, depth, place: (u, v, w) => place(u, v, w) })
+  const st = (paths: Pt[][], width: number, q = p, lines: number[] = [], figure = false) => strokes(q, paths, { lines, figure, width, depth, place: (u, v, w) => place(u, v, w) })
   st(new Pen().moveTo([0.11, 0]).lineTo([0.11, 1]).paths, 0.22)
   st(new Pen().moveTo([0.95, 0]).lineTo([0.95, 1]).paths, 0.22)
-  st(new Pen().moveTo([0.24, 0.98]).lineTo([0.53, 0.27]).lineTo([0.82, 0.98]).paths, 0.24)
+  st(new Pen().moveTo([0.24, 0.98]).lineTo([0.53, 0.27]).lineTo([0.82, 0.98]).paths, 0.24, p, [0.2])
   st(new Pen().circle([1.47, 0.32], 0.23, 0.23, 10).paths, 0.19)
   st(new Pen().moveTo([1.75, 0]).lineTo([1.75, 0.65]).paths, 0.17)
-  st(new Pen().moveTo([1.26, 0.77]).lineTo([1.48, 0.96]).lineTo([1.7, 0.77]).paths, 0.13, hat)
+  st(new Pen().moveTo([1.26, 0.77]).lineTo([1.48, 0.96]).lineTo([1.7, 0.77]).paths, 0.13, hat, [], true)
   st(new Pen().moveTo([2.32, 0.5]).quadTo([2.24, 0.62], [2.1, 0.58], 2).quadTo([1.9, 0.5], [2.02, 0.38], 2).lineTo([2.24, 0.28]).quadTo([2.38, 0.14], [2.18, 0.07], 2).quadTo([2.02, 0.04], [1.93, 0.17], 2).paths, 0.15)
 }
 /** The swelling arc over the name. */

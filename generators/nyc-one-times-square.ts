@@ -412,7 +412,7 @@ export function build(det: boolean) {
         if (ch === ' ') { u0 += space; continue }
         const p = new Pen(), u1 = u0
         WORD[ch][1](p)
-        strokes(white, p.paths, { width: K, depth: 0.04, flat: true, place: (u, v, w) => place(u1 + u, v, w) })
+        strokes(white, p.paths, { lines: [K / 2, 1 - K / 2], width: K, depth: 0.04, flat: true, place: (u, v, w) => place(u1 + u, v, w) })
         if (ch === 'e') strokes(white, [[[0.12, 0.47], [0.98, 0.47]]], { width: 0.17, depth: 0.04, flat: true, place: (u, v, w) => place(u1 + u, v, w) })
         u0 += WORD[ch][0] + gap
       }

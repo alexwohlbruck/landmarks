@@ -338,7 +338,7 @@ function trident(p: Part) {
 }
 
 function build(detail: boolean): Layer[] {
-  ARC = detail ? 16 : 8
+  ARC = detail ? 16 : 6
   const wall = new Part(), win = new Part(), teal = new Part(), roof = new Part(), rust = new Part(), gold = new Part()
 
   // ------------------------------------------------------------ podium: a ground storey, a white parapet band, the

@@ -587,9 +587,9 @@ function signs(P: Parts, fine: boolean, bead: (c: V3, r: number) => void) {
   for (const u of [-W / 2 - 0.15, W / 2 + 0.15]) { const q = east(u, 0, -0.1); const a: V3 = [q[0], q[1], 0], b: V3 = [q[0], q[1], z0 + H]; if (fine) beam(white, a, b, [0, 1, 0], 0.34); else rod(white, a, b, 0.45) }
   const cap = 1.2, word = [...'BELMONT PARK'], full = word.reduce((s, c) => s + eastGlyph(c)[1], 0) * cap
   let x = -full / 2
-  for (const c of word) { const [g, a] = eastGlyph(c); strokes(white, lay(g, x, cap, cap, 0.78), { width: 0.25 * cap, depth: 0.03, place: east, flat: true }); x += a * cap }
+  for (const c of word) { const [g, a] = eastGlyph(c); strokes(white, lay(g, x, cap, cap, 0.78), { lines: [], width: 0.25 * cap, depth: 0.03, place: east, flat: true }); x += a * cap }
   if (fine) {
-    for (const [t, c] of [['SD', -5.45], ['CA', 4.8]] as [string, number][]) { let u = c; for (const l of t) { const [g, a] = eastGlyph(l); strokes(teal, lay(g, u, 0.5, 0.5, 1.25), { width: 0.1, depth: 0.03, place: east, flat: true }); u += a * 0.5 } panel(teal, east, c, c + 0.65, 1, 1.09, 0.03) }
+    for (const [t, c] of [['SD', -5.45], ['CA', 4.8]] as [string, number][]) { let u = c; for (const l of t) { const [g, a] = eastGlyph(l); strokes(teal, lay(g, u, 0.5, 0.5, 1.25), { lines: [], width: 0.1, depth: 0.03, place: east, flat: true }); u += a * 0.5 } panel(teal, east, c, c + 0.65, 1, 1.09, 0.03) }
     for (const v of [0.22, H - 0.3]) panel(white, east, -W / 2 + 0.75, W / 2 - 0.75, v, v + 0.07, 0.02)
     for (const [u, s] of [[-W / 2, 1], [W / 2, -1]]) for (const [v, t] of [[0, 1], [H, -1]]) poly(teal, [east(u, v, 0.02), east(u + s * 0.8, v, 0.02), east(u, v + t * 0.8, 0.02)], [1, 0, 0])
   }
@@ -607,7 +607,7 @@ function signs(P: Parts, fine: boolean, bead: (c: V3, r: number) => void) {
   for (const u of [-1.85, 1.85]) { const a = put(u, -base, -0.12), b = put(u, 2, -0.12); if (fine) beam(red, a, b, n, 0.36, 0.24, true); else rod(red, a, b, 0.4) }
   poly(white, [put(-1.72, 0, 0), put(1.72, 0, 0), put(1.72, 0, -0.25), put(-1.72, 0, -0.25)], [0, 0, -1])
   const letters: [string, number][] = [['B', 275], ['E', 365], ['L', 450], ['M', 520], ['O', 640], ['N', 730], ['T', 822]]
-  for (const [c, a] of letters) { const [u, v] = px(a, 411), sc = 150 / 255; strokes(neon, lay(cornerGlyph(c), u, sc, sc, v), { width: 0.115 * sc * (fine ? 1.05 : 1.35), depth: 0.05, place: put, flat: !fine }) }
+  for (const [c, a] of letters) { const [u, v] = px(a, 411), sc = 150 / 255; strokes(neon, lay(cornerGlyph(c), u, sc, sc, v), { lines: [], width: 0.115 * sc * (fine ? 1.05 : 1.35), depth: 0.05, place: put, flat: !fine }) }
   // The bulbs along the humps.
   for (let k = 0; k < hump.length; k += fine ? 1 : 2) bead(add(put(hump[k][0], hump[k][1], 0.1), [0, 0, 0.03]), fine ? 0.06 : 0.12)
   if (fine) {
@@ -628,7 +628,7 @@ function signs(P: Parts, fine: boolean, bead: (c: V3, r: number) => void) {
     for (const [text, a, b, c, h] of [['FOOD', 150, 312, 608, 40], ['PLUNGE', 142, 360, 735, 44], ['RETAIL', 803, 1002, 614, 42], ['AMUSEMENTS', 595, 1010, 742, 46]] as [string, number, number, number, number][]) {
       const wide = [...text].reduce((s, l) => s + eastGlyph(l, true)[1], 0), [u0, v] = px(a, c), k = (b - a) / 255 / wide
       let u = u0
-      for (const l of text) { const [g, adv] = eastGlyph(l, true); strokes(teal, lay(g, u, k, h / 255, v), { width: 0.034, depth: 0.02, place: put, flat: true }); u += adv * k }
+      for (const l of text) { const [g, adv] = eastGlyph(l, true); strokes(teal, lay(g, u, k, h / 255, v), { lines: [], width: 0.034, depth: 0.02, place: put, flat: true }); u += adv * k }
     }
     // The trellis behind the humps.
     for (let k = 0; k < 14; k++) { const a = 165 + k * 62, [u] = px(a, 0), i = hump.findIndex((q) => q[0] >= u); if (i > 0 && a < 1000) { const top = Math.min(hump[i][1], hump[i - 1][1]) - 0.06, low = a < 270 || a > 885 ? px(0, 392)[1] : px(0, 200)[1]; if (top > low) panel(P.grey, put, u - 0.09, u + 0.09, low, top, 0.012) } }
@@ -639,7 +639,7 @@ function signs(P: Parts, fine: boolean, bead: (c: V3, r: number) => void) {
     const q = (a: number, b: number): Pt => [(a - 478) / 440, (640 - b) / 440]
     panel(red, gd, -0.72, 0.72, 0, 1.5, 0); panel(white, gd, -0.63, 0.63, 0.09, 1.41, 0.015); poly(white, [gd(-0.72, 0, -0.06), gd(0.72, 0, -0.06), gd(0.72, 1.5, -0.06), gd(-0.72, 1.5, -0.06)], mul(gn, -1))
     for (const u of [-0.6, 0.6]) rod(black, gd(u, -Z(3.75), -0.1), gd(u, 1.4, -0.1), 0.1)
-    const ink = (paths: Pt[][], width: number) => strokes(black, paths, { width, depth: 0.03, place: gd, flat: true })
+    const ink = (paths: Pt[][], width: number, figure = false) => strokes(black, paths, { lines: [], figure, width, depth: 0.03, place: gd, flat: true })
     let gx = q(330, 0)[0]
     for (const c of 'GIANT') {
       const g = c === 'G' ? new Pen().moveTo([0.6, 0.78]).cubicTo([0.46, 0.98], [0.1, 0.9], [0.1, 0.5], 4).cubicTo([0.1, 0.06], [0.6, 0.04], [0.62, 0.46], 4).lineTo([0.38, 0.46]).paths : c === 'I' ? new Pen().moveTo([0.1, 0]).lineTo([0.1, 1]).paths : eastGlyph(c)[0]
@@ -650,7 +650,7 @@ function signs(P: Parts, fine: boolean, bead: (c: V3, r: number) => void) {
     for (const c of 'DIPPER') {
       const w = c === 'I' ? 0.2 : 0.58, tall = 0.36 - dx * 0.02, g = c === 'I' ? new Pen().moveTo([0.1, 0]).lineTo([0.1, 1]).paths : c === 'R' ? new Pen().moveTo([0.13, 0]).lineTo([0.13, 0.9]).lineTo([0.3, 0.9]).cubicTo([0.56, 0.9], [0.56, 0.45], [0.3, 0.45], 4).lineTo([0.13, 0.45]).moveTo([0.3, 0.45]).cubicTo([0.5, 0.2], [0.7, -0.1], [1.25, -0.02], 5).paths : eastGlyph(c)[0]
       const [u0, v0] = q(232, 424)
-      ink(g.map((r) => r.map(([a, b]) => { const u = u0 + dx + a * 0.3; return [u, v0 + rise(u - u0) + b * tall] as Pt })), 0.052); dx += w * 0.33
+      ink(g.map((r) => r.map(([a, b]) => { const u = u0 + dx + a * 0.3; return [u, v0 + rise(u - u0) + b * tall] as Pt })), 0.052, true); dx += w * 0.33
     }
     ink([[q(230, 252), q(230, 130)]], 0.02); poly(black, [gd(...q(240, 135), 0.03), gd(...q(240, 208), 0.03), gd(...q(310, 175), 0.03), gd(...q(375, 172), 0.03), gd(...q(310, 150), 0.03)], gn)
     panel(red, gd, ...([q(466, 0)[0], q(698, 0)[0], q(0, 458)[1], q(0, 358)[1]] as [number, number, number, number]), 0.03)

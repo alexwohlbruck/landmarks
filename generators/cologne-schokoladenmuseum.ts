@@ -724,7 +724,7 @@ function build(hi: boolean) {
       u: [0.92, (p) => { p.moveTo([0.72, 1]).lineTo([0.72, 0]); p.moveTo([0.13, 0.95]).lineTo([0.13, 0.45]).cubicTo([0.13, -0.05], [0.65, 0], [0.72, 0.4], 4) }],
       m: [1.4, (p) => { p.moveTo([0.13, 0]).lineTo([0.13, 0.95]); for (const x of [0.13, 0.65]) p.moveTo([x, 0.6]).cubicTo([x + 0.05, 0.95], [x + 0.52, 1.05], [x + 0.52, 0.6], 3).lineTo([x + 0.52, 0]) }],
     }
-    const word = (text: string, y: number, z: number) => { let u = 0; for (const c of text) { const [adv, draw] = G[c], p = new Pen(); draw(p); strokes(win, p.paths, { width: w, depth: 0.09, place: put(1.66 + u * z, y, z) }); u += adv } }
+    const word = (text: string, y: number, z: number) => { let u = 0; for (const c of text) { const [adv, draw] = G[c], p = new Pen(); draw(p); strokes(win, p.paths, { lines: [0.13, 0.86], width: w, depth: 0.09, place: put(1.66 + u * z, y, z) }); u += adv } }
     word('schokoladen', 1.32, 0.5); word('museum', 0.6, 0.5)
   }
 

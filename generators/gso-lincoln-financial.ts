@@ -185,8 +185,8 @@ export function crownBay(w: Wall, o: Crown, mat = w.k.main) {
 }
 
 /** Letters laid on a wall: `at` is the middle of the line at its foot, `h` the capitals' height. */
-export function write(w: Wall, mat: string, paths: Pt[][], width: number, s: number, z: number, h: number, d: number, stroke: number, depth: number, flat = true) {
-  strokes(w.k.parts[mat], paths, { width: stroke, depth, flat, place: (u, v, n) => w.p(s + (u - width / 2) * h, z + v * h, d + n) })
+export function write(w: Wall, mat: string, paths: Pt[][], width: number, s: number, z: number, h: number, d: number, stroke: number, depth: number, flat = true, lines?: number[]) {
+  strokes(w.k.parts[mat], paths, { lines, width: stroke, depth, flat, place: (u, v, n) => w.p(s + (u - width / 2) * h, z + v * h, d + n) })
 }
 
 // ---- The building

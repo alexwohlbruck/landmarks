@@ -207,8 +207,8 @@ export function tower(at: Pt, z0: number, look: number, P: TowerParts, fine: boo
     const leaf = new Pen(), m = (base + tip) / 2
     leaf.moveTo([s * base, 0]).quadTo([s * (m - fat * 1.25), h * 0.55], [s * tip, h], k).quadTo([s * (m + fat * 1.25), h * 0.42], [s * (base + 0.02), 0], k)
     if (fine && !tip) leaf.moveTo([0, 0]).lineTo([0, h])
-    strokes(P.tiara, leaf.paths, { width: fine ? 0.06 : 0.15, depth: 0.06, place: rim, back: true, flat: !fine })
-    if (!fine) strokes(P.tiara, leaf.paths, { width: 0.15, depth: 0.06, place: (u, v, w) => rim(-u, v, -w), flat: true })
+    strokes(P.tiara, leaf.paths, { figure: true, width: fine ? 0.06 : 0.15, depth: 0.06, place: rim, back: true, flat: !fine })
+    if (!fine) strokes(P.tiara, leaf.paths, { figure: true, width: 0.15, depth: 0.06, place: (u, v, w) => rim(-u, v, -w), flat: true })
   }
 }
 

@@ -174,7 +174,7 @@ const FONT: Record<string, Letter> = {
 function letter(face: Face, c: string, u: number, v: number, h: number, depth: number, k = 1) {
   const [, draw, lights] = FONT[c], pen = new Pen()
   draw(pen, detail ? 3 : 2)
-  strokes(steel, pen.paths, { width: k < 1 ? 0.2 : 0.24, depth, place: (a, b, w) => face(u + a * h * k, v + b * h, w), flat: !detail })
+  strokes(steel, pen.paths, { lines: [0.12, 0.88], width: k < 1 ? 0.2 : 0.24, depth, place: (a, b, w) => face(u + a * h * k, v + b * h, w), flat: !detail })
   if (detail) for (const [a, b] of lights) shape4(bulbs, face, u + a * h * k, v + b * h, 0.055 * h + 0.008, depth + 0.02)
 }
 /** A bulb: a small diamond on the letter's face. */

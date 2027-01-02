@@ -278,7 +278,7 @@ function logo(b: number, z: number, width: number) {
   shape(red, f, path(B_OUT).map(k), 0.14)
   for (const h of B_HOLES) shape(yellow, f, path(h).map(k), 0.16)
   shape(red, f, path(STAR).map(k), 0.14)
-  for (const [w, q] of SCRIPT) strokes(red, [path(q).map(k)], { width: w * 1.15 * MARK.px * W, depth: 0.14, flat: true, place: f })
+  for (const [w, q] of SCRIPT) strokes(red, [path(q).map(k)], { lines: [], width: w * 1.15 * MARK.px * W, depth: 0.14, flat: true, place: f })
 }
 
 // ---------------------------------------------------------------------------

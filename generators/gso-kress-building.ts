@@ -220,7 +220,7 @@ function build(detail: boolean) {
     for (const [a, b] of [[-8.45, -2.62], [2.55, 8.35]]) for (const z of [4.42, 4.58, 4.74, 4.9]) front.block('white', at(a), at(b), z, z + 0.09, 0, 0.05, true)
     for (const y of [-8.92, 8.8]) { front.rect('ochre', at(y) - 0.32, at(y) + 0.32, 4.35, 4.95, 0.02); front.rect('green', at(y) - 0.27, at(y) + 0.27, 4.4, 4.9, 0.03); plate(P.orange, front, round(0.2, 4.7, at(y) - 0.06, 8), 0.05); plate(P.ochre, front, round(0.08, 4.7, at(y) - 0.06, 6), 0.06) }
     const [thick, thin] = cut()
-    for (const [q, width] of [[thick, 0.13], [thin, 0.055]] as [Pen, number][]) strokes(P.board, q.paths, { width, depth: 0, flat: true, place: (u, v) => front.p(at(0) + u * 0.29, 4.5 + v * 0.29, 0.02) })
+    for (const [q, width] of [[thick, 0.13], [thin, 0.055]] as [Pen, number][]) strokes(P.board, q.paths, { lines: [width / 2 - 0.0075, 1.0075 - width / 2], width, depth: 0, flat: true, place: (u, v) => front.p(at(0) + u * 0.29, 4.5 + v * 0.29, 0.02) })
     for (const y of [-3.33, 3.3]) plate(P.brown, front, ([[-0.24, 4.1], [0.24, 4.1], [0.1, 4.2], [0, 4.33], [-0.1, 4.2]] as Pt[]).map(([u, v]) => [at(y) + u, v]), 0.22, 0.1, true)
   }
   front.block('brown', at(-8.55), at(8.62), 3.82, 4.1, 0, 0.26, true)

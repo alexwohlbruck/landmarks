@@ -41,12 +41,13 @@ function split(paths: Pt[][], max: number): Pt[][] {
     return Array.from({ length: k }, (_, j) => [a[0] + (q[0] - a[0]) * (j + 1) / k, a[1] + (q[1] - a[1]) * (j + 1) / k] as Pt)
   }))
 }
-export type SetOptions = { width: number; depth: number; detail: boolean; max?: number; back?: boolean }
+export type SetOptions = { width: number; depth: number; detail: boolean; max?: number; back?: boolean; lines?: number[] }
+const CAPS = new Set(Object.values(CONDENSED))
 /** One letter with its lower left corner at the place's origin. */
 export function letter(part: Part, g: Glyph, place: Place, o: SetOptions) {
   const pen = new Pen()
   g[1](pen, o.detail ? 3 : 1)
-  strokes(part, o.max ? split(pen.paths, o.max) : pen.paths, { width: o.width, depth: o.depth, place, flat: !o.detail, back: o.back })
+  strokes(part, o.max ? split(pen.paths, o.max) : pen.paths, { width: o.width, depth: o.depth, place, flat: !o.detail, back: o.back, lines: o.lines ?? (CAPS.has(g) ? [0.085, 0.915] : undefined) })
 }
 /** A word from u = 0, `gap` between letters and `space` for a blank; returns its width in cap heights. */
 export function word(part: Part, font: Record<string, Glyph>, text: string, place: Place, o: SetOptions, gap = 0.12, space = 0.3) {
