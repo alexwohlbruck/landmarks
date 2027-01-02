@@ -18,7 +18,8 @@ the inspector are also shortcuts to the tag filter. Place filters include descen
 includes Carowinds and Camp North End. Models are assigned to explicit places,
 not whichever city happens to be closest.
 
-Click a cluster to zoom into its area, then select a point, a map model, or a
+Landmarks are points, gathered into numbered clusters, until zoom 15, where the
+map draws buildings and models at full height. Click a cluster to zoom into its area, then select a point, a map model, or a
 search result. Filters thin out the points and clusters; the models themselves
 stay on the map. **Reset view** clears the filters and fits the collection. On a
 phone, tapping the search box opens the list full height; selecting a landmark

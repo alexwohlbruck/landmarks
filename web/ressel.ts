@@ -47,6 +47,8 @@ export interface ResselMap {
     setLimits(limits: { maxPitch?: number; maxZoom?: number }): void
   }
   readonly settled: boolean
+  /** What the last frame was made of. */
+  readonly stats?: { tiles: number }
   on<K extends keyof Events>(name: K, run: (event: Events[K]) => void): () => void
   setLook(look: Look): Promise<void>
   overlay(name: string, look?: object): Overlay

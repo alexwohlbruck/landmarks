@@ -5,8 +5,8 @@ import { covers, modelTriangles } from './map-pick'
 import { loadRessel, TILES, type CameraState, type Credit, type Insets, type Look, type MapRequest, type Overlay, type Position, type ResselMap, type Screen } from './ressel'
 import { terrainPatch, toLngLat } from './terrain-patch'
 
-/** Landmarks are models from here in, and points, gathered where they are close, further out. */
-const MODEL_ZOOM = 14
+/** From here in the engine draws buildings and landmarks at full height; from a level further out they lie flat. Until then landmarks are points, gathered where they are close. */
+const MODEL_ZOOM = 15
 const VIEW = { pitch: 60, bearing: -25 }
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -123,7 +123,11 @@ export class LandmarkMap {
     engine.on('camera', ({ camera }) => { this.camera = camera; this.turned(camera) })
     engine.on('credits', ({ credits }) => this.credit(credits))
     engine.on('error', ({ error }) => { failed = true; console.error(error); this.options.onStatus(OUTAGE, error) })
-    engine.on('status', ({ failing }) => { failed = failing > 0; if (failed) this.options.onStatus(OUTAGE) })
+    engine.on('status', ({ failing }) => {
+      failed = failing > 0
+      // The map can be used as soon as some of it is there; the rest comes in by itself.
+      if (failed) this.options.onStatus(OUTAGE); else if (engine.stats?.tiles) this.options.onStatus('')
+    })
     engine.on('settled', () => { if (!failed) this.options.onStatus('') })
     if (this.options.onSelect) engine.on('tap', ({ screen }) => void this.pick(engine, screen))
   }
@@ -183,10 +187,10 @@ export class LandmarkMap {
     this.engine?.camera.setCovered(covered)
   }
 
-  private go(camera: CameraState) {
+  private go(camera: CameraState, seconds?: number) {
     this.camera = camera
     this.framing = undefined
-    void this.engine?.camera.fly(camera, reducedMotion() ? { seconds: 0 } : {})
+    void this.engine?.camera.fly(camera, reducedMotion() ? { seconds: 0 } : { seconds })
   }
 
   /** Bring one landmark into view, as near as its size allows. */
@@ -205,6 +209,12 @@ export class LandmarkMap {
   fit(bounds: readonly [number, number, number, number][], { pitch = 0, maxZoom = 15, seconds = 0.9 } = {}) {
     if (!bounds.length) return
     const [west, south, east, north] = bounds.reduce(([w, s, e, n], b) => [Math.min(w, b[0]), Math.min(s, b[1]), Math.max(e, b[2]), Math.max(n, b[3])])
+    // Two ends of the world don't fit on one side of the globe: show the side with the most.
+    if (east - west > 180) {
+      const places = bounds.map(b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]), middle = (k: number) => places.map(p => p[k]).sort((a, b) => a - b)[places.length >> 1]
+      this.go({ center: { lon: middle(0), lat: middle(1) }, zoom: 2, pitch: 0, bearing: 0 }, seconds)
+      return
+    }
     const frame = () => void this.engine?.camera.show({ west, south, east, north }, { margin: 50, pitch, bearing: pitch ? VIEW.bearing : 0, maxZoom, seconds: reducedMotion() ? 0 : seconds })
     if (this.engine) frame(); else this.framing = frame
   }
