@@ -23,6 +23,35 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Caspar Vogt von Wierandt",
+      "kind": "person",
+      "role": "architect of the Renaissance palace (from 1548)",
+      "url": "https://de.wikipedia.org/wiki/Caspar_Vogt_von_Wierandt"
+    },
+    {
+      "name": "Wolf Caspar von Klengel",
+      "kind": "person",
+      "role": "architect of the top of the Hausmannsturm (1676)",
+      "url": "https://en.wikipedia.org/wiki/Wolf_Caspar_von_Klengel"
+    },
+    {
+      "name": "Gustav Dunger",
+      "kind": "person",
+      "role": "architect of the Neo-Renaissance rebuilding (1901)"
+    },
+    {
+      "name": "Gustav Frölich",
+      "kind": "person",
+      "role": "architect of the Neo-Renaissance rebuilding (1901)",
+      "url": "https://de.wikipedia.org/wiki/Gustav_Fr%C3%B6lich_(Architekt)"
+    },
+    {
+      "name": "Wilhelm Walther",
+      "kind": "person",
+      "role": "artist of the Fürstenzug mural",
+      "url": "https://de.wikipedia.org/wiki/Wilhelm_Walther_(K%C3%BCnstler)"
     }
   ],
   "references": [
@@ -181,6 +210,18 @@
       "url": "https://www.openstreetmap.org/relation/5764",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Residenzschloss Dresden (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Residenzschloss_Dresden",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fürstenzug (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/F%C3%BCrstenzug",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/dresden-residenzschloss.glb",

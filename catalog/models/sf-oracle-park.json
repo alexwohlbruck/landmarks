@@ -31,6 +31,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the ballpark, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "tags": [],
@@ -139,6 +145,12 @@
       "url": "https://naip-usdaonline.hub.arcgis.com/",
       "author": "USDA",
       "license": "Public domain"
+    },
+    {
+      "title": "Oracle Park (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Oracle_Park",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

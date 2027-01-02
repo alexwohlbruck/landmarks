@@ -31,6 +31,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the ballpark, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
+    },
+    {
+      "name": "Paul S. Devrouax",
+      "kind": "person",
+      "role": "architect of the ballpark, with HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Paul_S._Devrouax"
     }
   ],
   "tags": [],
@@ -145,6 +157,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:SEDCnats.jpg",
       "author": "Duane Lempke",
       "license": "CC0"
+    },
+    {
+      "title": "Nationals Park (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Nationals_Park",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

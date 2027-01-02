@@ -35,6 +35,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "EwingCole",
+      "kind": "organization",
+      "role": "architects of the ballpark"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the ballpark, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "references": [
@@ -193,6 +204,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Left_Field_at_Citizens_Bank_Park_(2371218993).jpg",
       "author": "Peter Bond from Providence, USA",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Citizens Bank Park (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Citizens_Bank_Park",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/phl-citizens-bank-park.glb",

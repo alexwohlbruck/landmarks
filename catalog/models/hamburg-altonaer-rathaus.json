@@ -26,6 +26,24 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Emil Brandt",
+      "kind": "person",
+      "role": "architect of the conversion to a town hall",
+      "url": "https://de.wikipedia.org/wiki/Emil_Brandt_(Architekt)"
+    },
+    {
+      "name": "Ernst Barlach",
+      "kind": "person",
+      "role": "sculptor of the north gable relief, with Karl Garbers",
+      "url": "https://en.wikipedia.org/wiki/Ernst_Barlach"
+    },
+    {
+      "name": "Karl Garbers",
+      "kind": "person",
+      "role": "sculptor of the north gable relief, with Ernst Barlach",
+      "url": "https://de.wikipedia.org/wiki/Karl_Garbers_(Bildhauer)"
     }
   ],
   "references": [
@@ -130,6 +148,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV, Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0)",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Altonaer Rathaus (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Altonaer_Rathaus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

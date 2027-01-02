@@ -35,6 +35,11 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Rob Schuurman",
+      "kind": "person",
+      "role": "architect of the stadium"
     }
   ],
   "references": [
@@ -199,6 +204,12 @@
       "url": "https://www.openstreetmap.org/relation/1458682",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Johan Cruyff Arena (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Johan_Cruyff_Arena",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/amsterdam-johan-cruijff-arena.glb",

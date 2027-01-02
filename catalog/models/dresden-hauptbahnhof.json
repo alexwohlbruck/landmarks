@@ -26,6 +26,30 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Ernst Giese",
+      "kind": "person",
+      "role": "architect of the station (1898)",
+      "url": "https://en.wikipedia.org/wiki/Ernst_Giese"
+    },
+    {
+      "name": "Paul Weidner",
+      "kind": "person",
+      "role": "architect of the station (1898)",
+      "url": "https://en.wikipedia.org/wiki/Paul_Weidner"
+    },
+    {
+      "name": "Arwed Rossbach",
+      "kind": "person",
+      "role": "architect of the station (1898)",
+      "url": "https://en.wikipedia.org/wiki/Arwed_Ro%C3%9Fbach"
+    },
+    {
+      "name": "Norman Foster",
+      "kind": "person",
+      "role": "architect of the renovation (2006)",
+      "url": "https://en.wikipedia.org/wiki/Norman_Foster"
     }
   ],
   "references": [
@@ -148,6 +172,12 @@
       "url": "https://www.geodaten.sachsen.de/",
       "author": "GeoSN",
       "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Dresden Hauptbahnhof (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Dresden_Hauptbahnhof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

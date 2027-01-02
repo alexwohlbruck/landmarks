@@ -28,6 +28,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Carl Rüdell",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://de.wikipedia.org/wiki/Carl_R%C3%BCdell"
+    },
+    {
+      "name": "Richard Odenthal",
+      "kind": "person",
+      "role": "architect of the church"
     }
   ],
   "references": [
@@ -96,6 +107,12 @@
       "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "St. Agnes (Köln) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/St._Agnes_(K%C3%B6ln)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

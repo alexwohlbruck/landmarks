@@ -27,6 +27,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Lüder von Bentheim",
+      "kind": "person",
+      "role": "architect of the Renaissance facade (from 1608)",
+      "url": "https://de.wikipedia.org/wiki/L%C3%BCder_von_Bentheim"
+    },
+    {
+      "name": "Gabriel von Seidl",
+      "kind": "person",
+      "role": "architect of the New Town Hall (1913)",
+      "url": "https://en.wikipedia.org/wiki/Gabriel_von_Seidl"
     }
   ],
   "references": [
@@ -215,6 +227,12 @@
       "url": "https://geodienste.bremen.de/wms_dop20_2023",
       "author": "Landesamt GeoInformation Bremen",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremer Rathaus (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Bremer_Rathaus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

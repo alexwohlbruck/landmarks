@@ -28,6 +28,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Peter Böhm",
+      "kind": "person",
+      "role": "architect of the arena",
+      "url": "https://de.wikipedia.org/wiki/Peter_B%C3%B6hm_(Architekt)"
     }
   ],
   "references": [
@@ -84,6 +90,12 @@
       "url": "https://www.wcs.nrw.de/geobasis/wcs_nw_dom",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Lanxess Arena (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Lanxess_Arena",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

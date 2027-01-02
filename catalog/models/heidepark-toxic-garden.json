@@ -21,6 +21,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster (1999)",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "references": [

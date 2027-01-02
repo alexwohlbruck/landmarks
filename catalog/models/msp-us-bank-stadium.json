@@ -34,6 +34,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "HKS",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/HKS,_Inc."
     }
   ],
   "references": [
@@ -114,6 +120,12 @@
       "url": "https://www.openstreetmap.org/way/743461508",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "U.S. Bank Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/U.S._Bank_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/msp-us-bank-stadium.glb",

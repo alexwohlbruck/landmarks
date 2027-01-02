@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Georg Poppe",
+      "kind": "person",
+      "role": "architect of the building (1902)",
+      "url": "https://en.wikipedia.org/wiki/Johann_Poppe"
     }
   ],
   "references": [
@@ -88,6 +94,12 @@
       "url": "https://geodienste.bremen.de/wms_dop20_2023",
       "author": "Landesamt GeoInformation Bremen",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremer Baumwollbörse (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Bremer_Baumwollb%C3%B6rse",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

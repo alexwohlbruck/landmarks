@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Walter Görig",
+      "kind": "person",
+      "role": "architect of the building (1928)",
+      "url": "https://de.wikipedia.org/wiki/Walter_G%C3%B6rig"
     }
   ],
   "references": [
@@ -101,6 +107,12 @@
       "url": "https://geodienste.bremen.de/wms_dop20_2023",
       "author": "Landesamt GeoInformation Bremen",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Die Glocke (Bremen) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Die_Glocke_(Bremen)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

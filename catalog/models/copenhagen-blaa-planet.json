@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "3XN",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/3XN"
     }
   ],
   "references": [
@@ -124,6 +130,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Den_Bl%C3%A5_Planet_(Amager).JPG",
       "author": "Orf3us",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "National Aquarium Denmark (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/National_Aquarium_Denmark",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

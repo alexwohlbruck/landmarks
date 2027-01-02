@@ -35,6 +35,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Ryu Choon-soo",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Ryu_Choon-soo"
     }
   ],
   "references": [
@@ -133,6 +139,12 @@
       "url": "https://www.openstreetmap.org/relation/2241251",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Seoul World Cup Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Seoul_World_Cup_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/seoul-world-cup-stadium.glb",

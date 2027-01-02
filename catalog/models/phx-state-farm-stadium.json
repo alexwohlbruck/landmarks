@@ -34,6 +34,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Peter Eisenman",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Peter_Eisenman"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the stadium, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "references": [
@@ -108,6 +120,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:University_of_Phoenix_Stadium.jpg",
       "author": "Ken Lund",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "State Farm Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/State_Farm_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/phx-state-farm-stadium.glb",

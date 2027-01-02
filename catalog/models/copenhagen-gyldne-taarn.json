@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "S&S Worldwide",
+      "kind": "organization",
+      "role": "manufacturer of the ride (1999)",
+      "url": "https://en.wikipedia.org/wiki/S&S_%E2%80%93_Sansei_Technologies"
     }
   ],
   "references": [
@@ -155,6 +161,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Tivoli_Amusement_Park,_Copenhagen,_Denmark_(pingnews)_(6610855185).jpg",
       "author": "pingnews.com",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Det Gyldne Tårn (Danish Wikipedia)",
+      "url": "https://da.wikipedia.org/wiki/Det_Gyldne_T%C3%A5rn",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

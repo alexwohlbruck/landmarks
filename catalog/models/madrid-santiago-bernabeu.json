@@ -35,6 +35,23 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Manuel Muñoz Monasterio",
+      "kind": "person",
+      "role": "architect of the original stadium",
+      "url": "https://es.wikipedia.org/wiki/Manuel_Mu%C3%B1oz_Monasterio"
+    },
+    {
+      "name": "Luis Alemany Soler",
+      "kind": "person",
+      "role": "architect of the original stadium"
+    },
+    {
+      "name": "Antonio Lamela",
+      "kind": "person",
+      "role": "architect of the expansion",
+      "url": "https://en.wikipedia.org/wiki/Antonio_Lamela"
     }
   ],
   "references": [
@@ -151,6 +168,12 @@
       "url": "https://www.openstreetmap.org/way/1446479375",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Bernabéu (stadium) (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Bernab%C3%A9u_(stadium)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/madrid-santiago-bernabeu.glb",

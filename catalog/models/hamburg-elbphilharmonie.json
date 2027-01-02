@@ -34,6 +34,18 @@
       "role": "first version",
       "model": "Claude Sonnet 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Herzog & de Meuron",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Herzog_&_de_Meuron"
+    },
+    {
+      "name": "Werner Kallmorgen",
+      "kind": "person",
+      "role": "architect of the warehouse (1963) the hall stands on",
+      "url": "https://de.wikipedia.org/wiki/Werner_Kallmorgen"
     }
   ],
   "references": [
@@ -144,6 +156,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Elbphilharmonie_-_Hamburg_03.jpg",
       "author": "H. Zell",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Elbphilharmonie (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Elbphilharmonie",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

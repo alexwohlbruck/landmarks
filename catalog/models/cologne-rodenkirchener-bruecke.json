@@ -21,6 +21,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Fritz Leonhardt",
+      "kind": "person",
+      "role": "engineer of the original bridge",
+      "url": "https://en.wikipedia.org/wiki/Fritz_Leonhardt"
+    },
+    {
+      "name": "Paul Bonatz",
+      "kind": "person",
+      "role": "architect of the original bridge",
+      "url": "https://en.wikipedia.org/wiki/Paul_Bonatz"
+    },
+    {
+      "name": "Hellmut Homberg",
+      "kind": "person",
+      "role": "engineer of the rebuilding (1954)",
+      "url": "https://de.wikipedia.org/wiki/Hellmut_Homberg"
     }
   ],
   "detail": "models/cologne-rodenkirchener-bruecke.detail.glb",
@@ -128,6 +146,12 @@
       "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Rheinbrücke Köln-Rodenkirchen (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Rheinbr%C3%BCcke_K%C3%B6ln-Rodenkirchen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/cologne-rodenkirchener-bruecke.glb",

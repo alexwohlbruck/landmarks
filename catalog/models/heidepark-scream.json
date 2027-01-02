@@ -22,6 +22,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Intamin",
+      "kind": "organization",
+      "role": "manufacturer of the ride (2003)",
+      "url": "https://en.wikipedia.org/wiki/Intamin"
     }
   ],
   "detail": "models/heidepark-scream.detail.glb",
@@ -103,6 +109,12 @@
       "title": "Gyro-Drop Scream (travel, free fall, braking, speed, turn of the gondola)",
       "url": "http://www.mathias-arp.de/scream-01-inhalt.html",
       "author": "Mathias Arp"
+    },
+    {
+      "title": "Scream (Heide-Park) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Scream_(Heide-Park)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/heidepark-scream.glb",

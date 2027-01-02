@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Lundgaard & Tranberg",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Lundgaard_&_Tranberg"
     }
   ],
   "references": [
@@ -118,6 +124,12 @@
       "title": "Axel Towers",
       "url": "https://commons.wikimedia.org/wiki/File:Axel_Towers.jpg",
       "author": "Orf3us",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Axel Towers (Danish Wikipedia)",
+      "url": "https://da.wikipedia.org/wiki/Axel_Towers",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

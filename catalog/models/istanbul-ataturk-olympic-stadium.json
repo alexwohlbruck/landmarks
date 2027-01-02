@@ -35,6 +35,16 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Michel Macary",
+      "kind": "person",
+      "role": "architect of the stadium"
+    },
+    {
+      "name": "Aymeric Zublena",
+      "kind": "person",
+      "role": "architect of the stadium"
     }
   ],
   "references": [
@@ -103,6 +113,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Emir_Ya%C5%9Far_20240803.jpg",
       "author": "Beşiktaş JK",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Atatürk Olympic Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Atat%C3%BCrk_Olympic_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/istanbul-ataturk-olympic-stadium.glb",

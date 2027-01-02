@@ -31,6 +31,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the ballpark, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "tags": [],
@@ -151,6 +157,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:View_of_Citi_Field_From_the_Top_of_the_Arthur_Ashe_Stadium_(9610310613)_(2).jpg",
       "author": "slgckgc",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Citi Field (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Citi_Field",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

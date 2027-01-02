@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Schmidt Hammer Lassen",
+      "kind": "organization",
+      "role": "architects of the building (1999)",
+      "url": "https://en.wikipedia.org/wiki/Schmidt_Hammer_Lassen"
     }
   ],
   "references": [
@@ -226,6 +232,12 @@
       "title": "The Black Diamond interior 04",
       "url": "https://commons.wikimedia.org/wiki/File:The_Black_Diamond_interior_04.jpg",
       "author": "Sintakso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Black Diamond (library) (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Black_Diamond_(library)",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

@@ -27,6 +27,24 @@
       "role": "procedural modeling",
       "model": "Claude Sonnet 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Heinrich Reinhardt",
+      "kind": "person",
+      "role": "architect of the station",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Reinhardt_(Architekt,_1868)"
+    },
+    {
+      "name": "Georg Süßenguth",
+      "kind": "person",
+      "role": "architect of the station",
+      "url": "https://de.wikipedia.org/wiki/Georg_S%C3%BC%C3%9Fenguth"
+    },
+    {
+      "name": "Horst von Bassewitz",
+      "kind": "person",
+      "role": "architect of the new concourse (1991)",
+      "url": "https://en.wikipedia.org/wiki/Horst_von_Bassewitz"
     }
   ],
   "references": [
@@ -143,6 +161,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Hamburg_Hauptbahnhof_(8522863816).jpg",
       "author": "Ingolf from Berlin, Deutschland",
       "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Hamburg Hauptbahnhof (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hamburg_Hauptbahnhof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

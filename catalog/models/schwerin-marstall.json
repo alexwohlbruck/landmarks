@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Georg Adolf Demmler",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Georg_Adolph_Demmler"
     }
   ],
   "references": [
@@ -161,6 +167,12 @@
       "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Schweriner Marstall (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Schweriner_Marstall",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -28,6 +28,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Friedrich Wilhelm Buttel",
+      "kind": "person",
+      "role": "architect of the 19th-century restoration and the spire",
+      "url": "https://de.wikipedia.org/wiki/Friedrich_Wilhelm_Buttel"
+    },
+    {
+      "name": "Pekka Salminen",
+      "kind": "person",
+      "role": "architect of the concert hall inside",
+      "url": "https://en.wikipedia.org/wiki/Pekka_Salminen"
     }
   ],
   "references": [

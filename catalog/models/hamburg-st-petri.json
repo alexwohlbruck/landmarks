@@ -28,6 +28,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Alexis de Chateauneuf",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://en.wikipedia.org/wiki/Alexis_de_Chateauneuf"
+    },
+    {
+      "name": "Hermann Peter Fersenfeldt",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://de.wikipedia.org/wiki/Hermann_Peter_Fersenfeldt"
+    },
+    {
+      "name": "Johann Hermann Maack",
+      "kind": "person",
+      "role": "architect of the spire",
+      "url": "https://de.wikipedia.org/wiki/Johann_Hermann_Maack"
     }
   ],
   "references": [
@@ -106,6 +124,12 @@
     {
       "title": "Hauptkirche St. Petri (Hamburg), Wikipedia",
       "url": "https://de.wikipedia.org/wiki/Hauptkirche_St._Petri_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptkirche Sankt Petri (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hauptkirche_Sankt_Petri",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }

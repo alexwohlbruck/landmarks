@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Alvar Aalto",
+      "kind": "person",
+      "role": "architect of the building (1961)",
+      "url": "https://en.wikipedia.org/wiki/Alvar_Aalto"
     }
   ],
   "references": [
@@ -71,6 +77,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Aalto_Hochhaus.JPG",
       "author": "bukk",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto-Hochhaus (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Aalto-Hochhaus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

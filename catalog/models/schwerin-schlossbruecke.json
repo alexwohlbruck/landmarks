@@ -27,6 +27,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Georg Adolph Demmler",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Georg_Adolph_Demmler"
+    },
+    {
+      "name": "Christian Genschow",
+      "kind": "person",
+      "role": "sculptor of the horse tamers",
+      "url": "https://en.wikipedia.org/wiki/Christian_Genschow"
     }
   ],
   "references": [
@@ -119,6 +131,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Schlossbruecke_Schwerin_01_09.jpg",
       "author": "Хрюша",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schlossbrücke (Schwerin) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Schlossbr%C3%BCcke_(Schwerin)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

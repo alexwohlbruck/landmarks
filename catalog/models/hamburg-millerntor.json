@@ -29,6 +29,16 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "agn Niederberghaus & Partner",
+      "kind": "organization",
+      "role": "architects of the stadium (2006)"
+    },
+    {
+      "name": "SHA Scheffler Helbich Architekten",
+      "kind": "organization",
+      "role": "architects of the main stand"
     }
   ],
   "references": [

@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Giovanni Salucci",
+      "kind": "person",
+      "role": "architect of the chapel (1824)",
+      "url": "https://en.wikipedia.org/wiki/Giovanni_Salucci"
     }
   ],
   "references": [
@@ -117,6 +123,12 @@
       "url": "https://opengeodata.lgl-bw.de",
       "author": "LGL-BW (2026), www.lgl-bw.de",
       "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "Grabkapelle auf dem Württemberg (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Grabkapelle_auf_dem_W%C3%BCrttemberg",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-grabkapelle.glb",

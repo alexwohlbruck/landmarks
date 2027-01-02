@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Paul Wallot",
+      "kind": "person",
+      "role": "architect of the building (1907)",
+      "url": "https://en.wikipedia.org/wiki/Paul_Wallot"
     }
   ],
   "references": [
@@ -154,6 +160,12 @@
       "url": "https://www.geodaten.sachsen.de/",
       "author": "GeoSN",
       "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Sächsisches Ständehaus (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/S%C3%A4chsisches_St%C3%A4ndehaus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

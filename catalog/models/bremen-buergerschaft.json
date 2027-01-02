@@ -25,6 +25,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Wassili Luckhardt",
+      "kind": "person",
+      "role": "architect of the building (1966)",
+      "url": "https://en.wikipedia.org/wiki/Wassili_Luckhardt"
+    },
+    {
+      "name": "Bernhard Heiliger",
+      "kind": "person",
+      "role": "artist of the cast reliefs on the facade",
+      "url": "https://en.wikipedia.org/wiki/Bernhard_Heiliger"
     }
   ],
   "references": [
@@ -99,6 +111,12 @@
       "url": "https://geodienste.bremen.de/wms_dop20_2023",
       "author": "Landesamt GeoInformation Bremen",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bremische Bürgerschaft (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Bremische_B%C3%BCrgerschaft",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -26,6 +26,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Otto Wanckel",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Otto_Wanckel"
+    },
+    {
+      "name": "Ottomar Reichelt",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Ottomar_Reichelt"
     }
   ],
   "references": [
@@ -118,6 +130,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Finanzministerialgeb%C3%A4ude_Dresden_2025-12-04_01.jpg",
       "author": "Leonhard Lenz",
       "license": "CC0-1.0"
+    },
+    {
+      "title": "Sächsisches Staatsministerium der Finanzen (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/S%C3%A4chsisches_Staatsministerium_der_Finanzen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

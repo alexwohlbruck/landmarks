@@ -25,6 +25,29 @@
       "role": "procedural modeling",
       "model": "Claude Sonnet 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Fritz Trautwein",
+      "kind": "person",
+      "role": "architect of the tower",
+      "url": "https://de.wikipedia.org/wiki/Fritz_Trautwein"
+    },
+    {
+      "name": "Rafael Behn",
+      "kind": "person",
+      "role": "architect of the tower, with Fritz Trautwein"
+    },
+    {
+      "name": "Fritz Leonhardt",
+      "kind": "person",
+      "role": "engineer of the tower",
+      "url": "https://en.wikipedia.org/wiki/Fritz_Leonhardt"
+    },
+    {
+      "name": "Jörg Schlaich",
+      "kind": "person",
+      "role": "engineer of the tower, with Fritz Leonhardt",
+      "url": "https://en.wikipedia.org/wiki/J%C3%B6rg_Schlaich"
     }
   ],
   "references": [

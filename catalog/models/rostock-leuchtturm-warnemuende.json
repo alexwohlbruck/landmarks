@@ -25,6 +25,12 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Karl Friedrich Kerner",
+      "kind": "person",
+      "role": "harbour engineer who built the lighthouse",
+      "url": "https://de.wikipedia.org/wiki/Karl_Friedrich_Kerner"
     }
   ],
   "references": [

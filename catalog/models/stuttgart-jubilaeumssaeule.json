@@ -25,6 +25,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Michael Knapp",
+      "kind": "person",
+      "role": "architect of the column (1846)",
+      "url": "https://en.wikipedia.org/wiki/Johann_Michael_Knapp"
+    },
+    {
+      "name": "Theodor Wagner",
+      "kind": "person",
+      "role": "sculptor of the reliefs and corner figures",
+      "url": "https://de.wikipedia.org/wiki/Theodor_Wagner_(Bildhauer)"
+    },
+    {
+      "name": "Ludwig von Hofer",
+      "kind": "person",
+      "role": "sculptor of the Concordia on top (1863)",
+      "url": "https://de.wikipedia.org/wiki/Ludwig_von_Hofer"
     }
   ],
   "references": [

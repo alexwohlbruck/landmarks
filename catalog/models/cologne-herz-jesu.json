@@ -28,6 +28,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Friedrich von Schmidt",
+      "kind": "person",
+      "role": "architect of the church (1895)",
+      "url": "https://en.wikipedia.org/wiki/Friedrich_von_Schmidt"
+    },
+    {
+      "name": "Wilhelm Hospelt",
+      "kind": "person",
+      "role": "architect in charge of the tower (1909)"
     }
   ],
   "references": [
@@ -102,6 +113,12 @@
       "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Herz-Jesu-Kirche (Köln) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Herz-Jesu-Kirche_(K%C3%B6ln)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

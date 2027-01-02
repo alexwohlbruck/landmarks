@@ -35,6 +35,22 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Viktor Sulčič",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Viktor_Sul%C4%8Di%C4%8D"
+    },
+    {
+      "name": "José Luis Delpini",
+      "kind": "person",
+      "role": "engineer of the stadium"
+    },
+    {
+      "name": "Raúl Bes",
+      "kind": "person",
+      "role": "architect of the stadium"
     }
   ],
   "references": [
@@ -121,6 +137,12 @@
       "url": "https://www.openstreetmap.org/way/105653198",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "La Bombonera (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/La_Bombonera",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/buenos-aires-la-bombonera.glb",

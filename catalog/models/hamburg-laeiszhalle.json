@@ -26,6 +26,18 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Martin Haller",
+      "kind": "person",
+      "role": "architect of the building (1908)",
+      "url": "https://en.wikipedia.org/wiki/Martin_Haller"
+    },
+    {
+      "name": "Emil Meerwein",
+      "kind": "person",
+      "role": "architect of the building (1908)",
+      "url": "https://en.wikipedia.org/wiki/Wilhelm_Emil_Meerwein"
     }
   ],
   "references": [
@@ -136,6 +148,12 @@
       "url": "https://www.openstreetmap.org/way/257675372",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Laeiszhalle (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Laeiszhalle",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

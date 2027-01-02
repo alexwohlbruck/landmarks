@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Joachim Busch",
+      "kind": "person",
+      "role": "architect of the building (1785)",
+      "url": "https://de.wikipedia.org/wiki/Johann_Joachim_Busch"
     }
   ],
   "references": [
@@ -101,6 +107,12 @@
       "url": "https://www.openstreetmap.org/way/210196832",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Markt (Schwerin) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Markt_(Schwerin)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

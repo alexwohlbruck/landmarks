@@ -26,6 +26,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Karl Roth",
+      "kind": "person",
+      "role": "architect of the building (1910)",
+      "url": "https://de.wikipedia.org/wiki/Karl_Roth_(Architekt)"
+    },
+    {
+      "name": "Edmund Bräter",
+      "kind": "person",
+      "role": "architect in charge of the building, with Karl Roth",
+      "url": "https://de.wikipedia.org/wiki/Edmund_Br%C3%A4ter"
     }
   ],
   "references": [

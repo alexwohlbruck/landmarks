@@ -25,6 +25,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Jörg Schlaich",
+      "kind": "person",
+      "role": "engineer who designed the tower",
+      "url": "https://en.wikipedia.org/wiki/J%C3%B6rg_Schlaich"
     }
   ],
   "references": [
@@ -93,6 +99,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Killesbergturm_februar_nachmittag.JPG",
       "author": "Ars662001",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Killesbergturm (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Killesbergturm",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-killesbergturm.glb",

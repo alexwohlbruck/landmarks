@@ -29,6 +29,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Michael Gottlieb Bindesbøll",
+      "kind": "person",
+      "role": "architect of the building (1848)",
+      "url": "https://en.wikipedia.org/wiki/Gottlieb_Bindesb%C3%B8ll"
+    },
+    {
+      "name": "Jørgen Sonne",
+      "kind": "person",
+      "role": "artist of the painted frieze round the outer walls"
     }
   ],
   "references": [
@@ -102,6 +113,18 @@
       "title": "Quadriga Thorvaldsen Museum.JPG",
       "url": "https://commons.wikimedia.org/wiki/File:Quadriga_Thorvaldsen_Museum.JPG",
       "author": "Orf3us",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Thorvaldsen Museum (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Thorvaldsen_Museum",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Thorvaldsens Museum (Danish Wikipedia)",
+      "url": "https://da.wikipedia.org/wiki/Thorvaldsens_Museum",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

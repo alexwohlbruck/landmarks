@@ -26,6 +26,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Jean Nouvel",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Jean_Nouvel"
+    },
+    {
+      "name": "Kohl & Kohl",
+      "kind": "organization",
+      "role": "architects of the building, with Jean Nouvel"
     }
   ],
   "references": [
@@ -106,6 +117,12 @@
       "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Kölnturm (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/K%C3%B6lnturm",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

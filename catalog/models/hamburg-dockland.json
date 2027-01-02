@@ -26,6 +26,11 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Bothe Richter Teherani",
+      "kind": "organization",
+      "role": "architects of the building"
     }
   ],
   "references": [
@@ -124,6 +129,12 @@
       "url": "https://geodienste.hamburg.de/wms_dop_zeitreihe_belaubt",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Dockland (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Dockland",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

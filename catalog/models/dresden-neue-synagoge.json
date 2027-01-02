@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Wandel Hoefer Lorch + Hirsch",
+      "kind": "organization",
+      "role": "architects of the synagogue",
+      "url": "https://de.wikipedia.org/wiki/Wandel_Lorch_G%C3%B6tze_Wach"
     }
   ],
   "references": [
@@ -112,6 +118,12 @@
       "url": "https://www.geodaten.sachsen.de/",
       "author": "GeoSN",
       "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Neue Synagoge (Dresden) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Neue_Synagoge_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

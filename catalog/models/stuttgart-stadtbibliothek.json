@@ -24,6 +24,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Eun Young Yi",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Eun_Young_Yi"
     }
   ],
   "references": [
@@ -110,6 +116,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:BibliothekMailaenderPlatzNachtaufnahme_2012-01.jpg",
       "author": "Mussklprozz",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadtbibliothek am Mailänder Platz (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Stadtbibliothek_am_Mail%C3%A4nder_Platz",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-stadtbibliothek.glb",

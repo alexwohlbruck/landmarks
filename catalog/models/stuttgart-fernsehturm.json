@@ -25,6 +25,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Fritz Leonhardt",
+      "kind": "person",
+      "role": "engineer who designed the tower",
+      "url": "https://en.wikipedia.org/wiki/Fritz_Leonhardt"
+    },
+    {
+      "name": "Erwin Heinle",
+      "kind": "person",
+      "role": "architect of the tower, with Fritz Leonhardt",
+      "url": "https://de.wikipedia.org/wiki/Erwin_Heinle"
     }
   ],
   "references": [
@@ -117,6 +129,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Stuttgart,_Degerloch-_Restaurant_Fernsehturm_mit_Spitzli_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._038494e.jpeg",
       "author": "Willy Pragher",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stuttgarter Fernsehturm (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Stuttgarter_Fernsehturm",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-fernsehturm.glb",

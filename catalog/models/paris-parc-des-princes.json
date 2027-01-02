@@ -35,6 +35,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Roger Taillibert",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Roger_Taillibert"
+    },
+    {
+      "name": "Siavash Teimouri",
+      "kind": "person",
+      "role": "architect of the stadium, with Roger Taillibert",
+      "url": "https://en.wikipedia.org/wiki/Siavash_Teimouri"
     }
   ],
   "references": [
@@ -157,6 +169,12 @@
       "url": "https://www.openstreetmap.org/relation/152838",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Parc des Princes (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Parc_des_Princes",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/paris-parc-des-princes.glb",

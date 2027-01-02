@@ -33,6 +33,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
+    },
+    {
+      "name": "WTW Architects",
+      "kind": "organization",
+      "role": "architects of the stadium, with Populous"
     }
   ],
   "references": [
@@ -125,6 +136,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Acrisure_Stadium,_North_Shore,_2026-10-22-1.jpg",
       "author": "Cbaile19",
       "license": "CC0"
+    },
+    {
+      "title": "Acrisure Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Acrisure_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/pit-acrisure-stadium.glb",

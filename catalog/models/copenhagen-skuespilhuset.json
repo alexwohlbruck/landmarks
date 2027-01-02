@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Lundgaard & Tranberg",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://en.wikipedia.org/wiki/Lundgaard_&_Tranberg"
     }
   ],
   "references": [
@@ -107,6 +113,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Kopenhagens_neues_Schauspielhaus_am_Abend.JPG",
       "author": "Alabama / Martin Künzel",
       "license": "CC BY 3.0"
+    },
+    {
+      "title": "Royal Danish Playhouse (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Royal_Danish_Playhouse",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -34,6 +34,23 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Francesc Mitjans",
+      "kind": "person",
+      "role": "architect of the stadium"
+    },
+    {
+      "name": "Josep Soteras",
+      "kind": "person",
+      "role": "architect of the stadium",
+      "url": "https://ca.wikipedia.org/wiki/Josep_Soteras_i_Mauri"
+    },
+    {
+      "name": "Lorenzo García-Barbón",
+      "kind": "person",
+      "role": "architect of the stadium, with Mitjans and Soteras",
+      "url": "https://ca.wikipedia.org/wiki/Lloren%C3%A7_Garc%C3%ADa-Barb%C3%B3n_i_Fern%C3%A1ndez_de_Henestrosa"
     }
   ],
   "references": [
@@ -96,6 +113,12 @@
       "url": "https://www.openstreetmap.org/way/34607291",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Camp Nou (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Camp_Nou",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/barcelona-camp-nou.glb",

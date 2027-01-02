@@ -27,6 +27,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Bertel Lange",
+      "kind": "person",
+      "role": "architect of the castle"
+    },
+    {
+      "name": "Hans van Steenwinckel the Younger",
+      "kind": "person",
+      "role": "architect of the castle",
+      "url": "https://en.wikipedia.org/wiki/Hans_van_Steenwinckel_the_Younger"
     }
   ],
   "references": [
@@ -94,6 +105,12 @@
       "title": "Copenhagen, view from Rundetårn with Rosenborg Castle, 20220617 1004 6716.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Copenhagen,_view_from_Rundet%C3%A5rn_with_Rosenborg_Castle,_20220617_1004_6716.jpg",
       "author": "Jakub Hałun",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rosenborg Castle (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Rosenborg_Castle",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

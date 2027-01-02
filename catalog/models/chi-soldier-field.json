@@ -31,6 +31,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Holabird & Roche",
+      "kind": "organization",
+      "role": "architects of the original stadium",
+      "url": "https://en.wikipedia.org/wiki/Holabird_&_Root"
+    },
+    {
+      "name": "Wood + Zapata",
+      "kind": "organization",
+      "role": "architects of the rebuilt seating bowl"
     }
   ],
   "tags": [],
@@ -127,6 +138,12 @@
       "url": "https://www.openstreetmap.org/way/172686057",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Soldier Field (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Soldier_Field",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

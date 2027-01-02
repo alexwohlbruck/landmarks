@@ -27,6 +27,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Theodor Krüger",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://de.wikipedia.org/wiki/Theodor_Kr%C3%BCger"
+    },
+    {
+      "name": "Friedrich August Stüler",
+      "kind": "person",
+      "role": "architect whose design shaped the tower",
+      "url": "https://en.wikipedia.org/wiki/Friedrich_August_St%C3%BCler"
     }
   ],
   "references": [

@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Karl Ludwig von Zanth",
+      "kind": "person",
+      "role": "architect of the building (1846)",
+      "url": "https://en.wikipedia.org/wiki/Ludwig_von_Zanth"
     }
   ],
   "references": [
@@ -124,6 +130,12 @@
       "url": "https://www.openstreetmap.org/way/25309635",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Maurisches Landhaus (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Maurisches_Landhaus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-wilhelma-maurisches-landhaus.glb",

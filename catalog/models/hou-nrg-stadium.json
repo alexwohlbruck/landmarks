@@ -33,6 +33,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the stadium, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "references": [
@@ -113,6 +119,12 @@
       "url": "https://www.openstreetmap.org/way/119422708",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Reliant Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Reliant_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/hou-nrg-stadium.glb",

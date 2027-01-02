@@ -26,6 +26,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Elias Häuser",
+      "kind": "person",
+      "role": "architect of the building (1725)",
+      "url": "https://en.wikipedia.org/wiki/Elias_David_H%C3%A4usser"
     }
   ],
   "references": [
@@ -106,6 +112,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Kastellet_aerial.jpg",
       "author": "CucombreLibre",
       "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kastellet, Copenhagen (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Kastellet,_Copenhagen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

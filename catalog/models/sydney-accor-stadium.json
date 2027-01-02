@@ -37,6 +37,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the stadium, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "wikidata": "Q295886",
@@ -172,6 +178,12 @@
       "url": "https://www.openstreetmap.org/way/4385777",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "Stadium Australia (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Stadium_Australia",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/sydney-accor-stadium.glb",

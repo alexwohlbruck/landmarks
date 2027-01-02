@@ -28,6 +28,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Peter Marquard",
+      "kind": "person",
+      "role": "master carpenter of the baroque spire (1657)",
+      "url": "https://de.wikipedia.org/wiki/Peter_Marquard"
+    },
+    {
+      "name": "Bernhard Hopp",
+      "kind": "person",
+      "role": "architect of the post-war rebuilding (1956)",
+      "url": "https://de.wikipedia.org/wiki/Bernhard_Hopp"
+    },
+    {
+      "name": "Rudolf Jäger",
+      "kind": "person",
+      "role": "architect of the post-war rebuilding (1956)",
+      "url": "https://de.wikipedia.org/wiki/Rudolf_J%C3%A4ger_(Architekt)"
     }
   ],
   "references": [
@@ -166,6 +184,12 @@
     {
       "title": "Hauptkirche St. Katharinen (Hamburg), Wikipedia",
       "url": "https://de.wikipedia.org/wiki/Hauptkirche_St._Katharinen_(Hamburg)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hauptkirche Sankt Katharinen (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hauptkirche_Sankt_Katharinen",
       "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }

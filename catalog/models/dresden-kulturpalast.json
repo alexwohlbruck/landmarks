@@ -26,6 +26,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Wolfgang Hänsch",
+      "kind": "person",
+      "role": "architect of the building (1969)",
+      "url": "https://de.wikipedia.org/wiki/Wolfgang_H%C3%A4nsch"
+    },
+    {
+      "name": "Leopold Wiel",
+      "kind": "person",
+      "role": "architect of the design the building is based on",
+      "url": "https://de.wikipedia.org/wiki/Leopold_Wiel"
+    },
+    {
+      "name": "Gerhard Bondzin",
+      "kind": "person",
+      "role": "lead artist of the mural on the west side",
+      "url": "https://de.wikipedia.org/wiki/Gerhard_Bondzin"
     }
   ],
   "references": [
@@ -130,6 +148,12 @@
       "url": "https://www.geodaten.sachsen.de/",
       "author": "GeoSN",
       "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Kulturpalast (Dresden) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kulturpalast_(Dresden)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

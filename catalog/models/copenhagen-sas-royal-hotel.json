@@ -27,6 +27,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Arne Jacobsen",
+      "kind": "person",
+      "role": "architect of the building (1960)",
+      "url": "https://en.wikipedia.org/wiki/Arne_Jacobsen"
     }
   ],
   "references": [
@@ -89,6 +95,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_sas_hotel_IMG_5658.jpg",
       "author": "Bjoertvedt",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Radisson Collection Royal Hotel, Copenhagen (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Radisson_Collection_Royal_Hotel,_Copenhagen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

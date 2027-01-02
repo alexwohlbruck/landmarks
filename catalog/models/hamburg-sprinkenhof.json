@@ -26,6 +26,30 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Hans Gerson",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Hans_und_Oskar_Gerson"
+    },
+    {
+      "name": "Oskar Gerson",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Hans_und_Oskar_Gerson"
+    },
+    {
+      "name": "Fritz Höger",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://en.wikipedia.org/wiki/Fritz_H%C3%B6ger"
+    },
+    {
+      "name": "Ludwig Kunstmann",
+      "kind": "person",
+      "role": "sculptor of the ornament on the facade",
+      "url": "https://en.wikipedia.org/wiki/Ludwig_Kunstmann"
     }
   ],
   "references": [
@@ -172,6 +196,12 @@
       "url": "https://geodienste.hamburg.de/HH_WMS_DGM1",
       "author": "Freie und Hansestadt Hamburg, LGV",
       "license": "dl-de/by-2-0"
+    },
+    {
+      "title": "Sprinkenhof (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Sprinkenhof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

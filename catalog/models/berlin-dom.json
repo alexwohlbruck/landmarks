@@ -32,6 +32,12 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Julius Carl Raschdorff",
+      "kind": "person",
+      "role": "architect of the cathedral (1905)",
+      "url": "https://en.wikipedia.org/wiki/Julius_Carl_Raschdorff"
     }
   ],
   "references": [
@@ -94,6 +100,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Berliner_Dom_(Berlin-Mitte).Blick_vom_Fernsehturm.09030066.ajb.jpg",
       "author": "Ajepbah",
       "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Berliner Dom (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Berliner_Dom",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/berlin-dom.glb",

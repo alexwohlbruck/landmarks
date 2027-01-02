@@ -24,6 +24,23 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Kurt Viertel",
+      "kind": "person",
+      "role": "architect of the design"
+    },
+    {
+      "name": "Horst Linde",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Horst_Linde"
+    },
+    {
+      "name": "Erwin Heinle",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Erwin_Heinle"
     }
   ],
   "references": [
@@ -116,6 +133,12 @@
       "url": "https://www.openstreetmap.org/way/9712941",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Landtag von Baden-Württemberg (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Landtag_von_Baden-W%C3%BCrttemberg",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-landtag.glb",

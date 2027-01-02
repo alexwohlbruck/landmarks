@@ -26,6 +26,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Carl Heinrich Wünsch",
+      "kind": "person",
+      "role": "architect of the building (1834)",
+      "url": "https://de.wikipedia.org/wiki/Carl_Heinrich_W%C3%BCnsch"
+    },
+    {
+      "name": "Georg Adolf Demmler",
+      "kind": "person",
+      "role": "architect in charge of the building work",
+      "url": "https://en.wikipedia.org/wiki/Georg_Adolph_Demmler"
     }
   ],
   "references": [
@@ -112,6 +124,12 @@
       "url": "https://www.openstreetmap.org/way/25537962",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Kollegiengebäude I (Schwerin) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kollegiengeb%C3%A4ude_I_(Schwerin)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

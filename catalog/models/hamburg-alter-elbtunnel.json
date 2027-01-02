@@ -26,6 +26,18 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Ludwig Wendemuth",
+      "kind": "person",
+      "role": "engineer who designed the tunnel",
+      "url": "https://de.wikipedia.org/wiki/Ludwig_Wendemuth"
+    },
+    {
+      "name": "Raabe & Wöhlecke",
+      "kind": "organization",
+      "role": "architects of the shaft buildings",
+      "url": "https://de.wikipedia.org/wiki/Raabe_&_W%C3%B6hlecke"
     }
   ],
   "references": [
@@ -106,6 +118,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Landungsbr%C3%BCcken_(Hamburg-St._Pauli).Alter_Elbtunnel.phb.ajb.jpg",
       "author": "Ajepbah",
       "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "St.-Pauli-Elbtunnel (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/St.-Pauli-Elbtunnel",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

@@ -24,6 +24,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Nicolai Eigtved",
+      "kind": "person",
+      "role": "architect of the original design (from 1749)",
+      "url": "https://en.wikipedia.org/wiki/Nicolai_Eigtved"
+    },
+    {
+      "name": "Nicolas-Henri Jardin",
+      "kind": "person",
+      "role": "architect who continued the church to his own design (from 1756)",
+      "url": "https://en.wikipedia.org/wiki/Nicolas-Henri_Jardin"
+    },
+    {
+      "name": "Ferdinand Meldahl",
+      "kind": "person",
+      "role": "architect who completed the church (1894)",
+      "url": "https://en.wikipedia.org/wiki/Ferdinand_Meldahl"
     }
   ],
   "references": [
@@ -104,6 +122,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Marmorkirken_Copenhagen_side_entrance.jpg",
       "author": "Ib Rasmussen",
       "license": "Public domain"
+    },
+    {
+      "title": "Frederik's Church (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Frederik%27s_Church",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/copenhagen-frederiks-kirke.glb",

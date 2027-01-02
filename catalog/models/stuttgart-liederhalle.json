@@ -25,6 +25,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Adolf Abel",
+      "kind": "person",
+      "role": "architect of the building (1956)",
+      "url": "https://en.wikipedia.org/wiki/Adolf_Abel"
+    },
+    {
+      "name": "Rolf Gutbrod",
+      "kind": "person",
+      "role": "architect of the building (1956)",
+      "url": "https://de.wikipedia.org/wiki/Rolf_Gutbrod"
     }
   ],
   "references": [
@@ -123,6 +135,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_RoessleParade_P1220061.JPG",
       "author": "JuergenG",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kultur- und Kongresszentrum Liederhalle (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Kultur-_und_Kongresszentrum_Liederhalle",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-liederhalle.glb",

@@ -26,6 +26,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Aberlin Tretsch",
+      "kind": "person",
+      "role": "architect of the Renaissance wings",
+      "url": "https://de.wikipedia.org/wiki/Aberlin_Tretsch"
+    },
+    {
+      "name": "Blasius Berwart",
+      "kind": "person",
+      "role": "master builder, with Aberlin Tretsch",
+      "url": "https://de.wikipedia.org/wiki/Blasius_Berwart"
+    },
+    {
+      "name": "Paul Schmitthenner",
+      "kind": "person",
+      "role": "architect of the rebuilding",
+      "url": "https://en.wikipedia.org/wiki/Paul_Schmitthenner"
     }
   ],
   "references": [
@@ -135,6 +153,12 @@
       "title": "Altes Schloss at Schillerplatz - Stuttgart - Germany 2017",
       "url": "https://commons.wikimedia.org/wiki/File:Altes_Schloss_at_Schillerplatz_-_Stuttgart_-_Germany_2017.jpg",
       "author": "José Luiz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Schloss Stuttgart (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Altes_Schloss_Stuttgart",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

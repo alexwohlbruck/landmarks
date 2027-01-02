@@ -33,6 +33,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the stadium, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
+    },
+    {
+      "name": "McKissack & McKissack",
+      "kind": "organization",
+      "role": "architects of the stadium, with HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/McKissack_&_McKissack"
     }
   ],
   "references": [
@@ -101,6 +113,12 @@
       "url": "https://apps.nationalmap.gov/downloader/",
       "author": "U.S. Department of Agriculture / U.S. Geological Survey",
       "license": "public domain"
+    },
+    {
+      "title": "Nissan Stadium (Nashville) (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Nissan_Stadium_(Nashville)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/nash-nissan-stadium.glb",

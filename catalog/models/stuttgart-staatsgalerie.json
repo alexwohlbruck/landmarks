@@ -25,6 +25,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Gottlob Georg Barth",
+      "kind": "person",
+      "role": "architect of the Alte Staatsgalerie (1843)",
+      "url": "https://de.wikipedia.org/wiki/Gottlob_Georg_Barth"
+    },
+    {
+      "name": "James Stirling",
+      "kind": "person",
+      "role": "architect of the Neue Staatsgalerie (1984)",
+      "url": "https://en.wikipedia.org/wiki/James_Stirling_(architect)"
+    },
+    {
+      "name": "Michael Wilford",
+      "kind": "person",
+      "role": "architect of the Neue Staatsgalerie (1984), with James Stirling",
+      "url": "https://en.wikipedia.org/wiki/Michael_Wilford"
     }
   ],
   "references": [
@@ -177,6 +195,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_2053.JPG",
       "author": "Freepenguin",
       "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Staatsgalerie Stuttgart (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Staatsgalerie_Stuttgart",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-staatsgalerie.glb",

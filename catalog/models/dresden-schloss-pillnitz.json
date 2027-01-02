@@ -28,6 +28,24 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Matthäus Daniel Pöppelmann",
+      "kind": "person",
+      "role": "architect of the Wasserpalais and Bergpalais",
+      "url": "https://en.wikipedia.org/wiki/Matth%C3%A4us_Daniel_P%C3%B6ppelmann"
+    },
+    {
+      "name": "Zacharias Longuelune",
+      "kind": "person",
+      "role": "architect of the palaces, with Pöppelmann",
+      "url": "https://en.wikipedia.org/wiki/Zacharias_Longuelune"
+    },
+    {
+      "name": "Christian Friedrich Schuricht",
+      "kind": "person",
+      "role": "architect of the Neues Palais",
+      "url": "https://en.wikipedia.org/wiki/Christian_Friedrich_Schuricht"
     }
   ],
   "references": [
@@ -311,6 +329,12 @@
       "title": "Dresden, Schloss Pillnitz, historische Schiffsanlegestelle - saxony",
       "url": "https://commons.wikimedia.org/wiki/File:Dresden,_Schloss_Pillnitz,_historische_Schiffsanlegestelle_-_saxony.jpg",
       "author": "Lysippos",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schloss Pillnitz (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Schloss_Pillnitz",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ]

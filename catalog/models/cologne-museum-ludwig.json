@@ -22,6 +22,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Busmann + Haberer",
+      "kind": "organization",
+      "role": "architects of the building",
+      "url": "https://de.wikipedia.org/wiki/Busmann_%2B_Haberer"
     }
   ],
   "detail": "models/cologne-museum-ludwig.detail.glb",
@@ -98,6 +104,12 @@
       "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Museum Ludwig (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Museum_Ludwig",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "wikidata": "Q703640",

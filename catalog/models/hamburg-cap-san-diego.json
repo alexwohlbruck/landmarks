@@ -26,6 +26,12 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Cäsar Pinnau",
+      "kind": "person",
+      "role": "designer of the ship",
+      "url": "https://de.wikipedia.org/wiki/C%C3%A4sar_Pinnau"
     }
   ],
   "references": [

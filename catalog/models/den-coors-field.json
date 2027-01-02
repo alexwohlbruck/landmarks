@@ -33,6 +33,12 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the ballpark, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "references": [
@@ -149,6 +155,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Colorado_Rockies_vs_Los_Angeles_Dodgers_(April_17,_2026)_08.jpg",
       "author": "SDudley",
       "license": "CC BY 4.0"
+    },
+    {
+      "title": "Coors Field (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Coors_Field",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/den-coors-field.glb",

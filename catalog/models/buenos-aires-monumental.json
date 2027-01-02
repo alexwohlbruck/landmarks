@@ -34,6 +34,16 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "José Aslan",
+      "kind": "person",
+      "role": "architect of the stadium"
+    },
+    {
+      "name": "Héctor Ezcurra",
+      "kind": "person",
+      "role": "architect of the stadium"
     }
   ],
   "references": [
@@ -114,6 +124,12 @@
       "url": "https://www.openstreetmap.org/relation/1646999",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Estadio Monumental (Buenos Aires) (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Estadio_Monumental_(Buenos_Aires)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/buenos-aires-monumental.glb",

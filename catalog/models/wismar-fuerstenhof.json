@@ -24,6 +24,16 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Gabriel von Aken",
+      "kind": "person",
+      "role": "master builder of the Neues Haus"
+    },
+    {
+      "name": "Valentin von Lyra",
+      "kind": "person",
+      "role": "master builder of the Neues Haus"
     }
   ],
   "detail": "models/wismar-fuerstenhof.detail.glb",
@@ -185,6 +195,12 @@
       "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
       "author": "© GeoBasis-DE/M-V",
       "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Fürstenhof (Wismar) (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/F%C3%BCrstenhof_(Wismar)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/wismar-fuerstenhof.glb",

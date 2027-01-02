@@ -25,6 +25,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Le Corbusier",
+      "kind": "person",
+      "role": "architect of the house (1927)",
+      "url": "https://en.wikipedia.org/wiki/Le_Corbusier"
+    },
+    {
+      "name": "Pierre Jeanneret",
+      "kind": "person",
+      "role": "architect of the house (1927), with Le Corbusier",
+      "url": "https://en.wikipedia.org/wiki/Pierre_Jeanneret"
     }
   ],
   "references": [
@@ -93,6 +105,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:H%C3%A4user_von_Walter_Gropius_und_Le_Corbusier_in_der_Wei%C3%9Fenhofsiedlung.jpg",
       "author": "Willy Pragher",
       "license": "CC BY 3.0"
+    },
+    {
+      "title": "Weißenhofsiedlung (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Wei%C3%9Fenhofsiedlung",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/stuttgart-haus-citrohan.glb",

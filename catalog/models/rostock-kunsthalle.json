@@ -24,6 +24,16 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Hans Fleischhauer",
+      "kind": "person",
+      "role": "architect of the building (1969)"
+    },
+    {
+      "name": "Martin Halwas",
+      "kind": "person",
+      "role": "architect of the building (1969)"
     }
   ],
   "references": [

@@ -34,6 +34,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "NBBJ",
+      "kind": "organization",
+      "role": "architects of the stadium",
+      "url": "https://en.wikipedia.org/wiki/NBBJ"
+    },
+    {
+      "name": "Agoos Lovera Architects",
+      "kind": "organization",
+      "role": "architects of the stadium, with NBBJ"
     }
   ],
   "references": [
@@ -113,6 +124,12 @@
       "title": "2025-04-02 10 23 33 View south along Interstate 95 (Delaware Expressway) as it passes the Lincoln Financial Field just north of Exit 17 in Philadelphia, Pennsylvania.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:2025-04-02_10_23_33_View_south_along_Interstate_95_(Delaware_Expressway)_as_it_passes_the_Lincoln_Financial_Field_just_north_of_Exit_17_in_Philadelphia,_Pennsylvania.jpg",
       "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lincoln Financial Field (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Lincoln_Financial_Field",
+      "author": "Wikipedia contributors",
       "license": "CC BY-SA 4.0"
     }
   ],

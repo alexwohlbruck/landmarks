@@ -25,6 +25,18 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Friedrich Wellermann",
+      "kind": "person",
+      "role": "architect of the building (1909)",
+      "url": "https://de.wikipedia.org/wiki/Friedrich_Wellermann"
+    },
+    {
+      "name": "Paul Frölich",
+      "kind": "person",
+      "role": "architect of the building (1909)",
+      "url": "https://de.wikipedia.org/wiki/Paul_Fr%C3%B6lich_(Architekt)"
     }
   ],
   "references": [
@@ -153,6 +165,12 @@
       "url": "https://www.openstreetmap.org/relation/15096387",
       "author": "OpenStreetMap contributors",
       "license": "ODbL-1.0"
+    },
+    {
+      "title": "Hotel Atlantic (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Hotel_Atlantic",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ]
 }

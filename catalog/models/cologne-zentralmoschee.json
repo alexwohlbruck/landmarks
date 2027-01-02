@@ -23,6 +23,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Paul Böhm",
+      "kind": "person",
+      "role": "architect of the mosque",
+      "url": "https://de.wikipedia.org/wiki/Paul_B%C3%B6hm"
+    },
+    {
+      "name": "Gottfried Böhm",
+      "kind": "person",
+      "role": "architect of the mosque, with Paul Böhm",
+      "url": "https://en.wikipedia.org/wiki/Gottfried_B%C3%B6hm"
     }
   ],
   "detail": "models/cologne-zentralmoschee.detail.glb",
@@ -69,6 +81,12 @@
       "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
       "author": "Geobasis NRW",
       "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "DITIB-Zentralmoschee Köln (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/DITIB-Zentralmoschee_K%C3%B6ln",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/cologne-zentralmoschee.glb",

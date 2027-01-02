@@ -35,6 +35,17 @@
       "kind": "ai",
       "model": "Claude Opus 5.6",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Boogertman & Partners",
+      "kind": "organization",
+      "role": "architects of the stadium"
+    },
+    {
+      "name": "Populous",
+      "kind": "organization",
+      "role": "architects of the stadium, as HOK Sport",
+      "url": "https://en.wikipedia.org/wiki/Populous_Holdings"
     }
   ],
   "references": [
@@ -115,6 +126,12 @@
       "url": "https://www.openstreetmap.org/relation/1639587",
       "author": "OpenStreetMap contributors",
       "license": "ODbL 1.0"
+    },
+    {
+      "title": "FNB Stadium (English Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/FNB_Stadium",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
     }
   ],
   "file": "models/johannesburg-fnb-stadium.glb",

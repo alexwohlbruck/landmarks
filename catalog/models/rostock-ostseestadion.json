@@ -28,6 +28,11 @@
       "role": "procedural modeling",
       "model": "Claude Sonnet 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Beyer + Partner",
+      "kind": "organization",
+      "role": "architects of the stadium"
     }
   ],
   "references": [
