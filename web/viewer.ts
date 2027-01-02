@@ -1,32 +1,29 @@
 /** The standalone viewer: one model, from dropped files, `?model=<url>` or `?pr=<number>`, alone or on the website's map. */
-import * as maplibregl from 'maplibre-gl'
 import '@google/model-viewer'
 import type { ModelViewerElement } from '@google/model-viewer'
 import type { CatalogLandmark } from '../src/catalog'
 import { bakePlacement, glbBounds } from '../src/glb'
 import { inspectGlb } from '../src/model-info'
-import { osmRef, placementBounds } from '../src/placement'
-import type { Asset } from '../src/release'
+import { placementBounds } from '../src/placement'
 import { hydrateIcons } from './icons'
-import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } from './landmark-map'
+import { LandmarkMap } from './landmark-map'
+import type { MapLandmark } from './landmark-tiles'
 import { reflectSky } from './metal'
 import { lightPreview, nightGlb } from './night-model'
-import { terrainPatch, withTerrain } from './terrain-patch'
+import { terrainPatch, withTerrain, type TerrainPatch } from './terrain-patch'
 import { commitFile, commitModelQuery, modelName, pairFiles, pullChanges, readModelLink, readPlacement, readPullLink, REPO } from './viewer-source'
 
 type Lod = 'low' | 'detail'
-type Level = { bytes: Uint8Array; radius: number; triangles: number; stats: string; base?: string }
+type Level = { bytes: Uint8Array; radius: number; height: number; triangles: number; stats: string; base?: string }
 type Levels = Partial<Record<Lod, Level>>
-/** A landmark, and where its commit keeps the outlines of the buildings it replaces. */
-type Placed = { landmark: CatalogLandmark; footprints?: string }
+/** A landmark as the catalog places it. */
+type Placed = { landmark: CatalogLandmark }
 /** A model a pull request changes, and the landmark that places it, if there is one at its commit. */
 type PullEntry = { key: string; name: string; model: string; landmark?: string }
 type Pull = { pr: number; commit: string; entries: PullEntry[]; loaded: Map<string, Promise<Loaded>> }
 /** One model as loaded: its LODs, its placement if it has one, and what went wrong on the way. */
 type Loaded = { name: string; levels: Levels; placed?: Placed; problems: string[] }
-/** A model on the map: what the map draws, and the object URLs of the LODs it has been given. */
-type OnMap = { asset: Asset; levels: Levels; urls: Partial<Record<Lod, string>> }
-type MapView = { map: maplibregl.Map; layers?: ReturnType<typeof addLandmarkLayers>; items: OnMap[] }
+type MapView = { map: LandmarkMap; items: (Loaded & { placed: Placed })[] }
 
 hydrateIcons()
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -54,13 +51,12 @@ let objectUrl: string | undefined
 let request = 0
 // Only the newest draw of the model view may set its file.
 let drawing = 0
-// Each LOD stood on its landmark's terrain, once.
-const grounded = new WeakMap<Level, Promise<Uint8Array>>()
+// The ground under each LOD, read once.
+const grounded = new WeakMap<Level, Promise<TerrainPatch>>()
 // The pull request being looked through, read from GitHub once per visit.
 let pull: Pull | undefined
 /** The picker's value for all of a pull request's models at once. */
 const ALL = ' all'
-setMapWorker(path => new URL(path, document.baseURI).href)
 
 /** Read a model, turned and scaled as its placement is on the map, where its light comes from. */
 function readLevel(file: Uint8Array, landmark?: CatalogLandmark, base?: string): Level {
@@ -69,7 +65,7 @@ function readLevel(file: Uint8Array, landmark?: CatalogLandmark, base?: string):
   const bounds = glbBounds(bytes)
   const height = bounds.height.toLocaleString(undefined, { maximumFractionDigits: 1 })
   // The file's own size, as the budget and the contact sheets count it.
-  return { bytes, radius: bounds.radius, triangles, base, stats: `${triangles.toLocaleString()} triangles · ${Math.round(file.length / 1024).toLocaleString()} KB · ${height} m` }
+  return { bytes, radius: bounds.radius, height: bounds.height, triangles, base, stats: `${triangles.toLocaleString()} triangles · ${Math.round(file.length / 1024).toLocaleString()} KB · ${height} m` }
 }
 
 function notify(kind: keyof typeof notices, text: string) {
@@ -95,7 +91,7 @@ function draw() {
   $('map').hidden = view === 'model'
   $('hint').hidden = view === 'map'
   $('floor').hidden = true
-  if (view === 'map') void drawMap()
+  if (view === 'map') drawMap()
   else if (level) void drawModel(level)
 }
 
@@ -105,11 +101,11 @@ function groupStats(items: Loaded[]) {
   return `${items.length} models · ${triangles.toLocaleString()} triangles`
 }
 
-/** The model stood whole on the map's terrain, the ground round it drawn, as the map places it. */
-function groundedBytes(level: Level, landmark: CatalogLandmark): Promise<Uint8Array> {
+/** The terrain under and round a model, and how it stands on it. */
+function groundOf(level: Level, landmark: CatalogLandmark): Promise<TerrainPatch> {
   let found = grounded.get(level)
   if (!found) {
-    found = terrainPatch(level.bytes, landmark).then(patch => withTerrain(level.bytes, patch))
+    found = terrainPatch(level.bytes, landmark)
     grounded.set(level, found)
     found.catch(() => grounded.delete(level))
   }
@@ -122,7 +118,7 @@ async function drawModel(level: Level) {
   let bytes = level.bytes
   if (placed) {
     try {
-      bytes = await groundedBytes(level, placed.landmark)
+      bytes = withTerrain(level.bytes, await groundOf(level, placed.landmark))
     } catch (err) {
       notify('drawing', `The terrain could not load, so the model is drawn alone: ${message(err)}`)
     }
@@ -154,109 +150,61 @@ async function drawModel(level: Level) {
   viewer.src = objectUrl
 }
 
-/** The landmark as the map's code takes one, with the LOD it should draw as its only one. */
-function mapAsset({ landmark: l }: Placed, from: Levels, replacementFootprint?: Asset['replacementFootprint']): Asset {
-  const [osm = null, ...additionalOsm] = (l.replaces ?? []).map(osmRef)
-  const radius = Math.max(from.low?.radius ?? 0, from.detail?.radius ?? 0)
-  // Only what the map reads: the rest of a published asset describes its release.
+const hashes = new WeakMap<Level, string>()
+let hashed = 0
+/** The landmark as the map takes one, with the chosen LOD as its only one. The website picks it by zoom; here it can be checked at any zoom. */
+function onMap({ landmark: l }: Placed, from: Levels): MapLandmark | undefined {
+  // A model with one LOD draws it whichever is chosen.
+  const level = from[lod] ?? from.low ?? from.detail
+  if (!level) return undefined
+  // A name of its own for each file looked at: nothing here outlives the page.
+  let hash = hashes.get(level)
+  if (!hash) hashes.set(level, hash = (++hashed).toString(16).padStart(12, '0'))
   return {
-    id: l.id, name: l.name, anchor: [l.lng, l.lat], elevation: l.elevation, fillHoles: l.fillHoles, minZoom: 0, osm, additionalOsm,
-    bounds: placementBounds(l.lng, l.lat, radius), replacementFootprint,
-  } as Asset
-}
-
-/** The outlines of the buildings the landmark replaces, at its commit. Without them the map uses the website's, if it has them. */
-async function readFootprint({ landmark, footprints }: Placed): Promise<Asset['replacementFootprint']> {
-  if (!footprints || !landmark.replaces?.length) return undefined
-  const response = await fetch(footprints)
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  const coordinates = (await response.json()).assets?.[landmark.id]
-  return coordinates && { type: 'MultiPolygon', coordinates }
+    id: l.id, name: l.name, anchor: [l.lng, l.lat], bounds: placementBounds(l.lng, l.lat, level.radius), elevation: l.elevation, height: level.height, minZoom: 0, replaces: l.replaces ?? [],
+    low: { hash, load: async () => new Response(level.bytes as BodyInit, { headers: { 'cache-control': 'no-store' } }) },
+  }
 }
 
 function closeMap() {
-  if (!mapView) return
-  const { map, layers, items } = mapView
+  mapView?.map.destroy()
   mapView = undefined
-  // The layers hold their own listeners, buildings and GPU memory.
-  if (layers) for (const layer of [layers.models, layers.decks]) map.removeLayer(layer.id)
-  map.remove()
-  for (const { urls } of items) for (const url of Object.values(urls)) URL.revokeObjectURL(url)
 }
 
-/** Give the map the chosen LOD. The website picks it by zoom; here it can be checked at any zoom. */
-function updateMap(current: MapView) {
-  if (!current.layers) return
-  const assets = current.items.flatMap(item => {
-    // A model with one LOD draws it whichever is chosen.
-    const chosen: Lod = item.levels[lod] ? lod : item.levels.low ? 'low' : 'detail'
-    const level = item.levels[chosen]
-    if (!level) return []
-    const url = item.urls[chosen] ??= URL.createObjectURL(new Blob([level.bytes as BlobPart], { type: 'model/gltf-binary' }))
-    return [{ ...item.asset, lods: { low: { url } } } as Asset]
-  })
-  current.layers.models.setAssets(assets, group ? undefined : assets[0]?.id)
-  setMapNight(current.map, current.layers, dark)
-}
+const landmarksOf = ({ items }: MapView) => items.flatMap(i => onMap(i.placed, i.levels) ?? [])
 
-/** Frame every model of a group, seen from the south-east and above. */
-function frameAll(map: maplibregl.Map, assets: Asset[]) {
-  const [w, s, e, n] = assets.reduce(([w, s, e, n], { bounds: b }) =>
-    [Math.min(w, b[0]), Math.min(s, b[1]), Math.max(e, b[2]), Math.max(n, b[3])], [Infinity, Infinity, -Infinity, -Infinity])
-  map.fitBounds([[w, s], [e, n]], { padding: 60, pitch: 55, bearing: -25, maxZoom: 17.5, duration: 0 })
-}
-
-async function drawMap() {
-  const shown = (group ?? [{ name: '', levels, placed, problems: [] }]).filter((i): i is Loaded & { placed: Placed } => !!i.placed)
-  if (!shown.length) return
+function drawMap() {
+  const items = (group ?? [{ name: '', levels, placed, problems: [] }]).filter((i): i is Loaded & { placed: Placed } => !!i.placed)
+  if (!items.length) return
+  $('model-status').textContent = ''
   if (mapView) {
-    mapView.map.resize()
-    updateMap(mapView)
-    // Nothing may have changed, and then the map has no reason to draw and come to rest.
-    mapView.map.triggerRepaint()
-    return
+    mapView.map.setNight(dark)
+    mapView.map.setLandmarks(landmarksOf(mapView))
+  } else {
+    const first = items[0].placed.landmark
+    const map = new LandmarkMap($('map'), {
+      landmarks: items.flatMap(i => onMap(i.placed, i.levels) ?? []), center: [first.lng, first.lat], dark,
+      // In a group, clicking a model opens it alone.
+      ...(group ? { onSelect: openFromGroup } : {}),
+      onStatus: text => notify('drawing', text),
+    })
+    mapView = { map, items }
+    if (group) map.fit(landmarksOf(mapView).map(l => l.bounds), { pitch: 55, maxZoom: 17.5, seconds: 0 })
+    else map.focus(first.id)
   }
-  $('model-status').textContent = 'Loading map…'
-  let footprintMessage = ''
-  const mapNotice = (text: string) => { if (mapView === current) notify('drawing', text || footprintMessage) }
-  let current: MapView
-  try {
-    const map = new maplibregl.Map({ ...MAP_OPTIONS, container: 'map', center: [shown[0].placed.landmark.lng, shown[0].placed.landmark.lat] })
-    current = mapView = { map, items: shown.map(i => ({ asset: mapAsset(i.placed, i.levels), levels: i.levels, urls: {} })) }
-  } catch {
-    $('model-status').textContent = 'The map needs WebGL support.'
-    return
-  }
-  const { map } = current
-  map.addControl(new maplibregl.AttributionControl({ compact: true }))
-  map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right')
-  const footprints = Promise.all(shown.map(i => readFootprint(i.placed).catch(err => {
-    footprintMessage = `The outlines of the replaced buildings could not load, so some may show through the model: ${message(err)}`
-    return undefined
-  })))
-  const watch = watchMap(map, text => mapNotice(text))
-  map.on('load', async () => {
-    const outlines = await footprints
-    if (mapView !== current) return
-    mapNotice(watch.status())
-    current.items.forEach((item, k) => { item.asset = mapAsset(shown[k].placed, item.levels, outlines[k]) })
-    // In a group, clicking a model opens it alone.
-    const onSelect = group ? (asset: Asset) => openFromGroup(asset.id) : undefined
-    current.layers = addLandmarkLayers(map, { assetUrl: url => url, onError: mapNotice, onDecks: watch.onDecks, onSelect })
-    if (view === 'map') $('model-status').textContent = ''
-    updateMap(current)
-    if (group) frameAll(map, current.items.map(i => i.asset))
-    else current.layers.models.focus(current.items[0].asset)
-  })
-  map.on('idle', () => {
-    const asset = current.items[0].asset
-    const floor = group || watch.terrainFailed() ? undefined : current.layers?.models.floor(asset.id)
-    $('floor').hidden = view !== 'map' || floor === undefined
-    if (floor === undefined) return
-    const metres = (v: number) => `${v.toLocaleString(undefined, { maximumFractionDigits: 1 })} m`
-    const elevation = asset.elevation ?? 0
-    $('floor').textContent = `Floor (y = 0) at ${metres(floor)}: ${metres(floor - elevation)} from the terrain, ${metres(elevation)} elevation`
-  })
+  if (!group) void showFloor(mapView)
+}
+
+/** The height of the model's y = 0, worked out as the map does. */
+async function showFloor(current: MapView) {
+  const { placed: { landmark }, levels: from } = current.items[0], level = from[lod] ?? from.low ?? from.detail
+  if (!level) return
+  const patch = await groundOf(level, landmark).catch(() => undefined)
+  if (mapView !== current || view !== 'map' || !patch || level !== (from[lod] ?? from.low ?? from.detail)) return
+  const metres = (v: number) => `${v.toLocaleString(undefined, { maximumFractionDigits: 1 })} m`
+  const elevation = landmark.elevation ?? 0
+  $('floor').hidden = false
+  $('floor').textContent = `Floor (y = 0) at ${metres(patch.floor)}: ${metres(patch.floor - elevation)} from the terrain, ${metres(elevation)} elevation`
 }
 
 function show(name: string, next: Levels, placement?: Placed, problems: string[] = []) {
@@ -344,10 +292,10 @@ async function loadLink(page: string): Promise<Loaded | undefined> {
     const name = modelName(new URL(link[link.named]).pathname)
     const getPlacement = async (): Promise<Placed | undefined> => {
       if (!link.placement) return undefined
-      const { url, footprints, required } = link.placement
+      const { url, required } = link.placement
       const bytes = await get(url)
       if (!bytes && required) throw new Error('there is no such landmark beside the model.')
-      return bytes && { landmark: readPlacement(JSON.parse(new TextDecoder().decode(bytes)), name), footprints }
+      return bytes && { landmark: readPlacement(JSON.parse(new TextDecoder().decode(bytes)), name) }
     }
     const guessed = link.named === 'low' ? 'detail' : 'low'
     const [named, other, placement] = await Promise.allSettled([get(link[link.named]), get(link[guessed]), getPlacement()])

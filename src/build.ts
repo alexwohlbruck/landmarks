@@ -11,7 +11,7 @@
  * Exits non-zero, listing every problem, if the catalog or a model is wrong,
  * so a bad edit never publishes.
  */
-import { copyFileSync, readFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, readFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { basename, dirname, join, resolve } from 'node:path'
 import { buildRelease, CatalogError } from './release'
@@ -20,6 +20,7 @@ import { buildHistory } from './history'
 import { validateCatalog } from './catalog'
 import { changedScope, scopeCatalog } from './scope'
 import { genericPage } from './generic-page'
+import { resselBuild, resselDefine } from '../tools/ressel'
 
 const args = process.argv.slice(2)
 const check = args.includes('--check')
@@ -82,6 +83,8 @@ if (check) process.exit(0)
 const history = buildHistory(root, release)
 console.log(`history: ${history.versions} versions from ${history.commits} commits; ${history.unavailable} unavailable snapshots${history.complete ? '' : ' (partial checkout)'}`)
 
+// Before the old build goes: without the engine there is no site.
+const ressel = await resselBuild()
 rmSync(out, { recursive: true, force: true })
 for (const [path, bytes] of release.files) {
   const file = join(out, path)
@@ -104,8 +107,7 @@ for (const [path, bytes] of genericPage(readCatalog(root), readFileSync(join(roo
   mkdirSync(dirname(join(out, path)), { recursive: true })
   writeFileSync(join(out, path), bytes)
 }
-for (const file of ['maplibre-gl.css', 'maplibre-gl-worker.mjs'])
-  copyFileSync(join(root, 'node_modules/maplibre-gl/dist', file), join(out, file))
+cpSync(ressel.dir, join(out, 'ressel', ressel.build), { recursive: true })
 mkdirSync(join(out, 'fonts'), { recursive: true })
 for (const [family, weights] of [['geist-sans', [400, 500, 600]], ['geist-mono', [400]]] as const)
   for (const weight of weights) {
@@ -118,7 +120,7 @@ const browser = await Bun.build({
   target: 'browser',
   minify: true,
   naming: '[name]-[hash].js',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define: { 'process.env.NODE_ENV': JSON.stringify('production'), ...resselDefine(ressel.build) },
 })
 if (!browser.success) {
   console.error(browser.logs)

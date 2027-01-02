@@ -2,11 +2,9 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { nightColor, nightGlb } from '../web/night-model'
-import { applyMapTheme } from '../web/theme'
 import { parseGlb } from '../src/glb'
 import { inspectGlb } from '../src/model-info'
 import { box, material, writeGlb } from './helpers'
-import type { Map as LibreMap } from 'maplibre-gl'
 
 test('night lighting preserves authored window/lamp glows and brightens floodlit surfaces', () => {
   const dark = nightColor([0.5, 0.5, 0.5], 'stone', 0)
@@ -42,14 +40,4 @@ test('per-vertex floodlight masks produce different night colors', () => {
   const view = json.bufferViews[accessor.bufferView]
   const colors = new Float32Array(bin.slice(view.byteOffset, view.byteOffset + view.byteLength).buffer)
   expect(Math.max(...colors.filter((_, i) => i % 4 === 0))).toBeGreaterThan(Math.min(...colors.filter((_, i) => i % 4 === 0)) + 0.1)
-})
-test('map theme changes colors in place and restores original style expressions exactly', () => {
-  const paints: unknown[][] = []
-  const layers = [{ id: 'land', paint: { 'fill-color': '#f0f0f0' } }, { id: 'labels', paint: { 'text-color': ['match', ['get', 'class'], 'city', '#333333', '#777777'] } }]
-  const map = { getStyle: () => ({ layers }), getLayer: () => true, setPaintProperty: (...args: unknown[]) => { if (!String(args[1]).endsWith('-transition')) paints.push(args) } } as unknown as LibreMap
-  applyMapTheme(map, true)
-  expect(paints[0][2]).not.toBe('#f0f0f0')
-  applyMapTheme(map, false)
-  expect(paints[2][2]).toBe('#f0f0f0')
-  expect(paints[3][2]).toEqual(layers[1].paint['text-color'])
 })

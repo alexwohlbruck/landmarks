@@ -14,8 +14,11 @@ import landmark from 'lucide-static/icons/landmark.svg' with { type: 'text' }
 import link from 'lucide-static/icons/link.svg' with { type: 'text' }
 import list from 'lucide-static/icons/list.svg' with { type: 'text' }
 import mapPin from 'lucide-static/icons/map-pin.svg' with { type: 'text' }
+import minus from 'lucide-static/icons/minus.svg' with { type: 'text' }
 import moon from 'lucide-static/icons/moon.svg' with { type: 'text' }
+import navigation from 'lucide-static/icons/navigation-2.svg' with { type: 'text' }
 import panelRight from 'lucide-static/icons/panel-right-close.svg' with { type: 'text' }
+import plus from 'lucide-static/icons/plus.svg' with { type: 'text' }
 import search from 'lucide-static/icons/search.svg' with { type: 'text' }
 import shapes from 'lucide-static/icons/shapes.svg' with { type: 'text' }
 import sun from 'lucide-static/icons/sun.svg' with { type: 'text' }
@@ -27,8 +30,8 @@ const github = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.
 
 const icons: Record<string, string> = {
   bridge, building, 'chevron-down': chevronDown, coaster, download, droplets, 'external-link': externalLink,
-  'ferris-wheel': ferrisWheel, gem, github, goal, history, landmark, link, list, 'map-pin': mapPin, moon,
-  'panel-right': panelRight, search, shapes, sun, tower, x,
+  'ferris-wheel': ferrisWheel, gem, github, goal, history, landmark, link, list, 'map-pin': mapPin, minus, moon, navigation,
+  'panel-right': panelRight, plus, search, shapes, sun, tower, x,
 }
 
 const typeIcons: Record<string, string> = {

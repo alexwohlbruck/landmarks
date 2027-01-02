@@ -22,6 +22,7 @@
 import { existsSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { readCatalog } from '../src/catalog-files'
+import { resselBuild, resselDefine } from './ressel'
 
 const ROOT = join(import.meta.dir, '..')
 const args = process.argv.slice(2)
@@ -62,19 +63,21 @@ if (what) {
   query.set('model', address(file))
   if (landmark) {
     query.set('landmark', landmark)
-    for (const path of [`catalog/landmarks/${landmark}.json`, 'web/replacement-footprints.json']) served.set(`/${path}`, join(ROOT, path))
+    const path = `catalog/landmarks/${landmark}.json`
+    served.set(`/${path}`, join(ROOT, path))
   }
 }
 
+const ressel = await resselBuild().catch((err) => fail(err.message))
 const bundle = await Bun.build({
   entrypoints: [join(ROOT, 'web/viewer.ts')],
   target: 'browser',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define: { 'process.env.NODE_ENV': JSON.stringify('production'), ...resselDefine(ressel.build) },
 })
 if (!bundle.success) fail(bundle.logs.join('\n'))
 const script = await bundle.outputs[0].text()
 for (const file of ['viewer.html', 'style.css', 'favicon.svg']) served.set(`/${file}`, join(ROOT, 'web', file))
-for (const file of ['maplibre-gl.css', 'maplibre-gl-worker.mjs']) served.set(`/${file}`, join(ROOT, 'node_modules/maplibre-gl/dist', file))
+for (const file of new Bun.Glob('**/*').scanSync({ cwd: ressel.dir })) served.set(`/ressel/${ressel.build}/${file}`, join(ressel.dir, file))
 
 async function respond(request: Request): Promise<Response> {
   const { pathname } = new URL(request.url)

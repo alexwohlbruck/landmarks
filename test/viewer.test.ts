@@ -10,7 +10,7 @@ const read = (model: string, more = '') => readModelLink(`${PAGE}?model=${encode
 test('a link to either LOD finds the other, and the placement of its commit', () => {
   const urls = {
     low: `${RAW}/arch.glb`, detail: `${RAW}/arch.detail.glb`,
-    placement: { url: 'https://raw.githubusercontent.com/o/r/abc/catalog/landmarks/arch.json', footprints: 'https://raw.githubusercontent.com/o/r/abc/web/replacement-footprints.json', required: false },
+    placement: { url: 'https://raw.githubusercontent.com/o/r/abc/catalog/landmarks/arch.json', required: false },
   }
   expect(read(urls.low)).toEqual({ ...urls, named: 'low' })
   expect(read(urls.detail)).toEqual({ ...urls, named: 'detail' })
@@ -34,7 +34,7 @@ test('a pull request link opens its model at that commit, as its landmark places
   const root = 'https://raw.githubusercontent.com/alexwohlbruck/landmarks/abc'
   expect(readModelLink(viewerLink('models/arch.glb', 'abc', 'arch-east'))).toEqual({
     low: `${root}/models/arch.glb`, detail: `${root}/models/arch.detail.glb`, named: 'low',
-    placement: { url: `${root}/catalog/landmarks/arch-east.json`, footprints: `${root}/web/replacement-footprints.json`, required: true },
+    placement: { url: `${root}/catalog/landmarks/arch-east.json`, required: true },
   })
 })
 test('a placement must be whole, and for the model it places', () => {
