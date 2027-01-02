@@ -1,0 +1,45 @@
+# Shows on each contributor's pull request whether it holds only models, or
+# files somebody must read first. Red means "read these", not "malicious".
+#
+# pull_request_target runs this file and the checker from main, so a pull
+# request can't change its own check. That is only safe while nothing from the
+# pull request is checked out or run: its commits are fetched as Git objects
+# and read as data. Keep it that way, and keep the token read-only.
+name: PR safety
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-safety-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  only-models:
+    name: Only models
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            src
+            tools
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Check what the pull request changes
+        env:
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        # By commit, not by branch, so the result is about the commit it shows on.
+        run: |
+          git fetch --quiet --no-tags origin "$HEAD"
+          bun tools/pr-safety.ts --head "$HEAD" --base origin/main
