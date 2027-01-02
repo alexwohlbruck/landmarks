@@ -255,7 +255,9 @@ const FIELD = 30
 function framing() {
   const { middle: [x, z], reach, height } = sizeOf(levels.detail ?? levels.low!)
   const narrow = Math.min(1, viewer.clientWidth / viewer.clientHeight || 1)
-  const distance = Math.hypot(reach, height / 2) / Math.sin(FIELD / 2 * Math.PI / 180) / narrow
+  // Clear of the player, and as far from the top edge, so the model stays in the middle.
+  const free = Math.max(0.5, 1 - 2 * ($('player').offsetHeight + 16) / (viewer.clientHeight || 1))
+  const distance = Math.hypot(reach, height / 2) / Math.sin(FIELD / 2 * Math.PI / 180) / Math.min(narrow, $('player').hidden ? 1 : free)
   return { target: `${x}m ${lift + height / 2}m ${z}m`, distance: `${Math.max(distance, 4)}m` }
 }
 
