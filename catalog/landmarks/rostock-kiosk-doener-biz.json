@@ -1,0 +1,14 @@
+{
+  "id": "rostock-kiosk-doener-biz",
+  "name": "döner biz (Rostock Hauptbahnhof)",
+  "model": "rostock-kiosk-doener-biz",
+  "place": "rostock",
+  "lng": 12.1320516,
+  "lat": 54.0785519,
+  "bearing": 49,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/106746275"
+  ]
+}
