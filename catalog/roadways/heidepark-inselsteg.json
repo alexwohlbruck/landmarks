@@ -1,0 +1,19 @@
+{
+  "landmark": "heidepark-inselsteg",
+  "datum": "EGM96",
+  "source": "© LGLN 2017, DOM1 surface model (1 m, CC BY 4.0), heights above DHHN2016",
+  "zero": 74.7,
+  "roadways": [
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [59298612],
+      "spread": 0.0,
+      "line": [
+        [9.8753676, 53.0229837, 77.96],
+        [9.8753384, 53.0231585, 77.95]
+      ]
+    }
+  ],
+  "unsurveyed": []
+}
