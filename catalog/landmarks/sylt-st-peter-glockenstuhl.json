@@ -1,0 +1,14 @@
+{
+  "id": "sylt-st-peter-glockenstuhl",
+  "name": "Glockenstuhl St. Peter",
+  "model": "sylt-st-peter-glockenstuhl",
+  "place": "sylt",
+  "lng": 8.290932,
+  "lat": 54.847284,
+  "bearing": 1,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/534490232"
+  ]
+}

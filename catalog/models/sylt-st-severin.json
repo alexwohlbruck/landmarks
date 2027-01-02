@@ -1,0 +1,129 @@
+{
+  "id": "sylt-st-severin",
+  "file": "models/sylt-st-severin.glb",
+  "source": "generators/sylt-st-severin.ts",
+  "detail": "models/sylt-st-severin.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "romanesque",
+    "brick-gothic",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Keitum St. Severin Sylt (3)",
+      "url": "https://commons.wikimedia.org/wiki/File:Keitum_St._Severin_Sylt_(3).jpg",
+      "author": "Wikiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Keitum St. Severin Sylt (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Keitum_St._Severin_Sylt_(4).jpg",
+      "author": "Wikiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St. Severin Keitum Sylt@20171229",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Severin_Keitum_Sylt%4020171229.JPG",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "St. Severin Keitum Turm und Langschiff@20171229",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Severin_Keitum_Turm_und_Langschiff%4020171229.jpg",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Keitum Kirche Apsis",
+      "url": "https://commons.wikimedia.org/wiki/File:Keitum_Kirche_Apsis.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Keitum Kirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Keitum_Kirche.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Severinskirche Keitum",
+      "url": "https://commons.wikimedia.org/wiki/File:Severinskirche_Keitum.jpg",
+      "author": "Holger Weinandt",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Sankt Severin Keitum 2022-07-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Sankt_Severin_Keitum_2022-07-28.jpg",
+      "author": "Strubbl",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Keitum, St. Severin",
+      "url": "https://commons.wikimedia.org/wiki/File:Keitum,_St._Severin.jpg",
+      "author": "Christoph Preiß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Keitum, St. Severin (68915)",
+      "url": "https://commons.wikimedia.org/wiki/File:Keitum,_St._Severin_(68915).jpg",
+      "author": "Christoph Preiß",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kejtum Kirke 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Kejtum_Kirke_1.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kejtum Kirke 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Kejtum_Kirke_2.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kejtum Kirke 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Kejtum_Kirke_3.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kejtum Kirke 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Kejtum_Kirke_4.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St-Severin Ing+Dung",
+      "url": "https://commons.wikimedia.org/wiki/File:St-Severin_Ing%2BDung.jpg",
+      "author": "Hauke Hell",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ]
+}

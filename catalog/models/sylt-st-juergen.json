@@ -1,0 +1,75 @@
+{
+  "id": "sylt-st-juergen",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "brick",
+    "1930s",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "file": "models/sylt-st-juergen.glb",
+  "source": "generators/sylt-st-juergen.ts",
+  "detail": "models/sylt-st-juergen.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Denkmalgeschützte Kirche St. Jürgen List (Sylt) Portalanischt.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Denkmalgesch%C3%BCtzte_Kirche_St._J%C3%BCrgen_List_(Sylt)_Portalanischt.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Denkmalgeschützte Kirche St. Jürgen List (Sylt). Rückwand.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Denkmalgesch%C3%BCtzte_Kirche_St._J%C3%BCrgen_List_(Sylt)._R%C3%BCckwand.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Denkmalgeschützte Kirche St. Jürgen List (Sylt).Außenansicht. für WLM.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Denkmalgesch%C3%BCtzte_Kirche_St._J%C3%BCrgen_List_(Sylt).Au%C3%9Fenansicht._f%C3%BCr_WLM.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "List Sylt St. Jürgen-Kirche@20160101 (2).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:List_Sylt_St._J%C3%BCrgen-Kirche@20160101_(2).JPG",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Denkmalgeschützte Kirche St. Jürgen List Blick durch die Kirche auf den Altarraum.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Denkmalgesch%C3%BCtzte_Kirche_St._J%C3%BCrgen_List_Blick_durch_die_Kirche_auf_den_Altarraum.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Denkmalgeschützte Kirche St. Jürgen List Blick durch die Kirche auf die Orgelempore.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Denkmalgesch%C3%BCtzte_Kirche_St._J%C3%BCrgen_List_Blick_durch_die_Kirche_auf_die_Orgelempore.JPG",
+      "author": "Siegfried von Brilon",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Digital surface and terrain model, orthophoto and LoD2 buildings of Schleswig-Holstein",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "(c) GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

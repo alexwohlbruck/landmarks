@@ -1,0 +1,12 @@
+{
+  "id": "sylt-walkiefer",
+  "name": "Walkiefertor",
+  "model": "sylt-walkiefer",
+  "place": "sylt",
+  "lng": 8.373024,
+  "lat": 54.894916,
+  "bearing": 100.6,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": []
+}

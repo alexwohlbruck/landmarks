@@ -1,0 +1,16 @@
+{
+  "id": "sylt-fernmeldeturm",
+  "name": "Fernmeldeturm Westerland",
+  "model": "sylt-fernmeldeturm",
+  "place": "sylt",
+  "lng": 8.3069517,
+  "lat": 54.9110189,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/445481330",
+    "way/443802666"
+  ],
+  "wikidata": "Q1683252"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "sylt-st-martin",
+  "file": "models/sylt-st-martin.glb",
+  "source": "generators/sylt-st-martin.ts",
+  "detail": "models/sylt-st-martin.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "romanesque",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Morsum St. Martin Sylt (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Morsum_St._Martin_Sylt_(1).jpg",
+      "author": "Wikiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Morsum St. Martin Sylt (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Morsum_St._Martin_Sylt_(2).jpg",
+      "author": "Wikiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Morsum St. Martin (4)",
+      "url": "https://commons.wikimedia.org/wiki/File:Morsum_St._Martin_(4).jpg",
+      "author": "Wikiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Morsum Kirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Morsum_Kirche.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Morsum Kirche Vorhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Morsum_Kirche_Vorhaus.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Martinskirche Morsum",
+      "url": "https://commons.wikimedia.org/wiki/File:Martinskirche_Morsum.jpg",
+      "author": "Holger Weinandt",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ]
+}

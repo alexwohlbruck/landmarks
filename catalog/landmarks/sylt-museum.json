@@ -1,0 +1,15 @@
+{
+  "id": "sylt-museum",
+  "name": "Sylt Museum",
+  "model": "sylt-museum",
+  "place": "sylt",
+  "lng": 8.37365,
+  "lat": 54.894837,
+  "bearing": 329,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/332821635"
+  ],
+  "wikidata": "Q58485990"
+}

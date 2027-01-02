@@ -1,0 +1,182 @@
+{
+  "id": "sylt-reisende-riesen",
+  "file": "models/sylt-reisende-riesen.glb",
+  "source": "generators/sylt-reisende-riesen.ts",
+  "detail": "models/sylt-reisende-riesen.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "sculpture",
+  "tags": [
+    "sculpture",
+    "public-art",
+    "fibreglass",
+    "figures"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Martin Wolke",
+      "kind": "person",
+      "role": "sculptor of the figures (2001)",
+      "url": "https://de.wikipedia.org/wiki/Martin_Wolke"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Reisende Riesen im Wind, sylt.de",
+      "url": "https://www.sylt.de/en/poi/reisende-riesen-im-wind",
+      "author": "Sylt Marketing"
+    },
+    {
+      "title": "Martin Wolke, German Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Martin_Wolke",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20150322 xl 3517-Sylt-Westerland-Bahnhof mit Skulptur Reisende im Wind von Bildhauer Martin Wolke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:20150322_xl_3517-Sylt-Westerland-Bahnhof_mit_Skulptur_Reisende_im_Wind_von_Bildhauer_Martin_Wolke.JPG",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20150322 xl 3523-Sylt-Westerland-Bahnhof mit Skulptur Reisende im Wind von Bildhauer Martin Wolke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:20150322_xl_3523-Sylt-Westerland-Bahnhof_mit_Skulptur_Reisende_im_Wind_von_Bildhauer_Martin_Wolke.JPG",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bahnhof Westerland (Sylt) 1903021240.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Westerland_(Sylt)_1903021240.jpg",
+      "author": "Clic",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Green Woman in Westerland.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Green_Woman_in_Westerland.jpg",
+      "author": "Managedesign / M. Ratajczak",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Reisende Riesen im Wind, 1971 - Skulptur, Wolke Martin -1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_Riesen_im_Wind,_1971_-_Skulptur,_Wolke_Martin_-1.jpg",
+      "author": "Martin Wolke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Reisende Riesen im Wind, 1971 - Skulptur, Wolke Martin -Folgenummer (2)-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_Riesen_im_Wind,_1971_-_Skulptur,_Wolke_Martin_-Folgenummer_(2)-2.jpg",
+      "author": "Martin Wolke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Reisende Riesen im Wind, 1971 - Skulptur, Wolke Martin -Folgenummer (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_Riesen_im_Wind,_1971_-_Skulptur,_Wolke_Martin_-Folgenummer_(2).jpg",
+      "author": "Martin Wolke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Reisende im Wind Martin Wolke Westerland 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind_Martin_Wolke_Westerland_01.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Reisende im Wind Martin Wolke Westerland 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind_Martin_Wolke_Westerland_02.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Reisende im Wind Martin Wolke Westerland 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind_Martin_Wolke_Westerland_03.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Reisende im Wind Martin Wolke Westerland 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind_Martin_Wolke_Westerland_04.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Reisende im Wind Martin Wolke Westerland 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind_Martin_Wolke_Westerland_05.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Reisende im Wind, Martin Wolke, Sylt (1) - JD.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind,_Martin_Wolke,_Sylt_(1)_-_JD.JPG",
+      "author": "© JD (de.wikipedia.org)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Reisende im Wind, Martin Wolke, Sylt (2) - JD.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind,_Martin_Wolke,_Sylt_(2)_-_JD.JPG",
+      "author": "© JD (de.wikipedia.org)",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sylt-Westerland-Reisende im Wind.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt-Westerland-Reisende_im_Wind.jpg",
+      "author": "Otto Domes",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Travellers in the wind.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Travellers_in_the_wind.jpg",
+      "author": "Otto Domes",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Westerland - Bahnhof (24792011040).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_-_Bahnhof_(24792011040).jpg",
+      "author": "Ingolf from Berlin, Deutschland",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Westerland Reisende im Wind Martin Wolke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Reisende_im_Wind_Martin_Wolke.JPG",
+      "author": "Dietmar Walberg",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "WesterlandReisendeImWindMartinWolkeS.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:WesterlandReisendeImWindMartinWolkeS.JPG",
+      "author": "Brühl",
+      "license": "Public domain"
+    },
+    {
+      "title": "WesterlandReisendeImWindMartinWolkeW.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:WesterlandReisendeImWindMartinWolkeW.JPG",
+      "author": "Brühl",
+      "license": "Public domain"
+    },
+    {
+      "title": "Women sculpture in Sylt station.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Women_sculpture_in_Sylt_station.JPG",
+      "author": "VictoriaMayapan",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "sylt-leuchtturm-kampen",
+  "file": "models/sylt-leuchtturm-kampen.glb",
+  "source": "generators/sylt-leuchtturm-kampen.ts",
+  "detail": "models/sylt-leuchtturm-kampen.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kampen Sylt Lighthouse 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kampen_Sylt_Lighthouse_01.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leuchtturm Kampen Bj 1856 südlich Kampen - Ansicht aus SSO",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Kampen_Bj_1856_s%C3%BCdlich_Kampen_-_Ansicht_aus_SSO_-_450_m_landein_von_Sylter_Westk%C3%BCste_-_Foto_Wolfgang_Pehlemann_IMG_4851.jpg",
+      "author": "Wolfgang Pehlemann",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Leuchtturm Kampen from NW.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Kampen_from_NW.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leuchtturm Kampen (von Wenningstedter Weg).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Kampen_(von_Wenningstedter_Weg).jpg",
+      "author": "Jorge Saturno",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kampen Leuchtturm 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kampen_Leuchtturm_1.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kampen Leuchtturm Wappen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kampen_Leuchtturm_Wappen.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kampen leuchtturm lighthouse sylt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kampen_leuchtturm_lighthouse_sylt.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Lighthouse Sylt (39098047901).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lighthouse_Sylt_(39098047901).jpg",
+      "author": "dronepicr",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "bDOM20 surface model, DGM1, aerial photo and LoD2 buildings of Schleswig-Holstein",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

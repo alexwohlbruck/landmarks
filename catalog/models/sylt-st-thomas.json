@@ -1,0 +1,169 @@
+{
+  "id": "sylt-st-thomas",
+  "file": "models/sylt-st-thomas.glb",
+  "source": "generators/sylt-st-thomas.ts",
+  "detail": "models/sylt-st-thomas.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "modernist",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Martin Bernhard Christiansen",
+      "kind": "person",
+      "role": "architect of the church (1970)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2018 NE",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2018_NE.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2018 Panorama WSW",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2018_Panorama_WSW.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2018 Portal S",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2018_Portal_S.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2018 S",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2018_S.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2018 SW",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2018_SW.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2018 WSW",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2018_WSW.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2018 Innen Nord",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2018_Innen_Nord.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 ESE",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_ESE.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 Ostfenster",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_Ostfenster.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 Portal S",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_Portal_S.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 S",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_S.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 SSE",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_SSE.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 SW",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_SW.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 Südwestfenster",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_S%C3%BCdwestfenster.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 W",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_W.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "St.Thomas-Kirche Hörnum 2024 WNW",
+      "url": "https://commons.wikimedia.org/wiki/File:St.Thomas-Kirche_H%C3%B6rnum_2024_WNW.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Hörnum Kirche",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnum_Kirche.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Hörnum St. Thomas Sylt",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnum_St._Thomas_Sylt.jpg",
+      "author": "Wikiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Hörnum St. Thomas",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnum_St._Thomas.jpg",
+      "author": "Optimist4343",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "St. Thomas, Hörnum",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Thomas,_H%C3%B6rnum.jpg",
+      "author": "Tiefenschaerfe",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St. Thomas (Hörnum)",
+      "url": "https://de.wikipedia.org/wiki/St._Thomas_(H%C3%B6rnum)",
+      "author": "Wikipedia authors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

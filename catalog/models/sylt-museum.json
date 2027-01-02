@@ -1,0 +1,98 @@
+{
+  "id": "sylt-museum",
+  "file": "models/sylt-museum.glb",
+  "source": "generators/sylt-museum.ts",
+  "detail": "models/sylt-museum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "thatched",
+    "whitewashed"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Heimatmuseum Keitum, Sylt",
+      "url": "https://commons.wikimedia.org/wiki/File:Heimatmuseum_Keitum,_Sylt.jpg",
+      "author": "Oliver Hoffmann",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Heimatmuseum Keitum, Sylt@20171229 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Heimatmuseum_Keitum,_Sylt@20171229_01.jpg",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Heimatmuseum Keitum, Sylt@20171229 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Heimatmuseum_Keitum,_Sylt@20171229_02.jpg",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Sild-Museum Kejtum 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Sild-Museum_Kejtum_1.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sild-Museum Kejtum 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Sild-Museum_Kejtum_2.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sild-Museum Kejtum 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Sild-Museum_Kejtum_3.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sild-Museum Kejtum 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Sild-Museum_Kejtum_5.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sylt Keitum AmKliff19 a",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_Keitum_AmKliff19_a.jpg",
+      "author": "Abhoefer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sylt Keitum AmKliff19 b",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_Keitum_AmKliff19_b.jpg",
+      "author": "Abhoefer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sylt Postkarte 001",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_Postkarte_001.jpg",
+      "author": "Bernhard Lassen",
+      "license": "Public domain"
+    }
+  ]
+}
