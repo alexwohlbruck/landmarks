@@ -143,19 +143,41 @@ in the inspector.
 
 [`viewer.html`](https://landmarks.barrelman.dev/viewer.html) shows a single
 model, published or not, in two views. Both have Day and Night lighting, and
-switching LOD or Day / Night keeps the camera where it is.
+switching LOD or Day / Night keeps the camera where it is. The panel beside it
+says what the catalog knows of the model and what was measured on it.
 
 - **Model** shows it lit like the preview, without auto-rotation. Drag
   to orbit, scroll or pinch to zoom, and right-drag (or drag with two fingers)
   to pan. A placed model stands on its terrain, as in the preview; one
-  without a placement is drawn alone.
+  without a placement is drawn alone. The terrain can be turned off.
 - **Map** stands it at its catalog position on this site's own map, with the
   same city, terrain and bridges, and the buildings it replaces left out. Use it to check the position, the bearing and how the
-  model meets the ground. It shows the height above sea level of the model's
-  floor (y = 0), split into the height worked out from the terrain and the
-  placement's `elevation`. The LOD is the one selected, not chosen by zoom.
+  model meets the ground. The LOD is the one selected, not chosen by zoom.
 
-Open a model in one of two ways:
+What the panel and the model view show depends on the model's `type`:
+
+- **Anything animated** has a player: play and pause (Space), a timeline to
+  drag, and the speed. Where a part travels, as a coaster's train, a log or a
+  gondola does, the timeline is drawn as its height over the ride, and **Ride
+  along** keeps the camera beside it. Both are read from the animation in the
+  GLB, so a new ride needs no code of its own.
+- **Coasters and rides** lead with height, length and speed, name the
+  manufacturer, and set published figures beside the model's own.
+- **Bridges** draw the height of their longest surveyed road from
+  `catalog/roadways`.
+- **Every type** names the architect, engineer, sculptor or other maker of the
+  real thing, taken from the `role` of its `credits`.
+
+Published figures come from the model's [`specs`](reference.md#public-metadata).
+Photos in `references` that are on Wikimedia Commons are shown small, to hold the
+model against. The panel also gives the height above sea level of the model's
+floor (y = 0), split into the height worked out from the terrain and the
+placement's `elevation`.
+
+**Copy a link to this view** keeps the camera and the moment of the ride, to
+point at something in a review.
+
+Open a model in one of these ways:
 
 - **From files:** drop `<id>.glb`, `<id>.detail.glb` or both on the page, or use
   **Open file**. Add `catalog/landmarks/<id>.json` to place the model; without
@@ -169,8 +191,8 @@ Open a model in one of two ways:
 - **From a pull request:** `?pr=<number>`, or paste the pull request's
   address. The viewer asks GitHub which models the pull request changes and
   opens them at its newest push: all of them together on the map, on its
-  terrain, when there are several. Click one, or pick it at the top, to see
-  it alone; `&landmark=<id>` opens one directly. GitHub allows each visitor 60 of these
+  terrain, when there are several. Choose one on the map or in the panel to see
+  it alone, and step through the rest with the arrow keys; `&landmark=<id>` opens one directly. GitHub allows each visitor 60 of these
   lookups an hour without signing in.
 
 ```text

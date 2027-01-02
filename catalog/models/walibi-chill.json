@@ -12,6 +12,14 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "Single rail",
+    "height": 29,
+    "length": 655,
+    "speed": 80,
+    "inversions": 0,
+    "cars": 8
+  },
   "credits": [
     {
       "name": "Anne van der Veen",

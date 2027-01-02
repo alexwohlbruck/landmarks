@@ -12,6 +12,11 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "Ferris wheel",
+    "height": 45,
+    "cabins": 40
+  },
   "credits": [
     {
       "name": "Anne van der Veen",

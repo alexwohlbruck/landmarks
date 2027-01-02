@@ -59,7 +59,7 @@ const COMPONENTS: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 
  * stride. Anything else (integer, sparse, no buffer view) is refused, since
  * the caller is about to move it and must not silently skip it.
  */
-function floatElements(gltf: Gltf, index: number): { get(i: number): number[]; set(i: number, v: number[]): void; count: number; per: number } {
+export function floatElements(gltf: Gltf, index: number): { get(i: number): number[]; set(i: number, v: number[]): void; count: number; per: number } {
   const accessor = gltf.json.accessors?.[index]
   if (!accessor) throw new Error(`accessor ${index} does not exist`)
   if (accessor.componentType !== 5126) throw new Error(`accessor ${index} is not float`)
@@ -419,9 +419,9 @@ export function glbBounds(glb: Uint8Array): { height: number; radius: number } {
   return { height, radius }
 }
 
-const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+export const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
 
-function nodeMatrix(node: any): number[] {
+export function nodeMatrix(node: any): number[] {
   if (node?.matrix) return node.matrix
   const [x, y, z, w] = node?.rotation ?? [0, 0, 0, 1]
   const [sx, sy, sz] = node?.scale ?? [1, 1, 1]
@@ -434,7 +434,7 @@ function nodeMatrix(node: any): number[] {
   ]
 }
 
-function multiply(a: number[], b: number[]): number[] {
+export function multiply(a: number[], b: number[]): number[] {
   const out = new Array(16).fill(0)
   for (let c = 0; c < 4; c++)
     for (let r = 0; r < 4; r++)
@@ -442,7 +442,7 @@ function multiply(a: number[], b: number[]): number[] {
   return out
 }
 
-function transform(m: number[], [x, y, z]: number[]): number[] {
+export function transform(m: number[], [x, y, z]: number[]): number[] {
   return [0, 1, 2].map((r) => m[r] * x + m[4 + r] * y + m[8 + r] * z + m[12 + r])
 }
 

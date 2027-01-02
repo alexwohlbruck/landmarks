@@ -1,5 +1,7 @@
 /** Where the standalone viewer's model and its placement come from: a link, or dropped files. */
-import type { CatalogLandmark } from '../src/catalog'
+import { MODEL_TYPES, type CatalogLandmark, type CatalogModel, type Credit, type Reference } from '../src/catalog'
+import type { Roadways } from '../src/roadways'
+import { specProblems } from '../src/specs'
 
 export type ModelLink = {
   /** The low LOD's URL, then the high one's. */
@@ -68,6 +70,60 @@ export function readPlacement(entry: unknown, model: string): CatalogLandmark {
     throw new Error('The placement is not a valid catalog/landmarks entry.')
   if (l.model !== model) throw new Error(`The placement "${l.id}" is for the model "${l.model}", not "${model}".`)
   return l
+}
+
+/** What the panel says about a model, from its catalog/models entry. */
+export type ModelEntry = Pick<CatalogModel, 'type' | 'description' | 'specs' | 'tags' | 'license' | 'attribution'> & { credits: Credit[]; references: Reference[] }
+
+const webUrl = (v: unknown) => typeof v === 'string' && URL.canParse(v) && /^https?:$/.test(new URL(v).protocol) ? v : undefined
+const text = (v: unknown) => typeof v === 'string' && v.trim() ? v : undefined
+const list = (v: unknown): Record<string, unknown>[] => Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []
+
+/** Read a catalog/models entry, which may come from anywhere and be half written: what can't be shown is left out. */
+export function readEntry(entry: unknown): ModelEntry {
+  const m = (entry && typeof entry === 'object' ? entry : {}) as Record<string, unknown>
+  const type = MODEL_TYPES.find(t => t === m.type)
+  const user = (v: unknown) => typeof v === 'string' && /^@?[a-z\d][a-z\d._-]*$/i.test(v) ? v : undefined
+  const credits = list(m.credits).filter(c => text(c.name)).map((c): Credit => ({
+    name: c.name as string, kind: c.kind === 'ai' || c.kind === 'organization' ? c.kind : 'person', role: text(c.role), model: text(c.model),
+    url: webUrl(c.url), github: user(c.github), gitlab: user(c.gitlab), codeberg: user(c.codeberg), bitbucket: user(c.bitbucket),
+  }))
+  return {
+    type, description: text(m.description), license: text(m.license), attribution: text(m.attribution),
+    tags: Array.isArray(m.tags) ? m.tags.filter((t): t is string => typeof t === 'string') : [],
+    ...(m.specs && !specProblems(m.specs, type).length ? { specs: m.specs as CatalogModel['specs'] } : {}),
+    credits: credits.length || !text(m.author) ? credits : [{ name: m.author as string, kind: 'organization' }],
+    references: list(m.references).flatMap(r => text(r.title) && webUrl(r.url) ? [{ title: r.title as string, url: r.url as string, author: text(r.author), license: text(r.license) }] : []),
+  }
+}
+
+/** Read a catalog/roadways file, or nothing if it isn't one. */
+export function readRoadwayFile(file: unknown): Roadways | undefined {
+  const r = file as Roadways | null
+  const whole = r && typeof r === 'object' && Array.isArray(r.roadways) && typeof r.datum === 'string' &&
+    r.roadways.every(w => Array.isArray(w?.line) && w.line.every(p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite)))
+  return whole ? r : undefined
+}
+
+/** The small picture of a photo on Wikimedia Commons, from its file page; undefined for any other page. */
+export function commonsThumb(url: string, width = 320): string | undefined {
+  const file = /^https:\/\/commons\.wikimedia\.org\/wiki\/File:([^?#]+\.(?:jpe?g|png|webp|tiff?))$/i.exec(url)?.[1]
+  return file && `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${width}`
+}
+
+/** How a shared link says to look at the model: the time in its ride, and the camera. */
+export type SharedView = { time?: number; follow?: boolean; orbit?: string; target?: string }
+export function readSharedView(page: string): SharedView {
+  const params = new URL(page).searchParams
+  const numbers = (key: string) => {
+    const values = params.get(key)?.split(',').map(Number)
+    return values?.length === 3 && values.every(Number.isFinite) ? values : undefined
+  }
+  const t = params.get('t'), orbit = numbers('orbit'), target = numbers('target')
+  return {
+    ...(t && Number(t) >= 0 ? { time: Number(t) } : {}), ...(params.has('follow') ? { follow: true } : {}),
+    ...(orbit && orbit[2] > 0 ? { orbit: `${orbit[0]}deg ${orbit[1]}deg ${orbit[2]}m` } : {}), ...(target ? { target: target.map(v => `${v}m`).join(' ') } : {}),
+  }
 }
 
 /** Sort dropped files into one model's LODs and its catalog/landmarks entry, which may be named after another landmark. */

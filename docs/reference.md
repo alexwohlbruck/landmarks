@@ -24,6 +24,8 @@ every tool in `tools/`, see [`workflow.md`](workflow.md).
 | `web/landmark-tiles.ts` | This site's landmarks as the map engine asks for them |
 | `web/ressel.ts`, `tools/ressel.ts` | The map engine: what the site uses of it, and how the build fetches it |
 | `web/viewer.html`, `viewer.ts`, `viewer-source.ts` | Standalone viewer for one model, alone or on the map, from files or a link |
+| `web/viewer-panel.ts`, `ride-player.ts`, `profile-chart.ts` | That viewer's panel for each type of model, its player for animated ones, and their charts |
+| `src/motion.ts`, `model-size.ts`, `specs.ts` | Where an animated part travels, a model's own size, and the published figures a catalog entry may give |
 | `tools/viewer.ts`, `viewer-links.ts`, `src/viewer-link.ts` | Open that viewer locally, and link to it from a pull request |
 | `web/credits.ts` | Contributor profiles, GitHub avatars, and initials |
 | `web/model-details.ts`, `src/model-info.ts` | Metadata presentation and GLB statistics |
@@ -96,6 +98,16 @@ Models accept the following fields in addition to geometry paths:
 - `description`, `references` (`title`, HTTP(S) `url`, optional `author` and
   `license`), and `reviewStatus` (`unreviewed`, `draft`, `reviewed`). Structural
   validation does not automatically mark a model as visually or legally reviewed.
+
+- `specs`: published figures of the real thing, which the
+  [viewer](website.md#look-at-one-model) shows beside the model's own. Give
+  what a source in `references` says, never what was measured on the model.
+  Metres and km/h: `height`, `length`, `span` (bridge), `speed` (coaster,
+  ride). Whole numbers: `inversions` (coaster), `cars` per train and `drops`
+  (coaster, ride), `cabins` (ride), `floors` (building, tower), `capacity`
+  (stadium, building), `opened` (a year). Text: `design`, such as
+  `Mega coaster`. Makers go in `credits`. `specs` stay in the catalog and are
+  not in the published release.
 
 - `artwork`: pictures by others that the model shows or is drawn with, each with
   `title`, `author`, `license` with its version, `licenseUrl`, the original's

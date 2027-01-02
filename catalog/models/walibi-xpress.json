@@ -12,6 +12,14 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "LSM launch",
+    "height": 25.8,
+    "length": 996,
+    "speed": 90,
+    "inversions": 3,
+    "cars": 6
+  },
   "credits": [
     {
       "name": "Anne van der Veen",

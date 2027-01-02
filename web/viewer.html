@@ -13,47 +13,75 @@
   <script type="module" src="./viewer.js"></script>
 </head>
 <body>
-  <main class="model-page">
-    <header class="brand-bar">
-      <a class="brand" href="./">
-        <span class="brand-mark"><i data-icon="landmark"></i></span>
-        <span class="brand-text"><strong id="name">Model viewer</strong><small id="stats" role="status">One landmark model in 3D</small></span>
-      </a>
-      <div class="brand-actions">
-        <label id="pick-field" class="select-field viewer-pick" hidden><select id="pick" aria-label="Landmark in this pull request"></select><i data-icon="chevron-down"></i></label>
-        <button id="open" class="button outline" type="button">Open file</button>
-        <input id="file" type="file" accept=".glb,.json" multiple hidden>
-        <button id="theme-toggle" class="icon-button" type="button" role="switch" aria-label="Night mode" aria-checked="false">
-          <span class="theme-sun"><i data-icon="sun"></i></span><span class="theme-moon"><i data-icon="moon"></i></span>
-        </button>
-      </div>
-    </header>
-
-    <div class="viewer-wrap">
-      <model-viewer id="viewer" camera-controls touch-action="none" camera-orbit="-35deg 70deg auto" interaction-prompt="none" autoplay></model-viewer>
+  <main class="model-page" data-state="empty">
+    <section class="viewer-stage viewer-wrap" aria-label="Model">
+      <model-viewer id="viewer" camera-controls touch-action="none" camera-orbit="-35deg 70deg auto" min-camera-orbit="auto 0deg 1m" interaction-prompt="none"></model-viewer>
       <div id="map" role="region" aria-label="The model on the map" hidden></div>
       <form id="start" class="model-start">
-        <h1>Drop a .glb file here</h1>
-        <p class="fine">Drop <code>&lt;id&gt;.glb</code> and <code>&lt;id&gt;.detail.glb</code> together to switch between both LODs. Add <code>catalog/landmarks/&lt;id&gt;.json</code> to see the model on the map. Files stay on your device.</p>
+        <h1>Look at a model in 3D</h1>
         <label class="search-field">
           <i data-icon="link"></i>
-          <input id="url" name="model" type="text" inputmode="url" placeholder="Or paste a link to a .glb file or pull request" aria-label="Link to a .glb file or a pull request" autocomplete="off" spellcheck="false" required>
+          <input id="url" name="model" type="text" inputmode="url" placeholder="Link to a .glb file or pull request" aria-label="Link to a .glb file or a pull request" autocomplete="off" spellcheck="false" required>
+          <button class="button primary" type="submit">Open</button>
         </label>
-        <button class="button primary" type="submit">Open link</button>
+        <p class="fine">Or drop files here: <code>&lt;id&gt;.glb</code> and <code>&lt;id&gt;.detail.glb</code> for both levels of detail, and <code>catalog/landmarks/&lt;id&gt;.json</code> to stand the model on the map. They stay on your device.</p>
       </form>
       <div id="model-status" class="model-status" role="status"></div>
-      <div id="lod-control" class="segmented viewer-lod" role="radiogroup" aria-label="Level of detail" hidden>
-        <button type="button" role="radio" data-lod="low" aria-checked="false">Low LOD</button>
-        <button type="button" role="radio" data-lod="detail" aria-checked="true">High LOD</button>
+      <div class="viewer-top">
+        <a class="brand" href="./" aria-label="All landmarks" title="All landmarks"><span class="brand-mark"><i data-icon="landmark"></i></span></a>
+        <div id="view-control" class="segmented" role="radiogroup" aria-label="View" hidden>
+          <button type="button" role="radio" data-view="model" aria-checked="true">Model</button>
+          <button type="button" role="radio" data-view="map" aria-checked="false">Map</button>
+        </div>
+        <div id="lod-control" class="segmented" role="radiogroup" aria-label="Level of detail" hidden>
+          <button type="button" role="radio" data-lod="low" aria-checked="false">Low</button>
+          <button type="button" role="radio" data-lod="detail" aria-checked="true">High</button>
+        </div>
+        <div class="viewer-actions">
+          <button id="open" class="icon-button" type="button" aria-label="Open files" title="Open files"><i data-icon="folder-open"></i></button>
+          <button id="share" class="icon-button" type="button" aria-label="Copy a link to this view" title="Copy a link to this view" hidden><i data-icon="link"></i></button>
+          <button id="theme-toggle" class="icon-button" type="button" role="switch" aria-label="Night mode" aria-checked="false">
+            <span class="theme-sun"><i data-icon="sun"></i></span><span class="theme-moon"><i data-icon="moon"></i></span>
+          </button>
+          <input id="file" type="file" accept=".glb,.json" multiple hidden>
+        </div>
       </div>
-      <div id="view-control" class="segmented viewer-view" role="radiogroup" aria-label="View" hidden>
-        <button type="button" role="radio" data-view="model" aria-checked="true">Model</button>
-        <button type="button" role="radio" data-view="map" aria-checked="false">Map</button>
+      <div id="tools" class="map-controls" role="group" aria-label="Camera" hidden>
+        <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+        <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+        <button id="fit" type="button" aria-label="Show the whole model" title="Show the whole model"><i data-icon="scan"></i></button>
+        <button id="top" type="button" aria-label="From above, north up" title="From above, north up"><i data-icon="map"></i></button>
+        <button id="ground" type="button" aria-label="Terrain" title="Terrain" aria-pressed="true"><i data-icon="mountain"></i></button>
       </div>
-      <p id="floor" class="viewer-floor" role="status" hidden></p>
-      <span id="hint" class="viewer-hint" aria-hidden="true" hidden>Drag to orbit · scroll to zoom · right-drag to pan</span>
-    </div>
-    <p id="notice" class="notice" role="status"></p>
+      <div id="player" class="ride-player" role="group" aria-label="Animation" hidden>
+        <button class="icon-button player-play" type="button"></button>
+        <div class="player-track">
+          <svg class="player-profile" aria-hidden="true"></svg>
+          <span class="player-peak" aria-hidden="true"></span>
+          <span class="player-cursor" aria-hidden="true"></span>
+          <input class="player-seek" type="range" min="0" max="1000" step="any" value="0" aria-label="Time in the animation">
+        </div>
+        <output class="player-time"></output>
+        <button class="button player-rate" type="button" title="Speed" aria-label="Speed">1×</button>
+        <button class="icon-button player-follow" type="button" aria-pressed="false" aria-label="Ride along" title="Ride along"><i data-icon="crosshair"></i></button>
+      </div>
+    </section>
+
+    <aside class="viewer-panel" aria-label="About the model">
+      <nav id="group-nav" class="group-nav" aria-label="Models in this pull request" hidden>
+        <button id="group-back" class="text-button" type="button"><i data-icon="arrow-left"></i><span></span></button>
+        <button id="group-previous" class="icon-button" type="button" aria-label="Previous model" title="Previous model (←)"><i data-icon="chevron-left"></i></button>
+        <button id="group-next" class="icon-button" type="button" aria-label="Next model" title="Next model (→)"><i data-icon="chevron-right"></i></button>
+      </nav>
+      <header class="panel-head">
+        <p id="eyebrow" class="eyebrow"></p>
+        <h1 id="name">Model viewer</h1>
+        <p id="stats" class="fine" role="status"></p>
+      </header>
+      <p id="notice" class="notice" role="status"></p>
+      <dl id="tiles" class="stats" aria-label="Size"></dl>
+      <div id="about" class="pane"></div>
+    </aside>
   </main>
   <noscript><p class="fatal">Enable JavaScript to look at 3D models.</p></noscript>
 </body>

@@ -12,6 +12,11 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "Log flume",
+    "drops": 3,
+    "length": 524
+  },
   "credits": [
     {
       "name": "Anne van der Veen",
