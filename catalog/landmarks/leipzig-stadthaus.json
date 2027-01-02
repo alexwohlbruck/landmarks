@@ -1,0 +1,16 @@
+{
+  "id": "leipzig-stadthaus",
+  "name": "Stadthaus",
+  "model": "leipzig-stadthaus",
+  "place": "leipzig",
+  "lng": 12.37254,
+  "lat": 51.337041,
+  "bearing": 340.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/277360",
+    "way/41803565"
+  ],
+  "wikidata": "Q1562138"
+}

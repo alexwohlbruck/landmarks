@@ -1,0 +1,95 @@
+{
+  "id": "leipzig-doppel-m",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "detail": "models/leipzig-doppel-m.detail.glb",
+  "detailZoom": 16,
+  "tags": [
+    "trade-fair",
+    "sign",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The double M of the Leipzig trade fair, 28 m high over the east gate of the old fairground: two stacked letters in steel, clad in aluminium sheet.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Erich Gruner",
+      "kind": "person",
+      "role": "designer of the double-M trademark (1917)",
+      "url": "https://de.wikipedia.org/wiki/Erich_Gruner_(Grafiker)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Alte Messe + Osttor 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Alte_Messe_+_Osttor_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Dvojité M v Lipsku.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dvojité_M_v_Lipsku.jpg",
+      "author": "Ladislav Boháč",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leipzig - Prager Straße + Osttor 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Prager_Straße_+_Osttor_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Leipzig - Prager Straße + Osttor 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Prager_Straße_+_Osttor_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Leipzig, Alte Messe, 14.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Alte_Messe,_14.jpeg",
+      "author": "Aisano",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Leipzig Doppel-M Altes Messegelaende.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Doppel-M_Altes_Messegelaende.jpg",
+      "author": "Joeb07",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Leipzig - Alte Messe - Osttor 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Alte_Messe_-_Osttor_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Alte Messe Leipzig (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Alte_Messe_Leipzig"
+    },
+    {
+      "title": "Leipziger Messe (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Leipziger_Messe"
+    },
+    {
+      "title": "DOM1, DGM1 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/leipzig-doppel-m.glb",
+  "source": "generators/leipzig-doppel-m.ts"
+}

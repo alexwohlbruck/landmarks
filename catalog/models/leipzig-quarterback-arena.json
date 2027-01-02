@@ -1,0 +1,105 @@
+{
+  "id": "leipzig-quarterback-arena",
+  "file": "models/leipzig-quarterback-arena.glb",
+  "source": "generators/leipzig-quarterback-arena.ts",
+  "detail": "models/leipzig-quarterback-arena.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "arena",
+    "sports",
+    "concert-hall",
+    "handball"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "asp Arat, Siegel und Partner",
+      "kind": "organization",
+      "role": "architects of the building, opened 2002",
+      "url": "https://www.asp-architekten.de/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Arena leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_leipzig.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "C-M (uploader)"
+    },
+    {
+      "title": "Arena leipzig 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_leipzig_2.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "C-M (uploader)"
+    },
+    {
+      "title": "Arena Leipzig - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Leipzig_-_panoramio.jpg",
+      "author": "Appaloosa_LE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Arena Leipzig - panoramio (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arena_Leipzig_-_panoramio_(1).jpg",
+      "author": "Appaloosa_LE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "ArenaJahnallee.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:ArenaJahnallee.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Arenaleipzig.png",
+      "url": "https://commons.wikimedia.org/wiki/File:Arenaleipzig.png",
+      "author": "Andrevruas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zentrum-Nordwest, Leipzig, Germany - panoramio (43).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zentrum-Nordwest,_Leipzig,_Germany_-_panoramio_(43).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Zentrum-Nordwest, Leipzig, Germany - panoramio (45).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zentrum-Nordwest,_Leipzig,_Germany_-_panoramio_(45).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way 18942836",
+      "url": "https://www.openstreetmap.org/way/18942836",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Arena Leipzig",
+      "url": "https://de.wikipedia.org/wiki/Arena_Leipzig",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

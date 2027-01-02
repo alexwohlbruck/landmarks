@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-riquethaus",
+  "name": "Riquethaus",
+  "model": "leipzig-riquethaus",
+  "place": "leipzig",
+  "lng": 12.37709504,
+  "lat": 51.34066978,
+  "bearing": 8.14,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/35609571"
+  ],
+  "wikidata": "Q48201045"
+}

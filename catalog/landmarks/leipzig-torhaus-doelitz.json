@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-torhaus-doelitz",
+  "name": "Torhaus Dölitz",
+  "model": "leipzig-torhaus-doelitz",
+  "place": "leipzig",
+  "lng": 12.38774,
+  "lat": 51.287499,
+  "bearing": 349.1,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q2444043",
+  "replaces": [
+    "way/108056511"
+  ]
+}

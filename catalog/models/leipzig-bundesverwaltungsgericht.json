@@ -1,0 +1,197 @@
+{
+  "id": "leipzig-bundesverwaltungsgericht",
+  "file": "models/leipzig-bundesverwaltungsgericht.glb",
+  "source": "generators/leipzig-bundesverwaltungsgericht.ts",
+  "detail": "models/leipzig-bundesverwaltungsgericht.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "courthouse",
+    "historicism",
+    "neo-renaissance",
+    "dome",
+    "portico"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Ludwig Hoffmann",
+      "kind": "person",
+      "role": "architect of the building (1888-1895)",
+      "url": "https://de.wikipedia.org/wiki/Ludwig_Hoffmann_(Architekt)"
+    },
+    {
+      "name": "Peter Dybwad",
+      "kind": "person",
+      "role": "architect with Hoffmann, directed detailed planning and construction (1888-1895)",
+      "url": "https://de.wikipedia.org/wiki/Peter_Dybwad"
+    },
+    {
+      "name": "Otto Lessing",
+      "kind": "person",
+      "role": "sculptor of most of the building's sculpture, after Hoffmann's designs",
+      "url": "https://de.wikipedia.org/wiki/Otto_Lessing"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bundesverwaltungsgericht Leipzig Eingang 2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesverwaltungsgericht_Leipzig_Eingang_2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bundesverwaltungsgericht, Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Bundesverwaltungsgericht,_Leipzig.jpg",
+      "author": "Florian Koppe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Simsonplatz - Reichsgericht 05 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Simsonplatz_-_Reichsgericht_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Reichsgerichtsgebauede - Giebelrelief",
+      "url": "https://commons.wikimedia.org/wiki/File:Reichsgerichtsgebauede_-_Giebelrelief.png",
+      "author": "Polarlys",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Reichsgerichtsgebäude -Südfassade- von der gegenüberliegenden Seite des Mendelssohnufers gesehen Mitte Mai 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Reichsgerichtsgeb%C3%A4ude_-S%C3%BCdfassade-_von_der_gegen%C3%BCberliegenden_Seite_des_Mendelssohnufers_gesehen_Mitte_Mai_2019.jpg",
+      "author": "Cmuelle8",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reichsgerichtsgebäude an der Wilhelm-Seyfferth-Straße in Leipzig in der Dreiviertelansicht Mitte Mai 2019a",
+      "url": "https://commons.wikimedia.org/wiki/File:Reichsgerichtsgeb%C3%A4ude_an_der_Wilhelm-Seyfferth-Stra%C3%9Fe_in_Leipzig_in_der_Dreiviertelansicht_Mitte_Mai_2019a.jpg",
+      "author": "Cmuelle8",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reichsgerichtsgebäude an der Wilhelm-Seyfferth-Straße in Leipzig in der Dreiviertelansicht Mitte Mai 2019b",
+      "url": "https://commons.wikimedia.org/wiki/File:Reichsgerichtsgeb%C3%A4ude_an_der_Wilhelm-Seyfferth-Stra%C3%9Fe_in_Leipzig_in_der_Dreiviertelansicht_Mitte_Mai_2019b.jpg",
+      "author": "Cmuelle8",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Reichsgerichtsgebäude in Leipzig in der Dreiviertelansicht von Südosten Mitte Mai 2019a",
+      "url": "https://commons.wikimedia.org/wiki/File:Reichsgerichtsgeb%C3%A4ude_in_Leipzig_in_der_Dreiviertelansicht_von_S%C3%BCdosten_Mitte_Mai_2019a.jpg",
+      "author": "Cmuelle8",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Leipzig - Beethovenstraße - Reichsgericht 02 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Beethovenstra%C3%9Fe_-_Reichsgericht_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Wilhelm-Seyfferth-Straße - Reichsgericht 01 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Wilhelm-Seyfferth-Stra%C3%9Fe_-_Reichsgericht_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Wilhelm-Seyfferth-Straße - Reichsgericht 02 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Wilhelm-Seyfferth-Stra%C3%9Fe_-_Reichsgericht_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Reichsgericht außen Statuen",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Reichsgericht_au%C3%9Fen_Statuen.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "J29 863 Reichsgericht",
+      "url": "https://commons.wikimedia.org/wiki/File:J29_863_Reichsgericht.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J29 865 Mendelssohnufer, Reichsgericht",
+      "url": "https://commons.wikimedia.org/wiki/File:J29_865_Mendelssohnufer,_Reichsgericht.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 23 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_23_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 27 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_27_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 30 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_30_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 31 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_31_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 32 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_32_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "L03 761 Reichsgericht, Kuppel",
+      "url": "https://commons.wikimedia.org/wiki/File:L03_761_Reichsgericht,_Kuppel.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Reichsgericht Innenhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Reichsgericht_Innenhof.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Federal Administrative Court Leipzig at night 1 (aka)",
+      "url": "https://commons.wikimedia.org/wiki/File:Federal_Administrative_Court_Leipzig_at_night_1_(aka).jpg",
+      "author": "André Karwath",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Reichsgerichtsgebäude (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Reichsgerichtsgeb%C3%A4ude",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "wikidata": "Q2139484"
+}

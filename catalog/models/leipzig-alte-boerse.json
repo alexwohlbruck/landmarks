@@ -1,0 +1,109 @@
+{
+  "id": "leipzig-alte-boerse",
+  "file": "models/leipzig-alte-boerse.glb",
+  "source": "generators/leipzig-alte-boerse.ts",
+  "detail": "models/leipzig-alte-boerse.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "exchange",
+    "baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Georg Starcke",
+      "kind": "person",
+      "role": "probable architect of the exchange (1678-1687)",
+      "url": "https://de.wikipedia.org/wiki/Johann_Georg_Starcke"
+    }
+  ],
+  "references": [
+    {
+      "title": "1 Naschmarkt 2 Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:1_Naschmarkt_2_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Alte Handelsbörse - Leipzig (DED5) - 2025-11-24 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_Handelsb%C3%B6rse_-_Leipzig_(DED5)_-_2025-11-24_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alte Handelsbörse - Leipzig (DED5) - 2025-11-24 - 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_Handelsb%C3%B6rse_-_Leipzig_(DED5)_-_2025-11-24_-_2.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "33300-Leipzig-2008-Alte Börse, Vollbild-Brück & Sohn Kunstverlag.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:33300-Leipzig-2008-Alte_B%C3%B6rse,_Vollbild-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg",
+      "author": "Brück & Sohn",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20090908210DR Leipzig Alte Handelsbörse am Naschmarkt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20090908210DR_Leipzig_Alte_Handelsb%C3%B6rse_am_Naschmarkt.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alte Börse Leipzig (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_B%C3%B6rse_Leipzig_(3).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig - Naschmarkt - Alte Börse 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Naschmarkt_-_Alte_B%C3%B6rse_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Salzgäßchen - Alte Börse 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Salzg%C3%A4%C3%9Fchen_-_Alte_B%C3%B6rse_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Alte Handelsbörse Leipzig Rückseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_Handelsb%C3%B6rse_Leipzig_R%C3%BCckseite.jpg",
+      "author": "Saarländer1950",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Alte Börse Leipzig (nachts) (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_B%C3%B6rse_Leipzig_(nachts)_(1).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Alte Handelsbörse (Leipzig), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Alte_Handelsb%C3%B6rse_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

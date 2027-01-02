@@ -1,0 +1,123 @@
+{
+  "id": "leipzig-hgb",
+  "detail": "models/leipzig-hgb.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "art-school",
+    "historic",
+    "renaissance-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Otto Wanckel",
+      "kind": "person",
+      "role": "architect of the building, 1887-1890",
+      "url": "https://de.wikipedia.org/wiki/Otto_Wanckel"
+    },
+    {
+      "name": "Hugo Nauck",
+      "kind": "person",
+      "role": "architect of the building, 1887-1890",
+      "url": "https://de.wikipedia.org/wiki/Hugo_Nauck"
+    },
+    {
+      "name": "Otto Warth",
+      "kind": "person",
+      "role": "first design of the building, competition of 1885",
+      "url": "https://de.wikipedia.org/wiki/Otto_Warth"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig, Hochschulgebäude Wächterstraße 11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Hochschulgeb%C3%A4ude_W%C3%A4chterstra%C3%9Fe_11.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "LE HS Grafik Buchkunst.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:LE_HS_Grafik_Buchkunst.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "HGB Portal(c)ArthurZalewski.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:HGB_Portal(c)ArthurZalewski.jpg",
+      "author": "Arthur Zalewski",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wächterstraße 11 Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:W%C3%A4chterstra%C3%9Fe_11_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 23 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_23_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig-Hauptgebäude-der-HGB-vNorden-IMG 0740-8x3B-360x180G-PanoS-08-03-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Hauptgeb%C3%A4ude-der-HGB-vNorden-IMG_0740-8x3B-360x180G-PanoS-08-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Hauptgebäude-der-HMT-vOsten-IMG 0854-8x3B-360x180G-PanoS-08-03-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Hauptgeb%C3%A4ude-der-HMT-vOsten-IMG_0854-8x3B-360x180G-PanoS-08-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Bundesverwaltungsgericht-vWesten-IMG 0782-8x3B-360x180G-PanoS-08-03-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Bundesverwaltungsgericht-vWesten-IMG_0782-8x3B-360x180G-PanoS-08-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way/44950086",
+      "url": "https://www.openstreetmap.org/way/44950086",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Liste der Kulturdenkmale in Leipzig-Zentrum-Süd, L–Z, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Liste_der_Kulturdenkmale_in_Leipzig-Zentrum-S%C3%BCd,_L%E2%80%93Z",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Otto Warth, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Otto_Warth",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-hgb.glb",
+  "source": "generators/leipzig-hgb.ts"
+}

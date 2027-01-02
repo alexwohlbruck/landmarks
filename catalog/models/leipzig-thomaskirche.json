@@ -1,0 +1,166 @@
+{
+  "id": "leipzig-thomaskirche",
+  "file": "models/leipzig-thomaskirche.glb",
+  "source": "generators/leipzig-thomaskirche.ts",
+  "detail": "models/leipzig-thomaskirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "gothic-revival",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Constantin Lipsius",
+      "kind": "person",
+      "role": "architect of the neo-Gothic west front (1884-1889)",
+      "url": "https://de.wikipedia.org/wiki/Constantin_Lipsius"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig Thomaskirche von oben",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Thomaskirche_von_oben.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Église Saint Thomas - Leipzig (DED5) - 2025-11-25 - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Thomas_-_Leipzig_(DED5)_-_2025-11-25_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Thomas - Leipzig (DED5) - 2025-11-25 - 23",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Thomas_-_Leipzig_(DED5)_-_2025-11-25_-_23.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Thomas - Leipzig (DED5) - 2025-11-25 - 17",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Thomas_-_Leipzig_(DED5)_-_2025-11-25_-_17.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026-06-04 Thomaskirche Leipzig außen 03",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-06-04_Thomaskirche_Leipzig_au%C3%9Fen_03.jpg",
+      "author": "Burkhard Mücke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026-06-04 Thomaskirche Leipzig außen 01",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-06-04_Thomaskirche_Leipzig_au%C3%9Fen_01.jpg",
+      "author": "Burkhard Mücke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2026-06-04 Thomaskirche Leipzig außen 17",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-06-04_Thomaskirche_Leipzig_au%C3%9Fen_17.jpg",
+      "author": "Burkhard Mücke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Exterior of Thomaskirche (Leipzig) west",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Thomaskirche_(Leipzig)_west.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Exterior of Thomaskirche (Leipzig) 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Thomaskirche_(Leipzig)_2025.jpg",
+      "author": "Tdn70",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "St. Thomas Church in Leipzig, the tower",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Thomas_Church_in_Leipzig,_the_tower.jpg",
+      "author": "Robert von Oliva",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Thomaskirche Mendelsohn Portal",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomaskirche_Mendelsohn_Portal.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20090314450DR Leipzig Thomaskirche Apostel-Portal",
+      "url": "https://commons.wikimedia.org/wiki/File:20090314450DR_Leipzig_Thomaskirche_Apostel-Portal.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20090908300DR Leipzig Thomaskirche Gotischer Chor",
+      "url": "https://commons.wikimedia.org/wiki/File:20090908300DR_Leipzig_Thomaskirche_Gotischer_Chor.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Thomaskirchhof-vSüden-IMG 2579-8x3B-360x180G-PanoS-07-10-2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Thomaskirchhof-vS%C3%BCden-IMG_2579-8x3B-360x180G-PanoS-07-10-2022.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Thomaskirche Seiteneingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Thomaskirche_Seiteneingang.jpg",
+      "author": "Canon55D",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20200912 Thomaskirche Leipzig 01",
+      "url": "https://commons.wikimedia.org/wiki/File:20200912_Thomaskirche_Leipzig_01.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig Thomaskirche lub 2025-03-22 img01",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Thomaskirche_lub_2025-03-22_img01.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Thomaskirche Seitansicht bei Nacht 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Thomaskirche_Seitansicht_bei_Nacht_1.jpg",
+      "author": "Furfur",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Thomaskirchhof - Thomaskirche 13 ies (notice board)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Thomaskirchhof_-_Thomaskirche_13_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Thomaskirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Thomaskirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2, DOM1, DGM1 and orthophoto of Saxony",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "wikidata": "Q170402"
+}

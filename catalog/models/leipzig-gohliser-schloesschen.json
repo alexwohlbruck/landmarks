@@ -1,0 +1,195 @@
+{
+  "id": "leipzig-gohliser-schloesschen",
+  "detail": "models/leipzig-gohliser-schloesschen.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "rococo",
+    "historic",
+    "18th-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Friedrich Seltendorff",
+      "kind": "person",
+      "role": "architect of the house by attribution, 1755-1756",
+      "url": "https://de.wikipedia.org/wiki/Friedrich_Seltendorff"
+    }
+  ],
+  "references": [
+    {
+      "title": "J27 348 Gohliser Schlösschen, Gartenseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J27_348_Gohliser_Schl%C3%B6sschen,_Gartenseite.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J27 350e Gohliser Schlösschen, Mittelbau.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J27_350e_Gohliser_Schl%C3%B6sschen,_Mittelbau.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J38 266 Gohliser Schlösschen, Gartenfront.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J38_266_Gohliser_Schl%C3%B6sschen,_Gartenfront.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J38 265 Gohliser Schlösschen, Gartenmauer.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J38_265_Gohliser_Schl%C3%B6sschen,_Gartenmauer.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 840 Gohliser Schlösschen, Nordseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_840_Gohliser_Schl%C3%B6sschen,_Nordseite.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 841 Gohliser Schlösschen, Nordseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_841_Gohliser_Schl%C3%B6sschen,_Nordseite.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 842 Gohliser Schlösschen, Mittelbau Nordseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_842_Gohliser_Schl%C3%B6sschen,_Mittelbau_Nordseite.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 843 Gohliser Schlösschen, Mittelbau Nordseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_843_Gohliser_Schl%C3%B6sschen,_Mittelbau_Nordseite.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 740 Poetenweg, Gohliser Schlösschen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_740_Poetenweg,_Gohliser_Schl%C3%B6sschen.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 741 Poetenweg, Gohliser Schlösschen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_741_Poetenweg,_Gohliser_Schl%C3%B6sschen.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "L00 744 Gohliser Schlösschen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:L00_744_Gohliser_Schl%C3%B6sschen.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Gohliser Schlösschen 191.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Gohliser_Schl%C3%B6sschen_191.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Gohliser Schlösschen 193.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Gohliser_Schl%C3%B6sschen_193.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Gohliser Schlösschen 195.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Gohliser_Schl%C3%B6sschen_195.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Gohliser Schlösschen 196.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Gohliser_Schl%C3%B6sschen_196.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Gohliser Schlösschen 197.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Gohliser_Schl%C3%B6sschen_197.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Gohliser Schlösschen 198.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Gohliser_Schl%C3%B6sschen_198.jpg",
+      "author": "GFreihalter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Poetenweg - Gohliser Schlösschen + Schlosspark 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Poetenweg_-_Gohliser_Schl%C3%B6sschen_%2B_Schlosspark_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig, Gohliser Schlößchen, Seitenflügel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Gohliser_Schl%C3%B6%C3%9Fchen,_Seitenfl%C3%BCgel.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig, Gohliser Schlößchen, die Gaststätte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Gohliser_Schl%C3%B6%C3%9Fchen,_die_Gastst%C3%A4tte.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way 36232476",
+      "url": "https://www.openstreetmap.org/way/36232476",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 36232479",
+      "url": "https://www.openstreetmap.org/way/36232479",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 36232481",
+      "url": "https://www.openstreetmap.org/way/36232481",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Gohliser Schlösschen",
+      "url": "https://de.wikipedia.org/wiki/Gohliser_Schl%C3%B6sschen",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Friedrich Seltendorff",
+      "url": "https://de.wikipedia.org/wiki/Friedrich_Seltendorff",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-gohliser-schloesschen.glb",
+  "source": "generators/leipzig-gohliser-schloesschen.ts"
+}

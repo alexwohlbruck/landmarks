@@ -1,0 +1,23 @@
+{
+  "id": "leipzig-bildermuseum",
+  "name": "Museum der bildenden Künste",
+  "model": "leipzig-bildermuseum",
+  "place": "leipzig",
+  "lng": 12.375764,
+  "lat": 51.342355,
+  "bearing": 358.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/22734771",
+    "way/188741131",
+    "way/188741132",
+    "way/188741133",
+    "way/188741134",
+    "way/188741135",
+    "way/188741136",
+    "way/188741137",
+    "way/188741138"
+  ],
+  "wikidata": "Q566661"
+}

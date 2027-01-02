@@ -1,0 +1,17 @@
+{
+  "id": "leipzig-versoehnungskirche",
+  "name": "Versöhnungskirche",
+  "model": "leipzig-versoehnungskirche",
+  "place": "leipzig",
+  "lng": 12.3685806,
+  "lat": 51.3719014,
+  "bearing": 9.08,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/31072467",
+    "way/189239975",
+    "way/189239977"
+  ],
+  "wikidata": "Q2518493"
+}

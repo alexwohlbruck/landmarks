@@ -1,0 +1,26 @@
+{
+  "id": "leipzig-city-hochhaus",
+  "name": "City-Hochhaus Leipzig",
+  "model": "leipzig-city-hochhaus",
+  "place": "leipzig",
+  "lng": 12.379024,
+  "lat": 51.337953,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/35462506",
+    "way/35462507",
+    "way/245940396",
+    "way/1445157844",
+    "way/1445157845",
+    "way/1445157846",
+    "way/1445157847",
+    "way/1445157848",
+    "way/1445157849",
+    "way/1445157850",
+    "way/1445157851",
+    "way/1445157852"
+  ],
+  "wikidata": "Q471329"
+}

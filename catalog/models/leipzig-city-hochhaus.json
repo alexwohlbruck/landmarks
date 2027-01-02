@@ -1,0 +1,122 @@
+{
+  "id": "leipzig-city-hochhaus",
+  "file": "models/leipzig-city-hochhaus.glb",
+  "source": "generators/leipzig-city-hochhaus.ts",
+  "detail": "models/leipzig-city-hochhaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "skyscraper",
+    "office",
+    "modernism",
+    "gdr",
+    "observation-deck"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Hermann Henselmann",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Hermann_Henselmann"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Augustusplatz - City-Hochhaus 04 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_City-Hochhaus_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig, Weisheitszahn vom VSD aus, 2.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Weisheitszahn_vom_VSD_aus,_2.jpeg",
+      "author": "Aisano",
+      "license": "CC0"
+    },
+    {
+      "title": "Uniriese südwest2020.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Uniriese_s%C3%BCdwest2020.JPG",
+      "author": "Webbildproduzent",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "City-Hochhaus Leipzig EEX.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:City-Hochhaus_Leipzig_EEX.jpg",
+      "author": "Dirk Bindmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20200912 City Hochhaus Leipzig 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200912_City_Hochhaus_Leipzig_01.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2007120401 Cityhochhaus Leipzig mit Vordach 2007.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2007120401_Cityhochhaus_Leipzig_mit_Vordach_2007.jpg",
+      "author": "VSchagow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "City-Hochhaus Leipzig (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:City-Hochhaus_Leipzig_(3).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "City-Hochhaus Leipzig 03.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:City-Hochhaus_Leipzig_03.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "City-Hochhaus Leipzig (von der Brüderstraße aus).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:City-Hochhaus_Leipzig_(von_der_Br%C3%BCderstra%C3%9Fe_aus).jpg",
+      "author": "Giorno2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Kurt-Masur-Platz-und-Moritzbastei-vNordOst-IMG 2256-8x3B-360x180G-PanoS-28-03-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Kurt-Masur-Platz-und-Moritzbastei-vNordOst-IMG_2256-8x3B-360x180G-PanoS-28-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panorama Tower Leipzig 2 (117494013).jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Panorama_Tower_Leipzig_2_(117494013).jpeg",
+      "author": "Mario Schreiber",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig-Kurt-Masur-Platz-und-Moritzbastei-vSüdWest-IMG 2346-8x3B-360x180G-PanoS-28-03-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Kurt-Masur-Platz-und-Moritzbastei-vS%C3%BCdWest-IMG_2346-8x3B-360x180G-PanoS-28-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "City-Hochhaus Leipzig (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/City-Hochhaus_Leipzig"
+    }
+  ]
+}

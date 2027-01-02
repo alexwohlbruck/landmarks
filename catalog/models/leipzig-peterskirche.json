@@ -1,0 +1,189 @@
+{
+  "id": "leipzig-peterskirche",
+  "file": "models/leipzig-peterskirche.glb",
+  "source": "generators/leipzig-peterskirche.ts",
+  "detail": "models/leipzig-peterskirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic-revival",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "August Hartel",
+      "kind": "person",
+      "role": "architect of the building, with Constantin Lipsius (1882-1885)",
+      "url": "https://de.wikipedia.org/wiki/August_Hartel"
+    },
+    {
+      "name": "Constantin Lipsius",
+      "kind": "person",
+      "role": "architect of the building, with August Hartel (1882-1885)",
+      "url": "https://de.wikipedia.org/wiki/Constantin_Lipsius"
+    }
+  ],
+  "references": [
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 3",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 4",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_4.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 6",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_6.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 8",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_8.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 10",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_10.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 14",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_14.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 15",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_15.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 18",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_18.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 20",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_20.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 22",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_22.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-25 - 23",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-25_-_23.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Église Saint Pierre - Leipzig (DED5) - 2025-11-28 - 3",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint_Pierre_-_Leipzig_(DED5)_-_2025-11-28_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 26 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_26_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 36 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_36_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Moderne Kirchenbauten (1900) - 0098",
+      "url": "https://commons.wikimedia.org/wiki/File:Moderne_Kirchenbauten_(1900)_-_0098.jpg",
+      "author": "August Hartel, Engelbert Seibertz",
+      "license": "Public domain"
+    },
+    {
+      "title": "Moderne Kirchenbauten (1900) - 0104",
+      "url": "https://commons.wikimedia.org/wiki/File:Moderne_Kirchenbauten_(1900)_-_0104.jpg",
+      "author": "August Hartel, Engelbert Seibertz",
+      "license": "Public domain"
+    },
+    {
+      "title": "Peterskirche Leipzig - Chorpartie",
+      "url": "https://commons.wikimedia.org/wiki/File:Peterskirche_Leipzig_-_Chorpartie.jpg",
+      "author": "Meisenbach",
+      "license": "Public domain"
+    },
+    {
+      "title": "Leipzig - Peterskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Peterskirche.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Leipzig Peterskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Peterskirche.jpg",
+      "author": "Joeb07",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig Peterskirche2",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Peterskirche2.jpg",
+      "author": "Joeb07",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Peterskirche Leipzig am Abend",
+      "url": "https://commons.wikimedia.org/wiki/File:Peterskirche_Leipzig_am_Abend.jpg",
+      "author": "DerHHO",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Peterskirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Peterskirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "wikidata": "Q2079690"
+}

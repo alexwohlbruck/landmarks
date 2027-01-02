@@ -1,0 +1,24 @@
+{
+  "id": "leipzig-propsteikirche",
+  "name": "Propsteikirche St. Trinitatis",
+  "model": "leipzig-propsteikirche",
+  "place": "leipzig",
+  "lng": 12.37328,
+  "lat": 51.33515,
+  "bearing": 357.95,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/7211031",
+    "way/250954512",
+    "way/250954513",
+    "way/250954514",
+    "way/250954515",
+    "way/250954516",
+    "way/250954517",
+    "way/250954518",
+    "way/465423668",
+    "way/465423670"
+  ],
+  "wikidata": "Q19297177"
+}

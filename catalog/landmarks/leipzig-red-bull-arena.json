@@ -1,0 +1,16 @@
+{
+  "id": "leipzig-red-bull-arena",
+  "name": "Red Bull Arena",
+  "model": "leipzig-red-bull-arena",
+  "place": "leipzig",
+  "lng": 12.348272,
+  "lat": 51.345785,
+  "bearing": 341.12,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q210466",
+  "replaces": [
+    "relation/1532141",
+    "way/8015060"
+  ]
+}

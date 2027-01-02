@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-runde-ecke",
+  "name": "Museum in der „Runden Ecke“",
+  "model": "leipzig-runde-ecke",
+  "place": "leipzig",
+  "lng": 12.37034,
+  "lat": 51.34178,
+  "bearing": 21.59,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1497540",
+  "replaces": [
+    "way/24606672"
+  ]
+}
