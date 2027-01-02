@@ -13,7 +13,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 /** Names of shops and the like would hide the models; those that help to find one's way stay. */
 const QUIET = Object.fromEntries(['food', 'shops', 'health', 'education', 'lodging', 'civic', 'other'].map(group => [group, false]))
 // One light and one season, so that a model looks the same whenever it is looked at.
-const look = (dark: boolean): Look => ({ theme: 'parchment', dark, light: null, seasons: false, show: { names: QUIET } })
+const look = (dark: boolean): Look => ({ theme: 'charlotte', dark, light: null, seasons: false, show: { names: QUIET } })
 
 /** Markers use the interface's primary colour: brown-gold by day, brighter gold at night. */
 const markerColors = (dark: boolean) => dark ? { fill: '#c69853', ink: '#1a140c', line: '#110f0c' } : { fill: '#896734', ink: '#fdfaf4', line: '#fdfcfa' }
