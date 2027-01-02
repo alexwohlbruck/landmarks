@@ -377,7 +377,7 @@ if (import.meta.main) {
       { part: m.S, material: finish('sandstone', 0xcdc0a4) },
       { part: m.M, material: finish('sandstone-weathered', 0x8b7c62) },
       { part: m.B, material: finish('dome-blue', 0x4480b6) },
-      { part: m.N, material: finish('gold', 0xd9ae4a, 0.4) },
+      { part: m.N, material: finish('gold', 0xf2bc48, 0.25, 1) },
       { part: m.R, material: finish('metal-roof', 0x878f95) },
       { part: m.W, material: { ...PALETTE.window, color: 0x5a626b } },
     ])

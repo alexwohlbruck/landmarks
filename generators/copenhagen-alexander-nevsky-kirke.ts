@@ -511,7 +511,7 @@ export function build(detail: boolean) {
     { part: brick, material: M('brick', 0xb4583f) },
     { part: stone, material: M('stone', 0xb9b3a2) },
     { part: slate, material: M('slate', 0x4a4b52) },
-    { part: gold, material: M('gilding', 0xdcb04a) },
+    { part: gold, material: M('gilding', 0xf2bf4a, { roughness: 0.25, metal: 1 }) },
     { part: copper, material: M('copper', 0x8fb5a0) },
     { part: win, material: PALETTE.window },
   ]

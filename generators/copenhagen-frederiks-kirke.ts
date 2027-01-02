@@ -694,7 +694,7 @@ export function build(detail: boolean) {
     { part: stone, material: { ...finish('marmorkirken-marble', 0xcac3b2), floodlight: lit } },
     { part: trim, material: { ...finish('marmorkirken-pale-marble', 0xe6dfcd), floodlight: lit } },
     { part: copper, material: { ...finish('marmorkirken-copper', 0x89b199), floodlight: () => 0.5 } },
-    { part: gold, material: { ...finish('marmorkirken-gilding', 0xd6b96a), floodlight: () => 0.7 } },
+    { part: gold, material: { ...finish('marmorkirken-gilding', 0xefc562, 0.25, 1), floodlight: () => 0.7 } },
     { part: win, material: PALETTE.window },
     { part: lead, material: finish('marmorkirken-lead', 0x64605c) },
   ]

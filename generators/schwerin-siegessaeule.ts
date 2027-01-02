@@ -400,7 +400,7 @@ if (import.meta.main) {
   const STONE = finish('granite-light', 0xc2b9ab)
   const RED = finish('granite-red', 0xa27d6e)
   const PEDM = finish('granite-brown', 0x8c705f)
-  const GOLD = finish('gold', 0xd2a744, 0.5)
+  const GOLD = finish('gold', 0xf0b944, 0.25, 1)
   for (const detail of [false, true]) {
     const m = buildSiegessaeule(detail)
     writeModel(`models/schwerin-siegessaeule${detail ? '.detail' : ''}.glb`, 'schwerin-siegessaeule', [

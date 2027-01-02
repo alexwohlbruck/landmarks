@@ -398,8 +398,8 @@ export function build(detail: boolean) {
   const tube = (p: V3) => (p[0] > 31 && p[2] > 4 ? 0.45 : 0) // the tube is lit from within
   const S = (part: Part, material: MaterialSpec) => ({ part, material })
   return [
-    S(shell, { ...finish('steel-shingle', 0xc3c4c4, 0.45), floodlight: tube }),
-    S(steelHull, { ...finish('steel-shingle-lower', 0x97958d, 0.5), floodlight: (p: V3, n: V3) => (n[1] > 0 && n[2] < 0.5 && p[0] < 28 ? 0.85 * Math.min(1, n[1] * 1.5) * ramp(p[0], -22, -13) * (1 - 0.3 * ramp(p[2], 2, 12)) : 0) }),
+    S(shell, { ...finish('steel-shingle', 0xc3c4c4, 0.35, 1), floodlight: tube }),
+    S(steelHull, { ...finish('steel-shingle-lower', 0x97958d, 0.4, 1), floodlight: (p: V3, n: V3) => (n[1] > 0 && n[2] < 0.5 && p[0] < 28 ? 0.85 * Math.min(1, n[1] * 1.5) * ramp(p[0], -22, -13) * (1 - 0.3 * ramp(p[2], 2, 12)) : 0) }),
     S(win, PALETTE.window),
     S(trim, { ...finish('frame', 0xdcdad3), floodlight: (p: V3, n: V3) => (p[0] > 31 ? tube(p) : n[2] < -0.5 && gapAt(Math.atan2(p[1] / B, p[0] / A)) > 0.42 ? 0.7 : 0) }),
     S(dark, finish('dark-steel', 0x696d70)),
