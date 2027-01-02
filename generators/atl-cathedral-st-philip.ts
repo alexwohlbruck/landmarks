@@ -302,7 +302,7 @@ function build() {
     { part: slate, material: finish('stp-slate', 0x7c8288) },
     { part: flat, material: finish('stp-flat-roof', 0xc9cbc8) },
     { part: win, material: PALETTE.window },
-  ], { bearing: 0, height: TPAR + 1.8, replaces: ['way/267773373', 'relation/3591730'] }, 6500)
+  ], { bearing: 0, height: TPAR + 1.8, replaces: ['way/267773373', 'relation/3591730'], windows: 'one' }, 6500)
 }
 
 if (import.meta.main) await writeModel('atl-cathedral-st-philip', build())

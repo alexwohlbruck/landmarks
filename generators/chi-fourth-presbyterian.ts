@@ -194,7 +194,7 @@ const parts = [
 ]
 const triangles = parts.reduce((s, p) => s + p.part.triangles, 0)
 const glb = writeGlb('Fourth Presbyterian Church', parts, {
-  frame: 'Y up, -Z north, +X east; metres; ground anchor', anchor: [41.898995, -87.624753], bearing: 358.7,
+  frame: 'Y up, -Z north, +X east; metres; ground anchor', anchor: [41.898995, -87.624753], bearing: 358.7, windows: 'one',
 })
 if (triangles > 5000 || glb.length > 250000) throw new Error(`Budget exceeded: ${triangles} triangles / ${glb.length} bytes`)
 const out = process.argv[2] ?? new URL('../models/chi-fourth-presbyterian.glb', import.meta.url).pathname

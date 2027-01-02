@@ -205,4 +205,4 @@ await save('barcelona-santa-maria-del-pi', 'Santa Maria del Pi', [41.382044, 2.1
   { part: roof, material: finish('bcn-pi-roof', 0xaea392) },
   { part: win, material: PALETTE.window },
   { part: door, material: PALETTE.entrance },
-], 6500)
+], 6500, { windows: 'one' })

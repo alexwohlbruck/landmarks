@@ -623,7 +623,7 @@ async function write(file: string, parts: Array<{ part: Part; material: Material
   if (triangles > maxTris) throw new Error(`${file}: triangle budget exceeded: ${triangles}`)
   const glb = writeGlb('Basílica de la Sagrada Família', parts, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor',
-    bearing: BEARING, elevation: 0, height: 172.5 + Z0,
+    bearing: BEARING, elevation: 0, height: 172.5 + Z0, windows: 'one',
   })
   if (glb.length > maxBytes) throw new Error(`${file}: size budget exceeded: ${glb.length} bytes, ${triangles} tris`)
   const out = new URL(`../models/${file}`, import.meta.url).pathname

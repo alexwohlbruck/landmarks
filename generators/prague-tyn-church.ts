@@ -286,5 +286,5 @@ function build() {
 }
 
 if (import.meta.main) {
-  await writeModel('prague-tyn-church.glb', 'Church of Our Lady before Týn', build(), 6500, 245_000, { bearing: 342.3, elevation: 0, height: 80 })
+  await writeModel('prague-tyn-church.glb', 'Church of Our Lady before Týn', build(), 6500, 245_000, { bearing: 342.3, elevation: 0, height: 80, windows: 'one' })
 }

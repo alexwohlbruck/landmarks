@@ -409,7 +409,7 @@ const parts = [
 const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
 if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
 const glb = writeGlb("St. Patrick's Cathedral", parts, {
-  license: 'CC0-1.0', bearing: 118.4, elevation: 0, anchor: [40.758574, -73.976317], height: SPIRE_TIP,
+  license: 'CC0-1.0', bearing: 118.4, elevation: 0, anchor: [40.758574, -73.976317], height: SPIRE_TIP, windows: 'one',
   frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
   replaces: ['way/266010379', 'way/161156112', 'way/161156113', 'way/266010403'],
 })

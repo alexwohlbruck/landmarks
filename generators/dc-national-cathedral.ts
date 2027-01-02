@@ -506,5 +506,6 @@ function build() {
 if (import.meta.main) {
   await save('dc-national-cathedral', 'Washington National Cathedral', build(), {
     source: 'generators/dc-national-cathedral.ts',
+    windows: 'one',
   }, 6500)
 }

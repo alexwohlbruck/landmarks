@@ -208,11 +208,11 @@ export function spire(p: Part, r: XY[], z0: number, tip: V3) {
 }
 
 /** Check the budget and write models/<id>.glb. */
-export async function save(id: string, name: string, anchor: [number, number], bearing: number, parts: { part: Part; material: Swatch }[], maxTri = 5000) {
+export async function save(id: string, name: string, anchor: [number, number], bearing: number, parts: { part: Part; material: Swatch }[], maxTri = 5000, extras: Record<string, unknown> = {}) {
   const used = parts.filter(x => x.part.triangles > 0)
   const triangles = used.reduce((s, x) => s + x.part.triangles, 0)
   if (used.length > 6) throw new Error(`${id}: ${used.length} materials`)
-  const glb = writeGlb(name, used, { frame: 'Y up, -Z north, +X east; metres; ground anchor', anchor, bearing })
+  const glb = writeGlb(name, used, { frame: 'Y up, -Z north, +X east; metres; ground anchor', anchor, bearing, ...extras })
   if (triangles > maxTri || glb.length > 250_000) throw new Error(`${id}: budget exceeded: ${triangles} triangles / ${glb.length} bytes`)
   const out = process.argv[2] ?? new URL(`../models/${id}.glb`, import.meta.url).pathname
   await Bun.write(out, glb)
