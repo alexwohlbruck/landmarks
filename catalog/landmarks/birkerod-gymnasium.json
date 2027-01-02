@@ -1,0 +1,15 @@
+{
+  "id": "birkerod-gymnasium",
+  "name": "Birkerød Gymnasium",
+  "model": "birkerod-gymnasium",
+  "place": "birkerod",
+  "lng": 12.438969,
+  "lat": 55.838472,
+  "bearing": 43,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q12303543",
+  "replaces": [
+    "relation/9231304"
+  ]
+}
