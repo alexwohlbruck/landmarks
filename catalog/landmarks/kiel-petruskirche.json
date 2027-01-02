@@ -1,0 +1,18 @@
+{
+  "id": "kiel-petruskirche",
+  "name": "Petruskirche",
+  "model": "kiel-petruskirche",
+  "place": "kiel",
+  "lng": 10.13573,
+  "lat": 54.35933,
+  "bearing": 2.35,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/135854582",
+    "way/1172018803",
+    "way/1172018804",
+    "way/1172018805"
+  ],
+  "wikidata": "Q1798817"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "kiel-schifffahrtsmuseum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "maritime",
+    "brick",
+    "market-hall"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Georg Pauly",
+      "kind": "person",
+      "role": "architect of the fish hall (1910)",
+      "url": "https://de.wikipedia.org/wiki/Georg_Pauly_(Baurat)"
+    }
+  ],
+  "detail": "models/kiel-schifffahrtsmuseum.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Schifffahrtsmuseum (way 150282536)",
+      "url": "https://www.openstreetmap.org/way/150282536",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Schifffahrtsmuseum Kiel",
+      "url": "https://de.wikipedia.org/wiki/Schifffahrtsmuseum_Kiel",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Schifffahrtsmuseum Strassenseite komplett 03 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Schifffahrtsmuseum_Strassenseite_komplett_03_2022.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Schifffahrtsmuseum Strassenseite vorn 03 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Schifffahrtsmuseum_Strassenseite_vorn_03_2022.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Schifffahrtsmuseum Wasserseite 1 03 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Schifffahrtsmuseum_Wasserseite_1_03_2022.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Schifffahrtsmuseum Wasserseite 2 03 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Schifffahrtsmuseum_Wasserseite_2_03_2022.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Schifffahrtsmuseum Wasserseite frontal 03 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Schifffahrtsmuseum_Wasserseite_frontal_03_2022.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Schifffahrtsmuseum Kiel msu-2165-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schifffahrtsmuseum_Kiel_msu-2165-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Alte-Fischhalle-Kiel-msu-2023-0I9A-5114.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte-Fischhalle-Kiel-msu-2023-0I9A-5114.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Schifffahrtsmuseum in Kiel, 2022.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schifffahrtsmuseum_in_Kiel,_2022.jpg",
+      "author": "xiquinhosilva",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Museo marítimo, Kiel, Alemania, 2019-08-30, DD 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museo_mar%C3%ADtimo,_Kiel,_Alemania,_2019-08-30,_DD_01.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Neu und Alt - Sellspeicher und Fischhalle (30718177655).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neu_und_Alt_-_Sellspeicher_und_Fischhalle_(30718177655).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    }
+  ],
+  "file": "models/kiel-schifffahrtsmuseum.glb",
+  "source": "generators/kiel-schifffahrtsmuseum.ts"
+}

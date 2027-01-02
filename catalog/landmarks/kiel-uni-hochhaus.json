@@ -1,0 +1,18 @@
+{
+  "id": "kiel-uni-hochhaus",
+  "name": "Universitätshochhaus",
+  "model": "kiel-uni-hochhaus",
+  "place": "kiel",
+  "lng": 10.12251,
+  "lat": 54.33883,
+  "bearing": 16.75,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/25622106",
+    "way/911470104",
+    "way/911470105",
+    "way/1177612146"
+  ],
+  "wikidata": "Q61747464"
+}

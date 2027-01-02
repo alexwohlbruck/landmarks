@@ -1,0 +1,15 @@
+{
+  "id": "kiel-schloss",
+  "name": "Kieler Schloss (Rantzaubau)",
+  "model": "kiel-schloss",
+  "place": "kiel",
+  "lng": 10.14266,
+  "lat": 54.32468,
+  "bearing": 32.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/28081257"
+  ],
+  "wikidata": "Q473477"
+}

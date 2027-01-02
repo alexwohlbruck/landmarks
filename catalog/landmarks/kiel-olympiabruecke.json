@@ -1,0 +1,16 @@
+{
+  "id": "kiel-olympiabruecke",
+  "name": "Olympiabrücke",
+  "model": "kiel-olympiabruecke",
+  "place": "kiel",
+  "lng": 10.122113,
+  "lat": 54.368733,
+  "bearing": 13.87,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q34522005",
+  "replaces": [
+    "way/246393004",
+    "relation/14959990"
+  ]
+}

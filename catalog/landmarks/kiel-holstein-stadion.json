@@ -1,0 +1,22 @@
+{
+  "id": "kiel-holstein-stadion",
+  "name": "Holstein-Stadion",
+  "model": "kiel-holstein-stadion",
+  "place": "kiel",
+  "lng": 10.12376,
+  "lat": 54.34921,
+  "bearing": 322.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/53639424",
+    "way/53639423",
+    "way/783263790",
+    "way/783263791",
+    "way/840809898",
+    "way/41783154",
+    "way/41405854",
+    "way/41783151"
+  ],
+  "wikidata": "Q872915"
+}

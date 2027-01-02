@@ -1,0 +1,110 @@
+{
+  "id": "kiel-olympiabruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "road-bridge",
+    "girder-bridge",
+    "canal"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-olympiabruecke.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Prinz-Heinrich-Brücke",
+      "url": "https://commons.wikimedia.org/wiki/File:Prinz-Heinrich-Brücke.jpg",
+      "author": "Tadeáš Bednarz",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Containerschiff Holtenau",
+      "url": "https://commons.wikimedia.org/wiki/File:Containerschiff_Holtenau.jpg",
+      "author": "N-Lange.de",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "Kiel Holtenauer Hochbrücken",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Holtenauer_Hochbrücken.jpg",
+      "author": "Christian der Vierte",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Zwischen den Kanalhochbrücken von Holtenau (2003-09) - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Zwischen_den_Kanalhochbrücken_von_Holtenau_(2003-09)_-_panoramio.jpg",
+      "author": "Tapico",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Unter den Holtenauer Hochbrücken (24126538624)",
+      "url": "https://commons.wikimedia.org/wiki/File:Unter_den_Holtenauer_Hochbrücken_(24126538624).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Hochbrücke Holtenau-msu-0615-0712",
+      "url": "https://commons.wikimedia.org/wiki/File:Hochbrücke_Holtenau-msu-0615-0712.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bau der 2. Straßenhochbrücke Holtenau 1994 HBdia00506",
+      "url": "https://commons.wikimedia.org/wiki/File:Bau_der_2._Straßenhochbrücke_Holtenau_1994_HBdia00506.jpg",
+      "author": "Hovers",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "2020-10-05 - Spezialfahrzeug Brückeninspektion (Brückenuntersichtgerät)",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-10-05_-_Spezialfahrzeug_Brückeninspektion_(Brückenuntersichtgerät).jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Über die Brücke (01) (25004370022)",
+      "url": "https://commons.wikimedia.org/wiki/File:Über_die_Brücke_(01)_(25004370022).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Holtenauer Hochbrücke (Olympiabrücke) (Kiel 66.393)",
+      "url": "https://commons.wikimedia.org/wiki/File:Holtenauer_Hochbrücke_(Olympiabrücke)_(Kiel_66.393).jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Holtenauer Hochbrücken",
+      "url": "https://de.wikipedia.org/wiki/Holtenauer_Hochbrücken",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Untersuchungsbericht 582/22 (measured clearances)",
+      "url": "https://www.bsu-bund.de/SharedDocs/pdf/DE/Unfallberichte/2024/Untersuchungsbericht_582_22.pdf?__blob=publicationFile&v=1",
+      "author": "Bundesstelle für Seeunfalluntersuchung"
+    },
+    {
+      "title": "DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-olympiabruecke.glb",
+  "source": "generators/kiel-olympiabruecke.ts"
+}

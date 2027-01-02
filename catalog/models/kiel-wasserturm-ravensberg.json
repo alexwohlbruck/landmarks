@@ -1,0 +1,103 @@
+{
+  "id": "kiel-wasserturm-ravensberg",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tower",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Rudolph Schmidt",
+      "kind": "person",
+      "role": "architect of the water tower"
+    }
+  ],
+  "detail": "models/kiel-wasserturm-ravensberg.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 18896723",
+      "url": "https://www.openstreetmap.org/way/18896723",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 1046837725",
+      "url": "https://www.openstreetmap.org/way/1046837725",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Revensberg Wasserturm Luftbildaufnahme",
+      "url": "https://commons.wikimedia.org/wiki/File:Revensberg_Wasserturm_Luftbildaufnahme.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Wasserturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Wasserturm.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wasserturm Ravensberg nach dem Umbau zur Wohnnutzung",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Ravensberg_nach_dem_Umbau_zur_Wohnnutzung.jpg",
+      "author": "St.wolff",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wasserturm(Kiel)-2025-09-msu--3801",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm%28Kiel%29-2025-09-msu--3801.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wasserturm(Kiel)-2025-09-msu--3794",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm%28Kiel%29-2025-09-msu--3794.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wasserturm Ravensberg im Herbst",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Ravensberg_im_Herbst.jpg",
+      "author": "Dr.Xos",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Wasserturm Ravensberg (04) (28877348426)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Ravensberg_%2804%29_%2828877348426%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Wasserturm Ravensberg",
+      "url": "https://de.wikipedia.org/wiki/Wasserturm_Ravensberg",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-wasserturm-ravensberg.glb",
+  "source": "generators/kiel-wasserturm-ravensberg.ts"
+}

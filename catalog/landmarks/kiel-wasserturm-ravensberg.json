@@ -1,0 +1,25 @@
+{
+  "id": "kiel-wasserturm-ravensberg",
+  "name": "Wasserturm Ravensberg",
+  "model": "kiel-wasserturm-ravensberg",
+  "place": "kiel",
+  "lng": 10.12907,
+  "lat": 54.34122,
+  "bearing": 18,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/18896723",
+    "way/1046837725",
+    "relation/4501305",
+    "way/1046100063",
+    "way/1046100064",
+    "way/1046100065",
+    "way/1262930347",
+    "way/1262939091",
+    "relation/13988964",
+    "relation/13988965",
+    "relation/17349304"
+  ],
+  "wikidata": "Q2551845"
+}

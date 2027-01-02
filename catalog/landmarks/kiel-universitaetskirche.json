@@ -1,0 +1,16 @@
+{
+  "id": "kiel-universitaetskirche",
+  "name": "Universitätskirche",
+  "model": "kiel-universitaetskirche",
+  "place": "kiel",
+  "lng": 10.12389,
+  "lat": 54.33725,
+  "bearing": 17.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1177617127",
+    "way/31271303"
+  ],
+  "wikidata": "Q1435971"
+}
