@@ -1,0 +1,166 @@
+{
+  "id": "nyc-brooklyn-heights-promenade",
+  "file": "models/nyc-brooklyn-heights-promenade.glb",
+  "detail": "models/nyc-brooklyn-heights-promenade.detail.glb",
+  "detailZoom": 17,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-brooklyn-heights-promenade.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "tags": [
+    "promenade",
+    "esplanade",
+    "cantilever",
+    "expressway",
+    "mid-century"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Andrews & Clark",
+      "kind": "organization",
+      "role": "engineers of the cantilevered structure"
+    }
+  ],
+  "description": "The promenade on the top slab of the Brooklyn-Queens Expressway's triple cantilever in Brooklyn Heights. The two roadways below it are left to the map.",
+  "references": [
+    {
+      "title": "2024-06-19 16 21 10 View northeast along Interstate 278 (Brooklyn-Queens Expressway) and the Brooklyn Heights Promenade from Brooklyn Bridge Park in Brooklyn, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-19_16_21_10_View_northeast_along_Interstate_278_%28Brooklyn-Queens_Expressway%29_and_the_Brooklyn_Heights_Promenade_from_Brooklyn_Bridge_Park_in_Brooklyn%2C_New_York_City%2C_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-06-19 16 22 15 View of Interstate 278 (Brooklyn-Queens Expressway) and the southwest end of the Brooklyn Heights Promenade from Brooklyn Bridge Park in Brooklyn, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-19_16_22_15_View_of_Interstate_278_%28Brooklyn-Queens_Expressway%29_and_the_southwest_end_of_the_Brooklyn_Heights_Promenade_from_Brooklyn_Bridge_Park_in_Brooklyn%2C_New_York_City%2C_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-06-19 16 22 53 View of Interstate 278 (Brooklyn-Queens Expressway) and the southwest end of the Brooklyn Heights Promenade from Brooklyn Bridge Park in Brooklyn, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-19_16_22_53_View_of_Interstate_278_%28Brooklyn-Queens_Expressway%29_and_the_southwest_end_of_the_Brooklyn_Heights_Promenade_from_Brooklyn_Bridge_Park_in_Brooklyn%2C_New_York_City%2C_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-06-19 16 29 07 View southwest along Interstate 278 (Brooklyn-Queens Expressway) at the northeast end of the Brooklyn Heights Promenade from Furman Street in Brooklyn, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-19_16_29_07_View_southwest_along_Interstate_278_%28Brooklyn-Queens_Expressway%29_at_the_northeast_end_of_the_Brooklyn_Heights_Promenade_from_Furman_Street_in_Brooklyn%2C_New_York_City%2C_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-06-19 16 31 21 View northeast along Interstate 278 (Brooklyn-Queens Expressway) and the northeast end of the Brooklyn Heights Promenade from Brooklyn Bridge Park in Brooklyn, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-19_16_31_21_View_northeast_along_Interstate_278_%28Brooklyn-Queens_Expressway%29_and_the_northeast_end_of_the_Brooklyn_Heights_Promenade_from_Brooklyn_Bridge_Park_in_Brooklyn%2C_New_York_City%2C_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-06-19 16 31 23 View of Interstate 278 (Brooklyn-Queens Expressway) and the Brooklyn Heights Promenade from Brooklyn Bridge Park in Brooklyn, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-19_16_31_23_View_of_Interstate_278_%28Brooklyn-Queens_Expressway%29_and_the_Brooklyn_Heights_Promenade_from_Brooklyn_Bridge_Park_in_Brooklyn%2C_New_York_City%2C_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-06-19 16 32 07 View southwest along Interstate 278 (Brooklyn-Queens Expressway) and the Brooklyn Heights Promenade from Brooklyn Bridge Park in Brooklyn, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-19_16_32_07_View_southwest_along_Interstate_278_%28Brooklyn-Queens_Expressway%29_and_the_Brooklyn_Heights_Promenade_from_Brooklyn_Bridge_Park_in_Brooklyn%2C_New_York_City%2C_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "BQE triple cantilever, May 2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:BQE_triple_cantilever%2C_May_2023.jpg",
+      "author": "Cobbunt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brooklyn Heights Promenade (55268460453).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_Promenade_%2855268460453%29.jpg",
+      "author": "ajay_suresh",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Brooklyn Heights Promenade NY1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_Promenade_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Promenade in Brooklyn Heights.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Promenade_in_Brooklyn_Heights.jpg",
+      "author": "Aaron Barlow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brooklyn Heights Promenade looking north 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_Promenade_looking_north_1.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brooklyn Heights Promenade looking north 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_Promenade_looking_north_2.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "BHpromenade5985.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:BHpromenade5985.JPG",
+      "author": "GK tramrunner229",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "BHpromenade6012.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:BHpromenade6012.JPG",
+      "author": "GK tramrunner229",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "PromenadeSEats.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:PromenadeSEats.JPG",
+      "author": "GK tramrunner229",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Brooklyn Heights Promenade (1) (11554168933).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_Promenade_%281%29_%2811554168933%29.jpg",
+      "author": "Daniel",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Brooklyn Heights Promenade (13678381963).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_Promenade_%2813678381963%29.jpg",
+      "author": "Daniel",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Brooklyn Heights Promenade December 2021 008.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Heights_Promenade_December_2021_008.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brooklyn, New York City (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Brooklyn%2C_New_York_City_%281%29.jpg",
+      "author": "BriYYZ",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Brooklyn Heights Promenade (length, history)",
+      "url": "https://en.wikipedia.org/wiki/Brooklyn_Heights_Promenade",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
