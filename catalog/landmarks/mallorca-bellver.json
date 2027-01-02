@@ -1,0 +1,20 @@
+{
+  "id": "mallorca-bellver",
+  "name": "Castell de Bellver",
+  "model": "mallorca-bellver",
+  "place": "palma",
+  "lng": 2.6193062,
+  "lat": 39.5637986,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/6214761",
+    "relation/6214762",
+    "way/55170713",
+    "way/418119126",
+    "way/418119127",
+    "way/418119128"
+  ],
+  "wikidata": "Q261707"
+}

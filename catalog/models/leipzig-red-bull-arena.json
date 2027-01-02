@@ -1,0 +1,142 @@
+{
+  "id": "leipzig-red-bull-arena",
+  "file": "models/leipzig-red-bull-arena.glb",
+  "source": "generators/leipzig-red-bull-arena.ts",
+  "detail": "models/leipzig-red-bull-arena.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "stadium",
+  "tags": [
+    "stadium",
+    "football",
+    "arena",
+    "sports"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Wirth+Wirth",
+      "kind": "organization",
+      "role": "architects of the building"
+    },
+    {
+      "name": "Thomas Glöckner",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Thomas_Gl%C3%B6ckner"
+    },
+    {
+      "name": "Körber, Barton, Fahle",
+      "kind": "organization",
+      "role": "architects of the building"
+    },
+    {
+      "name": "IPL Ingenieurplanung Leichtbau",
+      "kind": "organization",
+      "role": "designers of the roof structure"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig stadium.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_stadium.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Red Bull arena, Leipzig von oben Zentralstadion.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Bull_arena,_Leipzig_von_oben_Zentralstadion.jpg",
+      "author": "Philipp",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Red Bull Arena Leipzig (1 von 1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Bull_Arena_Leipzig_(1_von_1).jpg",
+      "author": "Alexander Rumpel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Red Bull Arena Panorama cropped.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Bull_Arena_Panorama_cropped.jpg",
+      "author": "Markus Unger",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Red Bull Arena - Leipzig (DED5) - 2025-11-25 - 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Bull_Arena_-_Leipzig_(DED5)_-_2025-11-25_-_5.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Red Bull Arena - Leipzig (DED5) - 2025-11-25 - 7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Bull_Arena_-_Leipzig_(DED5)_-_2025-11-25_-_7.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Red Bull Arena - Leipzig (DED5) - 2025-11-25 - 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Bull_Arena_-_Leipzig_(DED5)_-_2025-11-25_-_8.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Red Bull Arena - Leipzig (DED5) - 2025-11-25 - 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_Bull_Arena_-_Leipzig_(DED5)_-_2025-11-25_-_10.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Elsterbecken Sportforum Red-Bull-Arena.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Elsterbecken_Sportforum_Red-Bull-Arena.jpg",
+      "author": "Dirk Bindmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RB Leipzig- Union Berlin 31, 2020 08 47 42 779000.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:RB_Leipzig-_Union_Berlin_31,_2020_08_47_42_779000.jpeg",
+      "author": "Berlinschneid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RB Leipzig- Union Berlin 31, 2020 08 46 44 543000.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:RB_Leipzig-_Union_Berlin_31,_2020_08_46_44_543000.jpeg",
+      "author": "Berlinschneid",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RB Leipzig vs Hamburger SV, 18 October 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:RB_Leipzig_vs_Hamburger_SV,_18_October_2025.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "RB Leipzig vs Hamburger SV, 18 October 2025 (b).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:RB_Leipzig_vs_Hamburger_SV,_18_October_2025_(b).jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Red Bull Arena (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Red_Bull_Arena_(Leipzig)"
+    }
+  ]
+}

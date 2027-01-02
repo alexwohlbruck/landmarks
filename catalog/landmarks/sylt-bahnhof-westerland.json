@@ -1,0 +1,15 @@
+{
+  "id": "sylt-bahnhof-westerland",
+  "name": "Bahnhof Westerland (Sylt)",
+  "model": "sylt-bahnhof-westerland",
+  "place": "sylt",
+  "lng": 8.309908,
+  "lat": 54.90731,
+  "bearing": 136.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/29203806"
+  ],
+  "wikidata": "Q801596"
+}

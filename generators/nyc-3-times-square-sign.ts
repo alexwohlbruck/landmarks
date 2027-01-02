@@ -1,186 +1,195 @@
 /**
- * The curved LED screen on the drum of 3 Times Square (the Thomson Reuters
- * building, 2001), at Seventh Avenue and West 42nd Street, Times Square,
- * Manhattan. Procedural, CC0-1.0.
- *   bun generators/nyc-3-times-square-sign.ts
+ * The signs of 3 Times Square (the former Reuters, later Thomson Reuters,
+ * building of 2001), on Seventh Avenue between 42nd and 43rd Streets, Times
+ * Square, Manhattan, as in May 2026. Procedural, CC0-1.0.
+ *   bun generators/nyc-3-times-square-sign.ts   (writes the low and the detail GLB)
  *
- * Which corner: the curved sign is on the round, nine-storey stone drum at
- * the building's south-east corner, Seventh Avenue at 42nd Street (the
- * north-west corner of that crossing), where the assignment's coordinate
- * (-73.98680, 40.75620) points; e4 and c1 show it there, over the Chase
- * branch, with the "W 42 St" street sign. The 43rd Street corner of the
- * building carries a different, flat-faced corner sign (t1), not modelled
- * here.
+ * Signage only: replaces nothing. The building stays the map's OSM extrusion,
+ * way/266034080 and its parts: the stone drum at 42nd Street way/1549214955
+ * (radius 13.1 m, 37.5 m high), the stone front at 43rd Street
+ * way/1549214951 (95.3 m) and the glass tower between.
  *
- * Signage only. 3 Times Square stays the map's own OSM building: outline
- * way/266034080 (169.2 m) and its parts, of which this corner is
- *   way/1549214955  the drum: a circular arc of radius 13.10 m (bearings
- *                   88-250 from its centre, fitted residuals under 0.4 m),
- *                   9 levels, height 37.5 m, from the ground;
- *   way/1549214958, way/1549214957  the glass tower, whose south-east corner
- *                   comes down to 12.4 m from the drum's centre.
- * The model replaces nothing. Its origin is the centre of that arc
- * (-73.9870797, 40.7563699), bearing 0, so the frame is plain north-up.
- * The screen's back is at radius 13.65 m, 0.55 m outside the fitted circle
- * (0.23 m at the arc's widest bulge), and the whole sign stays 0.23 m or
- * more outside every part it stands beside and at or below the drum's
- * 37.5 m (work/nyc-3-times-square-sign/clearance.txt). The outline itself
- * reaches 1.5 m past the screen at bearings 92-110 only because it takes in
- * the tower's cantilevered crown (way/1549214953, 132-169 m), far above
- * the sign; the map draws the parts, not an outline that has parts.
+ * THE STATE. The model used to show only the drum, in its colours of 2021. The
+ * newest open photo (t26, 18 May 2026) shows, from north to south:
+ * - at 43rd Street the tall blade screen on the corner, a balcony under it, and
+ *   one big screen folded round the corner in three faces, which has replaced
+ *   the old Reuters screen and its row of small ones (u166, 2021);
+ * - the building's name, 3 TIMES SQUARE, up a brushed metal pier beside the
+ *   lobby (new: in u160, 2021, the pier was stone with a light in it);
+ * - on the drum a printed board lit by lamps over a curved LED screen, Chase's
+ *   letters and octagons over its windows (ck25, u74, t26) and the ring of
+ *   street screens (ck25, August 2025).
+ * No Reuters or Thomson Reuters name is left on this front in t26.
  *
- * Map frame: x east, y north, z up, metres; y = 0 is the street (flat to
- * 0.3 m round the drum in the lidar).
+ * Lettering: STYLE.md letters only famous signs. The exception the user asked
+ * for in the sign sweep of December 2026: the building's own name, and in the
+ * detail model the bank's name on the drum, there since 2004. Screens and the
+ * printed board carry passing adverts and are plain blocks; the small signs
+ * of AT&T and Touro University at the doors are left out.
  *
- * Measured (USGS 3DEP NY_NewYorkCity lidar, 2017 flight, 0.5 m grid): the
- * drum's roof 37 m above the street (OSM 37.5 m); its circle sits about
- * 4 m east and 2 m south of OSM's, as the block's other OSM outlines do;
- * the model follows OSM, which the map draws.
- * Estimated from the photos (e4, c1), in storeys of the stone drum:
- * - the screen from 12.0 m (over the drum's two stone storeys and cornice)
- *   to 37.0 m, round the whole drum (bearings 92-246);
- * - in it, a ticker strip at the foot (12.0-13.8 m), a lower tier to 21.6 m,
- *   a dark ledge carrying the floodlights (21.6-22.3 m) and the upper tier;
- * - the band of separate screens over the shopfronts at 4.2-6.4 m (c1),
- *   with the drum's piers between them run down to the pavement.
- * Night: every screen is `neon-*` in a colour it shows: the upper tier blue
- * (c1, 2025, the most recent licensed night view), the lower tier warm
- * orange (e4) and the ticker and the street screens white (e4, c1). The
- * frame, ledge and piers are dark charcoal. Content changes all day; these
- * colour blocks stand for it rather than any one advertisement, so there
- * is no lettering.
+ * Frame: the origin is the centre of the drum's arc (-73.9870797,
+ * 40.7563699), bearing 0: x east, y north, z up, metres; 0 is the street.
+ *
+ * Measured with a camera fit of t26 to the building (OSM corners, lidar
+ * NY_NewYorkCity of 2014; residuals 1 to 9 px at 3840 px wide):
+ * - the corner screen 6.7-34.8 m, faces 7.3, 8.7 and 7.3 m wide; the middle one
+ *   looks to bearing 63, where OSM's corner looks to 75, so the screen is
+ *   set 0.9 m further out to clear the map's corner;
+ * - the blade 42.4 m to 95.5 m (lidar 95.5) and 5 m wide; Wikipedia gives 13 x
+ *   169 ft (4.0 x 51.5 m); drawn 43.6-95.5 m and 4.6 m wide between the two;
+ * - the balcony 36.5-38.4 m, its glass rail to 39.8 m;
+ * - the name pier: 2.25 m wide, 16.0 m high, looking to bearing 58 (its top
+ *   edge is level only then), the letters 0.74 m high from 2.9 to 15.0 m;
+ * - the drum's LED screen 14.6-21.8 m in a cabinet from 13.5 m (12.0-21.6 with
+ *   a ticker), the board 22.3-37.4 m, their north end at bearing 85 (92).
+ * From ck25, scaled by the eye level: the street screens 3.0-5.1 m
+ * (4.2-6.4), five in view, 33 degrees each; Chase's boards 27 degrees
+ *   apart with letters 0.9 m high at 6.8 m, names and octagons in pairs.
+ * Estimated: cabinet depths, the pier's depth (2.6 m; lidar shows about 3),
+ * the drum signs' west end (as before), the number of lamps (one in 18
+ * degrees; u74 shows seven or eight across the visible half).
+ *
+ * Bare metal: the name pier, `metal: 1`, brushed: c. 16 m of plain sheet that
+ * shows soft vertical glints in t26. The cabinets are painted.
+ * Night: the screens and the bank's signs glow (ck25: a blue drum, white
+ * letters, blue octagons); the printed board is washed by its lamps. No open
+ * night photo shows the name pier or the corner since 2022, so the name is
+ * left unlit.
  *
  * Photos (EVIDENCE):
- * - e4 "Times Sq Sep 2021 74.jpg", Epicgenius, CC BY-SA 4.0: from the
- *   north-east up Seventh Avenue, the two tiers, ledge, ticker and drum.
- *   https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_74.jpg
- * - c1 "Chase Bank Times Square (August 2025).jpg", Busition, CC BY 4.0:
- *   night, from the south across 42nd Street, the screen's foot over the
- *   stone drum and the street screens.
+ * - t26 "3 Times Square (55283615431).jpg", Ajay Suresh, CC BY 4.0.
+ *   https://commons.wikimedia.org/wiki/File:3_Times_Square_(55283615431).jpg
+ * - ck25 "Chase Bank Times Square (August 2025).jpg", Busition, CC BY 4.0.
  *   https://commons.wikimedia.org/wiki/File:Chase_Bank_Times_Square_(August_2025).jpg
- * - e1 "Times Sq Sep 2021 65.jpg" and e2 "Times Sq Sep 2021 91.jpg",
- *   Epicgenius, CC BY-SA 4.0: the screen under the tower from below.
- *   https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_65.jpg
- *   https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_91.jpg
- * - t2 "Reuters, 3 Times Square.jpg", Eden, Janine and Jim, CC BY 2.0: the
- *   building at dusk.
- *   https://commons.wikimedia.org/wiki/File:Reuters,_3_Times_Square.jpg
+ * - u74, u85, u160, u166 "Times Sq Sep 2021 74.jpg" (85, 160, 166),
+ *   Epicgenius, CC BY-SA 4.0.
+ *   https://commons.wikimedia.org/wiki/File:Times_Sq_Sep_2021_74.jpg (etc.)
  *
- * Doubts: no licensed photo shows the drum straight on from the south-east
- * by day, so the tier heights come from oblique views (e4) and are good to
- * a storey; c1 (2025) shows only the screen's foot, so whether the ledge
- * between the tiers is still there is not certain. The screen's ends are
- * where it meets the street faces of the building; the real screen runs
- * to about the same places.
+ * Doubts: the pictures change, so the colours are stand-ins (blue on the drum in
+ * ck25 and t26, pale on the corner in t26). The 43rd Street face of the corner
+ * screen is seen only at a slant.
  */
-import { Part, writeGlb, type V3 } from './mesh'
-import { finish } from './palette'
-
-const frame = new Part(), blue = new Part(), orange = new Part(), white = new Part()
-
-const R_HOST = 13.1 // OSM drum (way/1549214955)
-const RB = R_HOST + 0.55 // screen back: the OSM arc bulges up to 0.33 m past its fitted circle
-const RF = RB + 0.6 // screen face
-const A0 = 92, A1 = 246 // screen arc, bearings clockwise
-const Z0 = 12.0, ZT = 13.8, ZL0 = 21.6, ZL1 = 22.3, Z1 = 37.0
-const SEG = 28
+import { Part, type V3 } from './mesh'
+import { finish, FLOODLIGHT, PALETTE } from './palette'
+import { Pen, strokes } from './lettering'
+import { outlines, type Pt } from './outline-letters'
+import { box, face, flat, on, save, screen, strut, wall, type Wall } from './nyc-two-times-square-signs'
 
 const rad = (d: number) => (d * Math.PI) / 180
 /** A point at bearing b (degrees), radius r, height z. */
 const at = (b: number, r: number, z: number): V3 => [r * Math.sin(rad(b)), r * Math.cos(rad(b)), z]
-const radial = (b: number, s = 1): V3 => [s * Math.sin(rad(b)), s * Math.cos(rad(b)), 0]
+const flat2 = (b: number, r: number): Pt => [r * Math.sin(rad(b)), r * Math.cos(rad(b))]
+/** Points of an arc in plan from bearing b0 down to b1: left to right for a reader outside. */
+const arcPath = (r: number, b0: number, b1: number, n: number): Pt[] => Array.from({ length: n + 1 }, (_, i) => flat2(b0 + ((b1 - b0) * i) / n, r))
+/** The reader's wall touching the drum at bearing b. */
+const tangent = (b: number, r: number): Wall => { const [x, y] = flat2(b, r), u: Pt = [-Math.cos(rad(b)), Math.sin(rad(b))]; return wall([x, y], [x + u[0], y + u[1]]) }
 
-/** A smooth cylindrical band, bearings b0..b1, facing out (s = 1) or in (s = -1). */
-function band(p: Part, r: number, b0: number, b1: number, z0: number, z1: number, n: number, s = 1) {
-  for (let i = 0; i < n; i++) {
-    const c0 = b0 + ((b1 - b0) * i) / n, c1 = b0 + ((b1 - b0) * (i + 1)) / n
-    const a = at(c0, r, z0), b = at(c1, r, z0), c = at(c1, r, z1), d = at(c0, r, z1)
-    const N = [radial(c0, s), radial(c1, s), radial(c1, s), radial(c0, s)]
-    p.tri(a, b, c, [0, 0], [0, 0], [0, 0], [N[0], N[1], N[2]])
-    p.tri(a, c, d, [0, 0], [0, 0], [0, 0], [N[0], N[2], N[3]])
-  }
-}
-/** A quad wound to face `want`. */
-function qf(p: Part, a: V3, b: V3, c: V3, d: V3, want: V3) {
-  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-  const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
-  if (n[0] * want[0] + n[1] * want[1] + n[2] * want[2] >= 0) p.quad(a, b, c, d)
-  else p.quad(d, c, b, a)
-}
-/** A flat annulus sector at height z, facing up or down. */
-function ring(p: Part, r0: number, r1: number, b0: number, b1: number, z: number, n: number, up: boolean) {
-  for (let i = 0; i < n; i++) {
-    const c0 = b0 + ((b1 - b0) * i) / n, c1 = b0 + ((b1 - b0) * (i + 1)) / n
-    qf(p, at(c0, r0, z), at(c0, r1, z), at(c1, r1, z), at(c1, r0, z), [0, 0, up ? 1 : -1])
-  }
-}
-/** A radial end face at bearing b, facing along the arc (+1 clockwise, -1 back). */
-function end(p: Part, b: number, r0: number, r1: number, z0: number, z1: number, dir: number) {
-  qf(p, at(b, r0, z0), at(b, r1, z0), at(b, r1, z1), at(b, r0, z1), [dir * Math.cos(rad(b)), -dir * Math.sin(rad(b)), 0])
-}
-/** A closed curved cabinet: face, back, top, bottom and ends. */
-function cabinet(face: Part, r0: number, r1: number, b0: number, b1: number, z0: number, z1: number, n: number) {
-  band(face, r1, b0, b1, z0, z1, n)
-  band(frame, r0, b0, b1, z0, z1, n, -1)
-  ring(frame, r0, r1, b0, b1, z1, n, true)
-  ring(frame, r0, r1, b0, b1, z0, n, false)
-  end(frame, b0, r0, r1, z0, z1, -1)
-  end(frame, b1, r0, r1, z0, z1, 1)
-}
+const RB = 13.65 // the cabinets' back: OSM's arc bulges up to 0.33 m past its fitted circle
 
-// ------------------------------------------------------------ the big screen
-const RL = RF + 0.1 // the lips stand 0.1 m proud of the face
-band(white, RF, A0, A1, Z0 + 0.2, ZT, SEG) // ticker strip
-band(orange, RF, A0, A1, ZT, ZL0, SEG) // lower tier
-band(blue, RF, A0, A1, ZL1, Z1 - 0.25, SEG) // upper tier
-band(frame, RB, A0, A1, Z0 - 0.1, Z1 + 0.3, SEG, -1) // the cabinet's back
-// the ledge between the tiers, 0.3 m proud, with its floodlight shelf
-band(frame, RF + 0.3, A0, A1, ZL0, ZL1, SEG)
-ring(frame, RF, RF + 0.3, A0, A1, ZL0, SEG, false)
-ring(frame, RF, RF + 0.3, A0, A1, ZL1, SEG, true)
-// coping and foot lips
-band(frame, RL, A0, A1, Z1 - 0.25, Z1 + 0.3, SEG)
-ring(frame, RF, RL, A0, A1, Z1 - 0.25, SEG, false)
-ring(frame, RB, RL, A0, A1, Z1 + 0.3, SEG, true)
-band(frame, RL, A0, A1, Z0 - 0.1, Z0 + 0.2, SEG)
-ring(frame, RF, RL, A0, A1, Z0 + 0.2, SEG, true)
-ring(frame, RB, RL, A0, A1, Z0 - 0.1, SEG, false)
-end(frame, A0, RB, RF + 0.3, Z0 - 0.1, Z1 + 0.3, -1)
-end(frame, A1, RB, RF + 0.3, Z0 - 0.1, Z1 + 0.3, 1)
-
-// ------------------------------------------------------------ the street screens and piers
-// Seven screens over the shopfronts (c1), 0.4 m deep, with the drum's piers
-// between them carried down to the pavement.
-{
-  const n = 7, gap = 3, b0 = 96, b1 = 242, rs0 = RB, rs1 = RB + 0.4
-  const step = (b1 - b0) / n
-  for (let i = 0; i < n; i++) cabinet(white, rs0, rs1, b0 + i * step + gap / 2, b0 + (i + 1) * step - gap / 2, 4.2, 6.4, 3)
-  // a dark fascia band behind and round them
-  cabinet(frame, rs0, rs0 + 0.2, b0 - 1, b1 + 1, 3.9, 6.7, 14)
-  const half = (0.55 / RB) * (180 / Math.PI) / 2
-  for (let i = 0; i <= n; i++) {
-    const b = b0 + i * step
-    cabinet(frame, rs0, rs0 + 0.3, b - half, b + half, 0, 3.9, 1)
-  }
+/** Plain capitals one high, centre-lines (the pier's letters, t26). Width, then the strokes. */
+const CAP: Record<string, [number, (p: Pen) => unknown]> = {
+  3: [0.62, (p) => p.moveTo([0.04, 0.84]).cubicTo([0.18, 1.06], [0.58, 1.04], [0.58, 0.76], 5).cubicTo([0.58, 0.56], [0.4, 0.53], [0.24, 0.53], 4).cubicTo([0.44, 0.53], [0.62, 0.48], [0.62, 0.27], 4).cubicTo([0.62, -0.06], [0.14, -0.08], [0, 0.17], 5)],
+  T: [0.62, (p) => { p.moveTo([0, 1]).lineTo([0.62, 1]); p.moveTo([0.31, 1]).lineTo([0.31, 0]) }],
+  I: [0, (p) => p.moveTo([0, 0]).lineTo([0, 1])],
+  M: [1.05, (p) => p.moveTo([0, 0]).lineTo([0.14, 1]).lineTo([0.525, 0.1]).lineTo([0.91, 1]).lineTo([1.05, 0])],
+  E: [0.54, (p) => { p.moveTo([0.54, 1]).lineTo([0, 1]).lineTo([0, 0]).lineTo([0.54, 0]); p.moveTo([0, 0.52]).lineTo([0.48, 0.52]) }],
+  S: [0.62, (p) => p.moveTo([0.58, 0.82]).cubicTo([0.46, 1.08], [0.04, 1.08], [0.04, 0.75], 5).cubicTo([0.04, 0.45], [0.62, 0.56], [0.62, 0.26], 5).cubicTo([0.62, -0.08], [0.1, -0.08], [0, 0.18], 5)],
+  Q: [1.05, (p) => { p.circle([0.51, 0.5], 0.51, 0.5, 14); p.moveTo([0.6, 0.26]).lineTo([1.02, -0.06]) }],
+  U: [0.7, (p) => p.moveTo([0, 1]).lineTo([0, 0.35]).cubicTo([0, -0.12], [0.7, -0.12], [0.7, 0.35], 8).lineTo([0.7, 1])],
+  A: [0.96, (p) => { p.moveTo([0, 0]).lineTo([0.48, 1]).lineTo([0.96, 0]); p.moveTo([0.17, 0.33]).lineTo([0.79, 0.33]) }],
+  R: [0.62, (p) => { p.moveTo([0, 0]).lineTo([0, 1]).lineTo([0.3, 1]).cubicTo([0.66, 1], [0.66, 0.46], [0.3, 0.46], 6).lineTo([0, 0.46]); p.moveTo([0.3, 0.46]).lineTo([0.62, 0]) }],
 }
-
-const parts = [
-  { part: blue, material: finish('neon-3ts-blue', 0x3a5bd8) },
-  { part: orange, material: finish('neon-3ts-orange', 0xe2793a) },
-  { part: white, material: finish('neon-3ts-white', 0xf1f3f5) },
-  { part: frame, material: finish('sign-frame', 0x4a4f57) },
+/** The name up the pier: each letter's foot, measured on t26. */
+const NAME: [string, number][] = [['3', 2.88], ['T', 4.4], ['I', 5.27], ['M', 5.74], ['E', 6.95], ['S', 7.76], ['S', 9.76], ['Q', 10.55], ['U', 11.7], ['A', 12.44], ['R', 13.58], ['E', 14.45]]
+/** Chase's wide capitals, one high (ck25). */
+const CHASE: [number, (p: Pen) => unknown][] = [
+  [0, (p) => p.moveTo([1, 1]).lineTo([0.22, 1]).lineTo([0, 0.78]).lineTo([0, 0.22]).lineTo([0.22, 0]).lineTo([1, 0])],
+  [1.42, (p) => { p.moveTo([0, 0]).lineTo([0, 1]); p.moveTo([1, 0]).lineTo([1, 1]); p.moveTo([0, 0.5]).lineTo([1, 0.5]) }],
+  [2.75, (p) => { p.moveTo([0, 0]).lineTo([0.56, 1]).lineTo([1.12, 0]); p.moveTo([0.26, 0.28]).lineTo([1, 0.28]) }],
+  [4.2, (p) => p.moveTo([0.98, 1]).lineTo([0.15, 1]).lineTo([0, 0.85]).lineTo([0, 0.64]).lineTo([0.12, 0.52]).lineTo([0.86, 0.5]).lineTo([1, 0.36]).lineTo([1, 0.14]).lineTo([0.86, 0]).lineTo([0, 0])],
+  [5.6, (p) => { p.moveTo([1, 1]).lineTo([0, 1]).lineTo([0, 0]).lineTo([1, 0]); p.moveTo([0, 0.5]).lineTo([0.92, 0.5]) }],
 ]
-const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
-if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
-let top = 0, low = Infinity
-for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) { top = Math.max(top, part.pos[i]); low = Math.min(low, part.pos[i]) }
-if (Math.abs(low) > 1e-6) throw new Error(`Lowest point must be 0: ${low}`)
-const glb = writeGlb('3 Times Square Sign', parts, {
-  license: 'CC0-1.0', bearing: 0, elevation: 0, height: top,
-  frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-  replaces: [],
-})
-if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/nyc-3-times-square-sign.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${top.toFixed(1)} m, lowest ${low.toFixed(2)} m`)
+/** The bank's octagon: four pieces turning round a square, one across. */
+const OCTAGON: Pt[][] = [0, 1, 2, 3].map((k) => ([[-0.19, 0.5], [0.2, 0.5], [0.5, 0.2], [-0.19, 0.2]] as Pt[]).map(([x, y]) => { for (let i = 0; i < k; i++) [x, y] = [y, -x]; return [x, y] as Pt }))
+
+export function build(det: boolean) {
+  const frame = new Part(), blue = new Part(), sky = new Part(), vinyl = new Part(), pier = new Part(), pale = new Part()
+  const lamp = new Part(), white = new Part(), glass = new Part()
+
+  // ---- 43rd Street: the screen folded round the corner
+  screen(sky, frame, [[31.34, 26.92], [34.9, 34.0], [31.2, 41.6], [23.6, 44.1]], [[29.55, 27.0], [33.45, 34.1], [32.2, 38.75], [23.1, 43.6]], 6.7, 34.8, 0.3)
+  // the blade and, under it, the balcony, on one upright plane
+  const c: Pt = [33.5, 38.1], u: Pt = [-0.447, 0.895], B = wall(c, [c[0] + u[0], c[1] + u[1]])
+  flat(sky, frame, B, -2.3, 2.3, 43.6, 95.5, -1.5, 0, 0.18)
+  box(pale, B, -1.95, 1.4, 36.5, 38.4, -1.4, -0.1, 'b')
+  if (det) {
+    box(glass, B, -1.9, 1.35, 38.4, 39.8, -0.25, -0.15)
+    box(glass, B, -1.9, -1.8, 38.4, 39.8, -1.4, -0.25, 'fb'); box(glass, B, 1.25, 1.35, 38.4, 39.8, -1.4, -0.25, 'fb')
+  }
+
+  // ---- the name pier
+  {
+    const b = 58, p: Pt = [16.9, 3.3], P = wall(p, [p[0] - Math.cos(rad(b)), p[1] + Math.sin(rad(b))])
+    box(pier, P, -1.125, 1.125, 0, 16, -2.6, 0, 'b')
+    const H = 0.74
+    for (const [ch, z] of NAME) {
+      const [, draw] = CAP[ch], pen = new Pen()
+      draw(pen)
+      // the word reads upward: a letter's right is up, its head to the reader's left
+      strokes(pale, pen.paths, { width: det ? 0.17 : 0.21, depth: 0.09 / H, flat: !det, place: (x, y, w) => on(P, 0.37 - y * H, z + 0.06 + x * H * 0.93, 0.04 + w * H) })
+    }
+    if (det) for (let z = 1.07; z < 16; z += 1.07) box(frame, P, -1.13, 1.13, z - 0.015, z + 0.015, -2.6, 0.012, 'btu') // the sheets' joints
+  }
+
+  // ---- the drum
+  const n = det ? 30 : 18, W0 = 246, E0 = 85
+  screen(blue, frame, arcPath(14.75, W0, E0, n), arcPath(RB, W0, E0, n), 13.5, 22.0, 0.2)
+  { // the lip under the screen's picture is a metre deep, not a border
+    const q = arcPath(14.79, W0, E0, n)
+    for (let i = 0; i < n; i++) face(frame, [[...q[i], 13.5], [...q[i + 1], 13.5], [...q[i + 1], 14.6], [...q[i], 14.6]], at(W0 + ((E0 - W0) * (i + 0.5)) / n, 1, 0))
+    for (let i = 0; i < n; i++) face(frame, [[...q[i], 14.6], [...q[i + 1], 14.6], [...flat2(W0 + ((E0 - W0) * (i + 1)) / n, 14.75), 14.6], [...flat2(W0 + ((E0 - W0) * i) / n, 14.75), 14.6]], [0, 0, 1])
+  }
+  screen(vinyl, frame, arcPath(14.1, W0, E0, n), arcPath(RB, W0, E0, n), 22.3, 37.4, 0.12)
+  if (det) for (let i = 0; i < 9; i++) { // the lamps on their arms, turned up at the board
+    const b = 93 + 18 * i, w = tangent(b, 0), p = (s: number, z: number, d: number) => on(w, s, z, d)
+    strut(frame, p(0, 22.35, 14.1), p(0, 23.2, 15.5), 0.05)
+    const lens: V3[] = [p(-0.45, 23.32, 15.75), p(0.45, 23.32, 15.75), p(0.45, 23.62, 15.4), p(-0.45, 23.62, 15.4)]
+    const back = lens.map((q): V3 => { const [x, y] = flat2(b, 1); return [q[0] + 0.14 * x, q[1] + 0.14 * y, q[2] - 0.16] })
+    const [ox, oy] = flat2(b, 1), up: V3 = [-ox, -oy, 1]
+    face(lamp, lens, up)
+    face(frame, back, [ox, oy, -1])
+    for (let k = 0; k < 4; k++) { const j = (k + 1) % 4, m = lens.reduce((s, q) => [s[0] + q[0] / 4, s[1] + q[1] / 4, s[2] + q[2] / 4] as V3, [0, 0, 0] as V3); face(frame, [lens[k], lens[j], back[j], back[k]], [lens[k][0] + lens[j][0] - 2 * m[0], lens[k][1] + lens[j][1] - 2 * m[1], lens[k][2] + lens[j][2] - 2 * m[2]]) }
+  }
+  // the ring of street screens
+  for (const [b0, b1] of [[246, 213.2], [212.8, 180.2], [179.8, 147.2], [146.8, 114]]) screen(sky, frame, arcPath(RB + 0.35, b0, b1, det ? 6 : 4), arcPath(RB, b0, b1, det ? 6 : 4), 2.95, 5.15, 0.1)
+  // the bank's boards over the windows
+  if (det) for (const [k, b] of [100, 127, 154, 181, 208, 235].entries()) {
+    const w = tangent(b, 13.5), H = 0.86, name = k === 0 || k === 2 || k === 3
+    box(frame, w, -2.6, 2.6, 6.45, 7.95, 0, 0.45, 'b')
+    if (name) for (const [x, draw] of CHASE) {
+      const pen = new Pen()
+      draw(pen)
+      strokes(white, pen.paths, { width: 0.22, depth: 0.12, place: (s, y, d) => on(w, -2.45 + (x + s) * 0.742, 6.77 + y * H, 0.46 + d) })
+    } else outlines(blue, OCTAGON.map((r) => ({ ring: r })), { depth: 0.2, place: (s, y, d) => on(w, s * 1.7, 7.2 + y * 1.7, 0.46 + d) })
+  }
+  return { frame, blue, sky, vinyl, pier, pale, lamp, white, glass }
+}
+
+if (import.meta.main) for (const det of [false, true]) {
+  const m = build(det)
+  await save('nyc-3-times-square-sign', '3 Times Square signs', det, [
+    { part: m.blue, material: finish('neon-3ts-blue', 0x3a5bd8) },
+    { part: m.sky, material: finish('neon-3ts-sky', 0xa9cde6) },
+    { part: m.frame, material: finish('sign-frame', 0x4a4f57) },
+    {
+      part: m.vinyl,
+      // printed vinyl, not a screen: unlit by name, washed by its lamps
+      material: { ...finish('billboard-vinyl', 0xcfc6b6), floodlight: (p: V3, n: V3) => (Math.abs(n[2]) < 0.5 ? Math.max(0.35, 1 - 0.05 * (p[2] - 22.3)) : 0) },
+    },
+    { part: m.pier, material: finish('pier-steel', 0xc3c7cc, 0.42, 1) },
+    { part: m.pale, material: finish('sign-white', 0xeef0ee) },
+    { part: m.white, material: finish('neon-chase-white', 0xf3f5f7) },
+    { part: m.lamp, material: FLOODLIGHT },
+    { part: m.glass, material: PALETTE.glass },
+  ], 0)
+}

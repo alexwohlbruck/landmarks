@@ -1,335 +1,674 @@
 /**
  * Bethesda Terrace, Central Park (Calvert Vaux and Jacob Wrey Mould,
- * 1859–64) — procedural, CC0-1.0, no textures.
- * bun generators/nyc-bethesda-terrace.ts  (writes both models below)
+ * 1859-64): procedural, CC0-1.0, no textures.
+ * bun generators/nyc-bethesda-terrace.ts  (writes both models below, each as
+ * a low, a .detail and a .below GLB)
  *
- * Frame: x across the terrace (≈ east-south-east), y along its axis toward
- * the Lake (bearing 16.7°), z up, metres. Anchor: on the terrace axis at the
- * foot of the Arcade's north face, -73.9710115, 40.7738660. z = 0 is the
- * lower plaza (the Esplanade) at the Arcade's foot; the upper terrace and
- * Terrace Drive are 5.9 m higher. The fountain, its pool and rim are
- * nyc-bethesda-fountain's; paving, the drive's roadway and the grass are
- * the map's. OSM maps the terrace only as pedestrian areas
- * (relation/3170084, way/426502658) and the Arcade as a tunnel footway
- * (way/234241518), with no building or man_made outline, so `replaces` is
- * empty.
+ * Frame: x across the terrace, y along its axis toward the Lake (bearing
+ * 16.7), z up, metres. Anchor -73.9710115, 40.7738660, at the foot of the
+ * Arcade. Everything below is authored with the plaza at z = 0 and raised by
+ * BASE on writing, so that y = 0 is the lowest ground the map finds.
  *
- * Two models, one per ground level, both at this anchor and bearing. The
- * map lifts a flat-based model by the terrain under it, read on a 7 x 7 grid
- * over its plan, so one model spanning the plaza and the Mall 5.9 m above it
- * had its upper level lifted twice and floated about 6 m:
- * - nyc-bethesda-terrace, the plaza level: the Arcade's north face, the two
- *   side stairs and the plaza's balustrades. The side stairs are drawn on
- *   their own ground (the terrain is the stair), the Arcade at its real
- *   height from the plaza.
- * - nyc-bethesda-terrace-mall, the Mall level: the grand stair's well and the
- *   balustrades along the drive. y = 0 is the well's foot at the plaza level;
- *   `elevation` -5.4 sets the drive on the map's ground (the 5.9 m depth less
- *   the map's 0.5 m base sink). The map's terrain doesn't show the well as a
- *   pit, so its lower flight is under the drawn ground there.
+ * Redone from nothing after the first version was rejected: it had a
+ * one-wall Arcade with nothing behind it, stairs flattened to low slabs, and a
+ * Mall level that `elevation` -5.4 put wholly under the ground.
  *
- * What is modelled: the Arcade's north face with its seven arched openings
- * and balustrade, the gold Minton-tile ceiling seen through them, its three
- * south arches onto the grand central stair (at the foot of the open well,
- * y -33; the landing north of it is under the drive); the stair's well (two
- * flights and a landing) and its balustraded walls up to the Mall; the two
- * side stairs north of the drive (two flights each, a landing, solid
- * balustrades and newel posts); the upper balustrades along the drive; the
- * lower plaza's side balustrades with their triple-newel clusters. Left to
- * the map: the drive and the Arcade's deck, the hall under them (the map's
- * ground covers it), the Lake-end parapet (a low line 35 m out that read as
- * noise).
+ * Two models, both at this anchor and bearing, `elevation` 0, either side of
+ * Terrace Drive, which stays the map's:
+ * - nyc-bethesda-terrace: the Arcade's front and the deck over it, both side
+ *   stairs with their carved ramps, piers and screen walls, the balustrades
+ *   along the bank, and the lower plaza's walls and pier clusters.
+ * - nyc-bethesda-terrace-mall: the grand stair in its well, the three south
+ *   arches, and the stone screens and gate piers along the drive.
+ * The split was made when the map lifted each vertex by the terrain under it.
+ * The map now moves a model as one rigid body, so that reason is gone, and
+ * with it the need for a lowered Mall and flattened stairs: both models stand
+ * at their real heights and meet at the same levels. The split is kept because
+ * the ids are, and it still falls where the map's roadway runs between them.
+ * OSM has no building here (only pedestrian areas and a tunnel footway), so
+ * `replaces` is empty.
+ *
+ * The ground. The map fills the terrain under a flat model from the ground
+ * round it, so it climbs from the plaza to the drive through the Arcade: about
+ * the lowest 0.7 m of the arches is under it, and a dark backing just inside
+ * them stands for the hall. The DEM from that flight blurs the well's sheer walls into
+ * slopes, which cover much of the grand stair. `terrain.ts check` reports those
+ * steps as buried; they are at their real heights. `opening` cuts both places
+ * open for a map that can, and `.below.glb` then draws the loggia, the hall
+ * under the drive (half in each model, meeting at y = -18), its tiled ceiling
+ * and the whole stair.
  *
  * Evidence
- * - OSM (ODbL): plan of the plaza (relation/3170084 outer way/234243771),
- *   the side stairs (way/44225604, 31 steps; way/44225620, 40 steps), the
- *   grand stair (way/234241520, 28 steps), the Arcade (way/234241518), the
- *   upper pedestrian area (way/426502658). Axis bearing 16.7° from the
- *   plaza's long edges; the plan is symmetric about x = 0 to 0.2 m.
- * - Lidar: USGS 3DEP NY_NewYorkCity (2017), 1 m grid. Measured (above the
- *   plaza at the Arcade's foot): upper terrace / drive 5.9 m; side-stair
- *   landing 2.95 m between y = -1 and 4.5, flights from y = -7 and to
- *   y = 12.2; Arcade balustrade top ~7.0 m, the pedestals at its ends ~9 m;
- *   grand stair well ~9 m wide, flights y = -33…-40 and -46…-52 either side
- *   of a landing at 2.7 m, its walls' tops ~7 m; posts of the plaza's cross
- *   balustrades at y ≈ 29, x ≈ ±14…±22. The lidar sits ~1 m east of OSM; the
- *   model follows OSM's axis (the fountain model's lidar anchor is 0.7 m
- *   west of it).
+ * - Lidar: USGS 3DEP NY_NewYorkCity (flown March–April 2014), 0.5 m grid. Measured, above the
+ *   plaza: drive and deck 5.9; stair landings 2.95 (drawn 3.0); flights from
+ *   y = 12.2 to 4.6 and from about -0.5 to -7; walls' centre lines 11.5 and
+ *   23.9 either side of the axis; screen walls' tops 8.0-8.1, urns 9.1; landing
+ *   newels 5.5; foot piers 2.6; clusters 2.3-2.4 at y = 27.5 and 30; plaza
+ *   walls 1.1-1.4; Arcade balustrade 7.0; bank balustrade to a pier at x = 35
+ *   (east side only, trees hide the west). Grand stair: well 9.2 wide, floor at
+ *   the plaza's level to y = -34, landing 2.7 from y = -40.2 to -46.3, the
+ *   Mall 5.5 at y = -52.4; gate piers 2.2-2.4 and 3.3 with finials.
+ *   The axis is 0.7 m east of the anchor in the lidar; OSM's edges put it
+ *   at 0 for the plaza and 1.2 for the grand stair. The lidar, which the map's
+ *   terrain also comes from, is followed.
+ * - OSM (ODbL): plan of the plaza (relation/3170084), side stairs
+ *   (way/44225604, way/44225620, 40 steps), grand stair (way/234241520),
+ *   Arcade (way/234241518), washrooms off its landing (node/322546340,
+ *   node/1740891617), Terrace Drive (way/31311318).
  * - Published (Wikipedia, "Bethesda Terrace and Fountain"; Central Park
- *   Conservancy): two levels joined by two grand staircases and a lesser
- *   one under Terrace Drive; mustard-olive New Brunswick sandstone with
- *   harder cappings and granite steps; the Arcade's ceiling of ~14,000
- *   Minton encaustic tiles (reinstalled 2007).
- * - Photos (Wikimedia Commons):
- *   Christian David, "Bethesda Terrace and 432 Park Avenue from the Lake"
- *     (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_and_432_Park_Avenue_from_the_Lake,_Central_Park,_Manhattan,_New_York.jpg
- *   Julian Lupyan, "Bethesda Terrace and Fountain, Central Park, 2025" (CC0)
- *     https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_and_Fountain,_Central_Park,_2025.jpg
- *   Jim.henderson, "Bethesda Terrace from west" (public domain)
- *     https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_from_west_jeh.jpg
- *   JJxFile, "Bethesda Terrace in the time of pandemic" (CC BY-SA 4.0, the
- *     Arcade's south arches and the grand stair)
- *     https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_in_the_time_of_pandemic.jpg
- *   Jakub Hałun, "Bethesda Terrace Arcade … 20231002 1841 1887" (CC BY 4.0,
- *     the hall, its arches and ceiling)
- *     https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_Arcade,_Central_Park,_New_York_City,_20231002_1841_1887.jpg
- *   Daniel Dimitrov, "Bethesda Terrace Central Park Manhattan NYC" (CC BY-SA 4.0)
- *     https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_Central_Park_Manhattan_NYC.jpg
+ *   Conservancy): architects, dates, New Brunswick sandstone with granite
+ *   steps, the Minton tile ceiling.
+ * - Photos (Wikimedia Commons, File: names):
+ *   "Bethesda Terrace 3.png", "Bethesda Terrace 1.png", "Bethesda Terrace
+ *     2.png", Central Park Tours NYC, CC BY-SA 4.0 (front; south arches; hall)
+ *   "Bethesda Terrace from west jeh.jpg", Jim.henderson, public domain
+ *   "Bethesda Terrace and 432 Park Avenue from the Lake, Central Park,
+ *     Manhattan, New York.jpg", Christian David, CC BY-SA 4.0
+ *   "Bethesda Terrace & Fountain November 2020 01.jpg" to "07.jpg", Jay
+ *     Dobkin, CC BY-SA 4.0 (stairs, ramps, clusters)
+ *   "Bethesda terrace (11143p).jpg", "(11116p).jpg", Rhododendrites,
+ *     CC BY-SA 4.0 (clusters)
+ *   "Bethesda Terrace - DSC05938.JPG", Daderot, CC0 (a carved ramp)
+ *   "Bethesda Terrace in the snow.jpg", Ralph Hockens, CC BY-SA 4.0 (screen)
+ *   "Bethesda Terrace, Central Park, NYC 1a.jpg", PumpkinSky, CC BY-SA 3.0
+ *   "Bethesda Terrace.jpg", Jon McIntosh, CC BY-SA 4.0; "Central Park Apr 2019
+ *     122.jpg", "124.jpg", "130.jpg", Epicgenius, CC BY-SA 4.0; "At New York,
+ *     USA 2017 369.jpg", Mike Peel, CC BY-SA 4.0 (the well, gates and drive)
+ *   "Bethesda Terrace in the time of pandemic.jpg", Jorge Jaramillo, CC BY-SA
+ *     4.0; "Bethesda Terrace Arcade, Central Park, New York City, 20231002 1841
+ *     1887.jpg", Jakub Hałun, CC BY 4.0 (hall)
+ *   "NYC-CentralPark (1869) p056, p060, p061, p066, p068", public domain
+ *     engravings (the whole layout; the screens along the drive)
  *
- * Estimated from the photos scaled to the lidar: the arches (2.3 m wide,
- * springing 3.3 m, semicircular) and piers, the hall's ceiling at 4.9 m, the
- * stair widths, balustrade height (1.0 m) and post spacing, the newel and
- * pedestal sizes, the Lake parapet (0.8 m). The balustrades' pierced
- * openings and carvings are drawn as solid parapets, as at map distance.
- * Invented: nothing beyond simplification.
+ * Estimated from the photos scaled to the lidar: the arches (2.24 m wide,
+ * springing 2.9 m, grouped 2-3-2 between two buttresses), the hall's ceiling
+ * (4.95) and niches, the loggia's depth, the ramps' curve, panels, urns, finials
+ * and post spacing. The screens' run past the gates (to x = 36) is estimated:
+ * trees hide it from the lidar. The west side mirrors the measured east side.
+ * The hall's lighting follows interior photos, not a night view from outside.
+ * Simplified: carvings are plain shields and bosses, and the pierced panels
+ * uprights and lozenges (a dark band in the low model); low flights have fewer,
+ * broader steps.
  *
- * Doubts: the cross balustrades at y = 29 rest on lidar posts and two photos
- * from the terrace; the terrain under the Arcade and stairs is the Mall's
- * level in the DEM, which the map fills down (see `terrain.ts check`).
+ * Left out: the Lake front's low parapet and the two banner poles (35 m off,
+ * at the water's level, which would drag the model's ground down), the second
+ * small stair west of the terrace, the free piers beside the Mall's lawns, the
+ * two steps down to the fountain, and all paving off the deck.
  */
-import { Part, type V3 } from './mesh'
-import { finishModel, prism, chamferRect } from './nyc-570-lexington'
+import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
 
-// Two models: the plaza level (the Arcade's face, the side stairs, the plaza's
-// balustrades) and the Mall level (the grand stair's well, the drive's
-// balustrades), each standing on its own ground. See the header.
-const parts = () => ({ stone: new Part(), cap: new Part(), steps: new Part(), dark: new Part(), tiles: new Part() })
-const PLAZA = parts(), MALL = parts()
-let { stone, cap, steps, dark, tiles } = PLAZA
-const use = (p: typeof PLAZA) => ({ stone, cap, steps, dark, tiles } = p)
+type P2 = [number, number]
+type Level = 'low' | 'detail' | 'below'
+type Kit = { stone: Part; trim: Part; steps: Part; hall: Part; tiles: Part; path: Part }
+const kit = (): Kit => ({ stone: new Part(), trim: new Part(), steps: new Part(), hall: new Part(), tiles: new Part(), path: new Part() })
 
-const U = 5.9 // the upper terrace and drive above the plaza
-const TAU = Math.PI * 2
+let K = kit()
+/** Fine parts on (the detail and below models). */
+let fine = false
 
-/** A bevelled box. */
-function box(p: Part, x0: number, y0: number, x1: number, y1: number, z0: number, z1: number, bevel = 0.12, top: Part | null = p) {
-  prism({ wall: p, win: null, roof: top, coping: top ?? undefined, ring: chamferRect(Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1), 0), z0, z1, facade: null, bevel })
+// ---------------------------------------------------------------- measured
+/** The terrace's axis, east of the anchor. */
+const X0 = 0.7
+/** The drive and the deck over the Arcade, above the plaza. */
+const U = 5.92
+/** The Mall at the head of the grand stair, a little below the drive. */
+const MALL = 5.5
+/** Stair landing, both side stairs. */
+const LAND = 3.0
+/** Centre lines of the side stairs' inner and outer walls, from the axis. */
+const AI = 11.5, AO = 23.9
+/** Top of the screen walls beside the upper flights. */
+const SCREEN = 8.0
+/** Arcade front face; the south end of the stairs' screen walls; the deck's south edge, where the map's paving takes over. */
+const YF = 0.1, YB = -7.7, YD = -10.4
+/** Grand stair: half-width of the well, its north face and south end. */
+const GW = 4.6, WN = -30.6, WS = -52.4
+
+/**
+ * Metres of model under the plaza's level, so that each model's y = 0 lies on
+ * the lowest ground the map finds under it; walls run down to it. Set in the
+ * build below from `terrain.ts check`.
+ */
+let BASE = 0
+
+// ------------------------------------------------------------------ pieces
+const sideX = (s: number, a: number) => X0 + s * a
+
+/** A quad turned to face `n`. */
+function face(p: Part, a: V3, b: V3, c: V3, d: V3, n: V3) {
+  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]]
+  const g = (u[1] * v[2] - u[2] * v[1]) * n[0] + (u[2] * v[0] - u[0] * v[2]) * n[1] + (u[0] * v[1] - u[1] * v[0]) * n[2]
+  if (g >= 0) p.quad(a, b, c, d); else p.quad(a, d, c, b)
 }
-/** A plain axis box with all six faces (no bevel), cheap. */
-function cube(p: Part, x0: number, y0: number, x1: number, y1: number, z0: number, z1: number, faces = { bottom: false }) {
-  const a: V3 = [x0, y0, z0], b: V3 = [x1, y0, z0], c: V3 = [x1, y1, z0], d: V3 = [x0, y1, z0]
-  const e: V3 = [x0, y0, z1], f: V3 = [x1, y0, z1], g: V3 = [x1, y1, z1], h: V3 = [x0, y1, z1]
-  p.quad(a, b, f, e); p.quad(b, c, g, f); p.quad(c, d, h, g); p.quad(d, a, e, h); p.quad(e, f, g, h)
-  if (faces.bottom) p.quad(a, d, c, b)
+
+/** An axis box without its underside (unless asked), its top bevelled by `bevel`. */
+function box(p: Part, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, bevel = 0, under = false) {
+  const r = (i: number, z: number): V3[] => [[x0 + i, y0 + i, z], [x1 - i, y0 + i, z], [x1 - i, y1 - i, z], [x0 + i, y1 - i, z]]
+  p.loft(bevel ? [r(0, z0), r(0, z1 - bevel), r(bevel, z1)] : [r(0, z0), r(0, z1)])
+  p.cap(r(bevel, z1), true)
+  if (under) p.cap(r(0, z0), false)
 }
 
-/** A quad wound to face n. */
-function qn(p: Part, a: V3, b: V3, c: V3, d: V3, n: V3) {
-  const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-  const g = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]
-  if (g[0] * n[0] + g[1] * n[1] + g[2] * n[2] >= 0) p.quad(a, b, c, d); else p.quad(d, c, b, a)
-}
-
-/** A newel post: a shaft with a capping slab and a low cap. */
-function newel(cx: number, cy: number, z0: number, h: number, w = 0.8) {
-  const r = w / 2
-  cube(stone, cx - r, cy - r, cx + r, cy + r, z0, z0 + h - 0.25)
-  cube(cap, cx - r - 0.1, cy - r - 0.1, cx + r + 0.1, cy + r + 0.1, z0 + h - 0.25, z0 + h - 0.1, { bottom: true })
-  box(cap, cx - r + 0.08, cy - r + 0.08, cx + r - 0.08, cy + r - 0.08, z0 + h - 0.1, z0 + h + 0.15, 0.1)
+/** A round turned piece about a vertical axis, smooth. */
+function lathe(p: Part, cx: number, cy: number, prof: P2[], n = 10) {
+  const at = (r: number, z: number, k: number): V3 => [cx + r * Math.cos((k * 2 * Math.PI) / n), cy + r * Math.sin((k * 2 * Math.PI) / n), z]
+  for (let i = 0; i < prof.length - 1; i++) {
+    const [r0, z0] = prof[i], [r1, z1] = prof[i + 1], l = Math.hypot(r1 - r0, z1 - z0) || 1
+    const nr = (z1 - z0) / l, nz = (r0 - r1) / l
+    for (let k = 0; k < n; k++) {
+      const N = (j: number): V3 => [nr * Math.cos((j * 2 * Math.PI) / n), nr * Math.sin((j * 2 * Math.PI) / n), nz]
+      const a = at(r0, z0, k), b = at(r0, z0, k + 1), c = at(r1, z1, k + 1), d = at(r1, z1, k)
+      if (r0 > 1e-6) p.tri(a, b, c, [0, 0], [0, 0], [0, 0], [N(k), N(k + 1), N(k + 1)])
+      if (r1 > 1e-6) p.tri(a, c, d, [0, 0], [0, 0], [0, 0], [N(k), N(k + 1), N(k)])
+    }
+  }
 }
 
 /**
- * A solid balustrade along a straight line from a to b (plan), its foot at
- * foot(t) and its top rail at top(t) for t along the line, `w` thick, with
- * a capping rail. Posts are added by the caller.
+ * A wall standing on a plan line from a to b: `w` thick, its foot and top
+ * given along it (`t` 0 to 1) at the stations `ts`. Sides, top and both ends.
  */
-function rail(a: [number, number], b: [number, number], foot: (t: number) => number, top: (t: number) => number, w = 0.45, ts = [0, 1]) {
-  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L
-  const nx = uy, ny = -ux
-  const P = (t: number, s: number, z: number): V3 => [a[0] + ux * L * t + nx * s, a[1] + uy * L * t + ny * s, z]
-  const h = w / 2, hc = h + 0.08
+function strip(p: Part, a: P2, b: P2, w: number, foot: (t: number) => number, top: (t: number) => number, ts = [0, 1], under = false, ends = true) {
+  under &&= fine
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, h = w / 2
+  const P = (t: number, s: number, z: number): V3 => [a[0] + ux * L * t + uy * h * s, a[1] + uy * L * t - ux * h * s, z]
   for (let i = 0; i < ts.length - 1; i++) {
-    const t0 = ts[i], t1 = ts[i + 1]
-    const f0 = foot(t0), f1 = foot(t1), r0 = top(t0) - 0.14, r1 = top(t1) - 0.14
-    stone.quad(P(t0, h, f0), P(t1, h, f1), P(t1, h, r1), P(t0, h, r0))
-    stone.quad(P(t1, -h, f1), P(t0, -h, f0), P(t0, -h, r0), P(t1, -h, r1))
-    // the capping rail
-    const c0 = top(t0), c1 = top(t1)
-    cap.quad(P(t0, hc, r0), P(t1, hc, r1), P(t1, hc, c1), P(t0, hc, c0))
-    cap.quad(P(t1, -hc, r1), P(t0, -hc, r0), P(t0, -hc, c0), P(t1, -hc, c1))
-    cap.quad(P(t0, -hc, c0), P(t0, hc, c0), P(t1, hc, c1), P(t1, -hc, c1))
+    const t = ts[i], u = ts[i + 1]
+    p.quad(P(t, 1, foot(t)), P(u, 1, foot(u)), P(u, 1, top(u)), P(t, 1, top(t)))
+    p.quad(P(u, -1, foot(u)), P(t, -1, foot(t)), P(t, -1, top(t)), P(u, -1, top(u)))
+    p.quad(P(t, 1, top(t)), P(u, 1, top(u)), P(u, -1, top(u)), P(t, -1, top(t)))
+    if (under) p.quad(P(t, -1, foot(t)), P(u, -1, foot(u)), P(u, 1, foot(u)), P(t, 1, foot(t)))
   }
-  for (const [t, s] of [[ts[0], -1], [ts[ts.length - 1], 1]] as [number, number][]) {
-    const f = foot(t), r = top(t) - 0.14, c = top(t)
-    const q = (a: V3, b: V3, cc: V3, d: V3, part: Part) => (s > 0 ? part.quad(a, b, cc, d) : part.quad(b, a, d, cc))
-    q(P(t, -h, f), P(t, h, f), P(t, h, r), P(t, -h, r), stone)
-    q(P(t, -hc, r), P(t, hc, r), P(t, hc, c), P(t, -hc, c), cap)
+  if (!ends) return
+  const e = ts[0], f = ts[ts.length - 1]
+  p.quad(P(e, -1, foot(e)), P(e, 1, foot(e)), P(e, 1, top(e)), P(e, -1, top(e)))
+  p.quad(P(f, 1, foot(f)), P(f, -1, foot(f)), P(f, -1, top(f)), P(f, 1, top(f)))
+}
+
+/**
+ * A pierced balustrade from a to b: a solid wall from `down` up to `floor`
+ * (+0.2 plinth), the pierced panels and a broad rail `h` over `floor`. The
+ * low model draws the panels as a shadowed band between stone margins, the
+ * detail model opens them between uprights.
+ */
+function balustrade(a: P2, b: P2, floor: (t: number) => number, down: (t: number) => number, h = 1.05, w = 0.42) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+  const pl = 0.24, rail = 0.17
+  const f = (d: number) => (t: number) => floor(t) + d
+  strip(K.trim, a, b, w + 0.18, f(h - rail), f(h), [0, 1], true, fine)
+  if (!fine) {
+    strip(K.stone, a, b, w, down, f(h - rail), [0, 1], false, false) // its ends are inside posts
+    // One shadowed panel per bay of about 2 m, on both faces.
+    const n = Math.max(1, Math.round(L / 2.9)), m = 0.2 / L
+    for (let k = 0; k < n; k++) {
+      const at = (t: number): P2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+      panel(at(k / n + m), at((k + 1) / n - m), w, f(pl + 0.05), f(h - rail - 0.08), (t) => k / n + m + (1 / n - 2 * m) * t)
+    }
+    return
+  }
+  strip(K.stone, a, b, w, down, f(pl))
+  const n = Math.max(2, Math.round(L / 0.62))
+  const ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L
+  for (let k = 0; k <= n; k++) {
+    const half = k === 0 || k === n ? 0.1 : 0.12
+    const t0 = Math.max(0, k / n - half / L), t1 = Math.min(1, k / n + half / L)
+    const at = (t: number): P2 => [a[0] + ux * L * t, a[1] + uy * L * t]
+    strip(K.stone, at(t0), at(t1), w * 0.72, (t) => floor(t0 + (t1 - t0) * t) + pl, (t) => floor(t0 + (t1 - t0) * t) + h - rail)
+    if (k === n) break
+    // The carved boss in each opening: a lozenge joined to the uprights.
+    const c = (k + 0.5) / n, r = 0.5 / n
+    const P = (t: number, z: number, d: number): V3 => [at(t)[0] + uy * d, at(t)[1] - ux * d, floor(t) + z]
+    const zc = (pl + h - rail) / 2, zr = 0.17
+    for (const d of [0.07, -0.07]) face(K.stone, P(c - r, zc, d), P(c, zc - zr, d), P(c + r, zc, d), P(c, zc + zr, d), [uy * d, -ux * d, 0])
+  }
+}
+
+/** A flat panel on both faces of a wall `w` thick, between two heights along it. */
+function panel(a: P2, b: P2, w: number, z0: (t: number) => number, z1: (t: number) => number, along = (t: number) => t, p = K.hall, sides = [1, -1], proud = 0.015) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L
+  for (const s of sides) {
+    const d = s * (w / 2 + proud), q = (c: P2, z: number): V3 => [c[0] + uy * d, c[1] - ux * d, z]
+    face(p, q(a, z0(along(0))), q(b, z0(along(1))), q(b, z1(along(1))), q(a, z1(along(0))), [uy * s, -ux * s, 0])
   }
 }
 const flat = (z: number) => () => z
 
+/** The small domed post on a balustrade. */
+function post(x: number, y: number, z0: number, floor: number, h = 1.45, w = 0.6) {
+  const r = w / 2
+  box(K.stone, x - r, x + r, y - r, y + r, z0, floor + h - 0.34)
+  dome(x, y, floor + h - 0.34, r + 0.09, 0.42)
+}
+
+/** A square cap with a rounded, four-sided dome over it and a knob. */
+function dome(x: number, y: number, z: number, r: number, h: number, knob = fine) {
+  const q = (i: number, zz: number): V3[] => [[x - i, y - i, zz], [x + i, y - i, zz], [x + i, y + i, zz], [x - i, y + i, zz]]
+  const lip = Math.min(0.16, h * 0.3)
+  const prof: P2[] = fine
+    ? [[r, z], [r, z + lip], [r * 0.86, z + lip], [r * 0.76, z + h * 0.62], [r * 0.4, z + h * 0.92]]
+    : r < 0.45 ? [[r, z], [r, z + lip], [r * 0.4, z + h * 0.92]] : [[r, z], [r, z + lip], [r * 0.76, z + h * 0.6], [r * 0.4, z + h * 0.92]]
+  K.trim.loft(prof.map(([i, zz]) => q(i, zz)))
+  K.trim.cap(q(r * 0.4, z + h * 0.92), true)
+  if (fine) K.trim.cap(q(r, z), false)
+  if (knob) lathe(K.trim, x, y, [[r * 0.2, z + h * 0.9], [r * 0.22, z + h * 1.05], [0, z + h * 1.2]], 8)
+}
+
+type Top = 'dome' | 'urn' | 'finial'
 /**
- * A wall face in the plane through `o` along unit `u` (plan), facing `n`,
- * from s = s0 to s1, z0 to zTop, pierced by semicircular arches [centre s,
- * half-width r, springing z]. Both faces, the jambs and the soffits.
+ * One of the terrace's great carved piers: plinth, panelled shaft, moulded cap
+ * and what stands on it. `h` is the height over `floor` without an urn or finial.
  */
-function arcadeWall(o: [number, number], u: [number, number], s0: number, s1: number, z0: number, zTop: number, arches: [number, number, number][], t: number, back: Part) {
-  const nrm: [number, number] = [u[1], -u[0]]
-  const P = (s: number, z: number, d: number): V3 => [o[0] + u[0] * s + nrm[0] * d, o[1] + u[1] * s + nrm[1] * d, z]
-  const face = (a: [number, number], b: [number, number], c: [number, number], d: [number, number]) => {
-    stone.quad(P(a[0], a[1], 0), P(b[0], b[1], 0), P(c[0], c[1], 0), P(d[0], d[1], 0))
-    back.quad(P(b[0], b[1], -t), P(a[0], a[1], -t), P(d[0], d[1], -t), P(c[0], c[1], -t))
+function pier(x: number, y: number, z0: number, floor: number, h: number, w = 1.3, top: Top = 'dome', d = w) {
+  const rx = w / 2, ry = d / 2, zt = floor + h, dh = top === 'dome' ? 0.62 : 0.3
+  box(K.stone, x - rx - 0.1, x + rx + 0.1, y - ry - 0.1, y + ry + 0.1, z0, floor + 0.38, fine ? 0.1 : 0)
+  box(K.stone, x - rx, x + rx, y - ry, y + ry, floor + 0.28, zt - dh - 0.18)
+  box(K.trim, x - rx - 0.14, x + rx + 0.14, y - ry - 0.14, y + ry + 0.14, zt - dh - 0.2, zt - dh, fine ? 0.06 : 0, fine)
+  if (top === 'dome') dome(x, y, zt - dh, Math.min(rx, ry) + 0.04, dh)
+  else {
+    box(K.trim, x - rx * 0.72, x + rx * 0.72, y - ry * 0.72, y + ry * 0.72, zt - dh, zt, 0.16)
+    if (top === 'urn') lathe(K.trim, x, y, [[0.34, zt], [0.17, zt + 0.12], [0.2, zt + 0.24], [0.56, zt + 0.5], [0.66, zt + 0.72], [0.58, zt + 0.84], [0, zt + 0.84]], fine ? 14 : 8)
+    else lathe(K.trim, x, y, [[0.36, zt - 0.06], [0.4, zt + 0.2], [0.14, zt + 0.42], [0.12, zt + 0.55], [0.26, zt + 0.68], [0.12, zt + 0.82], [0, zt + 1.08]], fine ? 10 : 6)
   }
-  let s = s0
-  const N = 10
-  for (const [c, r, zs] of arches) {
-    face([s, z0], [c - r, z0], [c - r, zTop], [s, zTop])
+  // The carved panel on each face.
+  const z1 = floor + 0.62, z2 = zt - dh - 0.42
+  if (z2 - z1 < 0.4) return
+  for (const [nx, ny] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as P2[]) {
+    const r = nx ? rx : ry, half = (nx ? ry : rx) * 0.6
+    const P = (u: number, z: number, o: number): V3 => [x + nx * (r + o) - ny * u, y + ny * (r + o) + nx * u, z]
+    const n: V3 = [nx, ny, 0]
+    if (!fine) { face(K.trim, P(-half, z1, 0.02), P(half, z1, 0.02), P(half, z2, 0.02), P(-half, z2, 0.02), n); continue }
+    // A frame, with the carving a raised shield in it.
+    const t = 0.09
+    for (const [u0, u1, a, b] of [[-half, half, z1, z1 + t], [-half, half, z2 - t, z2], [-half, -half + t, z1 + t, z2 - t], [half - t, half, z1 + t, z2 - t]])
+      face(K.trim, P(u0, a, 0.03), P(u1, a, 0.03), P(u1, b, 0.03), P(u0, b, 0.03), n)
+    const zc = (z1 + z2) / 2, m = (z2 - z1) * 0.32, hw = half * 0.55
+    for (const k of [1, -1]) {
+      const A = P(0, zc - m, 0.02), B = P(k * hw, zc + m * 0.3, 0.02), C = P(k * hw * 0.8, zc + m, 0.02), D = P(0, zc + m * 0.75, 0.1)
+      face(K.trim, A, B, C, D, n)
+    }
+  }
+}
+
+/** Steps between walls: `n` risers from (y0, z0) up to (y1, z1). */
+function flight(xa: number, xb: number, y0: number, z0: number, y1: number, z1: number, n: number) {
+  if (!fine) n = Math.round(n * 0.63) // broader steps, that read at phone size
+  const d = (y1 - y0) / n, h = (z1 - z0) / n, f = -Math.sign(d)
+  for (let k = 0; k < n; k++) {
+    const y = y0 + d * k, z = z0 + h * k
+    face(K.steps, [xa, y, z], [xb, y, z], [xb, y, z + h], [xa, y, z + h], [0, f, 0])
+    face(K.steps, [xa, y, z + h], [xb, y, z + h], [xb, y + d, z + h], [xa, y + d, z + h], [0, 0, 1])
+  }
+}
+const level = (p: Part, x0: number, x1: number, y0: number, y1: number, z: number, up = 1) =>
+  face(p, [x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z], [0, 0, up])
+
+type Arch = { c: number; r: number }
+/**
+ * An arcaded wall along x at y = `y`, facing `f` (+1 north), from x0 to x1:
+ * the front, the back, the jambs and soffits, `t` thick, semicircular arches
+ * springing at `zs`; with a raised archivolt round each.
+ */
+function arcade(y: number, f: number, x0: number, x1: number, z0: number, zt: number, arches: Arch[], zs: number, t: number, archivolt = 0.2) {
+  const N = fine ? 14 : 8, yb = y - f * t, ya = y + f * 0.07
+  const q = (p: Part, x: number, X: number, za: number, zb: number, Za: number, Zb: number, yy: number, n: number) =>
+    face(p, [x, yy, za], [X, yy, zb], [X, yy, Zb], [x, yy, Za], [0, n, 0])
+  const both = (x: number, X: number, za: number, zb: number) => { q(K.stone, x, X, za, zb, zt, zt, y, f); if (fine) q(K.hall, x, X, za, zb, zt, zt, yb, -f) }
+  let x = x0
+  for (const { c, r } of arches) {
+    both(x, c - r, z0, z0)
+    for (const s of [-1, 1]) face(K.stone, [c + s * r, y, z0], [c + s * r, yb, z0], [c + s * r, yb, zs], [c + s * r, y, zs], [-s, 0, 0])
     for (let i = 0; i < N; i++) {
-      const a0 = Math.PI - (i * Math.PI) / N, a1 = Math.PI - ((i + 1) * Math.PI) / N
-      const p0: [number, number] = [c + r * Math.cos(a0), zs + r * Math.sin(a0)], p1: [number, number] = [c + r * Math.cos(a1), zs + r * Math.sin(a1)]
-      face(p0, p1, [p1[0], zTop], [p0[0], zTop])
-      // soffit, facing into the opening
-      stone.quad(P(p1[0], p1[1], 0), P(p0[0], p0[1], 0), P(p0[0], p0[1], -t), P(p1[0], p1[1], -t))
-    }
-    // jambs
-    stone.quad(P(c - r, zs, 0), P(c - r, z0, 0), P(c - r, z0, -t), P(c - r, zs, -t))
-    stone.quad(P(c + r, z0, 0), P(c + r, zs, 0), P(c + r, zs, -t), P(c + r, z0, -t))
-    s = c + r
-  }
-  face([s, z0], [s1, z0], [s1, zTop], [s, zTop])
-}
-
-// ===========================================================================
-// The Arcade: north face at y = 0, x ±11.25, under the drive to y = -27.
-// ===========================================================================
-// AH: the hall runs on under the well's covered landing to the foot of the
-// first flight, where the open well begins (lidar).
-const AX = 11.25, AS = -27, AH = -33, WT = 1.1
-{
-  const pitch = (2 * AX) / 7, r = 1.15, zs = 3.3
-  const arches = Array.from({ length: 7 }, (_, k): [number, number, number] => [-AX + pitch * (k + 0.5), r, zs])
-  arcadeWall([-AX, 0], [1, 0], 0, 2 * AX, 0, 5.3, arches.map(([c, rr, z]) => [c + AX, rr, z]), WT, dark)
-  // Pilasters on the piers and the entablature band over the arches.
-  for (let k = 0; k <= 7; k++) {
-    const x = -AX + pitch * k, w = k === 0 || k === 7 ? 0.9 : 0.55
-    box(stone, x - w / 2, 0, x + w / 2, 0.25, 0, 5.3, 0.06, null)
-  }
-  box(cap, -AX - 0.1, -0.2, AX + 0.1, 0.4, 5.3, U, 0.1)
-  // The balustrade over the Arcade, posts over every pier, tall pedestals at the ends.
-  rail([-AX + 0.5, 0], [AX - 0.5, 0], flat(U), flat(U + 1.0), 0.45)
-  for (let k = 1; k < 7; k++) newel(-AX + pitch * k, 0, U, 1.3, 0.6)
-  for (const s of [-1, 1]) {
-    box(stone, s * AX - 0.75, -0.75, s * AX + 0.75, 0.75, U, U + 1.9, 0.1, null)
-    box(cap, s * AX - 0.9, -0.9, s * AX + 0.9, 0.9, U + 1.9, U + 2.15, 0.06)
-    box(cap, s * AX - 0.45, -0.45, s * AX + 0.45, 0.45, U + 2.15, U + 3.0, 0.15)
-  }
-  // The hall behind: the Minton ceiling (4.9 m) seen through the arches, in
-  // gold coffers; the rest of the hall is under the drive and the map's ground.
-  const zc = 4.9, xi = AX - 0.6, cy0 = -WT - 4.4, cy1 = -WT
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) {
-    const xa = -xi + ((2 * xi) * i) / 3 + 0.25, xb = -xi + ((2 * xi) * (i + 1)) / 3 - 0.25
-    const ya = cy0 + ((cy1 - cy0) * j) / 2 + 0.25, yb = cy0 + ((cy1 - cy0) * (j + 1)) / 2 - 0.25
-    tiles.quad([xa, ya, zc], [xa, yb, zc], [xb, yb, zc], [xb, ya, zc])
-  }
-  dark.quad([-xi, cy0, zc + 0.02], [-xi, cy1, zc + 0.02], [xi, cy1, zc + 0.02], [xi, cy0, zc + 0.02])
-  use(MALL)
-  // South face onto the grand stair's landing: three arches across the well.
-  const GW = 4.0
-  const sp = (2 * GW) / 3
-  arcadeWall([GW, AH], [-1, 0], 0, 2 * GW, 0, U - 0.3, [0, 1, 2].map((k): [number, number, number] => [sp * (k + 0.5), 1.0, 3.3]), WT, dark)
-}
-
-// ===========================================================================
-// The grand central stair, south of the drive: a well x ±4 between walls,
-// a covered landing y -27…-33 at the plaza level (the hall's end), flights to
-// 2.7 m and to the Mall.
-// ===========================================================================
-{
-  const GW = 4.0, TW = 0.8
-  const flights: [number, number, number, number][] = [[-33, -40, 0, 2.7], [-46, -52, 2.7, U - 0.3]]
-  const surf = (y: number) => (y > -33 ? 0 : y > -40 ? (2.7 * (-33 - y)) / 7 : y > -46 ? 2.7 : y > -52 ? 2.7 + ((U - 3.0) * (-46 - y)) / 6 : U - 0.3)
-  for (const [y0, y1, z0, z1] of flights) {
-    const n = Math.round((z1 - z0) / 0.16), d = (y1 - y0) / n, h = (z1 - z0) / n
-    for (let k = 0; k < n; k++) {
-      const ya = y0 + d * k, yb = ya + d, zt = z0 + h * (k + 1)
-      qn(steps, [-GW, ya, zt - h], [GW, ya, zt - h], [GW, ya, zt], [-GW, ya, zt], [0, 1, 0])
-      qn(steps, [-GW, ya, zt], [GW, ya, zt], [GW, yb, zt], [-GW, yb, zt], [0, 0, 1])
-    }
-  }
-  qn(steps, [-GW, -40, 2.7], [GW, -40, 2.7], [GW, -46, 2.7], [-GW, -46, 2.7], [0, 0, 1])
-  // Well walls with their balustrades: masonry to the Mall's level, then the rail.
-  for (const s of [-1, 1]) {
-    const xi = s * GW, xo = s * (GW + TW)
-    // The wall's foot follows the stair inside the well; outside it is the Mall's ground.
-    const ys = [AS, -33, -40, -46, -52, -52.5], T = ys.map((y) => (y - AS) / (-52.5 - AS))
-    const yAt = (t: number) => AS + (-52.5 - AS) * t
-    // Under the covered landing the wall is hidden; its foot rises to the deck there.
-    const foot = (y: number) => (y > AH ? ((U - 0.3) * (y - AH)) / (AS - AH) : surf(y))
-    rail([s * (GW + TW / 2), AS], [s * (GW + TW / 2), -52.5], (t) => foot(yAt(t)), flat(U + 0.9), TW, T)
-    void xi, xo
-    for (const y of [AS - 0.5, -33, -40, -46, -52]) newel(s * (GW + TW / 2), y, U - 0.1, 1.3, 0.75)
-  }
-  // The drive's south edge: balustrade from the well out to the flanking walks.
-  for (const s of [-1, 1]) {
-    rail([s * (GW + TW), AS - 0.4], [s * 17.5, AS - 0.4], flat(U - 0.2), flat(U + 0.85), 0.45)
-    newel(s * 11.25, AS - 0.4, U - 0.2, 1.25, 0.65)
-    newel(s * 17.5, AS - 0.4, U - 0.2, 1.4, 0.8)
-  }
-}
-
-use(PLAZA)
-// ===========================================================================
-// The side stairs north of the drive: x 11.25…23.7 each side, from the drive
-// (y -7) to a landing (y -1…4.5, 2.95 m) and down to the plaza (y 12.2).
-// ===========================================================================
-{
-  const XI = AX, XO = 23.7, RW = 0.7
-  const YT = -7, YL0 = -1, YL1 = 4.5, YB = 12.2
-  // Drawn on their own ground, not at their real heights (drive 5.9 m, landing
-  // 2.95 m): the map lifts a flat-based model by the terrain under it, and the
-  // terrain here is the stair itself, so the steps are a low relief and the
-  // balustrades stand 1.05 m over it.
-  const H = 0.15
-  for (const s of [-1, 1]) {
-    const x0 = s * (XI + RW), x1 = s * (XO - RW)
-    const xa = Math.min(x0, x1), xb = Math.max(x0, x1)
-    // flights: each step a tread and the riser facing down the stair (toward +y)
-    for (const [y0, y1, n] of [[YT, YL0, 20], [YL1, YB, 20]] as [number, number, number][]) {
-      const d = (y1 - y0) / n
-      for (let k = 0; k < n; k++) {
-        const ya = y0 + d * k, yb = ya + d
-        qn(steps, [xa, ya, H], [xa, yb, H], [xb, yb, H], [xb, ya, H], [0, 0, 1])
-        qn(steps, [xa, yb, 0], [xb, yb, 0], [xb, yb, H], [xa, yb, H], [0, 1, 0])
+      const a = Math.PI * (1 - i / N), b = Math.PI * (1 - (i + 1) / N)
+      const P = (g: number, R: number): P2 => [c + R * Math.cos(g), zs + R * Math.sin(g)]
+      const [p, u] = [P(a, r), P(b, r)], m = (a + b) / 2
+      both(p[0], u[0], p[1], u[1])
+      face(K.stone, [p[0], y, p[1]], [u[0], y, u[1]], [u[0], yb, u[1]], [p[0], yb, p[1]], [-Math.cos(m), 0, -Math.sin(m)])
+      const [P0, P1] = [P(a, r + archivolt), P(b, r + archivolt)]
+      face(K.trim, [p[0], ya, p[1]], [u[0], ya, u[1]], [P1[0], ya, P1[1]], [P0[0], ya, P0[1]], [0, f, 0])
+      if (fine) {
+        face(K.trim, [P0[0], y, P0[1]], [P1[0], y, P1[1]], [P1[0], ya, P1[1]], [P0[0], ya, P0[1]], [Math.cos(m), 0, Math.sin(m)])
+        face(K.trim, [p[0], y, p[1]], [u[0], y, u[1]], [u[0], ya, u[1]], [p[0], ya, p[1]], [-Math.cos(m), 0, -Math.sin(m)])
       }
     }
-    // the balustrade walls either side
-    const ts = [YT - 0.5, YT, YL0, YL1, YB, YB + 0.5]
-    for (const xr of [s * (XI + RW / 2), s * (XO - RW / 2)]) {
-      rail([xr, ts[0]], [xr, ts[ts.length - 1]], () => 0, () => 1.2, RW, ts.map((y) => (y - ts[0]) / (ts[ts.length - 1] - ts[0])))
-      for (const y of [YT, YL0, YL1]) newel(xr, y, 0, 1.55, 0.95)
-      newel(xr, YB + 0.3, 0, 1.7, 1.05)
-    }
-    // the upper balustrade along the drive, from the stair top outward
-    use(MALL)
-    rail([s * XO, YT - 0.5], [s * 36, YT - 0.5], flat(U - 0.3), flat(U + 1.0), 0.5)
-    for (const x of [27.5, 31.5, 36]) newel(s * x, YT - 0.5, U - 0.3, 1.5, 0.8)
-    use(PLAZA)
+    x = c + r
+  }
+  both(x, x1, z0, z0)
+}
+
+/** Capital and foot blocks on the piers between arches. */
+function pierBlocks(xs: number[], y: number, f: number, w: number, t: number, zs: number, z0: number) {
+  for (const x of xs) {
+    const a = Math.min(y + f * 0.12, y - f * (t + 0.05)), b = Math.max(y + f * 0.12, y - f * (t + 0.05))
+    box(K.trim, x - w / 2 - 0.07, x + w / 2 + 0.07, a, b, zs - 0.22, zs + 0.02, 0, true)
+    if (fine) box(K.stone, x - w / 2 - 0.1, x + w / 2 + 0.1, a, b, z0, 0.5, 0.08)
   }
 }
 
-// ===========================================================================
-// The lower plaza: side balustrades (x ±23.7, y 12.2…41.5), the cross
-// balustrades at y 29 with their triple-newel clusters, the Lake parapet.
-// ===========================================================================
-{
+/** The Minton-tiled ceiling: gilt beams with a tiled coffer in every bay. */
+function ceiling(x0: number, x1: number, y0: number, y1: number, z: number, nx: number, ny: number) {
+  level(K.hall, x0, x1, y0, y1, z, -1)
+  const m = 0.16, dx = (x1 - x0) / nx, dy = (y1 - y0) / ny
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++)
+    level(K.tiles, x0 + dx * i + m, x0 + dx * (i + 1) - m, y0 + dy * j + m, y0 + dy * (j + 1) - m, z - 0.03, -1)
+}
+
+// ================================================================== the plaza
+const PITCH = 2.9, AR = 1.12, SPRING = 2.9, HALL = 5.0, CEIL = 4.95
+/** Hall under the drive: three bays wide, joined to the Mall level's half here. */
+const HALL_MID = -18
+
+function plaza(lv: Level) {
+  const Z = -BASE, below = lv === 'below'
+  const inner = AI - 0.6 // the Arcade's half-width, between the stairs' inner walls
+
+  // ---- The Arcade: seven arches, grouped 2-3-2 by two buttresses. ----
+  const cs = [0, 1, 2, 3, 4, 5, 6].map((k) => {
+    const j = k - 3
+    return Math.abs(j) <= 1 ? j * PITCH : Math.sign(j) * (1.5 * PITCH + 0.32 + (Math.abs(j) - 1.5) * 2.92)
+  })
+  const T = 0.95
+  arcade(YF, 1, X0 - inner, X0 + inner, Z, 5.35, cs.map((c) => ({ c: X0 + c, r: AR })), SPRING, T)
+  const between = cs.slice(1).map((c, k) => (c + cs[k]) / 2)
+  pierBlocks(between.map((c) => X0 + c), YF, 1, 0.62, T, SPRING, Z)
   for (const s of [-1, 1]) {
-    const xe = s * 23.7
-    rail([xe, 12.6], [xe, 41.5], flat(0), flat(1.0), 0.45, [0, 0.25, 0.5, 0.75, 1])
-    for (const y of [20.5, 29, 35.5, 41.5]) newel(xe, y, 0, 1.4, 0.7)
-    rail([s * 16.5, 29], [xe, 29], flat(0), flat(1.0), 0.45)
-    // the cluster: three tall newels on a shared plinth
-    box(stone, s * 14.2 - 1.3, 27.8, s * 14.2 + 1.3, 30.2, 0, 0.5, 0.1, cap)
-    for (const [dx, dy] of [[-0.75, -0.6], [0.75, -0.6], [0, 0.65]]) newel(s * 14.2 + dx, 29 + dy, 0.5, 2.1, 0.85)
+    // Buttress, carried up through the cornice to a tall domed post.
+    const x = sideX(s, 1.5 * PITCH + 0.16)
+    if (fine) box(K.stone, x - 0.42, x + 0.42, YF, YF + 0.5, Z, 0.6, 0.08)
+    box(K.stone, x - 0.32, x + 0.32, YF, YF + 0.38, Z, 5.4)
+    box(K.stone, x - 0.4, x + 0.4, YF - 0.75, YF + 0.42, U, U + 1.5)
+    dome(x, YF - 0.17, U + 1.5, 0.56, 0.62)
+    lathe(K.trim, x, YF - 0.17, [[0.2, U + 2.05], [0.2, U + 2.2], [0, U + 2.45]], 6)
+  }
+  // String course, cornice, and the balustrade over them.
+  box(K.trim, X0 - inner, X0 + inner, YF - 0.05, YF + 0.12, 4.42, 4.54, 0, true)
+  strip(K.trim, [X0 - inner, YF - 0.1], [X0 + inner, YF - 0.1], 1.0, flat(5.35), flat(U), [0, 1], true)
+  if (fine) for (const c of cs) lathe2(X0 + c, YF, 4.95, 0.2)
+  const yb = YF - 0.17
+  const stops = [-inner, -(1.5 * PITCH + 0.56), 1.5 * PITCH - 0.24 - (1.5 * PITCH - 0.24) * 2, 1.5 * PITCH - 0.24, 1.5 * PITCH + 0.56, inner]
+  for (const [a, b] of [[stops[0], stops[1]], [stops[2], stops[3]], [stops[4], stops[5]]])
+    balustrade([X0 + a, yb], [X0 + b, yb], flat(U), flat(U - 0.05))
+  for (const c of [-(1.5 * PITCH + 0.32 + 2.92), -PITCH / 2, PITCH / 2, 1.5 * PITCH + 0.32 + 2.92]) post(X0 + c, yb, U, U, 1.42, 0.5)
+
+  // ---- The deck over it, out to the head of both stairs. ----
+  level(K.path, X0 - inner, X0 + inner, YB, YF - 0.3, U + 0.02)
+  level(K.path, X0 - AO - 0.6, X0 + AO + 0.6, YD, YB, U + 0.02)
+  // Its back edge, run down into the ground under the map's paving.
+  face(K.steps, [X0 - AO - 0.6, YD, Z], [X0 + AO + 0.6, YD, Z], [X0 + AO + 0.6, YD, U + 0.02], [X0 - AO - 0.6, YD, U + 0.02], [0, -1, 0])
+  for (const s of [-1, 1]) face(K.steps, [sideX(s, AO + 0.6), YD, Z], [sideX(s, AO + 0.6), YB, Z], [sideX(s, AO + 0.6), YB, U + 0.02], [sideX(s, AO + 0.6), YD, U + 0.02], [s, 0, 0])
+
+  // ---- The loggia behind the arches. ----
+  const yl = YF - T, yh = YB + 0.15
+  if (!below) {
+    // On closed ground the map's terrain climbs through the loggia, so a dark
+    // backing just inside the arches stands for the depth of the hall.
+    const y = YF - 0.6
+    face(K.hall, [X0 - inner, y, Z], [X0 + inner, y, Z], [X0 + inner, y, CEIL], [X0 - inner, y, CEIL], [0, 1, 0])
+  } else {
+    ceiling(X0 - inner, X0 + inner, yh, yl, CEIL, 7, 3)
+    for (const s of [-1, 1]) face(K.hall, [sideX(s, inner), yh, 0], [sideX(s, inner), yl, 0], [sideX(s, inner), yl, CEIL], [sideX(s, inner), yh, CEIL], [-s, 0, 0])
+    for (const s of [-1, 1]) face(K.hall, [sideX(s, HALL), yh, 0], [sideX(s, inner), yh, 0], [sideX(s, inner), yh, CEIL], [sideX(s, HALL), yh, CEIL], [0, 1, 0])
+    // The paving the cut ground takes away, inside and in front of the arches.
+    level(K.path, X0 - inner, X0 + inner, yh, OPEN_Y + 0.5, 0.02)
+    hall(HALL_MID, yh)
+  }
+
+  // ---- The two side stairs. ----
+  const YT = -7.0, L0 = -0.4, L1 = 4.6, FOOT = 12.2
+  const xi = AI + 0.4, xo = AO - 0.4
+  for (const s of [-1, 1]) {
+    const xa = Math.min(sideX(s, xi), sideX(s, xo)), xb = Math.max(sideX(s, xi), sideX(s, xo))
+    flight(xa, xb, FOOT, 0, L1, LAND, 19)
+    level(K.steps, xa, xb, L0, L1, LAND)
+    flight(xa, xb, L0, LAND, YT, U, 19)
+    level(K.path, xa, xb, YB, YT, U + 0.02)
+    face(K.steps, [xa, FOOT, Z], [xb, FOOT, Z], [xb, FOOT, 0], [xa, FOOT, 0], [0, 1, 0])
+    for (const a of [AI, AO]) {
+      const x = sideX(s, a)
+      // Foot pier, then the raking balustrade on its solid wall.
+      pier(x, 13.0, Z, 0, 2.6, 1.3)
+      const slope = (t: number) => LAND + 0.2 - (LAND + 0.1) * t
+      balustrade([x, L1 - 0.35], [x, FOOT + 0.2], slope, flat(Z), 1.1, 0.7)
+      // Sunk panel in the wall under it, on the side one sees from the plaza.
+      panel([x, L1 + 0.6], [x, L1 + 4.6], 0.7, flat(0.45), (t) => LAND - 0.35 - (LAND * 4 / 7.6) * t - 0.2, (t) => t, K.trim, [1, -1])
+      // Newel at the landing.
+      pier(x, 3.75, Z, LAND, 2.5, 1.25)
+      // The carved ramp sweeping up to the great pier, on its plinth.
+      strip(K.stone, [x, 3.2], [x, 0.2], 1.0, flat(Z), flat(LAND + 1.2))
+      const N = fine ? 14 : 6, ts = Array.from({ length: N + 1 }, (_, i) => i / N)
+      const sweep = (t: number) => LAND + 1.5 + 3.15 * (t < 0.62 ? 0.62 * (1 - Math.cos((t / 0.62) * Math.PI / 2)) : 0.66 + 0.34 * Math.sin(((t - 0.62) / 0.38) * Math.PI / 2))
+      strip(K.trim, [x, 3.2], [x, 0.2], 0.78, flat(LAND + 1.2), sweep, ts)
+      strip(K.stone, [x, 3.2], [x, 0.2], 1.0, (t) => sweep(t) - 0.02, (t) => sweep(t) + 0.16, ts, true)
+      if (fine) for (const k of [1, -1]) volute(x + k * 0.4, 2.72, LAND + 1.55, 0.36, k)
+      // The great pier with its urn, and the screen wall beside the upper flight.
+      pier(x, -0.45, Z, LAND + 0.35, SCREEN + 0.05 - LAND, 1.5, 'urn', 1.4)
+      strip(K.stone, [x, -1.1], [x, YB + 0.1], 1.1, flat(Z), flat(SCREEN - 0.22))
+      strip(K.trim, [x, -1.1], [x, YB], 1.36, flat(SCREEN - 0.24), flat(SCREEN), [0, 1], true)
+      strip(K.trim, [x, -1.1], [x, YB + 0.08], 1.2, flat(U + 0.05), flat(U + 0.2), [0, 1], true)
+      // Its two polished tablets and the roundel between them, on both faces.
+      const zl = U + 0.5, zu = SCREEN - 0.5
+      for (const [y0, y1] of [[-1.7, -3.2], [-5.4, -6.9]]) panel([x, y0], [x, y1], 1.1, flat(zl), flat(zu), (t) => t, K.steps, [1, -1], 0.03)
+      for (const k of [1, -1]) disc(x + k * 0.58, -4.3, (zl + zu) / 2, 0.56, k)
+      // Corner post closing the wall at the drive.
+      box(K.stone, x - 0.62, x + 0.62, YB, YB + 0.7, Z, SCREEN - 0.22)
+    }
+    // ---- The bank's balustrade, curving away along the drive. ----
+    const bank: P2[] = [[AO + 0.5, -6.6], [27.4, -6.9], [30.8, -7.0], [34.2, -6.6]]
+    for (let k = 0; k < bank.length - 1; k++) {
+      const a: P2 = [sideX(s, bank[k][0]), bank[k][1]], b: P2 = [sideX(s, bank[k + 1][0]), bank[k + 1][1]]
+      balustrade(a, b, flat(U - 0.2), flat(2.4))
+      if (k < bank.length - 2) post(b[0], b[1], 2.4, U - 0.2, 1.5, 0.62)
+    }
+    pier(sideX(s, 34.8), -6.5, 2.4, U - 0.3, 2.45, 1.25)
+
+    // ---- The lower plaza's walls: along the lawn, and the cross screens. ----
+    const side = sideX(s, AO)
+    const posts = [13.7, 16.4, 19.1, 21.8, 24.5, 26.9]
+    for (let k = 0; k < posts.length - 1; k++) {
+      balustrade([side, posts[k]], [side, posts[k + 1]], flat(0.1), flat(Z), 1.1, 0.45)
+      if (k) post(side, posts[k], Z, 0.1, 1.55, 0.62)
+    }
+    // Three piers to a cluster, a short screen between them.
+    for (const [front, back] of [[[11.6, 13.8], 13.8], [[24.0, 21.7], 21.7]] as [P2, number][]) {
+      for (const a of front) pier(sideX(s, a), 27.6, Z, 0, 2.4, 1.25)
+      pier(sideX(s, back), 30.0, Z, -0.2, 2.6, 1.25)
+      balustrade([sideX(s, front[0]), 27.6], [sideX(s, front[1]), 27.6], flat(0.1), flat(Z), 1.2, 0.5)
+      balustrade([sideX(s, back), 28.1], [sideX(s, back), 29.5], flat(0.1), flat(Z), 1.2, 0.5)
+    }
+    const across = [14.4, 16.5, 19.0, 21.1]
+    for (let k = 0; k < 3; k++) {
+      balustrade([sideX(s, across[k]), 30.0], [sideX(s, across[k + 1]), 30.0], flat(0), flat(Z), 1.1, 0.45)
+      if (k) post(sideX(s, across[k]), 30.0, Z, 0, 1.5, 0.62)
+    }
+    // The low coped wall on toward the Lake.
+    strip(K.stone, [side, 28.2], [side, 41.3], 0.5, flat(Z), flat(0.28))
+    strip(K.trim, [side, 28.2], [side, 41.4], 0.68, flat(0.26), flat(0.44), [0, 1], true)
+    post(side, 41.2, Z, -0.25, 1.2, 0.8)
   }
 }
 
-const materials = (p: typeof PLAZA) => [
-  { part: p.stone, material: { name: 'sandstone', color: 0xc2ae84, roughness: 0.9 } },
-  { part: p.cap, material: { name: 'trim', color: 0xddd1b2, roughness: 0.85 } },
-  { part: p.steps, material: { name: 'granite', color: 0xb3ada2, roughness: 0.9 } },
-  { part: p.dark, material: { name: 'window', color: 0x4d4538, roughness: 0.9 } },
-  { part: p.tiles, material: { name: 'window-tiles', color: 0xc79a4e, roughness: 0.5 } },
-].filter(({ part }) => part.triangles > 0)
-finishModel('Bethesda Terrace', 'nyc-bethesda-terrace', materials(PLAZA), { bearing: 16.7, height: U + 3.0 }, 6500)
-finishModel('Bethesda Terrace, Mall level', 'nyc-bethesda-terrace-mall', materials(MALL), { bearing: 16.7, height: U + 1.4, elevation: -5.4 }, 6500)
-void TAU
+/** The hall under the drive between y0 and y1: ceiling, walls with their tiled niches, floor. */
+function hall(y0: number, y1: number) {
+  const n = Math.max(1, Math.round((y1 - y0) / 2.9)), d = (y1 - y0) / n
+  ceiling(X0 - HALL, X0 + HALL, y0, y1, CEIL, 3, n)
+  level(K.path, X0 - HALL, X0 + HALL, y0, y1, 0.02)
+  for (const s of [-1, 1]) {
+    const x = sideX(s, HALL)
+    face(K.hall, [x, y0, 0], [x, y1, 0], [x, y1, CEIL], [x, y0, CEIL], [-s, 0, 0])
+    for (let k = 0; k < n; k++) {
+      const c = y0 + d * (k + 0.5), r = 0.95, xf = x - s * 0.04, zs = 2.7, N = 10
+      // A round-headed tiled panel in each bay, and the pier between bays.
+      face(K.tiles, [xf, c - r, 0.7], [xf, c + r, 0.7], [xf, c + r, zs], [xf, c - r, zs], [-s, 0, 0])
+      for (let i = 0; i < N; i++) {
+        const a = (Math.PI * i) / N, b = (Math.PI * (i + 1)) / N
+        const A: V3 = [xf, c, zs], B: V3 = [xf, c + r * Math.cos(a), zs + r * Math.sin(a)], C: V3 = [xf, c + r * Math.cos(b), zs + r * Math.sin(b)]
+        if (s < 0) K.tiles.tri(A, B, C); else K.tiles.tri(A, C, B)
+      }
+      const xp = x - s * 0.3
+      box(K.stone, Math.min(x, xp), Math.max(x, xp), y0 + d * k - 0.25, y0 + d * k + 0.25, 0, CEIL)
+    }
+  }
+}
+
+/** A round medallion on a wall face looking along x (`k` its side). */
+function disc(x: number, y: number, z: number, r: number, k: number) {
+  const n = fine ? 16 : 10, at = (i: number, R: number, o: number): V3 => [x + k * o, y + R * Math.cos((i * 2 * Math.PI) / n), z + R * Math.sin((i * 2 * Math.PI) / n)]
+  for (let i = 0; i < n; i++) {
+    const t = (p: Part, a: V3, b: V3, c: V3) => (k > 0 ? p.tri(a, b, c) : p.tri(a, c, b))
+    t(K.steps, at(0, 0, 0.03), at(i, r * 0.74, 0.03), at(i + 1, r * 0.74, 0.03))
+    face(K.trim, at(i, r * 0.74, 0.05), at(i, r, 0.05), at(i + 1, r, 0.05), at(i + 1, r * 0.74, 0.05), [k, 0, 0])
+  }
+}
+
+/** The rosette over an arch: a small raised roundel on a wall facing north or south. */
+function lathe2(x: number, y: number, z: number, r: number, f = 1) {
+  const n = 10, at = (i: number, R: number, o: number): V3 => [x + R * Math.cos((i * 2 * Math.PI) / n), y + f * o, z + R * Math.sin((i * 2 * Math.PI) / n)]
+  for (let i = 0; i < n; i++) {
+    const a = at(0, 0, 0.12), b = at(i, r, 0.02), c = at(i + 1, r, 0.02)
+    if (f > 0) K.trim.tri(a, c, b); else K.trim.tri(a, b, c)
+  }
+}
+
+/** The volute at the foot of a carved ramp. */
+function volute(x: number, y: number, z: number, r: number, k: number) {
+  const n = 14
+  const at = (i: number, R: number, o: number): V3 => [x + k * o, y + R * Math.cos((i * 2 * Math.PI) / n), z + R * Math.sin((i * 2 * Math.PI) / n)]
+  for (let i = 0; i < n; i++) {
+    face(K.stone, at(i, r * 0.68, 0.1), at(i, r, 0.1), at(i + 1, r, 0.1), at(i + 1, r * 0.68, 0.1), [k, 0, 0])
+    const m = ((i + 0.5) * 2 * Math.PI) / n
+    face(K.stone, at(i, r, 0), at(i + 1, r, 0), at(i + 1, r, 0.1), at(i, r, 0.1), [0, Math.cos(m), Math.sin(m)])
+    face(K.stone, at(i, r * 0.68, 0), at(i + 1, r * 0.68, 0), at(i + 1, r * 0.68, 0.1), at(i, r * 0.68, 0.1), [0, -Math.cos(m), -Math.sin(m)])
+    const a = at(0, 0, 0.12), b = at(i, r * 0.4, 0.02), c = at(i + 1, r * 0.4, 0.02)
+    if (k > 0) K.stone.tri(a, b, c); else K.stone.tri(a, c, b)
+  }
+}
+
+// =============================================================== the Mall level
+function mall(lv: Level) {
+  const Z = -BASE, below = lv === 'below', TW = 0.8
+  // ---- The north face of the well: three arches into the hall. ----
+  const cs = [-1, 0, 1].map((k) => ({ c: X0 + k * 2.95, r: 1.14 }))
+  arcade(WN, -1, X0 - GW, X0 + GW, Z, 5.35, cs, SPRING, 0.9)
+  pierBlocks([X0 - 1.475, X0 + 1.475], WN, -1, 0.62, 0.9, SPRING, Z)
+  box(K.trim, X0 - GW, X0 + GW, WN - 0.12, WN + 0.05, 4.42, 4.54, 0, true)
+  strip(K.trim, [X0 - GW, WN + 0.1], [X0 + GW, WN + 0.1], 1.0, flat(5.35), flat(U), [0, 1], true)
+  if (fine) for (const { c } of cs) lathe2(c, WN, 4.95, 0.2, -1)
+  if (below) hall(WN + 0.9, HALL_MID)
+  else {
+    const y = WN + 0.6
+    face(K.hall, [X0 - GW, y, Z], [X0 + GW, y, Z], [X0 + GW, y, 5.35], [X0 - GW, y, 5.35], [0, -1, 0])
+  }
+  // ---- Floor, two flights and the landing between them. ----
+  const F1 = -34.1, L0 = -40.2, L1 = -46.3, xa = X0 - GW, xb = X0 + GW, LZ = 2.72
+  // In pieces, so that the map reads its ground at the bottom of the well.
+  for (let i = 0; i < 4; i++) for (const [a, b] of [[F1, -32.8], [-32.8, -31.4], [-31.4, WN + 0.9]])
+    level(K.path, xa + (i * GW) / 2, xa + ((i + 1) * GW) / 2, a, b, 0.02)
+  flight(xa, xb, F1, 0, L0, LZ, 17)
+  level(K.steps, xa, xb, L1, L0, LZ)
+  flight(xa, xb, L1, LZ, WS, MALL, 17)
+  // The head step, run back a little into the Mall's paving.
+  box(K.steps, xa, xb, WS - 0.7, WS, Z + 2, MALL)
+  for (const s of [-1, 1]) {
+    const x = sideX(s, GW + TW / 2), face1 = sideX(s, GW), k = -s
+    // The well's side walls, coped at the level of the drive.
+    strip(K.stone, [x, WN + 0.6], [x, WS], TW, flat(Z), flat(5.6))
+    strip(K.trim, [x, WN + 0.6], [x, WS], TW + 0.24, flat(5.58), flat(U - 0.1), [0, 1], true)
+    // Diapered panels in frames, following the stair, and the washroom door.
+    const stair = (y: number) => (y > F1 ? 0 : y > L0 ? (LZ * (F1 - y)) / (F1 - L0) : y > L1 ? LZ : LZ + ((MALL - LZ) * (L1 - y)) / (L1 - WS))
+    for (const [y0, y1] of [[-31.4, -33.6], [-34.2, -36.4], [-37, -39.4], [-43.9, -46], [-46.6, -49]]) {
+      const lo = (y: number) => stair(y) + 0.75, hi = 5.15
+      const q = (y: number, z: number, o: number): V3 => [face1 + k * o, y, z]
+      face(K.trim, q(y0, lo(y0), 0.02), q(y1, lo(y1), 0.02), q(y1, hi, 0.02), q(y0, hi, 0.02), [k, 0, 0])
+      const m = 0.2
+      if (hi - lo(y1) > 0.8) face(K.stone, q(y0 - m, lo(y0) + m, 0.04), q(y1 + m, lo(y1) + m, 0.04), q(y1 + m, hi - m, 0.04), q(y0 - m, hi - m, 0.04), [k, 0, 0])
+      if (!fine) continue
+      // The lattice: diagonal ribs clipped to the panel.
+      const A = y0 - m, B = y1 + m, top = hi - m, bot = (y: number) => lo(y) + m
+      for (const dir of [1, -1]) for (let c = -6; c <= 6; c += 0.42) {
+        // z = zc + dir * (y - B), kept where it lies inside the panel
+        const inside: number[] = []
+        for (let i = 0; i <= 40; i++) { const y = B + ((A - B) * i) / 40, z = 3 + c + dir * (y - B); if (z >= bot(y) && z <= top) inside.push(y) }
+        if (inside.length < 4) continue
+        const y2 = inside[0], y3 = inside[inside.length - 1], z = (y: number) => 3 + c + dir * (y - B), w = 0.045
+        face(K.trim, q(y2, z(y2) - w, 0.07), q(y3, z(y3) - w, 0.07), q(y3, z(y3) + w, 0.07), q(y2, z(y2) + w, 0.07), [k, 0, 0])
+      }
+    }
+    face(K.hall, [face1 + k * 0.04, -41, LZ], [face1 + k * 0.04, -42.2, LZ], [face1 + k * 0.04, -42.2, LZ + 2.2], [face1 + k * 0.04, -41, LZ + 2.2], [k, 0, 0])
+    // Raking plinth along the steps.
+    for (const [y0, y1] of [[F1, L0], [L0, L1], [L1, WS]]) strip(K.trim, [face1 + k * 0.08, y0], [face1 + k * 0.08, y1], 0.18, (t) => stair(y0 + (y1 - y0) * t) - 0.1, (t) => stair(y0 + (y1 - y0) * t) + 0.42)
+    // Balustrade round the well.
+    const ys = [WN + 0.05, -34.2, -37.8, -41.4, -45, -48.6, WS + 0.7]
+    for (let i = 0; i < ys.length - 1; i++) {
+      balustrade([x, ys[i]], [x, ys[i + 1]], flat(U - 0.1), flat(U - 0.15), 1.08, 0.42)
+      if (i) post(x, ys[i], U - 0.1, U - 0.1, 1.5, 0.62)
+    }
+    pier(x, WN + 0.1, U - 0.6, U - 0.1, 2.25, 1.1, 'finial')
+    pier(x, WS + 0.1, Z + 3, MALL, 2.75, 1.3)
+
+    // ---- The stone screen along the drive. ----
+    const yd = WN + 0.1
+    const bays = [GW + TW / 2 + 0.4, 8.6, 12.4]
+    for (let i = 0; i < 2; i++) balustrade([sideX(s, bays[i]), yd], [sideX(s, bays[i + 1]), yd], flat(U - 0.05), flat(U - 1.6))
+    post(sideX(s, 8.6), yd, U - 1.6, U - 0.05, 1.5, 0.62)
+    // The gate to each side walk: a cluster of piers either side of it.
+    for (const [front, mid, back, tall] of [[13.0, 13.2, 13.7, 15.1], [25.6, 25.4, 24.9, 23.5]]) {
+      const f0 = U - 0.1, dn = U - 1.6
+      pier(sideX(s, front), yd, dn, f0, 2.35, 1.3)
+      pier(sideX(s, mid), -33.4, dn, f0, 2.25, 1.1)
+      pier(sideX(s, back), -36.5, dn, f0, 2.25, 1.1)
+      pier(sideX(s, tall), -37.0, dn, f0, 2.3, 1.2, 'finial')
+      balustrade([sideX(s, front), yd], [sideX(s, mid), -33.4], flat(f0), flat(dn))
+      balustrade([sideX(s, mid), -33.4], [sideX(s, back), -36.5], flat(f0), flat(dn))
+      strip(K.stone, [sideX(s, back), -36.5], [sideX(s, tall), -37.0], 0.7, flat(dn), flat(f0 + 1.7))
+      strip(K.trim, [sideX(s, back), -36.5], [sideX(s, tall), -37.0], 0.9, flat(f0 + 1.68), flat(f0 + 1.86), [0, 1], true)
+    }
+    // And on along the drive from the outer gate pier.
+    const run = [26.2, 29.2, 32.2, 35.2]
+    for (let i = 0; i < 3; i++) {
+      balustrade([sideX(s, run[i]), yd], [sideX(s, run[i + 1]), yd], flat(U - 0.2), flat(U - 1.6))
+      if (i < 2) post(sideX(s, run[i + 1]), yd, U - 1.6, U - 0.2, 1.5, 0.62)
+    }
+    pier(sideX(s, 35.8), yd, U - 1.8, U - 0.25, 2.2, 1.2)
+  }
+  balustrade([X0 - GW - 0.1, WN + 0.05], [X0 + GW + 0.1, WN + 0.05], flat(U), flat(U - 0.05))
+  for (const c of [-1.55, 1.55]) post(X0 + c, WN + 0.05, U, U, 1.42, 0.5)
+}
+
+// ==================================================================== output
+/** North edge of the opening in front of the Arcade. */
+const OPEN_Y = 2.2
+
+/** The hall is lit in the evening: its stone is floodlit and its tiles glow. */
+const SPECS: [keyof Kit, MaterialSpec][] = [
+  ['stone', { name: 'sandstone', color: 0xc8b185, roughness: 0.9 }],
+  ['trim', { name: 'trim', color: 0xdccda6, roughness: 0.88 }],
+  ['steps', { name: 'granite', color: 0xb5b1a8, roughness: 0.9 }],
+  ['hall', { name: 'hall', color: 0x746148, roughness: 0.95, floodlight: (p) => (p[2] < 5.8 && ((p[1] < 0.2 && p[1] > -8) || (p[1] < -18 && p[1] > -31)) ? 0.75 : 0) }],
+  ['tiles', { name: 'neon-tiles', color: 0xc9994a, roughness: 0.6 }],
+  ['path', { name: 'path', color: 0xc39a8a, roughness: 0.95 }],
+]
+
+async function emit(id: string, title: string, base: number, draw: (lv: Level) => void) {
+  for (const lv of ['low', 'detail', 'below'] as Level[]) {
+    K = kit(); fine = lv !== 'low'; BASE = base
+    draw(lv)
+    // Author with the plaza at z = 0, then stand the model on y = 0.
+    const parts = SPECS.filter(([k]) => K[k].triangles).map(([k, material]) => {
+      for (let i = 1; i < K[k].pos.length; i += 3) K[k].pos[i] += base
+      return { part: K[k], material }
+    })
+    const tris = parts.reduce((n, p) => n + p.part.triangles, 0)
+    const glb = writeGlb(title, parts, { license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor', bearing: 16.7 })
+    const [maxT, maxB] = lv === 'low' ? [6500, 250_000] : [40_000, 1_500_000]
+    if (tris > maxT || glb.length > maxB) throw new Error(`${id} ${lv}: over budget, ${tris} triangles, ${glb.length} bytes`)
+    await Bun.write(new URL(`../models/${id}${lv === 'low' ? '' : '.' + lv}.glb`, import.meta.url).pathname, glb)
+    console.log(`${id} ${lv}: ${tris} triangles, ${(glb.length / 1024).toFixed(0)} KB`)
+  }
+}
+
+if (import.meta.main) {
+  await emit('nyc-bethesda-terrace', 'Bethesda Terrace', 0.72, plaza)
+  await emit('nyc-bethesda-terrace-mall', 'Bethesda Terrace, Mall level', 0.12, mall)
+  const r1 = (v: number) => Math.round(v * 100) / 100
+  const rect = (x0: number, x1: number, y0: number, y1: number) => [[r1(x0), r1(-y1)], [r1(x1), r1(-y1)], [r1(x1), r1(-y0)], [r1(x0), r1(-y0)]]
+  console.log('openings', JSON.stringify([rect(X0 - 10.9, X0 + 10.9, YB + 0.15, OPEN_Y), rect(X0 - GW, X0 + GW, WS, WN + 0.9)]))
+}

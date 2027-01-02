@@ -1,0 +1,103 @@
+{
+  "id": "kiel-universitaetskirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "modern",
+    "glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Herbert Weidling",
+      "kind": "person",
+      "role": "architect of the church (1965)",
+      "url": "https://de.wikipedia.org/wiki/Herbert_Weidling"
+    },
+    {
+      "name": "Erhart Kettner",
+      "kind": "person",
+      "role": "architect of the church (1965)"
+    }
+  ],
+  "detail": "models/kiel-universitaetskirche.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 1177617127",
+      "url": "https://www.openstreetmap.org/way/1177617127",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 31271303 (parish hall)",
+      "url": "https://www.openstreetmap.org/way/31271303",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Universitaetskirche Kiel am Westring, Kiel 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Universitaetskirche_Kiel_am_Westring,_Kiel_2026.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Universitaetskirche Kiel Glockenturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Universitaetskirche_Kiel_Glockenturm.jpg",
+      "author": "Siegbert Brey",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Universitätskirche der Christian-Albrechts-Universität (CAU) am Westring (Kiel 18.242)",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4tskirche_der_Christian-Albrechts-Universit%C3%A4t_%28CAU%29_am_Westring_%28Kiel_18.242%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Universitätskirche und Mensa der Christian-Albrechts-Universität (CAU) (Kiel 18.246)",
+      "url": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4tskirche_und_Mensa_der_Christian-Albrechts-Universit%C3%A4t_%28CAU%29_%28Kiel_18.246%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Neubau Universitätskirche der Christian-Albrechts-Universität (CAU) am Westring (Kiel 34.458)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubau_Universit%C3%A4tskirche_der_Christian-Albrechts-Universit%C3%A4t_%28CAU%29_am_Westring_%28Kiel_34.458%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Neubau Universitätskirche der Christian-Albrechts-Universität (CAU) am Westring (Kiel 35.235)",
+      "url": "https://commons.wikimedia.org/wiki/File:Neubau_Universit%C3%A4tskirche_der_Christian-Albrechts-Universit%C3%A4t_%28CAU%29_am_Westring_%28Kiel_35.235%29.jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Universitätskirche (Kiel)",
+      "url": "https://de.wikipedia.org/wiki/Universit%C3%A4tskirche_(Kiel)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-universitaetskirche.glb",
+  "source": "generators/kiel-universitaetskirche.ts"
+}

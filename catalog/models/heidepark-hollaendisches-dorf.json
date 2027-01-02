@@ -1,0 +1,76 @@
+{
+  "id": "heidepark-hollaendisches-dorf",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "amusement-park",
+    "windmill",
+    "shops",
+    "dutch",
+    "heide-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/heidepark-hollaendisches-dorf.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Aerial orthophotos DOP20",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2026)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Height models DOM1 and DGM1",
+      "url": "https://ni-lgln-opengeodata.hub.arcgis.com",
+      "author": "LGLN (2017)",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "way/999057476",
+      "url": "https://www.openstreetmap.org/way/999057476",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(2).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (83).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(83).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (84).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(84).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Heide Park Resort , Soltau. - panoramio (49).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Heide_Park_Resort_,_Soltau._-_panoramio_(49).jpg",
+      "author": "Sami The Jaguar",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/heidepark-hollaendisches-dorf.glb",
+  "source": "generators/heidepark-hollaendisches-dorf.ts"
+}

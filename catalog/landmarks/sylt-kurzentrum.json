@@ -1,0 +1,18 @@
+{
+  "id": "sylt-kurzentrum",
+  "name": "Neues Kurzentrum",
+  "model": "sylt-kurzentrum",
+  "place": "sylt",
+  "lng": 8.2995,
+  "lat": 54.9085,
+  "bearing": 13.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/368524944",
+    "way/187988127",
+    "way/187988125",
+    "way/187988126",
+    "way/705552576"
+  ]
+}

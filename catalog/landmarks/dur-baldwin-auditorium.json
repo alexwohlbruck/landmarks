@@ -1,0 +1,14 @@
+{
+  "id": "dur-baldwin-auditorium",
+  "name": "Baldwin Auditorium",
+  "model": "dur-baldwin-auditorium",
+  "place": "durham-area",
+  "lng": -78.914635,
+  "lat": 36.00906,
+  "bearing": 1.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/625121109"
+  ]
+}

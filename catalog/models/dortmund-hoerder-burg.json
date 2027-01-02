@@ -1,0 +1,153 @@
+{
+  "id": "dortmund-hoerder-burg",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "castle",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Former castle and steelworks offices in Hörde: a tower of medieval origin with stepped-gabled historicist wings in cream and red, joined by a gateway wing to the former administration building at Hörder Burgstraße 18.",
+  "detail": "models/dortmund-hoerder-burg.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund, Hörder Burg -- 2018 -- 1486.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund,_H%C3%B6rder_Burg_--_2018_--_1486.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund, Hörder Burg -- 2018 -- 1478.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund,_H%C3%B6rder_Burg_--_2018_--_1478.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hörder Bach und Burg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rder_Bach_und_Burg.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hörder Burg Admincon 2020.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rder_Burg_Admincon_2020.jpg",
+      "author": "Alraunenstern",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2020-02-21 Hörder Burg.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-02-21_H%C3%B6rder_Burg.jpg",
+      "author": "Alraunenstern",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund-HörderBurgAdminCon2020-1-Asio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-H%C3%B6rderBurgAdminCon2020-1-Asio.jpg",
+      "author": "Asio otus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Hoerde Hoerder Burg 11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Hoerde_Hoerder_Burg_11.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund-Hörde, ehemalige Hoesch-Verwaltung Burg Hörde und Erweiterungsbau DmA0362 foto4 2017-06-05 14.18.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-H%C3%B6rde,_ehemalige_Hoesch-Verwaltung_Burg_H%C3%B6rde_und_Erweiterungsbau_DmA0362_foto4_2017-06-05_14.18.jpg",
+      "author": "Michielverbeek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Burg Hörde.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Burg_H%C3%B6rde.jpg",
+      "author": "Alexandra Fakiri",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Denkmalnummer A 0362 + B 0021 Dortmund - Hörder Burg am Phoenix-See - Richtung Faßstraße.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Denkmalnummer_A_0362_+_B_0021_Dortmund_-_H%C3%B6rder_Burg_am_Phoenix-See_-_Richtung_Fa%C3%9Fstra%C3%9Fe.jpg",
+      "author": "PfauM",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund - PO-Hörder Burgplatz - Hörder Burg 16 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_PO-H%C3%B6rder_Burgplatz_-_H%C3%B6rder_Burg_16_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - PO-Hörder Burgplatz - Hörder Burg 11 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_PO-H%C3%B6rder_Burgplatz_-_H%C3%B6rder_Burg_11_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - PO-Hörder Burgplatz - Hörder Burg 07 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_PO-H%C3%B6rder_Burgplatz_-_H%C3%B6rder_Burg_07_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - PO-Hörder Burgstraße - Hörder Burg 07 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_PO-H%C3%B6rder_Burgstra%C3%9Fe_-_H%C3%B6rder_Burg_07_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - PO-Hörder-Bach-Allee+Hörder Burgplatz+Hörder Burg 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_PO-H%C3%B6rder-Bach-Allee+H%C3%B6rder_Burgplatz+H%C3%B6rder_Burg_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Hörde Burg 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_H%C3%B6rde_Burg_01.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Hörde Burg 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_H%C3%B6rde_Burg_02.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hörder Burg bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rder_Burg_bei_Nacht.jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hörder Burg II.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:H%C3%B6rder_Burg_II.jpg",
+      "author": "Oltobja",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-hoerder-burg.glb",
+  "source": "generators/dortmund-hoerder-burg.ts"
+}

@@ -1,0 +1,160 @@
+{
+  "id": "dortmund-dortmunder-u",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tower",
+    "brewery",
+    "museum",
+    "industrial"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Former fermentation and storage tower of the Union brewery, built in 1926-27 and crowned by a four-sided golden U, now a centre for art and creativity.",
+  "detail": "models/dortmund-dortmunder-u.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "U-Turm, Dortmund - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Turm,_Dortmund_-_panoramio.jpg",
+      "author": "Sebastian “sebrem” B…",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "U-ja e Dortmundit.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:U-ja_e_Dortmundit.jpg",
+      "author": "Dardanianwiki",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "U-Turm, Rückseite, Dortmund - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:U-Turm,_R%C3%BCckseite,_Dortmund_-_panoramio.jpg",
+      "author": "Sebastian “sebrem” B…",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DO Dortmunder Union U.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO_Dortmunder_Union_U.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund U Turm von Reinoldi 8058 201709.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_U_Turm_von_Reinoldi_8058_201709.jpg",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund - Dortmunder U.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Dortmunder_U.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmunder U mit Animation.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_U_mit_Animation.jpg",
+      "author": "Dankersen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Union-Brauerei Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Union-Brauerei_Dortmund.jpg",
+      "author": "Dominik Wesche",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmunder U, Hbf.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_U,_Hbf.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dortmunder U, Germany (5681907774).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_U,_Germany_(5681907774).jpg",
+      "author": "yeowatzup",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DEKT 2019.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DEKT_2019.jpg",
+      "author": "Ktiv",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmunder U Autobahn.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_U_Autobahn.jpg",
+      "author": "Daniel Grothe",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmunder U 01.10.2011.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_U_01.10.2011.JPG",
+      "author": "Rudko",
+      "license": "CC0"
+    },
+    {
+      "title": "U Museumsnacht 2025 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:U_Museumsnacht_2025_1.jpg",
+      "author": "Itti",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund-U39747.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-U39747.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Goldenes-U-021.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Goldenes-U-021.JPG",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmunder U von hinten (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_U_von_hinten_(2).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund-U.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-U.jpg",
+      "author": "Mdarge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmunder \"U\" upon completion - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_%22U%22_upon_completion_-_panoramio.jpg",
+      "author": "SV Zanshin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DortmunderU20141.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:DortmunderU20141.JPG",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-dortmunder-u.glb",
+  "source": "generators/dortmund-dortmunder-u.ts"
+}

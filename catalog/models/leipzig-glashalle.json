@@ -1,0 +1,166 @@
+{
+  "id": "leipzig-glashalle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "detail": "models/leipzig-glashalle.detail.glb",
+  "detailZoom": 16,
+  "tags": [
+    "trade-fair",
+    "glass",
+    "modern",
+    "high-tech"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The glass hall of the New Leipzig Trade Fair (1995): a barrel vault of glass 244 m long, hung inside a grid of steel tubes under ten great trussed arches, with glazed bridges to the exhibition halls.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "gmp Architekten von Gerkan, Marg und Partner",
+      "kind": "organization",
+      "role": "architects of the glass hall, with Ian Ritchie (1992–1995)",
+      "url": "https://de.wikipedia.org/wiki/Gerkan,_Marg_und_Partner"
+    },
+    {
+      "name": "Ian Ritchie",
+      "kind": "person",
+      "role": "architect of the glass hall, with gmp (1992–1995)",
+      "url": "https://de.wikipedia.org/wiki/Ian_Ritchie"
+    },
+    {
+      "name": "Stefan Polónyi",
+      "kind": "person",
+      "role": "structural design of the glass hall (1991–1995)",
+      "url": "https://de.wikipedia.org/wiki/Stefan_Pol%C3%B3nyi"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipziger Messe, Glashalle1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipziger_Messe,_Glashalle1.jpg",
+      "author": "Blackerking",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Leipziger Messe, Glashalle2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipziger_Messe,_Glashalle2.jpg",
+      "author": "Blackerking",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20090419505DR Neue Messe Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20090419505DR_Neue_Messe_Leipzig.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Glashalle Leipziger Messe 1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Glashalle_Leipziger_Messe_1.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leipziger Messe.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipziger_Messe.jpg",
+      "author": "SimonWaldherr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Glashalle Neue Messe Leipzig (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Glashalle_Neue_Messe_Leipzig_(2).jpg",
+      "author": "ubahnverleih",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Glashalle Neue Messe Leipzig - Eingang (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Glashalle_Neue_Messe_Leipzig_-_Eingang_(3).jpg",
+      "author": "ubahnverleih",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Glashalle Neue Messe Leipzig (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Glashalle_Neue_Messe_Leipzig_(3).jpg",
+      "author": "ubahnverleih",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Glashalle Neue Messe Leipzig (9).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Glashalle_Neue_Messe_Leipzig_(9).jpg",
+      "author": "ubahnverleih",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Glashalle Neue Messe Leipzig (12).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Glashalle_Neue_Messe_Leipzig_(12).jpg",
+      "author": "ubahnverleih",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Glashalle in Leipziger Messe Roof.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Glashalle_in_Leipziger_Messe_Roof.jpg",
+      "author": "Jchmrt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leipzig Messe Eingang Ost 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Messe_Eingang_Ost_2.jpg",
+      "author": "Giraffenigel",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "La struttura di notte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:La_struttura_di_notte.jpg",
+      "author": "Antonio Fucito",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Messe Leipzig nachts.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Messe_Leipzig_nachts.jpg",
+      "author": "Mow-Cow",
+      "license": "Public domain"
+    },
+    {
+      "title": "Leipziger Messe Night - 35c3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipziger_Messe_Night_-_35c3.jpg",
+      "author": "Leah Oswald",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "LeipzigerMesse 3.13.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:LeipzigerMesse_3.13.jpg",
+      "author": "Miriam Guterland",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Leipziger Messe (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Leipziger_Messe"
+    },
+    {
+      "title": "Stefan Polónyi (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Stefan_Pol%C3%B3nyi"
+    },
+    {
+      "title": "Leipzig Glass Hall, Ritchie Studio",
+      "url": "https://www.ianritchiearchitects.co.uk/projects/leipzig/"
+    },
+    {
+      "title": "DOM1, DGM1 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/leipzig-glashalle.glb",
+  "source": "generators/leipzig-glashalle.ts"
+}

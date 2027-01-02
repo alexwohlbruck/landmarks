@@ -1,0 +1,70 @@
+{
+  "id": "nyc-pulaski-skyway-jersey-city",
+  "file": "models/nyc-pulaski-skyway-jersey-city.glb",
+  "detail": "models/nyc-pulaski-skyway-jersey-city.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-pulaski-skyway-jersey-city.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "description": "The arched deck trusses from the Hackensack to the railway, with the Broadway ramp.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "viaduct",
+    "road",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Pulaski Skyway, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pulaski_Skyway"
+    },
+    {
+      "title": "USGS 3DEP lidar, NJ_SdL5_2014 (flown March and April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "New Jersey orthophotos 2012, 2015 and 2020, NJOGIS",
+      "url": "https://img.nj.gov/imagerywms/Natural2020"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Pulaski Skyway over Hackensack River",
+      "url": "https://commons.wikimedia.org/wiki/File:Pulaski_Skyway_over_Hackensack_River.jpg",
+      "author": "HAER",
+      "license": "Public domain"
+    },
+    {
+      "title": "Pulaski east Hacky fr Duncan Av jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Pulaski_east_Hacky_fr_Duncan_Av_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "2018-07-08 13 37 23 View north along U.S. Route 1 and U.S. Route 9 (Pulaski Skyway) between the Passaic River and the Hackensack River in Kearny, Hudson County, New Jersey",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-07-08_13_37_23_View_north_along_U.S._Route_1_and_U.S._Route_9_(Pulaski_Skyway)_between_the_Passaic_River_and_the_Hackensack_River_in_Kearny,_Hudson_County,_New_Jersey.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

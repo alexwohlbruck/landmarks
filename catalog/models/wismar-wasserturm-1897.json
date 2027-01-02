@@ -1,0 +1,112 @@
+{
+  "id": "wismar-wasserturm-1897",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "gothic-revival",
+    "brick",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The water tower of Wismar's former waterworks, built in 1897: a round neo-Gothic brick tower with bands of green glazed brick, a projecting top storey and a battlement.",
+  "detail": "models/wismar-wasserturm-1897.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wismar Wasserturm 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wasserturm_2022.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Wasserturm 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wasserturm_1.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar - Wasserturm Wismar - 20190911103500",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_-_Wasserturm_Wismar_-_20190911103500.png",
+      "author": "Cimornocebo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Wasserturm 2008-03-13 017",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wasserturm_2008-03-13_017.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Wasserturm 2008-06-10 045",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wasserturm_2008-06-10_045.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Wasserturm 2009-04-21 011",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wasserturm_2009-04-21_011.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Wasserturm am Turnplatz 2009-04-09 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wasserturm_am_Turnplatz_2009-04-09_2.jpg",
+      "author": "Detlef Schmidt",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar, Werkstraße-Turnplatz, Wasserwerk, Gebäude mit Wasserturm(1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar,_Werkstraße-Turnplatz,_Wasserwerk,_Gebäude_mit_Wasserturm(1).JPG",
+      "author": "Malchen53",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Cadastre (ALKIS)",
+      "url": "https://www.geodaten-mv.de/dienste/alkis_wms",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Wasserturm Wismar (German Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Wasserturm_Wismar",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/wismar-wasserturm-1897.glb",
+  "source": "generators/wismar-wasserturm-1897.ts"
+}

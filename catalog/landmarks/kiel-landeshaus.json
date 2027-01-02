@@ -1,0 +1,17 @@
+{
+  "id": "kiel-landeshaus",
+  "name": "Landeshaus Kiel",
+  "model": "kiel-landeshaus",
+  "place": "kiel",
+  "lng": 10.152558,
+  "lat": 54.335294,
+  "bearing": 293.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1802238",
+  "replaces": [
+    "relation/1330750",
+    "relation/5698450",
+    "way/382968224"
+  ]
+}

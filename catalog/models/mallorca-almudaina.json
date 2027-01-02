@@ -1,0 +1,289 @@
+{
+  "id": "mallorca-almudaina",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "gothic",
+    "palace",
+    "castle"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-almudaina.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Pere Salvà",
+      "kind": "person",
+      "role": "master builder of the building"
+    }
+  ],
+  "references": [
+    {
+      "title": "Palacio Real de la Almudaina, Palma de Mallorca, España, 2022-10-06, DD 07-09 HDR",
+      "url": "https://commons.wikimedia.org/wiki/File:Palacio_Real_de_la_Almudaina,_Palma_de_Mallorca,_Espa%C3%B1a,_2022-10-06,_DD_07-09_HDR.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palacio Real de la Almudaina, Palma de Mallorca, España, 2022-10-06, DD 13-15 HDR",
+      "url": "https://commons.wikimedia.org/wiki/File:Palacio_Real_de_la_Almudaina,_Palma_de_Mallorca,_Espa%C3%B1a,_2022-10-06,_DD_13-15_HDR.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palacio Real de la Almudaina, Palma de Mallorca, España, 2022-10-06, DD 19-21 HDR",
+      "url": "https://commons.wikimedia.org/wiki/File:Palacio_Real_de_la_Almudaina,_Palma_de_Mallorca,_Espa%C3%B1a,_2022-10-06,_DD_19-21_HDR.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palacio Real de la Almudaina desde Hort del Rei - Palma - 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Palacio_Real_de_la_Almudaina_desde_Hort_del_Rei_-_Palma_-_2019.jpg",
+      "author": "Unforgettable editor",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kathedrale von Palma mit La Almudaina nachts",
+      "url": "https://commons.wikimedia.org/wiki/File:Kathedrale_von_Palma_mit_La_Almudaina_nachts.jpg",
+      "author": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palau Reial de s’Almudaina 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Palau_Reial_de_s%E2%80%99Almudaina_01.jpg",
+      "author": "Olaf Tausch",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Palau Reial de s’Almudaina 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Palau_Reial_de_s%E2%80%99Almudaina_02.jpg",
+      "author": "Olaf Tausch",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "La Almudaina, fachada sur, noche",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Almudaina,_fachada_sur,_noche.jpg",
+      "author": "Malopez 21",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma de Mallorca Royal Palace La Almudaina",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma_de_Mallorca_Royal_Palace_La_Almudaina.jpg",
+      "author": "Wolfgang Moroder",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Palacio de La Almudaina, Mallorca. - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Palacio_de_La_Almudaina,_Mallorca._-_panoramio.jpg",
+      "author": "Ivan Curra",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Puerta de lAlmudaina (4512136054)",
+      "url": "https://commons.wikimedia.org/wiki/File:Puerta_de_lAlmudaina_%284512136054%29.jpg",
+      "author": "Andrés Nieto Porras",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Majorque Palma Place Almoina Palais Almudaina - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Majorque_Palma_Place_Almoina_Palais_Almudaina_-_panoramio_%281%29.jpg",
+      "author": "rene boulay",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Exterior of the Royal Palace of La Almudaina 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Royal_Palace_of_La_Almudaina_04.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Courtyards of the Royal Palace of La Almudaina 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Courtyards_of_the_Royal_Palace_of_La_Almudaina_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Courtyards of the Royal Palace of La Almudaina 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Courtyards_of_the_Royal_Palace_of_La_Almudaina_02.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Courtyards of the Royal Palace of La Almudaina 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Courtyards_of_the_Royal_Palace_of_La_Almudaina_03.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palacio de la Almudaina. Patio de la Reina",
+      "url": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Almudaina._Patio_de_la_Reina.jpg",
+      "author": "José Luis Filpo Cabana",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Mallorca (22675982492)",
+      "url": "https://commons.wikimedia.org/wiki/File:Mallorca_%2822675982492%29.jpg",
+      "author": "Sergei Gussev",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "038 Palau de l'Almudaina, façana nord, costa de la Seu (Palma), portal de l'hort de la Reina",
+      "url": "https://commons.wikimedia.org/wiki/File:038_Palau_de_l%27Almudaina,_fa%C3%A7ana_nord,_costa_de_la_Seu_%28Palma%29,_portal_de_l%27hort_de_la_Reina.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "045 Palau de l'Almudaina, canó i portal de la façana est, plaça de la Seu",
+      "url": "https://commons.wikimedia.org/wiki/File:045_Palau_de_l%27Almudaina,_can%C3%B3_i_portal_de_la_fa%C3%A7ana_est,_pla%C3%A7a_de_la_Seu.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "329 Palau de l'Almudaina (Palma), torre de la Recambra",
+      "url": "https://commons.wikimedia.org/wiki/File:329_Palau_de_l%27Almudaina_%28Palma%29,_torre_de_la_Recambra.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "330 Palau de l'Almudaina (Palma), palau del Rei, façana oest",
+      "url": "https://commons.wikimedia.org/wiki/File:330_Palau_de_l%27Almudaina_%28Palma%29,_palau_del_Rei,_fa%C3%A7ana_oest.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "331 Palau de l'Almudaina (Palma), terrassa del palau del Rei, façana sud",
+      "url": "https://commons.wikimedia.org/wiki/File:331_Palau_de_l%27Almudaina_%28Palma%29,_terrassa_del_palau_del_Rei,_fa%C3%A7ana_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "333 Palau de l'Almudaina (Palma), façana sud del palau del Rei i torre de l'Esperó",
+      "url": "https://commons.wikimedia.org/wiki/File:333_Palau_de_l%27Almudaina_%28Palma%29,_fa%C3%A7ana_sud_del_palau_del_Rei_i_torre_de_l%27Esper%C3%B3.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "334 Palau de l'Almudaina (Palma), Tinell o saló major, façana sud",
+      "url": "https://commons.wikimedia.org/wiki/File:334_Palau_de_l%27Almudaina_%28Palma%29,_Tinell_o_sal%C3%B3_major,_fa%C3%A7ana_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "335 Palau de l'Almudaina (Palma), palau del Rei, façana sud",
+      "url": "https://commons.wikimedia.org/wiki/File:335_Palau_de_l%27Almudaina_%28Palma%29,_palau_del_Rei,_fa%C3%A7ana_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "358 Palau de l'Almudaina (Palma), façana est, torre d'en Carròs i portal major",
+      "url": "https://commons.wikimedia.org/wiki/File:358_Palau_de_l%27Almudaina_%28Palma%29,_fa%C3%A7ana_est,_torre_d%27en_Carr%C3%B2s_i_portal_major.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "359 Palau de l'Almudaina (Palma), façana est, torre del Jueu",
+      "url": "https://commons.wikimedia.org/wiki/File:359_Palau_de_l%27Almudaina_%28Palma%29,_fa%C3%A7ana_est,_torre_del_Jueu.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "022 Torre dels Caps, a l'angle nord-oest del palau de l'Almudaina (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:022_Torre_dels_Caps,_a_l%27angle_nord-oest_del_palau_de_l%27Almudaina_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "091 Palau de l'Almudaina (Palma), façana oest, torre dels Caps",
+      "url": "https://commons.wikimedia.org/wiki/File:091_Palau_de_l%27Almudaina_%28Palma%29,_fa%C3%A7ana_oest,_torre_dels_Caps.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "092 Palau de l'Almudaina (Palma), façana oest, torre dels Caps",
+      "url": "https://commons.wikimedia.org/wiki/File:092_Palau_de_l%27Almudaina_%28Palma%29,_fa%C3%A7ana_oest,_torre_dels_Caps.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "083 Palau de l'Almudaina, façana sud, des de s'Hort del Rei (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:083_Palau_de_l%27Almudaina,_fa%C3%A7ana_sud,_des_de_s%27Hort_del_Rei_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "066 Torre de l'Àngel del palau de l'Almudaina, des de Dalt Murada (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:066_Torre_de_l%27%C3%80ngel_del_palau_de_l%27Almudaina,_des_de_Dalt_Murada_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "028 Palau de l'Almudaina, torres de la façana oest (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:028_Palau_de_l%27Almudaina,_torres_de_la_fa%C3%A7ana_oest_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "082 Palau de l'Almudaina, angle sud-oest, des de s'Hort del Rei (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:082_Palau_de_l%27Almudaina,_angle_sud-oest,_des_de_s%27Hort_del_Rei_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "085 Jardins de s'Hort del Rei i façana oest de l'Almudaina (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:085_Jardins_de_s%27Hort_del_Rei_i_fa%C3%A7ana_oest_de_l%27Almudaina_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "088 Palau de l'Almudaina, façana oest, des de s'Hort del Rei (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:088_Palau_de_l%27Almudaina,_fa%C3%A7ana_oest,_des_de_s%27Hort_del_Rei_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "076 Palau de l'Almudaina, façana sud, des del parc de la Mar (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:076_Palau_de_l%27Almudaina,_fa%C3%A7ana_sud,_des_del_parc_de_la_Mar_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bellver Castle, Wikipedia (Pere Salvà at the Almudaina)",
+      "url": "https://en.wikipedia.org/wiki/Bellver_Castle",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Cadastre, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/mallorca-almudaina.glb",
+  "source": "generators/mallorca-almudaina.ts"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "avl-biltmore-conservatory",
+  "name": "Biltmore Conservatory",
+  "model": "avl-biltmore-conservatory",
+  "place": "asheville-area",
+  "lng": -82.5523066,
+  "lat": 35.5376804,
+  "bearing": 15,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/225453281"
+  ]
+}

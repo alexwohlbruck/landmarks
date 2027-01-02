@@ -1,0 +1,111 @@
+{
+  "id": "dortmund-stadion-rote-erde",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "stadium",
+    "sport",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Athletics and football stadium opened in 1926, with a covered main stand, an oval of standing terraces and a sandstone Marathon gate.",
+  "detail": "models/dortmund-stadion-rote-erde.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Kampfbahn rote erde tribuene.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kampfbahn_rote_erde_tribuene.jpg",
+      "author": "RoB",
+      "license": "Public domain"
+    },
+    {
+      "title": "Rote erde stadium dortmund 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rote_erde_stadium_dortmund_2.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Rote erde stadium dortmund 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rote_erde_stadium_dortmund_3.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Rote erde stadium dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rote_erde_stadium_dortmund.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "RoteErdeMarathontor.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:RoteErdeMarathontor.JPG",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "RoteErdeMarathontor1.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:RoteErdeMarathontor1.JPG",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadion \"Rote Erde\" in Dortmund - panoramio (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_%22Rote_Erde%22_in_Dortmund_-_panoramio_(1).jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadion \"Rote Erde\" in Dortmund - panoramio (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_%22Rote_Erde%22_in_Dortmund_-_panoramio_(2).jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadion \"Rote Erde\" Marathontor - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_%22Rote_Erde%22_Marathontor_-_panoramio.jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadion Rote Erde.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadion_Rote_Erde.jpg",
+      "author": "Dankersen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "StadionRoteErdeTribüne3.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:StadionRoteErdeTrib%C3%BCne3.JPG",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way/117696182",
+      "url": "https://www.openstreetmap.org/way/117696182",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/dortmund-stadion-rote-erde.glb",
+  "source": "generators/dortmund-stadion-rote-erde.ts"
+}

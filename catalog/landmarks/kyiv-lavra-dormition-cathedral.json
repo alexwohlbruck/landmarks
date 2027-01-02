@@ -1,0 +1,24 @@
+{
+  "id": "kyiv-lavra-dormition-cathedral",
+  "name": "Dormition Cathedral",
+  "model": "kyiv-lavra-dormition-cathedral",
+  "place": "kyiv",
+  "lng": 30.5574165,
+  "lat": 50.4351873,
+  "bearing": 343,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q835932",
+  "replaces": [
+    "relation/9395269",
+    "relation/9395268",
+    "way/191176988",
+    "way/191176989",
+    "way/191176990",
+    "way/191176991",
+    "way/191176992",
+    "way/191176993",
+    "way/191176994",
+    "way/676659103"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "bremen-modersohn-haus",
+  "name": "Paula-Becker-Modersohn-Haus",
+  "model": "bremen-modersohn-haus",
+  "place": "bremen",
+  "lng": 8.8061486,
+  "lat": 53.0751707,
+  "bearing": 234.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/2191760",
+    "way/164333540",
+    "way/164333539"
+  ],
+  "wikidata": "Q318983"
+}

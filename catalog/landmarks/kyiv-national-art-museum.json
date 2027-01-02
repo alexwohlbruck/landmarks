@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-national-art-museum",
+  "name": "National Art Museum of Ukraine",
+  "model": "kyiv-national-art-museum",
+  "place": "kyiv",
+  "lng": 30.530778,
+  "lat": 50.449425,
+  "bearing": 145.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1189277",
+  "replaces": [
+    "way/62805191"
+  ]
+}

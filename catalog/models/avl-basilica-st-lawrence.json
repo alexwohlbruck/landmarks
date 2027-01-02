@@ -1,0 +1,93 @@
+{
+  "id": "avl-basilica-st-lawrence",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "basilica",
+    "dome",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Church of St. Lawrence",
+      "url": "https://www.flickr.com/photos/43943756@N07/7851211700",
+      "author": "Teemu008",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Basilica of St. Lawrence, Asheville NC",
+      "url": "https://www.flickr.com/photos/11381771@N04/3589767720",
+      "author": "Tim Brown Architecture",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Basilica of St. Lawrence, Asheville NC",
+      "url": "https://www.flickr.com/photos/11381771@N04/3589771158",
+      "author": "Tim Brown Architecture",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Basilica of St. Lawrence, Asheville NC",
+      "url": "https://www.flickr.com/photos/11381771@N04/3588961215",
+      "author": "Tim Brown Architecture",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Basilica of St. Lawrence, Rafael Guastavino, Asheville",
+      "url": "https://www.flickr.com/photos/11381771@N04/14941551240",
+      "author": "Tim Brown Architecture",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Basilica of Saint Lawrence Asheville 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_of_Saint_Lawrence_Asheville_1.jpg",
+      "author": "Stilfehler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Lawrence Basilica Asheville 2025d.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Lawrence_Basilica_Asheville_2025d.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Lawrence Basilica Asheville 2025e.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Lawrence_Basilica_Asheville_2025e.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Basilica of St. Lawrence, Asheville, NC (32870372438).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Basilica_of_St._Lawrence,_Asheville,_NC_(32870372438).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "The Basilica of St. Lawrence, Asheville, NC (46745741891).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Basilica_of_St._Lawrence,_Asheville,_NC_(46745741891).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/avl-basilica-st-lawrence.glb",
+  "source": "generators/avl-basilica-st-lawrence.ts",
+  "detail": "models/avl-basilica-st-lawrence.detail.glb",
+  "detailZoom": 16
+}

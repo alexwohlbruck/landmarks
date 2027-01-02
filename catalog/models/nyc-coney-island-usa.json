@@ -26,6 +26,25 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "John C. Westervelt",
+      "kind": "person",
+      "role": "architect of the building (1917)",
+      "url": "http://s-media.nyc.gov/agencies/lpc/lp/2410.pdf"
+    },
+    {
+      "name": "Marie Roberts",
+      "kind": "person",
+      "role": "artist of the sideshow banners (2011)",
+      "url": "https://open-source-gallery.org/marie-roberts/"
     }
   ],
   "references": [
@@ -46,8 +65,26 @@
       "url": "https://commons.wikimedia.org/wiki/File:Coney_Island_USA_east_sunny_jeh.jpg",
       "author": "Jim.henderson",
       "license": "CC0"
+    },
+    {
+      "title": "The Freak Bar",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Freak_Bar.jpg",
+      "author": "Lanagaballa7",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Childs Restaurant Building, designation report LP-2410",
+      "url": "http://s-media.nyc.gov/agencies/lpc/lp/2410.pdf",
+      "author": "New York City Landmarks Preservation Commission"
+    },
+    {
+      "title": "New Coney Island Freak Show Banners Pay Homage to Past",
+      "url": "https://amusingthezillion.com/2011/05/18/new-coney-island-freak-show-banners-pay-homage-to-past/",
+      "author": "Tricia Vita"
     }
   ],
   "file": "models/nyc-coney-island-usa.glb",
-  "source": "generators/nyc-coney-island-usa.ts"
+  "source": "generators/nyc-coney-island-usa.ts",
+  "detail": "models/nyc-coney-island-usa.detail.glb",
+  "detailZoom": 16
 }

@@ -6,6 +6,7 @@
   "lat": 40.7115445,
   "bearing": 128,
   "elevation": 0,
+  "fillHoles": true,
   "minzoom": 15,
   "wikidata": "Q2001751",
   "replaces": [

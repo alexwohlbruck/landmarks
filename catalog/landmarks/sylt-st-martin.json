@@ -1,0 +1,16 @@
+{
+  "id": "sylt-st-martin",
+  "name": "St. Martin",
+  "model": "sylt-st-martin",
+  "place": "sylt",
+  "lng": 8.4329,
+  "lat": 54.8678,
+  "bearing": 9.41,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/128503910",
+    "way/422147527"
+  ],
+  "wikidata": "Q1233179"
+}

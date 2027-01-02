@@ -1,12 +1,12 @@
 {
   "id": "nyc-tsx-broadway-screen",
-  "name": "TSX Broadway Screen",
+  "name": "The Square Screen",
   "model": "nyc-tsx-broadway-screen",
   "place": "times-square",
   "lng": -73.984604,
   "lat": 40.758994,
   "bearing": 29,
-  "elevation": 7.8,
+  "elevation": 4.5,
   "minzoom": 16,
   "replaces": []
 }

@@ -1,0 +1,15 @@
+{
+  "id": "kiel-leuchtturm-friedrichsort",
+  "name": "Leuchtturm Friedrichsort",
+  "model": "kiel-leuchtturm-friedrichsort",
+  "place": "kiel",
+  "lng": 10.193408,
+  "lat": 54.390542,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1821426",
+  "replaces": [
+    "way/317000893"
+  ]
+}

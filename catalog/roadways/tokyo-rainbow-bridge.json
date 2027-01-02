@@ -1,0 +1,110 @@
+{
+  "landmark": "tokyo-rainbow-bridge",
+  "datum": "NAVD88",
+  "source": null,
+  "roadways": [],
+  "unsurveyed": [
+    {
+      "kind": "road",
+      "layer": 3,
+      "ways": [4847509],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 3,
+      "ways": [4848756],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 3,
+      "ways": [4848879],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [4848887],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 4,
+      "ways": [4848889],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "rail",
+      "layer": 2,
+      "ways": [172368551],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "rail",
+      "layer": 3,
+      "ways": [275936305],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 4,
+      "ways": [820103843, 316305907],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 4,
+      "ways": [316305908],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 4,
+      "ways": [316305909],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 2,
+      "ways": [316305911],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "road",
+      "layer": 3,
+      "ways": [316305913],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 1,
+      "ways": [508040810],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 2,
+      "ways": [508040811],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "path",
+      "layer": 2,
+      "ways": [508040812],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "rail",
+      "layer": 3,
+      "ways": [749205417],
+      "why": "no 3DEP point cloud"
+    },
+    {
+      "kind": "rail",
+      "layer": 2,
+      "ways": [749205421],
+      "why": "no 3DEP point cloud"
+    }
+  ]
+}

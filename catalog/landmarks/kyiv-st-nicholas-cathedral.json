@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-st-nicholas-cathedral",
+  "name": "St. Nicholas Roman Catholic Cathedral",
+  "model": "kyiv-st-nicholas-cathedral",
+  "place": "kyiv",
+  "lng": 30.5176138,
+  "lat": 50.4268893,
+  "bearing": 69.46,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1907145",
+  "replaces": [
+    "way/52572573"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "bremen-roselius-haus",
+  "file": "models/bremen-roselius-haus.glb",
+  "source": "generators/bremen-roselius-haus.ts",
+  "detail": "models/bremen-roselius-haus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "renaissance",
+    "stepped-gable",
+    "boettcherstrasse"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Merchant's house of 1588 in Böttcherstraße, Bremen, with a stepped brick gable, rows of shuttered windows and a carved stone portal, now a museum of older art.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Roseliushaus - LfD1501 - jh15.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Roseliushaus_-_LfD1501_-_jh15.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Böttcherstraße, das Roseliushaus.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Böttcherstraße,_das_Roseliushaus.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Roselius- Haus.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Roselius-_Haus.JPG",
+      "author": "Kiwi05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Boettcherstr image 0038.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstr_image_0038.jpg",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Boettcherstr image 0043.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstr_image_0043.jpg",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Boettcherstr image 0044.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstr_image_0044.JPG",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Boettcherstr image 0048.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstr_image_0048.jpg",
+      "author": "Rami Tarawneh",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Bremen, Böttcherstraße, Ludwig-Roselius-Museum -- 2021 -- 6406.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Böttcherstraße,_Ludwig-Roselius-Museum_--_2021_--_6406.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Boettcherstrasse08b.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Boettcherstrasse08b.jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Bremen bei Nacht - Böttcherstrasse (03).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen_bei_Nacht_-_Böttcherstrasse_(03).jpg",
+      "author": "Jürgen Howaldt",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Court between Glockenspiel House and Ludwig Roselius Museum at Böttcherstraße.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Court_between_Glockenspiel_House_and_Ludwig_Roselius_Museum_at_Böttcherstraße.jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick auf das Paula Modersohn-Becker Museum aus der Böttcherstraße.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_auf_das_Paula_Modersohn-Becker_Museum_aus_der_Böttcherstraße.jpg",
+      "author": "PMBM",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Altstadt, Bremen, Germany - panoramio (35).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt,_Bremen,_Germany_-_panoramio_(35).jpg",
+      "author": "Aaron Zhu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Edificios de la Böttcherstraße.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Edificios_de_la_Böttcherstraße.jpg",
+      "author": "Günther Schreiner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Böttcherstraße2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Böttcherstraße2.jpg",
+      "author": "Xocolatl",
+      "license": "Public Domain"
+    },
+    {
+      "title": "Paula Modersohn-Becker Museum - Terasse jh15.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paula_Modersohn-Becker_Museum_-_Terasse_jh15.jpg",
+      "author": "Godewind",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View of Böttcherstraße in Bremen (01).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Böttcherstraße_in_Bremen_(01).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bremen, Böttcherstraße, das Paula Modersohn-Becker Museum.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bremen,_Böttcherstraße,_das_Paula_Modersohn-Becker_Museum.JPG",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "LoD2 building model",
+      "url": "https://gdi2.geo.bremen.de/inspire/download/LoD/data/LOD2_CITYGML_HB.zip",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOP20 orthophoto 2023",
+      "url": "https://geodienste.bremen.de/wms_dop20_2023",
+      "author": "Landesamt GeoInformation Bremen",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

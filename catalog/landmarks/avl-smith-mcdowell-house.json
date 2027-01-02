@@ -1,0 +1,15 @@
+{
+  "id": "avl-smith-mcdowell-house",
+  "name": "Smith-McDowell House",
+  "model": "avl-smith-mcdowell-house",
+  "lng": -82.555142,
+  "lat": 35.571987,
+  "bearing": -10.05,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "asheville-area",
+  "wikidata": "Q7544924",
+  "replaces": [
+    "way/237755420"
+  ]
+}

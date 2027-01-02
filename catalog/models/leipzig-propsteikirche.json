@@ -1,0 +1,129 @@
+{
+  "id": "leipzig-propsteikirche",
+  "file": "models/leipzig-propsteikirche.glb",
+  "source": "generators/leipzig-propsteikirche.ts",
+  "detail": "models/leipzig-propsteikirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "contemporary",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Schulz und Schulz Architekten",
+      "kind": "organization",
+      "role": "architect of the building (competition 2009, built 2013-2015)",
+      "url": "https://de.wikipedia.org/wiki/Schulz_und_Schulz_Architekten"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Propsteikirche St. Trinitatis 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Propsteikirche_St._Trinitatis_01.jpg",
+      "author": "Architraveller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Propsteikirche St. Trinitatis 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Propsteikirche_St._Trinitatis_02.jpg",
+      "author": "Architraveller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Propsteikirche St. Trinitatis 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Propsteikirche_St._Trinitatis_03.jpg",
+      "author": "Architraveller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Propsteikirche St. Trinitatis 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Propsteikirche_St._Trinitatis_05.jpg",
+      "author": "Architraveller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Propsteikirche St. Trinitatis 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Propsteikirche_St._Trinitatis_08.jpg",
+      "author": "Architraveller",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 33 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_33_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Propsteikirche St. Trinitatis in Leipzig, the courtyard",
+      "url": "https://commons.wikimedia.org/wiki/File:Propsteikirche_St._Trinitatis_in_Leipzig,_the_courtyard.jpg",
+      "author": "Robert von Oliva",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Lzg. Neue Propsteik. Nonnenmühlg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lzg._Neue_Propsteik._Nonnenm%C3%BChlg.jpg",
+      "author": "Martin Geisler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lzg. Zwei Türme",
+      "url": "https://commons.wikimedia.org/wiki/File:Lzg._Zwei_T%C3%BCrme.jpg",
+      "author": "Martin Geisler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "St. Trinitatis Lzg. Namenszug",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Trinitatis_Lzg._Namenszug.jpg",
+      "author": "Martin Geisler",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Katholische Propstei St. Trinitatis (Leipzig)",
+      "url": "https://commons.wikimedia.org/wiki/File:Katholische_Propstei_St._Trinitatis_(Leipzig).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Katholische Propstei St. Trinitatis",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Katholische_Propstei_St._Trinitatis.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Leipzig - Martin-Luther-Ring - Propsteikirche 02 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Martin-Luther-Ring_-_Propsteikirche_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Propsteikirche St. Trinitatis (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Propsteikirche_St._Trinitatis",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "wikidata": "Q19297177"
+}

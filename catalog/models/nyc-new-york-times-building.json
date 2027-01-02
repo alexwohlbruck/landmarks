@@ -19,8 +19,112 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Renzo Piano Building Workshop",
+      "kind": "organization",
+      "role": "architect of the building (2007)",
+      "url": "https://www.rpbw.com/project/the-new-york-times-building"
+    },
+    {
+      "name": "FXFOWLE Architects",
+      "kind": "organization",
+      "role": "architect of the building (2007)",
+      "url": "https://en.wikipedia.org/wiki/FXCollaborative"
+    },
+    {
+      "name": "Michael Bierut",
+      "kind": "person",
+      "role": "designer of the sign on Eighth Avenue (Pentagram)",
+      "url": "https://en.wikipedia.org/wiki/Michael_Bierut"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "New York Times Building - New York Times Logo (48193455772).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Times_Building_-_New_York_Times_Logo_(48193455772).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "New York Times Building - Bottom Portion (48193462432).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Times_Building_-_Bottom_Portion_(48193462432).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2024-06-17 10 01 23 The front of the New York Times Building along 8th Avenue in Manhattan, New York City, New York.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-06-17_10_01_23_The_front_of_the_New_York_Times_Building_along_8th_Avenue_in_Manhattan,_New_York_City,_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The New York Times-2023.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_New_York_Times-2023.jpg",
+      "author": "Alberto-g-rovi",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "West side of Manhattan from Hudson Commons (The New York Times Building).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:West_side_of_Manhattan_from_Hudson_Commons_(The_New_York_Times_Building).jpg",
+      "author": "Rhododendrites",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New York Times building, as seen from the Empire State Building Observatory.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Times_building,_as_seen_from_the_Empire_State_Building_Observatory.jpg",
+      "author": "Francisco Seoane Perez",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "New York Times building.png",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Times_building.png",
+      "author": "Defears",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The New York Times Building at sunset, 2021-09-30.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_New_York_Times_Building_at_sunset,_2021-09-30.jpg",
+      "author": "Jdforrester",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "New York Times Building 0210.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Times_Building_0210.JPG",
+      "author": "Jleon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "TheNewYorkTimesTower-RenzoPiano-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TheNewYorkTimesTower-RenzoPiano-1.jpg",
+      "author": "Cebete",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The New York Times (2499903005).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_New_York_Times_(2499903005).jpg",
+      "author": "Michal Osmenda",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "The New York Times Building (architects, sign)",
+      "url": "https://en.wikipedia.org/wiki/The_New_York_Times_Building"
+    }
+  ],
+  "detail": "models/nyc-new-york-times-building.detail.glb",
+  "detailZoom": 16
 }

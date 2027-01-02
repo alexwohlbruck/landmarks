@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-messeturm",
+  "name": "Messeturm Leipzig",
+  "model": "leipzig-messeturm",
+  "place": "leipzig",
+  "lng": 12.394699,
+  "lat": 51.396725,
+  "bearing": 7.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1924221",
+  "replaces": [
+    "way/187411292"
+  ]
+}

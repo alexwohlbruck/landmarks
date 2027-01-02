@@ -1,0 +1,22 @@
+{
+  "id": "dortmund-naturmuseum",
+  "name": "Naturmuseum Dortmund",
+  "model": "dortmund-naturmuseum",
+  "place": "dortmund",
+  "lng": 7.45795,
+  "lat": 51.53586,
+  "bearing": 332.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/25405572",
+    "way/507849105",
+    "way/507849109",
+    "way/507849111",
+    "way/507849113",
+    "way/904171437",
+    "way/904171438",
+    "way/934096135"
+  ],
+  "wikidata": "Q1954663"
+}

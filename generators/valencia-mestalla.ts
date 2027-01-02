@@ -83,12 +83,12 @@
  * open photo of it today); no fourth ramp tower is mapped at the north-west
  * corner; the black lettering in the seats is left out; the stands' depths
  * follow the outline (the east stand is the deepest).
- * Night: the gantries' lamps are `lamp`; the slabs' undersides and the
+ * Night: the gantries' lamps are `neon-floodlight`; the slabs' undersides and the
  * facade are floodlit; the ground-floor glazing and the upper
  * lattice screen (lit from the concourses behind it) are `window`.
  */
 import { Part, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 import { band, ring, bar, cyl, annulus, rrect, writeLods, type XY } from './milan-san-siro'
 import { face, rayHit, vlerp } from './seoul-world-cup-stadium'
 
@@ -244,7 +244,7 @@ function build(detail: boolean) {
     { part: white, material: finish('mestalla-white', 0xeeeeea) },
     { part: roof, material: finish('mestalla-roof', 0x5c6168) },
     { part: win, material: { ...PALETTE.window, color: 0x6c7782 } },
-    { part: lamp, material: finish('lamp-floodlight', 0xd9dde0) },
+    { part: lamp, material: FLOODLIGHT },
   ]
 }
 

@@ -1,0 +1,124 @@
+{
+  "id": "leipzig-heilandskirche",
+  "file": "models/leipzig-heilandskirche.glb",
+  "source": "generators/leipzig-heilandskirche.ts",
+  "detail": "models/leipzig-heilandskirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic-revival",
+    "brick",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Johannes Otzen",
+      "kind": "person",
+      "role": "architect (1886-1888)",
+      "url": "https://de.wikipedia.org/wiki/Johannes_Otzen"
+    }
+  ],
+  "references": [
+    {
+      "title": "071214KircheZeignerallee",
+      "url": "https://commons.wikimedia.org/wiki/File:071214KircheZeignerallee.jpg",
+      "author": "Uwe Pilz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DJI 0258 Kopie",
+      "url": "https://commons.wikimedia.org/wiki/File:DJI_0258_Kopie.jpg",
+      "author": "Nikikau",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Die Kirche in Leipzig-Plagwitz (B. Strassberger, 1896)",
+      "url": "https://commons.wikimedia.org/wiki/File:Die_Kirche_in_Leipzig-Plagwitz_(B._Strassberger,_1896).jpg",
+      "author": "Bruno Heinrich Straßberger",
+      "license": "Public domain"
+    },
+    {
+      "title": "Heiki2020 Foto",
+      "url": "https://commons.wikimedia.org/wiki/File:Heiki2020_Foto.jpg",
+      "author": "Nikikau",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heilandskirche Leipzig (28530748681)",
+      "url": "https://commons.wikimedia.org/wiki/File:Heilandskirche_Leipzig_(28530748681).jpg",
+      "author": "Visions of Domino",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Heilandskirche SusiOsuki",
+      "url": "https://commons.wikimedia.org/wiki/File:Heilandskirche_SusiOsuki.JPG",
+      "author": "SusiOsuki",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Heilandskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Heilandskirche.JPG",
+      "author": "Fotograf A. D. Richter",
+      "license": "Public domain"
+    },
+    {
+      "title": "Leipzig Plagwitz Heilandskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Plagwitz_Heilandskirche.jpg",
+      "author": "ALoK at German Wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig, Heilandskirche-20161112-001",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Heilandskirche-20161112-001.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Plagwitz, der Turm der Heilandskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Plagwitz,_der_Turm_der_Heilandskirche.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "LeipzigWeißenfStr",
+      "url": "https://commons.wikimedia.org/wiki/File:LeipzigWei%C3%9FenfStr.JPG",
+      "author": "Jwaller",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Weißenfelser Straße in Leipzig mit Blick auf den Turm der Heilandskirche -Ostsüdostansicht- September 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fenfelser_Stra%C3%9Fe_in_Leipzig_mit_Blick_auf_den_Turm_der_Heilandskirche_-Osts%C3%BCdostansicht-_September_2024.jpg",
+      "author": "Cmuelle8",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Heilandskirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Heilandskirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2, DOM1, DGM1 and orthophoto of Saxony",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "wikidata": "Q1260896"
+}

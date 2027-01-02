@@ -1,0 +1,17 @@
+{
+  "id": "dur-wallace-wade",
+  "name": "Wallace Wade Stadium",
+  "model": "dur-wallace-wade",
+  "place": "durham-area",
+  "lng": -78.94203,
+  "lat": 35.99541,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q3565475",
+  "replaces": [
+    "way/625303137",
+    "way/625303138",
+    "way/1156778407"
+  ]
+}

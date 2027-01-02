@@ -1,0 +1,15 @@
+{
+  "id": "gso-carolina-theatre",
+  "name": "Carolina Theatre",
+  "model": "gso-carolina-theatre",
+  "place": "greensboro-area",
+  "lng": -79.79224,
+  "lat": 36.069768,
+  "bearing": 3.46,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/208202822"
+  ],
+  "wikidata": "Q5044903"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sylt-arche-wattenmeer",
+  "name": "Arche Wattenmeer",
+  "model": "sylt-arche-wattenmeer",
+  "place": "sylt",
+  "lng": 8.286433,
+  "lat": 54.763224,
+  "bearing": 10.03,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/159636109",
+    "way/159636106"
+  ],
+  "wikidata": "Q15106716"
+}

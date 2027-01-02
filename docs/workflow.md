@@ -159,7 +159,7 @@ merges:
     "reviewStatus": "unreviewed",
     "credits": [
       { "name": "Alex Wohlbruck", "kind": "person", "github": "alexwohlbruck", "role": "creator" },
-      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.5", "role": "procedural modeling" }
+      { "name": "Claude", "kind": "ai", "model": "Claude Opus 5.6", "role": "procedural modeling" }
     ]
   },
   "landmark": {
@@ -216,7 +216,7 @@ For each model:
    symmetry, and anything poking past an edge. Name what differs.
 4. Check the 200 px and 80 px views. The identifying features must survive
    at 80 px.
-5. Check the budget: `bun tools/glb-stats.ts <id>` (at most 6 materials,
+5. Check the budget: `bun tools/glb-stats.ts <id>` (at most 6 materials, or 7 with a light,
    5,000 triangles or 6,500 for complex models, 250 KB, lowest point y = 0).
 6. Check the placement: anchor, bearing, `replaces` against
    `tools/osm.py buildings`, elevation, and explicit place/parent references.
@@ -368,6 +368,8 @@ Barrelman imports the release; Parchment draws what Barrelman serves.
 
 - **Barrelman 0.10.5 or later** is needed for `elevation`. Older versions
   import every landmark at elevation 0.
+- **Barrelman 0.10.107 or later** is needed for `fillHoles`, and a map that
+  reads it. Older ones stand the model at the bottom of the hole.
 - New models need no Barrelman release. When a change to Barrelman itself is
   about landmarks, its release bumps only the patch number (0.10.5 to
   0.10.6).
@@ -405,6 +407,8 @@ release host.
 | `python3 tools/lidar.py find\|grid` | USGS 3DEP lidar: datasets at a point; height grid |
 | `python3 tools/lidar_frame.py` | Read a lidar grid in a model's turned frame |
 | `python3 tools/bridge_ele.py measure\|osc` | Lidar roadway heights along a bridge's ways; an osmChange adding `ele` ([`bridge-heights.md`](bridge-heights.md)) |
+| `python3 tools/bridge_roadway.py <id>`, then `bun tools/roadways.ts <id> --write` | A bridge's roadway profile from lidar, and whether its model stands in the way of it ([`bridge-heights.md`](bridge-heights.md)) |
+| `python3 tools/interchange_survey.py <id> <w,s,e,n>` | The heights of every road of an interchange from lidar, as a file for Barrelman's "Build Interchanges" |
 | `bun tools/terrain.ts grid\|check` | The map's terrain (Mapterhorn) in a model's frame; tops it buries |
 | `python3 tools/usgs.py naip\|dem` | NAIP aerial; bare-earth ground table |
 | `python3 tools/lacounty.py buildings\|dsm` | LA County lidar footprints and surface model |

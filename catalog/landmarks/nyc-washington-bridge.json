@@ -1,0 +1,15 @@
+{
+  "id": "nyc-washington-bridge",
+  "name": "Washington Bridge",
+  "model": "nyc-washington-bridge",
+  "lng": -73.9269194,
+  "lat": 40.846331,
+  "bearing": 120.87,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2550421",
+  "replaces": [
+    "way/393737880"
+  ],
+  "place": "new-york-area"
+}

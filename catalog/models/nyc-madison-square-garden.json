@@ -19,8 +19,141 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Charles Luckman Associates",
+      "kind": "organization",
+      "role": "architect of the building (1968)",
+      "url": "https://en.wikipedia.org/wiki/Charles_Luckman"
+    },
+    {
+      "name": "Brisbin Brook Beynon Architects",
+      "kind": "organization",
+      "role": "architect of the renovation (2011-13)"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Madison Square Garden, October 2025.jpg",
+      "author": "TheCatalyst31",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden,_October_2025.jpg"
+    },
+    {
+      "title": "2024-05-20 16 39 50 The north side of Madison Square Garden (top) and Pennsylvania Station (bottom) with the Empire State Building visible on the left in Manhattan, New York City, New York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-05-20_16_39_50_The_north_side_of_Madison_Square_Garden_(top)_and_Pennsylvania_Station_(bottom)_with_the_Empire_State_Building_visible_on_the_left_in_Manhattan,_New_York_City,_New_York.jpg"
+    },
+    {
+      "title": "2025-05-14-Madison-Square-Garden.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2025-05-14-Madison-Square-Garden.jpg"
+    },
+    {
+      "title": "Madison Square Garden (MSG) - Full (48124330357).jpg",
+      "author": "Ajay Suresh",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_(MSG)_-_Full_(48124330357).jpg"
+    },
+    {
+      "title": "Exterior of Madison Square Garden during Donald Trump rally, 8th Avenue, Manhattan (October 27, 2024) 04.jpg",
+      "author": "Deans Charbal",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Madison_Square_Garden_during_Donald_Trump_rally,_8th_Avenue,_Manhattan_(October_27,_2024)_04.jpg"
+    },
+    {
+      "title": "Exterior of Madison Square Garden during Donald Trump rally, 8th Avenue, Manhattan (October 27, 2024) 09.jpg",
+      "author": "Deans Charbal",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Madison_Square_Garden_during_Donald_Trump_rally,_8th_Avenue,_Manhattan_(October_27,_2024)_09.jpg"
+    },
+    {
+      "title": "Madison Square Garden 2026.jpg",
+      "author": "Antony-22",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_2026.jpg"
+    },
+    {
+      "title": "MadisonSquareGarden2024.jpg",
+      "author": "SebastianJFromTheBurg",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:MadisonSquareGarden2024.jpg"
+    },
+    {
+      "title": "Outside the Madison Square Garden 20261001.jpg",
+      "author": "VynedJ",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_the_Madison_Square_Garden_20261001.jpg"
+    },
+    {
+      "title": "New York Penn station Madison Square Garden SW entrance September 2025.jpg",
+      "author": "4300streetcar",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Penn_station_Madison_Square_Garden_SW_entrance_September_2025.jpg"
+    },
+    {
+      "title": "Madison Square Garden Penn Station 7th Ave Entrance 2024.jpg",
+      "author": "Richiekim",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_Penn_Station_7th_Ave_Entrance_2024.jpg"
+    },
+    {
+      "title": "Madison Square Garden (50925690862).jpg",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_(50925690862).jpg"
+    },
+    {
+      "title": "MSG With Hudson Yards (50924874613).jpg",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:MSG_With_Hudson_Yards_(50924874613).jpg"
+    },
+    {
+      "title": "Infosys Theater at Madison Square Garden",
+      "author": "Ajay Suresh",
+      "license": "CC BY 4.0",
+      "url": "https://www.flickr.com/photos/ajay_suresh/55558113244/"
+    },
+    {
+      "title": "Empire State & MSG",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0",
+      "url": "https://www.flickr.com/photos/edenpictures/54581627039/"
+    },
+    {
+      "title": "Penn Plaza",
+      "author": "Eden, Janine and Jim",
+      "license": "CC BY 2.0",
+      "url": "https://www.flickr.com/photos/edenpictures/49392549626/"
+    },
+    {
+      "title": "USGS NAIP orthophotos",
+      "author": "USGS / USDA",
+      "license": "Public domain",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity",
+      "author": "USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program"
+    },
+    {
+      "title": "Madison Square Garden (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Madison_Square_Garden"
+    }
+  ],
+  "detail": "models/nyc-madison-square-garden.detail.glb",
+  "detailZoom": 16
 }

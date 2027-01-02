@@ -1,0 +1,86 @@
+{
+  "id": "sylt-naturgewalten",
+  "file": "models/sylt-naturgewalten.glb",
+  "source": "generators/sylt-naturgewalten.ts",
+  "detail": "models/sylt-naturgewalten.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "science-centre",
+    "modern",
+    "blue"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Architekturbüro Johannsen und Fuchs",
+      "kind": "organization",
+      "role": "architects of the building (2008)",
+      "url": "https://www.jo-fu.de/de/ueber-uns.php"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "20170409 xl P1100473cut-Erlebniszentrum-Naturgewalten-List-Sylt",
+      "url": "https://commons.wikimedia.org/wiki/File:20170409_xl_P1100473cut-Erlebniszentrum-Naturgewalten-List-Sylt.jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20170409 xl P1100497-Erlebniszentrum-Naturgewalten-List-Sylt",
+      "url": "https://commons.wikimedia.org/wiki/File:20170409_xl_P1100497-Erlebniszentrum-Naturgewalten-List-Sylt.jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Erlebniszentrum Naturgewalten Sylt",
+      "url": "https://commons.wikimedia.org/wiki/File:Erlebniszentrum_Naturgewalten_Sylt.jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "List auf Sylt 2012 PD 01",
+      "url": "https://commons.wikimedia.org/wiki/File:List_auf_Sylt_2012_PD_01.JPG",
+      "author": "Bin im Garten",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "List auf Sylt 2012 PD 02",
+      "url": "https://commons.wikimedia.org/wiki/File:List_auf_Sylt_2012_PD_02.JPG",
+      "author": "Bin im Garten",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Erlebniszentrum Sylt Siding 25-250 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Erlebniszentrum_Sylt_Siding_25-250_3.jpg",
+      "author": "MundK",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Architektur- und Energiekonzept (architects, building period)",
+      "url": "https://naturgewalten-sylt.de/wp-content/uploads/2016/01/architektur_und_energiekonzept-1.pdf",
+      "author": "Erlebniszentrum Naturgewalten"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-st-cyrils-church",
+  "name": "St. Cyril's Church",
+  "model": "kyiv-st-cyrils-church",
+  "place": "kyiv",
+  "lng": 30.4720004,
+  "lat": 50.4834928,
+  "bearing": 316,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2660180",
+  "replaces": [
+    "way/31835025"
+  ]
+}

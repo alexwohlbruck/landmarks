@@ -538,7 +538,9 @@ function buildT1(detail: boolean) {
 
   // --- the apron level of the whole outline (pier, gate stubs, link, centre)
   ringWalls(M.panel, T1_OUTLINE, 0, PIER.base)
-  holeWalls(M.panel, T1_COURT, 0, 15)
+  // the court's walls: panel at the foot and the fascia, the link's glass between
+  holeWalls(M.panel, T1_COURT, 0, PIER.base)
+  holeWalls(M.panel, T1_COURT, 14, 15)
   const inPier = (q: XY) => q[0] > PIER.x0 - 0.5 && q[0] < PIER.x1 + 0.5 && q[1] > PIER.y0 - 0.6 && q[1] < PIER.y1 + 0.6
   capStubs(M.roof, T1_OUTLINE, PIER.base, (q) => inPier(q) || (q[0] > -110 && q[0] < 136 && q[1] > -55) || (q[0] > -66 && q[0] < 29 && q[1] < -94))
 
@@ -554,7 +556,7 @@ function buildT1(detail: boolean) {
   glassWalls(M, pw, PIER.base, () => PIER.eave - 0.9, detail ? 6 : 60, detail ? 6.4 : 0)
   pierVault(M, PIER.x0, PIER.x1, PIER.y0, PIER.y1, PIER.eave, PIER.crown, 4.5, detail ? 12 : 6, undefined, [true, true], 22)
   // gate holdroom windows on the apron level
-  bands(M.win, pw, 1.4, 4.6, 12, 4)
+  bands(M.win, pw, 1.4, 4.6, 12, 4, 0.36) // the outline's wall runs up to 30 cm outside the pier's line
 
   // --- the pier centre ("KLIA PTC+Tower.jpg"): a glazed block whose roof
   // sweeps up from both sides into two pointed tips beside a central

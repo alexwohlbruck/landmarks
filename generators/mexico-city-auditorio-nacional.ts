@@ -164,7 +164,8 @@ extrude(conc, clipBelow(OUT, 30), ZP, 18)
 // ---- The hall: a tall drum, clad in grey glass and metal panels above the
 // lobby roof, rising well above the portico (photos 4-6). ----
 extrude(conc, FAN, ZP, ZC)
-extrude(clad, FAN, ZC, ZH - 0.6, undefined, { caps: [false, false] })
+// (cut where the joints are, so the two never share a face)
+for (const [z0, z1] of [[ZC, 31.5], [32, 35.5], [36, ZH - 0.6]]) extrude(clad, FAN, z0, z1, undefined, { caps: [false, false] })
 // Two slim horizontal joints in the cladding, so the drum reads as panels.
 for (const z of [31.5, 35.5]) extrude(roof, FAN.map(([x, y]) => [x, y] as XY), z, z + 0.5, undefined, { caps: [false, false] })
 prism(roof, FAN, ZH - 0.6, ZH, 0.4)

@@ -1,0 +1,125 @@
+{
+  "id": "stuttgart-johanneskirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic-revival",
+    "tower",
+    "protestant",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The neo-Gothic Protestant church by Christian Friedrich von Leins (1864 to 1876) on a spit in the Feuersee, whose war-damaged spire was never rebuilt, leaving the tower to end in a flat platform with an openwork parapet.",
+  "detail": "models/stuttgart-johanneskirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM1, DGM1, DOP20",
+      "url": "https://opengeodata.lgl-bw.de",
+      "author": "LGL-BW (2026), www.lgl-bw.de",
+      "license": "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+    },
+    {
+      "title": "St John's Church, Stuttgart (15643365584)",
+      "url": "https://commons.wikimedia.org/wiki/File:St_John's_Church,_Stuttgart_(15643365584).jpg",
+      "author": "Filip Maljković from Pancevo, Serbia",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Turm der Johanneskirche am Feuersee",
+      "url": "https://commons.wikimedia.org/wiki/File:Turm_der_Johanneskirche_am_Feuersee.jpg",
+      "author": "Stfp",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Johanneskirche Stuttgart Portal",
+      "url": "https://commons.wikimedia.org/wiki/File:Johanneskirche_Stuttgart_Portal.jpg",
+      "author": "Laserlicht",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Evang. Johanneskirche Stuttgart, von der Johannesstraße aus gesehen",
+      "url": "https://commons.wikimedia.org/wiki/File:Evang._Johanneskirche_Stuttgart,_von_der_Johannesstra%C3%9Fe_aus_gesehen.JPG",
+      "author": "Bear62",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "20170503 Stuttgart - Johanneskirche NO-Fassade",
+      "url": "https://commons.wikimedia.org/wiki/File:20170503_Stuttgart_-_Johanneskirche_NO-Fassade.jpg",
+      "author": "Zinnmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart dom1",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_dom1.JPG",
+      "author": "LeonSiPL",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Stuttgart dom2",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_dom2.JPG",
+      "author": "LeonSiPL",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Stuttgart - West - Johanneskirche - Ansicht von SSW im Mai (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_West_-_Johanneskirche_-_Ansicht_von_SSW_im_Mai_(1).jpg",
+      "author": "Roman Eisele",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart - West - Johanneskirche - Ansicht von OSO mit See quer",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_West_-_Johanneskirche_-_Ansicht_von_OSO_mit_See_quer.jpg",
+      "author": "Roman Eisele",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Johanneskirche Stuttgart Außenansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Johanneskirche_Stuttgart_Au%C3%9Fenansicht.jpg",
+      "author": "Laserlicht",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Johanneskirche Stuttgart Gotische Verzierung",
+      "url": "https://commons.wikimedia.org/wiki/File:Johanneskirche_Stuttgart_Gotische_Verzierung.jpg",
+      "author": "Laserlicht",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stuttgart - West - Johanneskirche - Chorschluss - Maßwerk-Fenster über östl. Eingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Stuttgart_-_West_-_Johanneskirche_-_Chorschluss_-_Ma%C3%9Fwerk-Fenster_%C3%BCber_%C3%B6stl._Eingang.jpg",
+      "author": "Roman Eisele",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Johanneskirche Night",
+      "url": "https://commons.wikimedia.org/wiki/File:Johanneskirche_Night.jpg",
+      "author": "Elkabubi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Johanneskirche am Feuersee - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Johanneskirche_am_Feuersee_-_panoramio.jpg",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "file": "models/stuttgart-johanneskirche.glb",
+  "source": "generators/stuttgart-johanneskirche.ts"
+}

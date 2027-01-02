@@ -12,8 +12,19 @@
  * hung from an arm's tip on chains. When it runs, the star climbs the mast
  * and turns, and the seats fly out. At rest (and in every overhead image),
  * the star sits low on the mast with the seats hanging down to the
- * platform. That rest pose is what is drawn; the star and its seats are their
- * own node, so they can be animated later.
+ * platform. That rest pose is frame 0.
+ *
+ * It moves (see "Animation" in STYLE.md), one ride in 60 s: it stands 4 s,
+ * the star climbs 18.5 m to just under the crown, turns there and comes down
+ * again. The tower itself turns with the star, as Zamperla says of this type
+ * (Vertical Swing, 2007: "the entire tower", at up to 12 rpm; Coasterpedia
+ * names the Flyer as one); the housing at the foot stands still. Drawn at
+ * 10.6 rpm, 7 turns, anticlockwise from above, the way the seats face. Each
+ * seat hangs from its arm's tip and swings out as far as that speed throws
+ * it, 54 degrees, about as in the 2011 and 2023 photos (the 2023 pair also
+ * shows the way round: the near side moves to the right, riders first). Estimated: the speed
+ * in use, the climb and its time (a real ride is longer), and that all seats
+ * swing alike.
  *
  * Evidence and what rests on it:
  *   position: USGS lidar (NY_NewYorkCity, flown 2017), the mast's top cells
@@ -52,8 +63,9 @@
  * the star's exact rest height; the seat count (14, one per arm, from the
  * orthophoto).
  */
-import { Part, cross, sub, writeGlb, type NodeSpec, type V3 } from './mesh'
+import { Part, cross, sub, writeGlb, type ChannelSpec, type NodeSpec, type V3 } from './mesh'
 import { finish } from './palette'
+import { about, flungOut, keyTimes, pace, smooth, topRate, turned } from './ride-motion'
 
 export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 export const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k]
@@ -109,11 +121,12 @@ const STAR_Z = 5.6          // hub centre at rest (lidar ring mean 6.3 at the ar
 const ARMS = 14, ARM_R = 6.2, TIP_RISE = 0.9
 const SEAT_Z = 0.35         // seat pan underside, at rest on the platform
 
-const mast = new Part(), crown = new Part()
-const starCream = new Part(), seats = new Part(), chains = new Part()
+const base = new Part(), mast = new Part(), crown = new Part()
+const starCream = new Part()
+const swings: { hinge: V3; axis: V3; seat: Part; chain: Part }[] = []
 
 // The base housing and the mast: a square shaft tapering from 1.3 m to 0.95 m.
-prism(mast, 0, 0, 0, 1.4, 2.0, 1.8, 8, Math.PI / 8)
+prism(base, 0, 0, 0, 1.4, 2.0, 1.8, 8, Math.PI / 8)
 {
   const sq = (z: number, h: number): V3[] => [[h, h, z], [-h, h, z], [-h, -h, z], [h, -h, z]]
   const rings = [sq(1.4, 0.65), sq(MAST_TOP, 0.48)]
@@ -128,10 +141,10 @@ prism(crown, 0, 0, MAST_TOP + 1.3, MAST_TOP + 1.5, 1.0, 0.6, 12)
 sphere(crown, [0, 0, MAST_TOP + 2.0], 0.55, 10, 5)
 prism(crown, 0, 0, MAST_TOP + 2.4, TOP, 0.12, 0.02, 6)
 
-// ------------------------------------------- the star and seats (its node) ---
-// Authored in place. The node's pivot is the foot of the mast, on its axis:
-// the star turns about that axis and climbs along it, so no offset is needed
-// (and the model's lowest point stays at y = 0 in every reader).
+// ------------------------------------------------------ the star and seats ---
+// The star is authored in place: it climbs along the mast's axis, so its
+// node needs no offset. Each swing is authored about its hinge at the arm's
+// tip, and tips outward about the axis along the way it travels.
 const Z = STAR_Z
 prism(starCream, 0, 0, Z - 0.8, Z + 0.8, 1.05, 1.05, 14)
 prism(starCream, 0, 0, Z + 0.8, Z + 2.2, 1.05, 0.62, 14)
@@ -144,7 +157,9 @@ for (let k = 0; k < ARMS; k++) {
   // The seat: a double seat facing along the turn, hanging below the tip.
   const tz = Z + TIP_RISE - 0.2, sz = SEAT_Z
   const tang: V3 = [-s, c, 0], out: V3 = [c, s, 0]
-  const at = (u: number, v: number, z: number): V3 => add(add(mul(out, ARM_R + u), mul(tang, v)), [0, 0, z])
+  const at = (u: number, v: number, z: number): V3 => add(add(mul(out, u), mul(tang, v)), [0, 0, z - tz])
+  const seats = new Part(), chains = new Part()
+  swings.push({ hinge: [ARM_R * c, ARM_R * s, tz], axis: [s, -c, 0], seat: seats, chain: chains })
   const box = (u0: number, u1: number, v0: number, v1: number, z0: number, z1: number) => {
     const ring = (z: number) => [at(u1, v1, z), at(u0, v1, z), at(u0, v0, z), at(u1, v0, z)]
     seats.loft([ring(z0), ring(z1)])
@@ -153,7 +168,7 @@ for (let k = 0; k < ARMS; k++) {
   }
   box(-0.6, 0.6, -0.35, 0.3, sz, sz + 0.45)          // the pan
   box(-0.6, 0.6, -0.45, -0.25, sz + 0.45, sz + 1.25)  // the back
-  for (const u of [-0.5, 0.5]) beam(chains, at(u * 0.6, 0, tz), at(u, -0.05, sz + 0.45), 0.09)
+  for (const u of [-0.5, 0.5]) beam(chains, at(u * 0.1, 0, tz + 0.15), at(u, -0.05, sz + 0.45), 0.09) // both from the arm's very tip
 }
 
 // ------------------------------------------------------------------ output ---
@@ -161,27 +176,38 @@ for (let k = 0; k < ARMS; k++) {
 if (import.meta.main) {
   const cream = finish('flyer-cream', 0xe9ddb4)
   const parts = [
-    { part: mast, material: cream },
-    { part: crown, material: finish('neon-flyer-crown', 0xd9b24c) },
+    { part: base, material: cream },
   ]
-  const nodes: NodeSpec[] = [{
-    name: 'star',
-    parts: [
-      { part: starCream, material: cream },
-      { part: seats, material: finish('flyer-seat-red', 0xc9483f) },
-      { part: chains, material: finish('flyer-chain', 0x8d8f93) },
-    ],
-  }]
+  // The ride: the tower turns, the star climbs it, the swings fly out.
+  const LOOP = 60, CLIMB = 18.5, TURNS = 7, HANG = 5.7   // HANG: hinge to a seated rider
+  const run = { start: 5, up: 12, down: 13, end: 57 }
+  const lift = (t: number) => CLIMB * Math.min(smooth((t - 4) / 16), smooth((56 - t) / 18))
+  const angle = (t: number) => turned(run, TURNS, t)
+  const out = (t: number) => flungOut(topRate(run, TURNS) * pace(run, t), ARM_R, HANG)
+  const times = keyTimes(LOOP, 0.1, 0.006, [angle, out], [(t) => lift(t) / 4])
+  const red = finish('flyer-seat-red', 0xc9483f), steel = finish('flyer-chain', 0x8d8f93)
+  const nodes: NodeSpec[] = [
+    { name: 'tower', parts: [{ part: mast, material: cream }, { part: crown, material: finish('neon-flyer-crown', 0xd9b24c) }] },
+    { name: 'star', parent: 0, translation: [0, 0, 0], parts: [{ part: starCream, material: cream }] },
+  ]
+  const channels: ChannelSpec[] = [
+    { node: 0, path: 'rotation', values: times.map((t) => about([0, 0, 1], angle(t))) },
+    { node: 1, path: 'translation', values: times.map((t): V3 => [0, 0, lift(t)]) },
+  ]
+  swings.forEach(({ hinge, axis, seat, chain }, k) => {
+    nodes.push({ name: `swing-${k + 1}`, parent: 1, translation: hinge, parts: [{ part: seat, material: red }, { part: chain, material: steel }] })
+    channels.push({ node: nodes.length - 1, path: 'rotation', values: times.map((t) => about(axis, out(t))) })
+  })
   const all = [...parts, ...nodes.flatMap((n) => n.parts)]
   const triangles = all.reduce((s, { part }) => s + part.triangles, 0)
   if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
   const glb = writeGlb('Brooklyn Flyer', parts, {
     license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at ground anchor',
     bearing: 0, elevation: 0, height: TOP, osm: 'node/8816101473',
-  }, { nodes })
+  }, { nodes, animation: { name: 'ride', times, channels } })
   if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
-  const out = new URL('../models/nyc-brooklyn-flyer.glb', import.meta.url).pathname
-  await Bun.write(out, glb)
-  console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
+  const file = new URL('../models/nyc-brooklyn-flyer.glb', import.meta.url).pathname
+  await Bun.write(file, glb)
+  console.log(`${file}: ${triangles} triangles, ${glb.length} bytes, ${times.length} keys, ${((topRate(run, TURNS) * 30) / Math.PI).toFixed(1)} rpm, swings out ${((out(30) * 180) / Math.PI).toFixed(0)} degrees`)
   console.log(all.map(({ part, material }) => `  ${material.name}: ${part.triangles}`).join('\n'))
 }

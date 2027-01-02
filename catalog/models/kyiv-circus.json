@@ -1,0 +1,88 @@
+{
+  "id": "kyiv-circus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "circus",
+    "dome",
+    "colonnade",
+    "round-building",
+    "soviet-architecture"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Valentin Zhukov",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8"
+    }
+  ],
+  "wikidata": "Q4315140",
+  "detail": "models/kyiv-circus.detail.glb",
+  "detailZoom": 16,
+  "description": "Circus building of 1960 on Halytska Square: a round hall behind a curved portico of ten columns, under a shallow dome of metal scales with a columned lantern and a ringed spire, with granite steps in front and two wings behind.",
+  "references": [
+    {
+      "title": "Національний Цирк України.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%A6%D0%B8%D1%80%D0%BA_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8.jpg",
+      "author": "Rodion Leshchina",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Державний цирк P1940861.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA_P1940861.jpg",
+      "author": "Posterrr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Державний цирк. Київ.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA._%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+      "author": "Georgii Zukhar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Державний цирк IMG 3601.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA_IMG_3601.jpg",
+      "author": "Сарапулов",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Київський цирк 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA_05.jpg",
+      "author": "Kon v ant",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Національний цирк України.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8.jpg",
+      "author": "Bodramin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Київський цирк.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA.jpg",
+      "author": "Камалія",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Національний цирк України, Wikipedia",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%86%D0%B8%D1%80%D0%BA_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8"
+    }
+  ],
+  "file": "models/kyiv-circus.glb",
+  "source": "generators/kyiv-circus.ts"
+}

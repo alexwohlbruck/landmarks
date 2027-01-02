@@ -1,0 +1,120 @@
+{
+  "id": "walibi-chill",
+  "file": "models/walibi-chill.glb",
+  "detail": "models/walibi-chill.detail.glb",
+  "detailZoom": 16,
+  "license": "CC-BY-4.0",
+  "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
+  "source": "generators/walibi-chill.ts",
+  "type": "coaster",
+  "collection": "landmarks",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Anne van der Veen",
+      "kind": "person",
+      "role": "creator",
+      "github": "vdveen"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Rocky Mountain Construction",
+      "kind": "organization",
+      "role": "ride manufacturer",
+      "url": "https://rcdb.com/20669.htm"
+    }
+  ],
+  "references": [
+    {
+      "title": "YOY · Chill · published specifications",
+      "url": "https://rcdb.com/20669.htm",
+      "author": "Roller Coaster DataBase"
+    },
+    {
+      "title": "YOY Chill and Thrill.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_Chill_and_Thrill.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "YOY Drop.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_Drop.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "YOY Overview.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_Overview.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "YOY Station.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_Station.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "YOY Thrill inversion.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_Thrill_inversion.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "YOY logo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_logo.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "YOY 2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:YOY_2025.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Walibi-holland-yoy-chill.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi-holland-yoy-chill.jpg",
+      "author": "WouterTermaat",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Mapterhorn · local foundation levels",
+      "author": "Mapterhorn contributors",
+      "url": "https://mapterhorn.com/attribution/"
+    },
+    {
+      "title": "AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000",
+      "url": "https://www.ahn.nl/dataroom",
+      "author": "Actueel Hoogtebestand Nederland",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026 orthophoto · 8 cm RGB",
+      "author": "Beeldmateriaal / PDOK",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities",
+      "license": "CC BY"
+    },
+    {
+      "title": "Flevoland · track and building geometry",
+      "url": "https://download.geofabrik.de/europe/netherlands/flevoland.html",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "author": "Anne van der Veen"
+}

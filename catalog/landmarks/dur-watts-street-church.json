@@ -1,0 +1,14 @@
+{
+  "id": "dur-watts-street-church",
+  "name": "Watts Street Baptist Church",
+  "model": "dur-watts-street-church",
+  "place": "durham-area",
+  "lng": -78.9106509,
+  "lat": 36.0090523,
+  "bearing": 0.56,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/76739404"
+  ]
+}

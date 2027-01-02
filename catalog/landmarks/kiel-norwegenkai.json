@@ -1,0 +1,20 @@
+{
+  "id": "kiel-norwegenkai",
+  "name": "Norwegenkai terminal",
+  "model": "kiel-norwegenkai",
+  "place": "kiel",
+  "lng": 10.13884,
+  "lat": 54.31589,
+  "bearing": 127.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1432431",
+  "replaces": [
+    "way/18922875",
+    "way/734260751",
+    "way/734260752",
+    "way/734260753",
+    "way/734260754",
+    "way/776085020"
+  ]
+}

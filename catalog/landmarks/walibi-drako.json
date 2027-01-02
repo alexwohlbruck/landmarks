@@ -1,0 +1,22 @@
+{
+  "id": "walibi-drako",
+  "name": "Drako",
+  "model": "walibi-drako",
+  "lng": 5.7675303,
+  "lat": 52.4430183,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "wikidata": "Q730329",
+  "place": "walibi-holland",
+  "replaces": [
+    "way/1093544543",
+    "way/1093544542",
+    "way/1093544544",
+    "way/523228148",
+    "way/1093544540",
+    "way/504089932",
+    "way/1103389690",
+    "way/724801749"
+  ]
+}

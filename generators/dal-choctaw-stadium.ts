@@ -91,14 +91,14 @@
  * drawn like the west; the lower deck and east stand are the terrain's; the office building's field face is from photos of 2010-2018.
  */
 import { Part, cross, sub, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish } from './palette'
+import { PALETTE, finish, FLOODLIGHT } from './palette'
 
 type XY = [number, number]
 
 const S = 6.7 // the street, above the field
 const TOP = 27 // the wall's cornice
 
-const brick = new Part(), granite = new Part(), win = new Part(), green = new Part(), white = new Part(), roof = new Part()
+const brick = new Part(), granite = new Part(), win = new Part(), green = new Part(), white = new Part(), roof = new Part(), lamp = new Part()
 
 // ---------------------------------------------------------------- helpers
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -401,6 +401,8 @@ for (const [a, b, top] of RACKS) {
   const c: XY = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
   const base = top > 50 ? TOP : H.rf1
   obox(white, c, u, L / 2, 0.6, top - 5.5, top)
+  const h = L / 2 - 0.4, side = c[0] * u[1] - c[1] * u[0] > 0 ? 1 : -1 // the lenses, toward the field
+  lamp.lens([c[0] - u[0] * h, c[1] - u[1] * h, top - 2.75], [c[0] + u[0] * h, c[1] + u[1] * h, top - 2.75], 4.7, [-u[1] * side, u[0] * side, 0], 0.66)
   for (const s of [-L * 0.3, L * 0.3]) obox(white, [c[0] + u[0] * s, c[1] + u[1] * s], u, 0.5, 0.5, base, top - 5.5)
 }
 
@@ -478,6 +480,7 @@ const out = [
   { part: green, material: finish('choctaw-green', 0x5c8469) },
   { part: white, material: finish('choctaw-white-steel', 0xeef0ec) },
   { part: roof, material: PALETTE.roof },
+  { part: lamp, material: FLOODLIGHT },
 ]
 const triangles = out.reduce((s, { part }) => s + part.triangles, 0)
 for (const { part, material } of out) console.log(material.name.padEnd(22), part.triangles)

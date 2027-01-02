@@ -19,10 +19,167 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "rework and detail model"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the ride and its vehicles",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Peter Clerx",
+      "kind": "person",
+      "role": "designer of the roller coaster",
+      "url": "https://rcdb.com/8050.htm"
+    },
+    {
+      "name": "Vekoma",
+      "kind": "organization",
+      "role": "manufacturer of the roller coaster",
+      "url": "https://en.wikipedia.org/wiki/Vekoma"
     }
   ],
   "tags": [
     "theme-park"
   ],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "detail": "models/wdw-tron-lightcycle-run.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "USDA NAIP orthophotos, 12 January 2023 and 17 May 2025",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "author": "U.S. Department of Agriculture",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS 3DEP lidar, FL_Peninsular_FDEM_Orange_2018, flown 7 February 2019 (ground only)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "TRON Lightcycle / Run, Roller Coaster DataBase",
+      "url": "https://rcdb.com/15286.htm"
+    },
+    {
+      "title": "Tron Lightcycle Power Run, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tron_Lightcycle_Power_Run",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TRON Lightcycle / Run, the canopy, Panoramax (2025-12-24)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=5bd39ef9-5039-4d46-a3e8-d0151936e69c",
+      "author": "Udarian",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TRON Lightcycle / Run, the canopy and sign, Panoramax (2025-12-24)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=2f0e48b4-d4a1-48d7-9cab-466792a0db97",
+      "author": "Udarian",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tron, Magic Kingdom Park, the canopy from the way in (2025-03-25)",
+      "url": "https://www.flickr.com/photos/kenlund/54409919292/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tron, Magic Kingdom Park, the sign (2025-03-25)",
+      "url": "https://www.flickr.com/photos/kenlund/54411166835/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Tron, Magic Kingdom Park, under the canopy (2025-03-25)",
+      "url": "https://www.flickr.com/photos/kenlund/54411035718/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "The Magic Kingdom, the canopy by night (2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54163327162/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Magic Kingdom, the sign by night (2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54163327212/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Magic Kingdom, track and hexagons by night (2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164472298/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Magic Kingdom, the walk by night (2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164505899/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "The Magic Kingdom, a train by night (2024)",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/54164514594/",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tron Lightcycle Power Run (Magic Kingdom) 3.jpg (2021-07-28)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Power_Run_(Magic_Kingdom)_3.jpg",
+      "author": "Wacky Windjammer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tron Lightcycle Power Run (Magic Kingdom) 4.jpg (2021-07-28)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Power_Run_(Magic_Kingdom)_4.jpg",
+      "author": "Wacky Windjammer",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tron Lightcycle Power Run (Magic Kingdom) 5.jpg (2023-03-11)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Power_Run_(Magic_Kingdom)_5.jpg",
+      "author": "Carter Johnson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tron Lightcycle Power Run (Magic Kingdom) 6.jpg (2024-11-21)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Power_Run_(Magic_Kingdom)_6.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Tron Lightcycle Power Run (Magic Kingdom) 7.jpg (2024-11-21)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Power_Run_(Magic_Kingdom)_7.jpg",
+      "author": "Jeremy Thompson",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Guests riding TRON Lightcycle Run.jpg (2024-08-07)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guests_riding_TRON_Lightcycle_Run.jpg",
+      "author": "BallofyaRn",
+      "license": "CC0"
+    },
+    {
+      "title": "Tron Lightcycle Run.jpg (2023)",
+      "url": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Run.jpg",
+      "author": "Paigeboyd02",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "TRON Lightcycle Run logo.svg",
+      "url": "https://commons.wikimedia.org/wiki/File:TRON_Lightcycle_Run_logo.svg",
+      "author": "The Walt Disney Company; vector by TheWanderingTrade",
+      "license": "Public domain"
+    }
+  ]
 }

@@ -1,0 +1,12 @@
+{
+  "id": "wsnc-st-pauls-church",
+  "name": "St. Paul's Episcopal Church",
+  "model": "wsnc-st-pauls-church",
+  "place": "winston-salem-area",
+  "lng": -80.2577,
+  "lat": 36.0993,
+  "bearing": -8.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}

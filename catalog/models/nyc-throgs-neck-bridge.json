@@ -1,0 +1,137 @@
+{
+  "id": "nyc-throgs-neck-bridge",
+  "file": "models/nyc-throgs-neck-bridge.glb",
+  "detail": "models/nyc-throgs-neck-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-throgs-neck-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    }
+  ],
+  "tags": [
+    "suspension-bridge",
+    "road",
+    "modernist"
+  ],
+  "references": [
+    {
+      "title": "Throgs Neck Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Throgs_Neck_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "QUEENS IN WATER ANCHORAGE WITH SPAN - Throgs Neck Bridge, Spans East River from Queens to Bronx, Throgs Neck, ",
+      "url": "https://commons.wikimedia.org/wiki/File:QUEENS_IN_WATER_ANCHORAGE_WITH_SPAN_-_Throgs_Neck_Bridge,_Spans_East_River_from_Queens_to_Bronx,_Throgs_Neck,_Bronx_County,_NY_HAER_NY,3-THGNK,1-5.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "QUEENS TOWER (SOUTH), THROGS NECK BRIDGE - Throgs Neck Bridge, Spans East River from Queens to Bronx, Throgs N",
+      "url": "https://commons.wikimedia.org/wiki/File:QUEENS_TOWER_(SOUTH),_THROGS_NECK_BRIDGE_-_Throgs_Neck_Bridge,_Spans_East_River_from_Queens_to_Bronx,_Throgs_Neck,_Bronx_County,_NY_HAER_NY,3-THGNK,1-8.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "SOUTH TOWER AND ANCHORAGE LOOKING SOUTHWEST, QUEENS IN BACKGROUND - Throgs Neck Bridge, Spans East River from ",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTH_TOWER_AND_ANCHORAGE_LOOKING_SOUTHWEST,_QUEENS_IN_BACKGROUND_-_Throgs_Neck_Bridge,_Spans_East_River_from_Queens_to_Bronx,_Throgs_Neck,_Bronx_County,_NY_HAER_NY,3-THGNK,1-14.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "SOUTH TOWER AND ANCHORAGE LOOKING SOUTHWEST - Throgs Neck Bridge, Spans East River from Queens to Bronx, Throg",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTH_TOWER_AND_ANCHORAGE_LOOKING_SOUTHWEST_-_Throgs_Neck_Bridge,_Spans_East_River_from_Queens_to_Bronx,_Throgs_Neck,_Bronx_County,_NY_HAER_NY,3-THGNK,1-13.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "SOUTH TOWER LOOKING SOUTH ALONG ROADWAY - Throgs Neck Bridge, Spans East River from Queens to Bronx, Throgs Ne",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTH_TOWER_LOOKING_SOUTH_ALONG_ROADWAY_-_Throgs_Neck_Bridge,_Spans_East_River_from_Queens_to_Bronx,_Throgs_Neck,_Bronx_County,_NY_HAER_NY,3-THGNK,1-16.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "AERIAL VIEW OF THROGS NECK FROM BRONX LOOKING SOUTH - Throgs Neck Bridge, Spans East River from Queens to Bron",
+      "url": "https://commons.wikimedia.org/wiki/File:AERIAL_VIEW_OF_THROGS_NECK_FROM_BRONX_LOOKING_SOUTH_-_Throgs_Neck_Bridge,_Spans_East_River_from_Queens_to_Bronx,_Throgs_Neck,_Bronx_County,_NY_HAER_NY,3-THGNK,1-10.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "THROGS NECK BRIDGE IN ELEVATION LOOKING WEST. BRONX WHITESTONE IN BACKGROUND - Throgs Neck Bridge, Spans East ",
+      "url": "https://commons.wikimedia.org/wiki/File:THROGS_NECK_BRIDGE_IN_ELEVATION_LOOKING_WEST._BRONX_WHITESTONE_IN_BACKGROUND_-_Throgs_Neck_Bridge,_Spans_East_River_from_Queens_to_Bronx,_Throgs_Neck,_Bronx_County,_NY_HAER_NY,3-THGNK,1-6.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "Throgs Neck Bridge from Kings Point",
+      "url": "https://commons.wikimedia.org/wiki/File:Throgs_Neck_Bridge_from_Kings_Point.jpg",
+      "author": "D. Benjamin Miller",
+      "license": "CC0"
+    },
+    {
+      "title": "Little Bay bridge jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Little_Bay_bridge_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Ft Schuyler TNB jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Ft_Schuyler_TNB_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Throgs Neck Bridge from the air",
+      "url": "https://commons.wikimedia.org/wiki/File:Throgs_Neck_Bridge_from_the_air.jpg",
+      "author": "Sfoskett",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Throgs Neck Bridge at Night",
+      "url": "https://commons.wikimedia.org/wiki/File:Throgs_Neck_Bridge_at_Night.jpg",
+      "author": "Fred Hsu",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Throgs Neck LED lights 4.19.12 (7106098017)",
+      "url": "https://commons.wikimedia.org/wiki/File:Throgs_Neck_LED_lights_4.19.12_(7106098017).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Throgs Neck LED2 (7106070391)",
+      "url": "https://commons.wikimedia.org/wiki/File:Throgs_Neck_LED2_(7106070391).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

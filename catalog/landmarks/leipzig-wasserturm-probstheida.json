@@ -1,0 +1,17 @@
+{
+  "id": "leipzig-wasserturm-probstheida",
+  "name": "Wasserturm Probstheida",
+  "model": "leipzig-wasserturm-probstheida",
+  "place": "leipzig",
+  "lng": 12.417586,
+  "lat": 51.314216,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q49291902",
+  "replaces": [
+    "way/191972435",
+    "way/105795406",
+    "way/207008254"
+  ]
+}

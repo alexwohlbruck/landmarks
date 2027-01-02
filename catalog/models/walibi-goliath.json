@@ -1,0 +1,108 @@
+{
+  "id": "walibi-goliath",
+  "file": "models/walibi-goliath.glb",
+  "detail": "models/walibi-goliath.detail.glb",
+  "detailZoom": 16,
+  "license": "CC-BY-4.0",
+  "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
+  "source": "generators/walibi-goliath.ts",
+  "type": "coaster",
+  "collection": "landmarks",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Anne van der Veen",
+      "kind": "person",
+      "role": "creator",
+      "github": "vdveen"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Intamin",
+      "kind": "organization",
+      "role": "ride manufacturer",
+      "url": "https://rcdb.com/1565.htm"
+    }
+  ],
+  "references": [
+    {
+      "title": "Goliath · published specifications",
+      "url": "https://rcdb.com/1565.htm",
+      "author": "Roller Coaster DataBase"
+    },
+    {
+      "title": "Goliath logo 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Goliath_logo_2026.jpg",
+      "author": "Thijslandsmeer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Goliath station.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Goliath_station.JPG",
+      "author": "Christophe95",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi Holland Goliath.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_Goliath.jpg",
+      "author": "Rémih",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Goliath at Walibi Holland (27853711494).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Goliath_at_Walibi_Holland_(27853711494).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Goliath (Walibi Holland).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Goliath_(Walibi_Holland).JPG",
+      "author": "Christophe95",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Goliath at night.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Goliath_at_night.JPG",
+      "author": "TBloemink",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Mapterhorn · local foundation levels",
+      "author": "Mapterhorn contributors",
+      "url": "https://mapterhorn.com/attribution/"
+    },
+    {
+      "title": "AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000",
+      "url": "https://www.ahn.nl/dataroom",
+      "author": "Actueel Hoogtebestand Nederland",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026 orthophoto · 8 cm RGB",
+      "author": "Beeldmateriaal / PDOK",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities",
+      "license": "CC BY"
+    },
+    {
+      "title": "Flevoland · track and building geometry",
+      "url": "https://download.geofabrik.de/europe/netherlands/flevoland.html",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "author": "Anne van der Veen"
+}

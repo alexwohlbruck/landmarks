@@ -1,0 +1,15 @@
+{
+  "id": "sylt-musikmuschel",
+  "name": "Musikmuschel Westerland",
+  "model": "sylt-musikmuschel",
+  "place": "sylt",
+  "lng": 8.298251,
+  "lat": 54.908637,
+  "bearing": 279.2,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/93260066"
+  ],
+  "wikidata": "Q100255689"
+}

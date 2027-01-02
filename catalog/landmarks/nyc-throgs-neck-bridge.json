@@ -1,0 +1,20 @@
+{
+  "id": "nyc-throgs-neck-bridge",
+  "name": "Throgs Neck Bridge",
+  "model": "nyc-throgs-neck-bridge",
+  "lng": -73.7936248,
+  "lat": 40.8002719,
+  "bearing": 359.62,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q125575",
+  "replaces": [
+    "way/392791505",
+    "way/1016661640",
+    "way/1016661642",
+    "way/1016661637",
+    "way/1016661644",
+    "way/1312944861"
+  ],
+  "place": "new-york-area"
+}

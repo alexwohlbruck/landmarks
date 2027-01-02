@@ -1,0 +1,158 @@
+{
+  "id": "leipzig-altes-rathaus",
+  "file": "models/leipzig-altes-rathaus.glb",
+  "source": "generators/leipzig-altes-rathaus.ts",
+  "detail": "models/leipzig-altes-rathaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "renaissance",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Hieronymus Lotter",
+      "kind": "person",
+      "role": "mayor and building master of the town hall (1556-1557)",
+      "url": "https://de.wikipedia.org/wiki/Hieronymus_Lotter"
+    },
+    {
+      "name": "Paul Speck",
+      "kind": "person",
+      "role": "master mason, probable designer (1556-1557)",
+      "url": "https://de.wikipedia.org/wiki/Paul_Speck_(Baumeister)"
+    },
+    {
+      "name": "Otto Wilhelm Scharenberg",
+      "kind": "person",
+      "role": "architect of the restoration and the arcade (1906-1909)",
+      "url": "https://de.wikipedia.org/wiki/Otto_Wilhelm_Scharenberg"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Ancien Hotel de Ville.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Ancien_Hotel_de_Ville.jpg",
+      "author": "Jean-Christophe BENOIST",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Altes Rathaus Leipzig, Turm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_Leipzig,_Turm.jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus Leipzig, Giebel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_Leipzig,_Giebel.jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Naschmarkt + Altes Rathaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Naschmarkt_+_Altes_Rathaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Altes Rathaus - Leipzig (DED5) - 2025-11-24 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_Leipzig_(DED5)_-_2025-11-24_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus - Leipzig (DED5) - 2025-11-24 - 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_Leipzig_(DED5)_-_2025-11-24_-_2.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus - Leipzig (DED5) - 2025-11-24 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_Leipzig_(DED5)_-_2025-11-24_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus - Leipzig (DED5) - 2025-11-24 - 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_Leipzig_(DED5)_-_2025-11-24_-_10.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus - Leipzig (DED5) - 2025-11-24 - 12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_Leipzig_(DED5)_-_2025-11-24_-_12.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus - Leipzig (DED5) - 2025-11-24 - 14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_Leipzig_(DED5)_-_2025-11-24_-_14.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus - Leipzig (DED5) - 2025-11-24 - 16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_Leipzig_(DED5)_-_2025-11-24_-_16.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus - Leipzig (DED5) - 2025-11-24 - 19.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_Leipzig_(DED5)_-_2025-11-24_-_19.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J41 663 Leipzig, Altes Rathaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J41_663_Leipzig,_Altes_Rathaus.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J00 135 Naschmarkt, altes Rathaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J00_135_Naschmarkt,_altes_Rathaus.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Rathaus - panoramio (19).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Rathaus_-_panoramio_(19).jpg",
+      "author": "Appaloosa_LE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Alte Handelsbörse Leipzig Rückseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_Handelsb%C3%B6rse_Leipzig_R%C3%BCckseite.jpg",
+      "author": "Saarländer1950",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Altes Rathaus (Leipzig), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Altes_Rathaus_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

@@ -85,6 +85,11 @@ and photos. Every rule here fixes something that went wrong.
   a slope. A stadium is its stands, roofs and towers; the pitch is the
   map's.
 
+**Stairs join what they serve.** A flight ends on a deck, a landing or a door,
+with its railing open there, and its foot runs about 0.3 m into the terrain
+the map draws. A flight between two loose points hangs in the air, which a
+render without ground doesn't show: check it with `--terrain`.
+
 ## Windows and facades
 
 - **Windows are slate panels on the walls.** Use the `window` material
@@ -156,6 +161,49 @@ draws what is inside through it, faintly tinted.
 - Use it sparingly: one or two translucent materials per model, never a
   whole tower.
 
+## Bare metal
+
+A few landmarks are bare, shining metal, and drawn matte they look like grey
+plastic: Cloud Gate is a mirror. Give such a surface `metal: 1`
+(`finish('stainless', 0xe6e9ec, 0.06, 1)`) and it reflects a simple sky and
+ground, tinted by its own colour.
+
+- **Only where the real surface is bare, clean metal**, and a photo shows it
+  shine: polished or brushed steel, gold leaf, new copper, titanium,
+  aluminium. Painted metal, green or brown copper, weathered bronze and lead
+  stay matte, and so does metal too small to read. A material's name proves
+  nothing: many "copper" roofs are green.
+- **Use it sparingly.** It is for the part people know the landmark by: the
+  sculpture, the dome, the crown. A mirror draws the eye, so an ordinary
+  aluminium-clad tower stays matte and the map stays calm.
+- **Roughness says how polished it is**: about 0.05 to 0.1 for a mirror, 0.2
+  to 0.3 for gold leaf and polished panels, 0.35 to 0.5 for brushed or
+  satin steel and titanium. Over about 0.6 it hardly shines: leave it matte.
+- **`metal` is 1 or left out.** Values between are for a surface that is
+  part metal, such as fine metal mesh over a wall, and are rare.
+- **The colour is the metal's own**, seen in white light: pale neutral grey
+  for steel, warm yellow for gold. Don't paint the reflected sky into it, or
+  add a darker second material for the shaded side.
+- **Check the shape.** A mirror shows every facet, crease and flat spot.
+  Curved metal needs smooth normals taken from the true curve.
+- **Look at it by day and at night.** At night bare metal is dark, with the
+  city's lights along its horizon. Metal that is floodlit in reality takes
+  `floodlight` as stone does.
+
+## Reflections in glass
+
+By day, every material named `window*` or `glass*` reflects a sky with soft
+clouds over a dark skyline. The renderers draw it (`src/glass-reflection.ts`);
+nothing goes in the model, so there is nothing to add to a generator.
+
+- **Give the glass its own colour**, as the photos show it: about two fifths
+  of what is seen face on is reflection, and the rest is that colour, a
+  little deeper. Don't paint sky or streaks into it.
+- **Name only glass `window` or `glass`.** A blank panel or a dark recess
+  with that name would mirror the sky too.
+- **Large panes show it best.** Mullions and spandrels in front of one sheet
+  of glass keep the reflection running across the whole front.
+
 ## Colour
 
 - **Start from the shared palette** in `generators/palette.ts`, the
@@ -173,7 +221,10 @@ draws what is inside through it, faintly tinted.
   defining feature (a stadium's black towers, a dark spire against pale
   roofs) stays dark enough to read, but no darker than charcoal `#4a4f57`.
 - **At most six materials**, each covering a broad region. One colour for
-  the whole body is also wrong: walls, windows, trim and roof at least.
+  the whole body is also wrong: walls, windows, trim and roof at least. A
+  light (`neon-floodlight` or `neon-lantern`) may be a seventh, so never merge
+  two colours to make room for the lamps. A close-up model may use up to
+  twelve (see "Close-up models").
 - Roof gardens are muted green as a finish; real copper, slate or tile roofs
   use `copper`, `patina` or `roof`.
 
@@ -214,6 +265,36 @@ gives each builder one or two landmarks at a time so it doesn't.
 - **At least three rounds.** Each round puts renders beside photos from the
   same sides and names what still differs. A model is done when what is left
   is only what this bar leaves out or no photo shows.
+
+### Close-up models
+
+A few of the most famous landmarks, the ones people zoom in on, get a richer
+detail model. The low model stays as it is and is what everybody sees from
+further away, so a close-up model may go past "Not too fine" and the limit
+of six materials:
+
+- **Every real window, set back in the wall.** Lights, mullions and floors at
+  their real count, with a reveal of 0.2 to 0.8 m. The shadowed reveal is
+  what makes a wall look built rather than drawn.
+- **What gives the building its name**, at its real count: a crown's rods, a
+  cornice's brackets, a skylight's ribs, bowed bays, famous lettering.
+- **Real roofs.** Parapets with a back to them, stair heads, plant and
+  skylights, since a map looks down.
+- **Up to twelve materials**, each one something the photos show. Neighbouring
+  finishes stay close in tone, so that the model is calm from a distance.
+- **Still no textures and no bolts**, nothing thinner than about 0.1 m, and
+  nothing no photo shows. Say in the generator what was estimated.
+- **The same budget** as any detail model: 40,000 triangles and 1.5 MB. Spend
+  it well: draw a storeyed front as one sheet of glass with piers and bands
+  in front of it, and leave out faces nobody can see.
+- **Every pane numbered.** The `window*` parts of a close-up model carry
+  `_PANES` (see "Night"), so that a map can light single windows in it. The
+  kit's `bays`, `bent`, `arch`, `opening` and `glass` number theirs.
+- **Dark walls at night.** With real windows to light, leave `_FLOODLIGHT` to
+  what is lit in photos and small beside the building: a crown, a sign's
+  wall, a spire.
+- **Drawn late enough.** Keep `detailZoom` at 17, or 16 for a tower over
+  about 150 m, so that fine parts never shrink below a pixel or two.
 
 ## Budget
 
@@ -272,6 +353,12 @@ only decides what glows.
   rather than a bright colour. Any name starting with `lamp` is a lamp. Draw them as small solid beads, a little larger than
   the real fitting, at their real spacing or sparser in a low model, so
   they read as points rather than shimmer.
+- **Lamps never use `window` or `glass`**, in either model: both mirror the
+  sky by day. Lenses big enough to see by day (a stadium's floodlight racks,
+  a mast's lamp panel, a wall lantern) are `neon-floodlight`, the `FLOODLIGHT`
+  swatch in `generators/palette.ts`, on their own part in front of the
+  housing. Small beads that only matter after dark are `lamp`. The glazing of
+  a lighthouse's lantern room is real glass, and stays glass.
 
 Everything else is unlit, unless it is floodlit. A landmark whose stone is
 floodlit at night, such as a bridge's towers, carries a `_FLOODLIGHT`
@@ -284,6 +371,16 @@ vertex's position and normal, so it can be shaped like the real lighting
 the parts that are really lit. It costs no material, and readers that don't
 know it ignore it. (Parchment also glows painted `window*` textures
 by their alpha, for older models; new models have no textures.)
+
+A close-up model says which pane every bit of its glass belongs to, in a
+`_PANES` vertex attribute on its `window*` parts: two floats, how many panes
+along the wall and how many storeys up. Whole numbers are the edges between
+panes, so one sheet of glass behind twenty bays runs from 0 to 20, and a map
+that lights windows takes the whole part of the two as the pane's number.
+Numbers follow each other along a storey, no two panes of a model share a
+number unless it has more than 255 in a storey, and both stay from 0 to 255.
+Set `panes` on the material in `mesh.ts`; `panes()` in the close-up kit does
+the numbering. Readers that don't know it ignore it.
 
 ## Map-painted materials
 
@@ -326,8 +423,9 @@ than climbing onto a roof over it.
 
 ## Animation (experimental)
 
-A few landmarks really move, and the Wonder Wheel turns. This is opt-in
-and outside the Open Landmarks v1 contract. A model that moves must still
+Rides move: wheels turn, coasters run a train and flat rides go through
+their cycle. Other landmarks move only where the real one does. This is
+outside the Open Landmarks v1 contract. A model that moves must still
 read as itself standing still, because that is all a client without
 animation will draw.
 
@@ -354,6 +452,98 @@ animation will draw.
 
 The server sizes a moving node as a sphere about its pivot that holds it
 in any pose, so its `height` can come out a little over the real one.
+
+### What moves, and in which file
+
+- **Coasters and flat rides move only in the close-up model** where there is
+  one, and the low model stands still. A flat ride with a single GLB moves in
+  that one. A coaster with no close-up model gets no train until it has one,
+  and one wholly inside a building, such as Space Mountain, needs none.
+- **Wheels, carousels and tall towers** (the SkyTower, WindSeeker) may move in
+  both, since their motion reads from far off. Both files then keep the same
+  loop and pose.
+- **A model with an `opening`** carries the same motion in its `.below.glb`
+  as in its detail GLB.
+- **Room for the keyframes.** They count towards the file's size. A coaster's
+  detail GLB with its train stays within 1.5 MB; a flat ride's motion should
+  add less than about 100 KB.
+
+### Coaster trains
+
+Build them with `train()` from `generators/coaster-train.ts`. Examples:
+`nyc-thunderbolt.ts` (one car), `carowinds-fury-325.ts` (eight cars and an
+opening), `heidepark-toxic-garden.ts` (inverted), `wdw-expedition-everest.ts`
+(forwards and backwards).
+
+- **One train, empty.** Even where the real ride runs several. No riders.
+- **The real train as it is today,** from open photos: its number of cars,
+  rows and seats, its spacing, its nose and its colours. Where no open photo
+  shows it, draw the maker's standard train and say so in the header.
+- **One node per car**, all alike cars sharing one mesh. About 100 to 200
+  triangles a car, up to 600 for a ride with a single car. Author it with x
+  forward, y to the riders' left and z up, its origin on the rails' tops half
+  way along; under an inverted track it hangs below z = 0.
+- **It starts standing in the station,** beside the platform, and the loop
+  ends there.
+- **The speed is worked out, not chosen.** Give the station and lift pace,
+  the launches and brakes, and the losses the energy check uses; gravity does
+  the rest. Compare the result with the published top speed and ride time. If
+  the train stalls, correct the numbers or a wrongly measured height, never
+  the shape of a track that matches its evidence.
+- **On its rails.** Keyframes stand only where the track bends, so that a car
+  is never more than about 0.05 m off its rails or 1.5 degrees off their
+  lean; 0.1 m and 2.5 degrees on a long ride that would not fit otherwise.
+- **A clear way.** Try the train's full outline, every car, round the whole
+  loop. No support, catwalk, roof, wall or sign may be inside it. The real
+  train passes, so whatever it hits is drawn in the wrong place or too thick:
+  move or thin that, by as little as the evidence allows. Never move the track
+  or shrink the train. Where it drives into a building, the wall has a real
+  doorway with a dark reveal.
+
+### Flat rides
+
+Take the run from `generators/ride-motion.ts`: `turned` and `pace` for the
+turning, `flungOut` for hung seats, `keyTimes` for the keyframes. Examples:
+`carowinds-zephyr.ts` (chairs on chains), `carowinds-electro-spin.ts` (arms
+that flip), `carowinds-ripcord.ts` (a swing and its cables),
+`nyc-slingshot.ts` (cords that stretch), `carowinds-hover-and-dodge.ts` (cars
+that drive about).
+
+- **The whole ride, shortened.** It stands for 3 to 6 s, starts, runs, slows
+  and stops in exactly the pose it began in, in about 45 to 90 s. A carousel
+  or wheel may simply keep turning. A ride known by its raised pose, such as
+  WindSeeker, may begin and end there instead.
+- **The motion the real ride makes.** Find out from the maker, a ride
+  database or photos which parts turn, about which axes, which way (seats face
+  forwards), how fast and in what order the arms rise and the cars tip. Don't
+  add a flip or a change of direction the ride doesn't make. Use the published
+  speed and height where there are any.
+- **Free parts obey physics.** Chairs on chains and hung cars swing out as far
+  as their speed gives; a swing let go keeps a pendulum's time.
+- **Everything stays joined.** Cords, cables and rams can't stretch, because
+  there is no `scale` channel: build them from rigid lengths that slide in one
+  another or out of sight into the machine. In every frame each arm, rod and
+  rope still meets what carries it. If there is no honest rigid way, leave the
+  part out and say so.
+- **Nothing passes through anything:** platform, fence, booth, canopy, sign,
+  column or the next car, at any time in the loop.
+- **Close enough keyframes.** No node turns more than about 85 degrees between
+  two, or it may go the short way round, and a car on a long arm stays within
+  about 0.05 m of its true path (0.15 m on the biggest rides).
+
+### Check it moving
+
+`bun run preview`, `bun tools/view.ts` and the contact sheets draw frame 0
+only, so they can't show a fault in the motion.
+
+- Watch the whole loop close up in `bun run viewer <id>`: the start, full
+  speed, the stop, and the seam where it repeats.
+- Test the clearance with a short script that poses the nodes at 40 or more
+  times in the loop, and look at a still of the tightest place.
+- Check that adding motion left frame 0 looking as it did, and the low GLB
+  unchanged where only the close-up model moves.
+- In the generator's header, give the loop's length and say what is known,
+  with its source, what is estimated and what was left out or quickened.
 
 ## Building a famous or intricate model
 
@@ -463,9 +653,33 @@ almost all data.
   - Banking follows speed and curvature, and changes gradually.
   - The kit flags kinks and sudden twists. Fix every flag: a kinked first
     drop is the first thing anyone notices.
-- **Structure.** The track is a broad ribbon in its real rail colours, never
-  two thin rails. Supports are chunky columns or A-frames, never lattice. A
-  wooden coaster's trestle is broad walls with large regular openings.
+- **Structure, low model.** The track is a broad ribbon in its real rail
+  colours, never two thin rails. Supports are chunky columns or A-frames in
+  their main real places, never lattice. A wooden coaster's trestle is broad
+  walls with large regular openings.
+- **Structure, close-up model.** Every coaster gets one, with `detailZoom: 16`.
+  - Two rails at their real gauge on their real spine or ties, with the cross
+    ties, the lift chain or launch, and catwalks with handrails on the lift
+    and brakes. Nothing thinner than about 0.1 m.
+  - Each support in its real place and form (column, A-frame, bent, lattice
+    tower), measured from lidar or an aerial where there is one. It reaches
+    the track at its head and a footing in the ground at its foot.
+  - **Wooden coasters are stylised a little**, so that the timber reads as
+    beams and doesn't shimmer: posts, ledgers and diagonals about half as
+    thick again as the real ones, at their real spacing. `coney-island-cyclone.ts`
+    shows the look.
+  - Share the helpers in `heidepark-krake.ts` (`fineTrack`, `support`, `legs`,
+    `catwalk`, `clearOf`, `openWalls`) rather than writing them again.
+- **Station.** Its real roof, platforms and stairs, with a doorway wherever the
+  track passes a wall. Stairs join the platform and the ground (see "Ground").
+- **Dives below ground.** Where the track runs into a pit or tunnel the map's
+  ground would hide, cut it in with an `opening` (see Openings in the ground in
+  `docs/reference.md`), as Fury 325 does. Not for ground that merely slopes.
+- **Triangles.** Rough guide, low / close-up: a kiddie coaster 800–2,000 /
+  3,000–9,000; an ordinary steel one 3,000–4,500 / 10,000–20,000; the biggest
+  and wooden ones 4,500–6,500 / 20,000–35,000.
+- **The train** runs in the close-up model: see "Coaster trains" under
+  Animation.
 - **Photo matching.** Match renders to at least two photos from known
   positions, and check the hills line up.
 
@@ -482,9 +696,10 @@ almost all data.
   reads at 200 px. Real dimensions and the real pose matter more than
   surface detail.
 - **Moving rides** (wheels, observation cabins, rotating sculpture): build
-  the moving part as its own node from the start, even if it ships static,
-  so it can be animated later (see Animation). Give it a detail that shows
-  the motion, such as the flag stripes on the SkyTower's cabin.
+  the moving part as its own node from the start, with its pivot on the real
+  axle or hinge, and make it move (see Animation). Give it a detail that shows
+  the motion, such as the flag stripes on the SkyTower's cabin. For a flat
+  ride, model the ride at rest first, get that right, then add the run.
 - **Famous signs** (the Cyclone, a theatre marquee, the Pepsi-Cola sign)
   may carry their lettering when the sign is the landmark, and note the
   exception in the generator. Other marquees and signs are plain boxes.
@@ -496,7 +711,14 @@ almost all data.
   - **Build them with `generators/lettering.ts`.** Draw each letter's
     centre-lines with `Pen` (lines, Bézier curves, arcs) and extrude them
     with `strokes` at the real stroke weight. Bend `place` to follow a
-    curved canopy or drum.
+    curved canopy or drum. End stems and bars at the same cap line and
+    baseline and draw a word in one call: `strokes` then makes every
+    letter equally tall and trims the points. For letters drawn one call
+    each with stems already drawn to their full height, pass the bars'
+    heights as `lines`; do the same when thick stems and thin serifs are
+    separate calls, so no stem stands out past its serif. Stars, arrows,
+    braces and drawings are not letters: pass `figure: true`, which keeps
+    their square ends and tips.
   - **Bold enough for a phone.** If the word vanishes at 200 px, thicken
     the strokes and the depth a little rather than adding detail. Compare
     the letters with the photo side by side, as for the rest of the model.

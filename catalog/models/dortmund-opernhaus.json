@@ -1,0 +1,250 @@
+{
+  "id": "dortmund-opernhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "opera",
+    "theater",
+    "modernist",
+    "shell"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Opera house opened in 1966, with a copper-clad concrete shell resting on three points over the auditorium and foyer and a long stage and office slab behind, joined to the Schauspielhaus.",
+  "detail": "models/dortmund-opernhaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund - Opernhaus Dortmund (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Opernhaus_Dortmund_(1).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund - Opernhaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Opernhaus_Dortmund.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund-City- 1659.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1659.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-City- 1661.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1661.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-City- 1663.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1663.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-City- 1676.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1676.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-City- 1682.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1682.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-City- 1700.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1700.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2502.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2502.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2514.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2514.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2532.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2532.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2537.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2537.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2542.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2542.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper-IMG 3424.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper-IMG_3424.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "IMG 9655-Dortmund-Stadtgarten.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_9655-Dortmund-Stadtgarten.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Oper Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Oper_Dortmund.jpg",
+      "author": "Lucas Kaufmann, edited by User:Gisbert K",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Opernhaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Opernhaus_Dortmund.jpg",
+      "author": "Ralf Schulte-Ladbeck",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schauspielhaus und Oper.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schauspielhaus_und_Oper.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadttheater Dortmund RIMG11213.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadttheater_Dortmund_RIMG11213.jpg",
+      "author": "-ani-",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Stadttheater-Dortmund-IMG 3367.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadttheater-Dortmund-IMG_3367.JPG",
+      "author": "M Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Theater Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Theater_Dortmund.jpg",
+      "author": "Tbachner",
+      "license": "Public domain"
+    },
+    {
+      "title": "TheaterDortmund072017.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:TheaterDortmund072017.jpg",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund-City- 1635.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1635.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-City- 1640.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1640.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-City- 1645.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1645.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-City- 1650.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-City-_1650.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2584.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2584.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2588.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2588.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2594.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2594.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2598.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2598.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Oper 2604.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-Oper_2604.JPG",
+      "author": "Mbdortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Das Schauspielhaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Das_Schauspielhaus_Dortmund.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Vor dem Schauspielhaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Vor_dem_Schauspielhaus_Dortmund.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund - Schauspielhaus Dortmund (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Schauspielhaus_Dortmund_(1).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund - Schauspielhaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Schauspielhaus_Dortmund.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-opernhaus.glb",
+  "source": "generators/dortmund-opernhaus.ts"
+}

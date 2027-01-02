@@ -1,0 +1,16 @@
+{
+  "id": "kiel-olympia-hotel",
+  "name": "Hotel Olympia",
+  "model": "kiel-olympia-hotel",
+  "place": "kiel",
+  "lng": 10.16726,
+  "lat": 54.42962,
+  "bearing": 333.93,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/108015850",
+    "way/179295514"
+  ],
+  "wikidata": "Q61041686"
+}

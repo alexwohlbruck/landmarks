@@ -1,0 +1,85 @@
+{
+  "id": "dlr-disneyland-hotel-adventure",
+  "file": "models/dlr-disneyland-hotel-adventure.glb",
+  "detail": "models/dlr-disneyland-hotel-adventure.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dlr-disneyland-hotel.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Irving Kurt Weber",
+      "kind": "person",
+      "role": "architect of the hotel's towers, with Al Nicholson",
+      "url": "https://www.palipost.com/irving-kurt-weber-architect-of-original-disneyland-hotel/"
+    },
+    {
+      "name": "Al Nicholson",
+      "kind": "person",
+      "role": "architect of the hotel's towers, with Irving Kurt Weber",
+      "url": "https://scvelitemagazine.com/al-nicholson-mind-behind-magic-disneyland-hotel/"
+    }
+  ],
+  "tags": [
+    "hotel",
+    "theme-park",
+    "mid-century-modern",
+    "high-rise"
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "USGS 3DEP lidar, CA_CaliforniaGaps_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "U.S. Geological Survey",
+      "license": "Public domain"
+    },
+    {
+      "title": "Disneyland Hotel, OC Architecture Guide",
+      "url": "https://www.ocarchitectureguide.com/anaheim/disneyland-hotel"
+    },
+    {
+      "title": "Disneyland Hotel (towers and pools, 7 September 2013)",
+      "url": "https://www.flickr.com/photos/aloha75/9764286103/",
+      "author": "Steven Miller",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DisneylandHotel29 (24931517831).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DisneylandHotel29_(24931517831).jpg",
+      "author": "Jennifer Lynn",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Disneyland Hotel from Parking Structure 2014.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneyland_Hotel_from_Parking_Structure_2014.JPG",
+      "author": "Patrick Pelletier",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Disneyland Hotel (28265001436).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Disneyland_Hotel_(28265001436).jpg",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

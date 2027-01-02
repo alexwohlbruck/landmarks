@@ -1,0 +1,88 @@
+{
+  "id": "sylt-kurzentrum",
+  "file": "models/sylt-kurzentrum.glb",
+  "source": "generators/sylt-kurzentrum.ts",
+  "detail": "models/sylt-kurzentrum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "high-rise",
+    "apartments",
+    "modernism",
+    "1960s",
+    "seafront"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Westerland, German Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Westerland",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Luftaufnahmen Nordseeküste 2012-05, 162",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Nordseekueste_2012-05-by-RaBoe-162.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Aerial photograph 8135",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_8135_DxO.jpg",
+      "author": "Walter Rademacher",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Neues Kurzentrum Westerland vom Strand au.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Kurzentrum_Westerland_vom_Strand_au.jpg",
+      "author": "Sebastian Martin Dicke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sylt 26.08.2013 10-40-56.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_26.08.2013_10-40-56.JPG",
+      "author": "Dirk Ingo Franke",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Strandstraße Westerland 2015 W.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Strandstra%C3%9Fe_Westerland_2015_W.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Westerland Friederichstrasse.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Friederichstrasse.jpg",
+      "author": "Magnus Manske",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Sonnige Friedrichstrasse.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Sonnige_Friedrichstrasse.JPG",
+      "author": "Woozifi",
+      "license": "Public domain"
+    }
+  ]
+}

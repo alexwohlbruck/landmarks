@@ -1,0 +1,64 @@
+{
+  "id": "nyc-pulaski-skyway-tonnelle",
+  "file": "models/nyc-pulaski-skyway-tonnelle.glb",
+  "detail": "models/nyc-pulaski-skyway-tonnelle.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-pulaski-skyway-tonnelle.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "description": "The low eastern end, with its through trusses over the railways and the ramps at Tonnelle Circle.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "viaduct",
+    "road",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Pulaski Skyway, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pulaski_Skyway"
+    },
+    {
+      "title": "USGS 3DEP lidar, NJ_SdL5_2014 (flown March and April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "New Jersey orthophotos 2012, 2015 and 2020, NJOGIS",
+      "url": "https://img.nj.gov/imagerywms/Natural2020"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "2020-07-24 17 26 21 View north along U.S. Route 1 and U.S. Route 9 (Pulaski Skyway) at the exit for New Jersey State Route 139 EAST (Hoboken, Holland Tunnel) in Jersey City, Hudson County, New Jersey",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-07-24_17_26_21_View_north_along_U.S._Route_1_and_U.S._Route_9_(Pulaski_Skyway)_at_the_exit_for_New_Jersey_State_Route_139_EAST_(Hoboken,_Holland_Tunnel)_in_Jersey_City,_Hudson_County,_New_Jersey.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pulaski Skyway south at NYS-W bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Pulaski_Skyway_south_at_NYS-W_bridge.jpg",
+      "author": "SPUI",
+      "license": "Public domain"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

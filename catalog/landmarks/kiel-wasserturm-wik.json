@@ -1,0 +1,15 @@
+{
+  "id": "kiel-wasserturm-wik",
+  "name": "Wasserturm Kiel-Wik",
+  "model": "kiel-wasserturm-wik",
+  "place": "kiel",
+  "lng": 10.138517,
+  "lat": 54.360284,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2551805",
+  "replaces": [
+    "way/135854441"
+  ]
+}

@@ -21,6 +21,12 @@
       "github": "TheOnlyHudson"
     },
     {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
       "name": "Claude",
       "kind": "ai",
       "role": "procedural modeling",
@@ -66,12 +72,6 @@
       "license": "CC BY-SA 3.0 de"
     },
     {
-      "title": "20240815 Berlin Cathedral 03.jpg",
-      "url": "https://commons.wikimedia.org/wiki/File:20240815_Berlin_Cathedral_03.jpg",
-      "author": "Flocci Nivis",
-      "license": "CC BY 4.0"
-    },
-    {
       "title": "Berliner Dom, Westfassade, Nacht, 160309, ako.jpg",
       "url": "https://commons.wikimedia.org/wiki/File:Berliner_Dom,_Westfassade,_Nacht,_160309,_ako.jpg",
       "author": "Ansgar Koreng",
@@ -88,6 +88,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:2019_-_Berliner_Dom_an_der_Spree.jpg",
       "author": "Moahim",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Berliner Dom (Berlin-Mitte).Blick vom Fernsehturm.09030066.ajb.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Berliner_Dom_(Berlin-Mitte).Blick_vom_Fernsehturm.09030066.ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0 de"
     }
   ],
   "file": "models/berlin-dom.glb",

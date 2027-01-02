@@ -1,0 +1,15 @@
+{
+  "id": "dur-immaculate-conception",
+  "name": "Immaculate Conception Catholic Church",
+  "model": "dur-immaculate-conception",
+  "place": "durham-area",
+  "lng": -78.9139528,
+  "lat": 35.9972598,
+  "bearing": -2.61,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/297427867"
+  ],
+  "wikidata": "Q114243569"
+}

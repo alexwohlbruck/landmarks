@@ -1,0 +1,19 @@
+{
+  "id": "rostock-kunsthalle",
+  "name": "Kunsthalle Rostock",
+  "model": "rostock-kunsthalle",
+  "place": "rostock",
+  "lng": 12.087439,
+  "lat": 54.098545,
+  "bearing": 25.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q202481",
+  "replaces": [
+    "way/34548816",
+    "way/331633486",
+    "way/331633480",
+    "way/498030346",
+    "way/498030347"
+  ]
+}

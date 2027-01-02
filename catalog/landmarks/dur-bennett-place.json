@@ -1,0 +1,14 @@
+{
+  "id": "dur-bennett-place",
+  "name": "Bennett Place Farmhouse",
+  "model": "dur-bennett-place",
+  "place": "durham-area",
+  "lng": -78.9739648,
+  "lat": 36.0292451,
+  "bearing": 32.4,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/433767629"
+  ]
+}

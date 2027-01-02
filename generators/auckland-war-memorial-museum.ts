@@ -240,7 +240,7 @@ for (const [s, d] of [[low, false], [det, true]] as [Set, boolean][]) {
 
   // -- wing attic blocks and the central attic
   for (const sg of [-1, 1]) box(s.stone, [sg * 27.6, 46], 8.9, 4.0, CORNICE - 0.4, 17.8)
-  prism(s.stone, [[-10.5, 36.1], [10.5, 36.1], [10.5, 39.6], [18.6, 39.6], [18.6, 52.7], [15.45, 52.7], [15.45, 56.1], [-15.45, 56.1], [-15.45, 52.7], [-18.6, 52.7], [-18.6, 39.6], [-10.5, 39.6]], CORNICE - 0.4, 19.5)
+  prism(s.stone, [[-10.5, 36.1], [10.5, 36.1], [10.5, 39.6], [18.6, 39.6], [18.6, 52.7], [15.45, 52.7], [15.45, 56.1], [-15.45, 56.1], [-15.45, 52.7], [-18.6, 52.7], [-18.6, 39.6], [-10.5, 39.6]], CORNICE - 0.4, 19.44) // under the coping's top
   // attic cornice lip
   prism(s.trim, [[-10.8, 35.8], [10.8, 35.8], [10.8, 39.3], [18.9, 39.3], [18.9, 53.0], [15.75, 53.0], [15.75, 56.4], [-15.75, 56.4], [-15.75, 53.0], [-18.9, 53.0], [-18.9, 39.3], [-10.8, 39.3]], 18.9, 19.5, { bottom: true })
   box(s.stone, [0, 46.4], 8.5, 7.9, 19.5, 20.4)
@@ -255,7 +255,7 @@ for (const [s, d] of [[low, false], [det, true]] as [Set, boolean][]) {
 
   // -- the portico: stylobate, steps, eight Greek Doric columns, entablature, blocking course
   const PX = 15.45, PY0 = 57.4, PY1 = 61.7, STY = 1.6, COLY = 59.5, CAP = 13.0
-  box(s.trim, [0, (PY0 + PY1) / 2], PX, (PY1 - PY0) / 2, 0, STY)
+  box(s.trim, [0, (PY0 + PY1) / 2], PX, (PY1 - PY0) / 2, 0, STY + 0.06) // 6 cm over the door recess's floor
   for (let k = 0; k < 6; k++) box(s.trim, [0, PY1 + 0.27 + k * 0.54], 11.5, 0.27 + 0.0, 0, STY - (k + 1) * (STY / 7))
   const cols = [-12.53, -8.95, -5.37, -1.79, 1.79, 5.37, 8.95, 12.53]
   for (const x of cols) {

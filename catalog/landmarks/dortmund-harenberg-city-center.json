@@ -1,0 +1,20 @@
+{
+  "id": "dortmund-harenberg-city-center",
+  "name": "Harenberg City-Center",
+  "model": "dortmund-harenberg-city-center",
+  "place": "dortmund",
+  "lng": 7.45557,
+  "lat": 51.51632,
+  "bearing": 348.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1585261",
+  "replaces": [
+    "way/56831527",
+    "way/698924131",
+    "way/698924132",
+    "way/698924133",
+    "way/698924134",
+    "way/1311222583"
+  ]
+}

@@ -26,6 +26,18 @@
       "kind": "ai",
       "model": "Claude Opus 5.5",
       "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Marvel Architects",
+      "kind": "organization",
+      "role": "architect of the theatre in the Tobacco Warehouse (2015)",
+      "url": "https://marveldesigns.com/work/st-anns-warehouse/"
     }
   ],
   "references": [
@@ -49,5 +61,7 @@
     }
   ],
   "file": "models/nyc-st-anns-warehouse.glb",
+  "detail": "models/nyc-st-anns-warehouse.detail.glb",
+  "detailZoom": 16,
   "source": "generators/nyc-st-anns-warehouse.ts"
 }

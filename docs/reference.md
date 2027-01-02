@@ -16,15 +16,20 @@ every tool in `tools/`, see [`workflow.md`](workflow.md).
 | `docs/` | This reference, the batch workflow, evidence rules and the agent briefs |
 | `tools/` | Renderers for looking at models without a browser, evidence fetchers (lidar, OSM, photos), and the merge script |
 | `src/` | The release build: validation, placement baking, the published format |
+| `src/glass-reflection.ts`, `web/glass.ts` | What windows and glazing reflect by day, in every renderer |
+| `src/metal-sky.ts`, `web/metal.ts` | The sky and ground that bare metal reflects, in every renderer |
 | `test/` | Tests for the build and the catalog |
 | `web/app.ts`, `index.html`, `style.css` | Collection browser and model inspector |
-| `web/landmark-map.ts` | The map setup the website and the standalone viewer share |
+| `web/landmark-map.ts`, `map-pick.ts` | The map the website and the standalone viewer share, and taps on its models |
+| `web/landmark-tiles.ts` | This site's landmarks as the map engine asks for them |
+| `web/ressel.ts`, `tools/ressel.ts` | The map engine: what the site uses of it, and how the build fetches it |
 | `web/viewer.html`, `viewer.ts`, `viewer-source.ts` | Standalone viewer for one model, alone or on the map, from files or a link |
 | `tools/viewer.ts`, `viewer-links.ts`, `src/viewer-link.ts` | Open that viewer locally, and link to it from a pull request |
 | `web/credits.ts` | Contributor profiles, GitHub avatars, and initials |
 | `web/model-details.ts`, `src/model-info.ts` | Metadata presentation and GLB statistics |
-| `web/theme.ts`, `night-model.ts` | Interface/map themes and transient night rendering |
+| `web/night-model.ts` | Transient night rendering of the previews |
 | `web/open-landmarks.json`, `upstream-places.json` | Pinned upstream metadata and explicit place associations |
+| `src/generic-page.ts` | The page of generic models and their artwork credits |
 | `src/history.ts` | Static model history generated from Git |
 | `tools/sync-sources.ts` | Explicit upstream metadata refresh |
 
@@ -36,7 +41,7 @@ geometry, its placement, and the place used for discovery are separate records.
 
 A **model** is a GLB plus its `license`, `credits` and `source` (its
 generator), and optionally a `detail` GLB with a `detailZoom` (see Levels
-of detail). A **landmark** places a model:
+of detail) and an `opening` (see Openings in the ground). A **landmark** places a model:
 
 - `id` and `name`;
 - `lng`/`lat` of the anchor;
@@ -63,7 +68,7 @@ Models accept the following fields in addition to geometry paths:
   `github`, `gitlab`, `codeberg` or `bitbucket`.
   The legacy `author` is accepted when `credits` is absent. Published `authors` remains an array of names for
   Open Landmarks clients. Every AI credit must include a separate `model` field
-  naming the actual model used, such as `Claude Opus 5.5`; `name` identifies
+  naming the actual model used, such as `Claude Opus 5.6`; `name` identifies
   the assistant (for example `Claude`). Never infer the model from a default.
   GitHub identities link to the profile and use its avatar. GitLab, Codeberg
   and Bitbucket usernames link to the profile (picked in that order, after
@@ -73,6 +78,13 @@ Models accept the following fields in addition to geometry paths:
   `@` prefix; use `alexwohlbruck` as the stored form. A GitHub identity takes
   precedence over the other hosts, a custom profile URL and the default avatar. Current local
   models credit Alex Wohlbruck (`github: "alexwohlbruck"`) and Claude (`model: "Claude Opus 5.5"`).
+  Credit the artists and architects of what the model depicts too, after its
+  makers: the painter of a mural, the sculptor of a statue, the architect of a
+  building. Their `role` says what they made (`architect of the building`,
+  `artist of the mural "Facets" (2019)`), so that nobody takes them for the
+  modeller. Their `url` is their own website, their Wikipedia article, or
+  another page about them, opened and checked to be the right person or firm.
+  Take the name from a source in `references`; leave out a name no source gives.
 - `type`: `landmark` (default), `building`, `bridge`, `coaster`, `ride`,
   `monument`, `sculpture`, `tower`, `fountain`, `stadium`, `infrastructure`,
   `landscape`, or `other`. Use one primary type; express finer categories as tags.
@@ -84,6 +96,23 @@ Models accept the following fields in addition to geometry paths:
 - `description`, `references` (`title`, HTTP(S) `url`, optional `author` and
   `license`), and `reviewStatus` (`unreviewed`, `draft`, `reviewed`). Structural
   validation does not automatically mark a model as visually or legally reviewed.
+
+- `artwork`: pictures by others that the model shows or is drawn with, each with
+  `title`, `author`, `license` with its version, `licenseUrl`, the original's
+  `url`, and `changes`, which Creative Commons licences ask to be said. The
+  model's `license` is its own and does not cover them.
+
+### Generic models
+
+`"generic": true` with a `name` marks a model of a kind of thing, such as a
+flagpole, that maps place from their own data. It has no entry in
+`catalog/landmarks/`, and may not have one. It is in no release, so clients such as
+Barrelman never import it, and it is not on the website's map. The website lists
+it, with its makers and its `artwork`, at
+[`generic.html`](https://landmarks.barrelman.dev/generic.html).
+
+The flagpole's artwork is written by `bun tools/flag-artwork.ts` from the index of
+Barrelman's flag pictures. Run it again when they change.
 
 A complete minimal catalog example (the file paths must exist before building):
 
@@ -104,7 +133,7 @@ A complete minimal catalog example (the file paths must exist before building):
       "reviewStatus": "unreviewed",
       "credits": [
         { "name": "Alex Wohlbruck", "kind": "person", "role": "creator", "github": "alexwohlbruck" },
-        { "name": "Claude", "kind": "ai", "role": "procedural modeling", "model": "Claude Opus 5.5" }
+        { "name": "Claude", "kind": "ai", "role": "procedural modeling", "model": "Claude Opus 5.6" }
       ]
     }
   ],
@@ -231,6 +260,17 @@ stands on. On a slope the uphill side of the base runs into the hill; read
 the ground with `bun tools/terrain.ts grid` and build terraces, steps,
 abutments and the ends of a bridge to the ground's real height there.
 
+### Fill holes
+
+The map takes bumps out of the terrain under a flat model but leaves holes,
+since most are real: a sunk field, a moat, a dock. Where the lidar caught a
+site still dug out and it has since been built over, the model would drop to
+the bottom of that hole. `"fillHoles": true` has the map fill it from the
+ground just outside. The Oculus has it: the 2014 survey shows the half-built
+hall as a pit up to 14 m deep. Set it only where photos show the ground is
+closed today. It does nothing with a positive `elevation`, or under a model
+built over the terrain.
+
 ### The frame contract
 
 Every model uses the same frame, so a client can place it from a position, a
@@ -261,9 +301,29 @@ columns, a sculpture group's figures) adds a finer GLB in the same frame, as
 A map draws the low model below `detailZoom` (17 when absent) and the detail
 model from there up. The detail model is the whole landmark, not an
 addition to the low one, and has Open Landmarks' detail budget: 40,000
-triangles, 1.5 MB, six materials. The low model drops the thin parts and
+triangles, 1.5 MB, six materials (a light may be a seventh). The low model drops the thin parts and
 keeps everything that reads from far off. The release publishes it as the
 asset's `lods.detail`, baked like the low one.
+
+### Openings in the ground
+
+A landmark may go below the ground: a memorial pool, a sunken court, a stair
+to an underground hall. `opening` on its model says where:
+
+    "opening": { "outline": [[[-5, -5], [5, -5], [5, 5], [-5, 5]]], "below": "models/<id>.below.glb" }
+
+- `outline`: rings of `[x, z]` metres in the model's own frame (+X east, +Z
+  south), at the ground's level, not closed. A ring inside another is a hole
+  in it, so concave shapes and islands work.
+- `below` (optional): a GLB in the same frame with the whole landmark and all
+  that is below, down to a floor. A map draws it instead of the model while
+  the ground is open.
+
+Most maps cannot open their ground: they hide whatever is below it and ignore
+`opening`. So the model itself must look right on closed ground, and only
+`below` may count on the opening. It must have a wall or floor wherever one
+can look in. The release publishes the outline and `below` as the asset's
+`opening`, turned and scaled like the LODs.
 
 ### Translucent glass
 
@@ -273,6 +333,35 @@ draw it after everything opaque, without writing depth, its back faces then
 its front, and it casts no shadow. A reader without blending draws it opaque.
 Untextured only; a texture's alpha is a window or cut-out mask. See
 "Translucent glass" in `STYLE.md`.
+
+### Bare metal
+
+A material may be bare metal: the standard glTF `metallicFactor`, from 0 to 1
+(`metal` on a material in `mesh.ts`, 0 when left out), with
+`roughnessFactor` for how polished it is. No extension is used. A metal
+surface has no colour of its own beyond the tint it gives what it reflects,
+so a reader has to give it something to reflect; one that ignores the value
+draws it matte in its base colour.
+
+`src/metal-sky.ts` is what this repository's renderers reflect: a sky over
+pale ground by day, and by night a dark sky with the city's lights along the
+horizon. The previews, the contact sheets and the 3D viewer all use it; the
+website's map is Ressel's, which has a sky of its own. Floodlit metal
+(`_FLOODLIGHT`) keeps its flat night colour in the 3D viewer.
+
+Validation refuses a metallic or roughness factor outside 0 to 1, and
+`bun tools/glb-stats.ts` prints both for each metal material. See "Bare
+metal" in `STYLE.md` for when to use it.
+
+### Glass
+
+Glazing needs no field either: by day the renderers here make every
+`window*` and `glass*` material reflect the surroundings in
+`src/glass-reflection.ts`. They stand at a finite distance, so a flat front
+reflects something different from pane to pane. The same function is there as
+GLSL (`GLASS_GLSL`) for a map to use. It works in the model's own metres and
+needs only the position, the normal and the eye, no texture. A reader that
+leaves it out draws the glass in its plain colour.
 
 ### Bridges
 
@@ -305,8 +394,9 @@ markings, and the approach viaducts and ramps outside the bridge's
   draws, so the two meet: for a suspended span the map raises its decks to
   the outline's `height` at midspan and lowers them along a parabola to the
   towers. Record in the generator the roadway heights the model was built
-  to. Where the map's roadway is wrong, correct its heights in OSM rather
-  than build the model to the wrong one: see
+  to, and add its roadway profile (`tools/bridge_roadway.py`), which holds
+  the map's decks to the same heights. Where the map's roadway is wrong,
+  correct its heights rather than build the model to the wrong one: see
   [`bridge-heights.md`](bridge-heights.md).
 - **Feet on the terrain.** Towers in the water stand at y = 0. Anything
   standing on land, such as an anchorage, a pier or an abutment, runs down
@@ -330,10 +420,10 @@ solid trusses, terrain-footed walls. `nyc-brooklyn-bridge.ts` and
 
 ### What `replaces` must list
 
-The demo additionally uses stored OSM footprint geometry to split merged
-OpenFreeMap building features before drawing them. Refresh its derived
-outlines with `bun tools/replacement-footprints.ts` after changing these
-references; it fetches only landmarks whose refs changed. Other clients still rely on the complete OSM ID list below.
+Every map relies on the complete OSM ID list below. The build also checks the
+stored outlines of these buildings: refresh them with
+`bun tools/replacement-footprints.ts` after changing these references; it
+fetches only landmarks whose refs changed.
 
 The client hides buildings by OSM id. List the outline and every
 `building:part` inside it. Detailed buildings are mapped twice in OSM, an
@@ -438,7 +528,8 @@ has its vertices turned and scaled, and moving parts have the same transform
 folded into their node and keyframes, so they still move. A placement with
 nothing to bake keeps the model's bytes exactly, and identical bytes are
 stored once. `replaces` becomes `osm` (the first ref) and `additionalOsm`
-(the rest). Additive fields include `wikidata`, non-zero `elevation`, `model` and
+(the rest). Additive fields include `wikidata`, non-zero `elevation`,
+`fillHoles` where set, `model` and
 `placement` (what was baked), structured `credits`, `collection`, `place` and
 `placeParents`, `type`, `tags`, `reviewStatus`, and `height`. Optional model
 fields such as `description`, `references`, `licenseUrl`, and `sourcePage` are
@@ -478,6 +569,9 @@ for domain and DNS configuration.
 - **Placements are ODbL-1.0.** Anchors and `replaces` are derived from
   OpenStreetMap, © OpenStreetMap contributors.
 - The code in `src/`, `tools/` and `generators/` is CC0-1.0 as well.
+
+Pictures in a model's `artwork` keep the licence stated there; the repository's
+CC0 dedication does not cover them.
 
 Reference photos used while modelling keep their own licences and are not
 part of this repo. Upstream OpenLandmarks assets retain their original licenses.
@@ -528,7 +622,8 @@ recoloring preserves the camera and custom model/building layers.
 Night lighting applies to both the small preview and map models. It uses the same night palette as the offline
 renderer: dim blue ambient surfaces, authored `_FLOODLIGHT` masks, warm window
 and entrance materials, lamp materials, `neon*` signs in their own colour, and existing emissive factors. Lighting
-is baked into transient vertex colors using `KHR_materials_unlit`; geometry,
+is baked into transient vertex colors using `KHR_materials_unlit`, except on
+bare metal, which reflects a night sky instead; geometry,
 textures, UVs, and animation remain intact. Switching back to day restores the
 original model. Downloads, checksums, and metadata always describe the original
 GLB, not the transient preview. Upstream models use their available material

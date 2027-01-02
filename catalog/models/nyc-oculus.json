@@ -21,8 +21,64 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Santiago Calatrava",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://calatrava.com/projects/world-trade-center-transportation-hub-new-york.html"
     }
   ],
   "tags": [],
-  "reviewStatus": "unreviewed"
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "WTC Hub December 2016 from above vc.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WTC_Hub_December_2016_from_above_vc.jpg",
+      "author": "Harvey Barrison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "WTC Hub November 2025 vc.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WTC_Hub_November_2025_vc.jpg",
+      "author": "Bob P. B.",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "The WTC Transportation Hub.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_WTC_Transportation_Hub.jpg",
+      "author": "Marco Almbauer",
+      "license": "Public domain"
+    },
+    {
+      "title": "WTC Hub July 2024 vc.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WTC_Hub_July_2024_vc.jpg",
+      "author": "Kevin Rutherford",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "World Trade Center Oculus Transportation Hub",
+      "url": "https://www.flickr.com/photos/197148448@N03/52587724864",
+      "author": "ScottandYanling",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Calatrava's World Trade Center Oculus | 170427-0133-jikatu",
+      "url": "https://www.flickr.com/photos/7221539@N06/33497795424",
+      "author": "jikatu",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Oculus",
+      "url": "https://www.flickr.com/photos/30047235@N03/48633468968",
+      "author": "pburka",
+      "license": "CC BY-SA 2.0"
+    }
+  ]
 }

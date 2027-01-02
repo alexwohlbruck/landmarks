@@ -1,0 +1,21 @@
+{
+  "id": "dresden-japanisches-palais",
+  "name": "Japanisches Palais",
+  "model": "dresden-japanisches-palais",
+  "place": "dresden",
+  "wikidata": "Q468137",
+  "lng": 13.7376784,
+  "lat": 51.059871,
+  "bearing": 62.1,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/6169",
+    "way/23130689",
+    "way/23130691",
+    "way/23130692",
+    "way/23130693",
+    "way/23130694",
+    "way/23130696"
+  ]
+}

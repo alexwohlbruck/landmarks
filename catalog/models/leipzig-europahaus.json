@@ -1,0 +1,103 @@
+{
+  "id": "leipzig-europahaus",
+  "detail": "models/leipzig-europahaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "high-rise",
+    "office",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Otto Paul Burghardt",
+      "kind": "person",
+      "role": "architect of the building (1928-1929)",
+      "url": "https://de.wikipedia.org/wiki/Otto_Paul_Burghardt"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 66 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_(Rathausturm,_Neues_Rathaus)_66_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig, het Europahaus IMG 7011 2025-05-11 15.22.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_het_Europahaus_IMG_7011_2025-05-11_15.22.jpg",
+      "author": "Michielverbeek",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Europahaus 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Europahaus_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Europahaus 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Europahaus_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Europahaus 04 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Europahaus_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Europahaus 05 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Europahaus_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Europahaus (Leipzig).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Europahaus_(Leipzig).jpg",
+      "author": "Aagnverglaser",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Europahaus Leipzig 2013.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Europahaus_Leipzig_2013.JPG",
+      "author": "Dr. Bernd Gross",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Europahaus - Leipzig (DED5) - 2025-11-25 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Europahaus_-_Leipzig_(DED5)_-_2025-11-25_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Europahaus (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Europahaus_(Leipzig)",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-europahaus.glb",
+  "source": "generators/leipzig-europahaus.ts"
+}

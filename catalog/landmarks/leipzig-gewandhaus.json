@@ -1,0 +1,21 @@
+{
+  "id": "leipzig-gewandhaus",
+  "name": "Gewandhaus zu Leipzig",
+  "model": "leipzig-gewandhaus",
+  "place": "leipzig",
+  "lng": 12.380358,
+  "lat": 51.337795,
+  "bearing": 11.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q519613",
+  "replaces": [
+    "relation/152769",
+    "relation/2785141",
+    "way/113590093",
+    "way/113590095",
+    "way/190939584",
+    "way/207176777",
+    "way/207176778"
+  ]
+}

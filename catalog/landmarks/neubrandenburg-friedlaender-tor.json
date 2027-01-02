@@ -1,0 +1,20 @@
+{
+  "id": "neubrandenburg-friedlaender-tor",
+  "name": "Friedländer Tor",
+  "model": "neubrandenburg-friedlaender-tor",
+  "place": "neubrandenburg",
+  "wikidata": "Q1457626",
+  "lng": 13.265381544,
+  "lat": 53.559014721,
+  "bearing": 338.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/110658118",
+    "way/252602835",
+    "way/252602836",
+    "way/39810650",
+    "way/896299097",
+    "way/896299098"
+  ]
+}

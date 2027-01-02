@@ -1,0 +1,124 @@
+{
+  "id": "leipzig-versoehnungskirche",
+  "file": "models/leipzig-versoehnungskirche.glb",
+  "source": "generators/leipzig-versoehnungskirche.ts",
+  "detail": "models/leipzig-versoehnungskirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "modernism",
+    "new-objectivity",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Hans Heinrich Grotjahn",
+      "kind": "person",
+      "role": "architect (1930-1932)",
+      "url": "https://de.wikipedia.org/wiki/Hans_Heinrich_Grotjahn"
+    },
+    {
+      "name": "Matthias Klemm",
+      "kind": "person",
+      "role": "stained glass of the entrance window (1973)",
+      "url": "https://de.wikipedia.org/wiki/Matthias_Klemm"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig-Gohlis, Versöhnungskirche 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Gohlis,_Vers%C3%B6hnungskirche_1.jpg",
+      "author": "Colomen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Gohlis, Versöhnungskirche 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Gohlis,_Vers%C3%B6hnungskirche_2.jpg",
+      "author": "Colomen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ansicht von der Franz-Mehring-Straße aus",
+      "url": "https://commons.wikimedia.org/wiki/File:Ansicht_von_der_Franz-Mehring-Stra%C3%9Fe_aus.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Versoehnungskirche Leipzig Gohlis",
+      "url": "https://commons.wikimedia.org/wiki/File:Versoehnungskirche_Leipzig_Gohlis.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Versoehnungskirche Leipzig-Gohlis 2006",
+      "url": "https://commons.wikimedia.org/wiki/File:Versoehnungskirche_Leipzig-Gohlis_2006.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Versoehnungskirche Leipzig-Gohlis",
+      "url": "https://commons.wikimedia.org/wiki/File:Versoehnungskirche_Leipzig-Gohlis.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Versöhnungskirche mit Friedhof",
+      "url": "https://commons.wikimedia.org/wiki/File:Vers%C3%B6hnungskirche_mit_Friedhof.jpg",
+      "author": "Martin Geisler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fotothek df roe-neg 0006258 001 Teilansicht der Gohliser Versöhnungskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Fotothek_df_roe-neg_0006258_001_Teilansicht_der_Gohliser_Vers%C3%B6hnungskirche.jpg",
+      "author": "Roger Rössing, Renate Rössing (Deutsche Fotothek)",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Fotothek df roe-neg 0006258 002 Teilansicht der Gohliser Versöhnungskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Fotothek_df_roe-neg_0006258_002_Teilansicht_der_Gohliser_Vers%C3%B6hnungskirche.jpg",
+      "author": "Roger Rössing, Renate Rössing (Deutsche Fotothek)",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Fotothek df roe-neg 0006258 003 Teilansicht der Gohliser Versöhnungskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Fotothek_df_roe-neg_0006258_003_Teilansicht_der_Gohliser_Vers%C3%B6hnungskirche.jpg",
+      "author": "Roger Rössing, Renate Rössing (Deutsche Fotothek)",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "AHW Baustelle Versoehnungskirche Leipzig 1932",
+      "url": "https://commons.wikimedia.org/wiki/File:AHW_Baustelle_Versoehnungskirche_Leipzig_1932.jpg",
+      "author": "Atelier Hermann Walter, Bernhard Müller",
+      "license": "Public domain"
+    },
+    {
+      "title": "Versöhnungskirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Vers%C3%B6hnungskirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "LoD2, DOM1, DGM1 and orthophoto of Saxony",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "wikidata": "Q2518493"
+}

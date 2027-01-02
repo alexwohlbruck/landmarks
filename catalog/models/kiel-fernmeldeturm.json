@@ -1,0 +1,91 @@
+{
+  "id": "kiel-fernmeldeturm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "telecommunications",
+    "tower",
+    "broadcasting",
+    "concrete"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Gerhard Kreisel",
+      "kind": "person",
+      "role": "architect of the tower (1975)"
+    },
+    {
+      "name": "Günter H. Müller",
+      "kind": "person",
+      "role": "architect of the tower (1975)"
+    }
+  ],
+  "detail": "models/kiel-fernmeldeturm.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "2018-06-08 - Fernmeldeturm Kiel 02",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-06-08_-_Fernmeldeturm_Kiel_02.jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2018-06-27 - Fernmeldeturm Kiel",
+      "url": "https://commons.wikimedia.org/wiki/File:2018-06-27_-_Fernmeldeturm_Kiel.jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2019-10-28 - FMT Kiel - Detailaufnahme Antennenträgerspitze",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-10-28_-_FMT_Kiel_-_Detailaufnahme_Antennenträgerspitze.jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Krusenrotter Weg mit Blick auf den Fernmeldeturm Kiel, Kiel-Gaarden-Süd 2026 - 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Krusenrotter_Weg_mit_Blick_auf_den_Fernmeldeturm_Kiel,_Kiel-Gaarden-Süd_2026_-_02.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Von-der-Goltz-Allee mit Fernmeldeturm Kiel, Kiel-Vieburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Von-der-Goltz-Allee_mit_Fernmeldeturm_Kiel,_Kiel-Vieburg.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fernsehturm Kiel",
+      "url": "https://commons.wikimedia.org/wiki/File:Fernsehturm_Kiel.jpg",
+      "author": "Siegbert Brey",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Fernmeldeturm Kiel",
+      "url": "https://de.wikipedia.org/wiki/Fernmeldeturm_Kiel",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-fernmeldeturm.glb",
+  "source": "generators/kiel-fernmeldeturm.ts"
+}

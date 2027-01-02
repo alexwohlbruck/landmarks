@@ -1,0 +1,175 @@
+{
+  "id": "dlr-radiator-springs-racers",
+  "file": "models/dlr-radiator-springs-racers.glb",
+  "detail": "models/dlr-radiator-springs-racers.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/dlr-radiator-springs-racers.ts",
+  "type": "ride",
+  "collection": "landmarks",
+  "description": "The slot-car road through Ornament Valley in Cars Land, under the Cadillac Range: six rocks shaped like the tail fins of Cadillacs of 1957 to 1962.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Walt Disney Imagineering",
+      "kind": "organization",
+      "role": "designer of the ride and its landscape",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_Imagineering"
+    },
+    {
+      "name": "Zsolt Hormay",
+      "kind": "person",
+      "role": "art director of the rockwork",
+      "url": "https://www.teaconnect.org/masters/zsolt-hormay"
+    }
+  ],
+  "tags": [
+    "theme-park",
+    "dark-ride",
+    "rockwork"
+  ],
+  "references": [
+    {
+      "title": "USGS 3D Elevation Program lidar, CA_CaliforniaGaps_B23",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "title": "USGS National Agriculture Imagery Program orthoimagery",
+      "url": "https://www.usgs.gov/programs/national-geospatial-program/national-map",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap, Radiator Springs Racers",
+      "url": "https://www.openstreetmap.org/way/753161662",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Cars Land at Disney California Adventure Park (Disney release, 2012)",
+      "url": "https://disneygeek.com/news/releases/2012/2012_06_06_carsland.php"
+    },
+    {
+      "title": "Cars Land (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Cars_Land"
+    },
+    {
+      "title": "Zsolt Hormay (Themed Entertainment Association, 2019)",
+      "url": "https://www.teaconnect.org/masters/zsolt-hormay"
+    },
+    {
+      "title": "Radiator Springs Racers landscape",
+      "url": "https://commons.wikimedia.org/wiki/File:Radiator_Springs_Racers_landscape.jpg",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "View of Cars Land from Mickeys Fun Wheel, Paradise Pier, Disney California Adventure, Anaheim, California",
+      "url": "https://www.flickr.com/photos/kenlund/16773717574/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "View of Cars Land from Mickeys Fun Wheel, Paradise Pier, Disney California Adventure, Anaheim, California",
+      "url": "https://www.flickr.com/photos/kenlund/16773728344/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "View of Cars Land from Mickeys Fun Wheel, Paradise Pier, Disney California Adventure, Anaheim, California",
+      "url": "https://www.flickr.com/photos/kenlund/17394261302/",
+      "author": "Ken Lund",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Cadillac Range",
+      "url": "https://www.flickr.com/photos/harshlight/22494617511/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cadillac Range",
+      "url": "https://www.flickr.com/photos/harshlight/22483586935/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cadillac Range",
+      "url": "https://www.flickr.com/photos/harshlight/22494610471/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cadillac Range",
+      "url": "https://www.flickr.com/photos/harshlight/22295636830/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cadillac Range",
+      "url": "https://www.flickr.com/photos/harshlight/21862427983/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Cadillac Range",
+      "url": "https://www.flickr.com/photos/harshlight/12872945514/",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Radiator Springs Racers at Cars Land",
+      "url": "https://commons.wikimedia.org/wiki/File:Radiator_Springs_Racers_at_Cars_Land.jpg",
+      "author": "RyanJWilmot",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Radiator Springs Racers July 2022 (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:Radiator_Springs_Racers_July_2022_(2).JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "Radiator Springs Racers July 2022 (7)",
+      "url": "https://commons.wikimedia.org/wiki/File:Radiator_Springs_Racers_July_2022_(7).JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "Cars Land, 2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Cars_Land,_2025.jpg",
+      "author": "Contributor19",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Radiator Springs Racers sign (July 2022)",
+      "url": "https://commons.wikimedia.org/wiki/File:Radiator_Springs_Racers_sign_(July_2022).JPG",
+      "author": "Benoît Prieur",
+      "license": "CC0"
+    },
+    {
+      "title": "Radiator Springs Racers entrance sign",
+      "url": "https://commons.wikimedia.org/wiki/File:Radiator_Springs_Racers_entrance_sign.jpg",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Radiator Springs Racers at Night 2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Radiator_Springs_Racers_at_Night_2012.jpg",
+      "author": "HarshLight",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

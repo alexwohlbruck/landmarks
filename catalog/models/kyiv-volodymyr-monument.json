@@ -1,0 +1,144 @@
+{
+  "id": "kyiv-volodymyr-monument",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "monument",
+    "statue",
+    "bronze",
+    "cast-iron",
+    "cross"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Peter Clodt von Jürgensburg",
+      "kind": "person",
+      "role": "sculptor of the statue",
+      "url": "https://en.wikipedia.org/wiki/Peter_Clodt_von_J%C3%BCrgensburg"
+    },
+    {
+      "name": "Vasily Demut-Malinovsky",
+      "kind": "person",
+      "role": "sculptor of the reliefs",
+      "url": "https://en.wikipedia.org/wiki/Vasily_Demut-Malinovsky"
+    },
+    {
+      "name": "Alexander Thon",
+      "kind": "person",
+      "role": "architect of the pedestal",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D0%BD,_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q4343109",
+  "description": "Bronze statue of Prince Volodymyr the Great with a tall cross on Volodymyrska Hill in Kyiv, unveiled in 1853. It stands on an eight-sided pedestal of brick and cast iron shaped like a small church, 20.4 m high with the figure.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 815972472",
+      "url": "https://www.openstreetmap.org/way/815972472",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "80-391-0196 Пам'ятник Володимиру",
+      "url": "https://commons.wikimedia.org/wiki/File:80-391-0196_%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83.jpg",
+      "author": "Константинъ",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Knight Wladimir monument",
+      "url": "https://commons.wikimedia.org/wiki/File:Knight_Wladimir_monument.jpg",
+      "author": "Vitold Muratov",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "WLM - 2020 - Пам'ятник Володимиру Великому увечері",
+      "url": "https://commons.wikimedia.org/wiki/File:WLM_-_2020_-_%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%BC%D1%83_%D1%83%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D1%96.jpg",
+      "author": "Moahim",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Загальний огляд пам’ятника ззаду",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%B3%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%BE%D0%B3%D0%BB%D1%8F%D0%B4_%D0%BF%D0%B0%D0%BC%E2%80%99%D1%8F%D1%82%D0%BD%D0%B8%D0%BA%D0%B0_%D0%B7%D0%B7%D0%B0%D0%B4%D1%83.jpg",
+      "author": "Мавка Лугова",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ, Володимирська гірка, Пам'ятник князю Володимиру",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2,_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%B3%D1%96%D1%80%D0%BA%D0%B0,_%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%BA%D0%BD%D1%8F%D0%B7%D1%8E_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83.jpg",
+      "author": "Prymasal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Пам'ятник Володимиру Великому 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%BC%D1%83_1.jpg",
+      "author": "SnizhokAM",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Памятник Володимиру Великому 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%BC%D1%83_1.jpg",
+      "author": "SnizhokAM",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Памятник Володимиру Великому 8",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%BC%D1%83_8.jpg",
+      "author": "SnizhokAM",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Памятник Володимиру Великому 9",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%BC%D1%83_9.jpg",
+      "author": "SnizhokAM",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Пам'ятник Володимиру Великому збоку",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%BC%D1%83_%D0%B7%D0%B1%D0%BE%D0%BA%D1%83.jpg",
+      "author": "Марія Маргуліс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Пам'ятник Володимиру Великому зимової ночі",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%BC%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B2%D0%BE%D1%97_%D0%BD%D0%BE%D1%87%D1%96.jpg",
+      "author": "Wavemeart",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Пам'ятник князю Володимиру у вечірню пору",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%27%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%BA%D0%BD%D1%8F%D0%B7%D1%8E_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_%D1%83_%D0%B2%D0%B5%D1%87%D1%96%D1%80%D0%BD%D1%8E_%D0%BF%D0%BE%D1%80%D1%83.jpg",
+      "author": "Сергієнко Олексій",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Украина, Киев - Памятник князю Владимиру 01",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0,_%D0%9A%D0%B8%D0%B5%D0%B2_-_%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%BA%D0%BD%D1%8F%D0%B7%D1%8E_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_01.jpg",
+      "author": "Alexostrov",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Украина, Киев - Памятник князю Владимиру 02",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0,_%D0%9A%D0%B8%D0%B5%D0%B2_-_%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%BA%D0%BD%D1%8F%D0%B7%D1%8E_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%83_02.jpg",
+      "author": "Alexostrov",
+      "license": "CC-BY-SA-3.0"
+    }
+  ],
+  "detail": "models/kyiv-volodymyr-monument.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-volodymyr-monument.glb",
+  "source": "generators/kyiv-volodymyr-monument.ts"
+}

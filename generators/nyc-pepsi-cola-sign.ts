@@ -1,350 +1,267 @@
 /**
- * The Pepsi-Cola sign (1940; rebuilt 1993-94 by Artkraft Strauss), Gantry
- * Plaza State Park, Long Island City, Queens. Procedural, CC0-1.0.
- *   bun generators/nyc-pepsi-cola-sign.ts
+ * The Pepsi-Cola sign, Gantry Plaza State Park, Long Island City, Queens:
+ * made in 1940 by the General Outdoor Advertising Company, remade in
+ * aluminium by Artkraft Strauss in 1993, back by its first site since 2009.
+ * Procedural, CC0-1.0.
+ *   bun generators/nyc-pepsi-cola-sign.ts     (writes the low and the detail model)
  *
- * Lettering: STYLE.md's "Famous signs" exception. The sign is the landmark,
- * so it carries "Pepsi:Cola" as geometry, traced letter by letter from a
- * straight-on licensed photo (p8) with `lettering.ts`: the Spencerian
- * script P with its top flag, bowl and big lower scroll whose tail runs
- * under "epsi" into the C; the C with its top flag swash, its top curl and
- * its looped foot; the small slanted "epsi", the colon and "ola" with the
- * flared script A. Centre-lines are traced in the photo's pixels (a 1600 px
- * crop of p8, 29.1 px per metre) and stroked at the letters' real weights:
- * the P and C stems 2.0 m, the swashes 1.65 m, the small letters 1.3 m.
- * Each stroke is one solid 0.6 m ribbon (a local `ribbon`, in place of
- * lettering.ts's even `strokes`): its face orange-red, its sides and back
- * aluminium, the painted returns seen in the oblique photos. Flag tips,
- * curl ends, spurs and the A's horn and tail taper to a point over about
- * 1.8 stroke widths, and tight bends are held from folding, so no rim or
- * second layer shows past a face. Colour: the sunlit face in p8, about
- * #e8642c; drawn #e4642e.
- * Night: the red letters are `neon-pepsi-red`, so the script glows red
- * after dark as the sign's red neon does (night photo "New York Pepsi sign
- * at night from Empire state building.jpg", Muhammad, CC BY 2.0). The
- * bottle's white body is `neon-pepsi-bottle`, as it shows lit white in
- * that photo; the frame and aluminium are
- * dark.
+ * Lettering: STYLE.md's "Famous signs" exception; the sign is the landmark.
+ * The script is the real one: every outline and counter is traced from the
+ * square-on photo A (its red faces segmented at 49 px per metre, the edges
+ * thinned to 5 cm in the detail model and 7 cm more in the low one), with
+ * the P's scroll running under EPSI into the C as one piece.
  *
- * Map frame: x east, y north, z up, metres. The model is built with the
- * sign facing -y and read left to right along +x; bearing 110.7 turns the
- * face to 290.7 (west-north-west, toward the UN, as Wikipedia says) and the
- * reading direction to 200.7, the long axis of OSM way/238974585 (a
- * 50 x 1.6 m tourism=attraction strip, the sign's footprint). The origin is
- * that way's centroid; the letters' front plane is 0.8 m in front of it.
- * There is no OSM building for the sign, so it replaces nothing. The
- * park's lawn is flat; y = 0 is grade.
+ * Frame: x to the reader's right, y behind the sign, z up, metres; bearing
+ * 110.7 turns the face to 290.7. Anchor: centroid of OSM way/238974585.
+ * Lidar agrees with both (the sign's ends at x -26.2 and 24.7, axis 20.4 deg
+ * from north). No OSM building, so nothing is replaced. y = 0 is grade.
  *
- * Published (Wikipedia "Pepsi-Cola sign", and the LPC designation report,
- * http://s-media.nyc.gov/agencies/lpc/lp/1653.pdf):
- * - steel grid 49 ft (15 m) tall and 150 ft (46 m) wide;
- * - letters at least 20 ft (6.1 m) above grade, reaching nearly 70 ft (21 m);
- * - the P and C 44 ft (13.4 m) tall: this sets the scale of the trace;
- * - the bottle 50 ft (15 m) tall, painted aluminium, 9.5 in deep;
- * - letters painted red and aluminium, with neon at their edges.
- * Measured from p8 at that scale: the letters span 38.1 m and the bottle
- * reaches 48 m from the P's scroll; the bottle leans 20.5 degrees right.
- * Lowest letter edge 7.3 m and the P's flag top 20.7 m (published: >= 6.1
- * and ~21 m). The row of columns and the big pipe beam at 5.8 m under the
- * letters, from p8 and p6.
- * Estimated: the steel frame's depth (3 m, from p1 and p6, oblique), the
- * number of columns (ten) and of rails; the frame is drawn as square
- * members much simplified, and its lattice of diagonals is left out except
- * a raking strut at each column. The "TRADE MARK" plate is a plain dark
- * board. The bottle is pale painted glass with its streaky brown cola as one
- * brown panel inset inside the outline; its label a
- * red-and-blue disc with no lettering.
+ * Published (LPC report LP-1653, https://s-media.nyc.gov/agencies/lpc/lp/1653.pdf):
+ * eight vertical tubes on four pile caps, two horizontal tubes, a grid of
+ * angles 49 ft high and 150 ft long on evenly spaced trusses; letters from
+ * 20 ft up to nearly 70 ft, aluminium with a baked red finish, clear red
+ * neon round their edges; the 50 ft aluminium bottle painted as a 1970s one,
+ * 9 1/2 in deep, almost in the letters' plane; TRADE MARK REG. U.S. PAT.
+ * OFF. in white on black. Wikipedia "Pepsi-Cola sign": P and C 44 ft.
+ * Measured: photo A's scale from lidar (USGS NY_NewYorkCity): ends as above,
+ * rails at 9.3, 11.6, 14.0, 16.6 and 18.8 m, pipes at 6.4 m, 2.8 m apart,
+ * tops 21.7 (C) and 22.2 m (bottle). It gives the P and C 13.4 m, the
+ * published 44 ft. The columns' spacing, 11.15 m, from A.
+ * Estimated: members' thickness (drawn 0.15 to 0.3 m, thicker than real),
+ * the lacing's pattern and count, the letters' depth (0.5 m). Left out: most
+ * of the angles, ladders, the electrical cabinet.
  *
- * Photos (Wikimedia Commons; all EVIDENCE):
- * - p8 "Pepsi-Colas Sign (DSC04457).jpg", Polibil, CC BY-SA 4.0: straight
- *   on from the river, the letter trace and the bottle.
- *   https://commons.wikimedia.org/wiki/File:Pepsi-Colas_Sign_(DSC04457).jpg
- * - p1 "Long Island City Pepsi Cola Sign - May 2026.jpg", Anonymouscarrots,
- *   CC BY-SA 4.0: from the north-west in the park; the aluminium returns,
- *   columns and frame depth.
- *   https://commons.wikimedia.org/wiki/File:Long_Island_City_Pepsi_Cola_Sign_-_May_2026.jpg
- * - p6 "PepsiCola sign, Gantry Plaza State Park Long Island City 01
- *   (9431665809).jpg", Joe Mabel, CC BY-SA 2.0: from below, south-west; the
- *   frame, bottle label.
- *   https://commons.wikimedia.org/wiki/File:PepsiCola_sign,_Gantry_Plaza_State_Park_Long_Island_City_01_(9431665809).jpg
- * - p4 "Pepsi-Cola sign in Gantry Plaza State Park, Long Island City, New
- *   York.jpg", MusikAnimal, CC BY-SA 4.0: across the river from the west,
- *   the sign against the towers.
- *   https://commons.wikimedia.org/wiki/File:Pepsi-Cola_sign_in_Gantry_Plaza_State_Park,_Long_Island_City,_New_York.jpg
- * - p3 "Pepsi-Cola sign SWW.jpg", Solowomanwalks, CC BY-SA 3.0: from the
- *   park, south-west, the full frame and bottle.
- *   https://commons.wikimedia.org/wiki/File:Pepsi-Cola_sign_SWW.jpg
+ * Night (G, H): neon tubes along the edges over faces they light red, and a
+ * bottle that is bright white all over. The tubes are the detail model's
+ * `neon-pepsi-tube`; the plate and the steel stay dark.
+ * No bare metal: faces, returns and bottle are painted, the steel is black.
  *
- * Doubts: the strokes are of even width, so the script's swelling and
- * tapering weight is only approximated (heavier stems and swashes, lighter
- * small letters); the A's narrow counter closes up at this weight. The
- * back of the sign (east) is drawn as the frame behind the
- * letters' aluminium backs; no licensed photo shows it squarely. Colours
- * pulled to the palette's lightness from the sunlit red (photos range from
- * orange to crimson with the light).
+ * Photos (Wikimedia Commons, all evidence):
+ * - A "Pepsi-Colas Sign (DSC04457).jpg", Polibil, CC BY-SA 4.0, Dec 2024: the trace.
+ * - B "Pepsi Cola (49400407896).jpg", Mig Gilbert, CC BY-SA 2.0, 2020: the letters' forms again.
+ * - C "Pepsi-Cola sign SWW.jpg", Solowomanwalks, CC BY-SA 3.0, May 2026: today's state, bottle, frame.
+ * - D "Long Island City Pepsi Cola Sign - May 2026.jpg", Anonymouscarrots, CC BY-SA 4.0: returns, columns in pairs.
+ * - E "Pepsi-Cola - 33046582161.jpg", Drew Tarvin, CC BY 2.0, 2016: returns, plate, trusses.
+ * - F "4610 Center Boulevard behind Pepsi sign jeh.JPG", Jim.henderson, CC0: from the south-west.
+ * - G "New York Pepsi sign at night from Empire state building.jpg", Muhammad, CC BY 2.0, 2007: night.
+ * - H "Molasses (234636399).jpeg", Michael Mommert, CC BY-SA 3.0: night, at its present site.
+ *
+ * Doubts: no open photo shows the back squarely; it is the frame of C to E
+ * seen from behind, with plain aluminium backs. The red ranges from orange
+ * to crimson with the light; drawn between.
  */
-import { Part, writeGlb, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
-import { Pen, type Pt } from './lettering'
+import { Part, writeGlb, cross, len, sub, type V3 } from './mesh'
+import { finish } from './palette'
+import { outlines, type Glyph, type Pt } from './outline-letters'
+import { Pen, strokes } from './lettering'
 
-const bottle = new Part(), red = new Part(), alu = new Part(), steel = new Part(), brown = new Part(), blue = new Part()
-
-// ------------------------------------------------------------ the trace
-// Letter units are p8 crop pixels: u right, v DOWN (as read off the photo).
-const S = 29.1 // px per metre
-const U0 = 775 // the sign's horizontal middle, px
-const V0 = 440, Z0 = 7.3 // the lowest letter edge: px row and height (m)
-const FRONT = -0.8 // the letters' front plane, model y
-const toM = (u: number, v: number): [number, number] => [(u - U0) / S, Z0 + (V0 - v) / S]
-/** w in metres out of the letter plane, toward the reader (-y). */
-const place = (u: number, v: number, w: number): V3 => {
-  const [x, z] = toM(u, v)
-  return [x, FRONT - w, z]
+/** Traced letters in centimetres: each is its outline, then its holes, as u, z, u, z, … */
+type Trace = number[][][]
+/** A closed ring thinned to `eps` metres (Douglas-Peucker), for the low model. */
+function thin(ring: Pt[], eps: number): Pt[] {
+  const far = ring.reduce((b, p, i) => (Math.hypot(p[0] - ring[0][0], p[1] - ring[0][1]) > Math.hypot(ring[b][0] - ring[0][0], ring[b][1] - ring[0][1]) ? i : b), 0)
+  const dp = (p: Pt[]): Pt[] => {
+    const a = p[0], b = p[p.length - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+    let k = 0, d = eps
+    for (let i = 1; i < p.length - 1; i++) { const e = Math.abs((p[i][0] - a[0]) * (b[1] - a[1]) - (p[i][1] - a[1]) * (b[0] - a[0])) / l; if (e > d) { d = e; k = i } }
+    return k ? [...dp(p.slice(0, k + 1)).slice(0, -1), ...dp(p.slice(k))] : [a, b]
+  }
+  return [...dp(ring.slice(0, far + 1)).slice(0, -1), ...dp([...ring.slice(far), ring[0]]).slice(0, -1)]
 }
+const glyphs = (t: Trace, eps: number): Glyph[] => t.map((g) => {
+  const [ring, ...holes] = g.map((r) => { const p = Array.from({ length: r.length / 2 }, (_, i): Pt => [r[2 * i] / 100, r[2 * i + 1] / 100]); return eps ? thin(p, eps) : p })
+  return { ring, holes: holes.filter((h) => h.length > 2) }
+})
 
-// Swashes and the two big capitals: the heavy strokes.
-const heavy = new Pen()
-// P: top flag from its left point, over the top into the bowl, closing back in a curl.
-heavy.moveTo([142, 140]).lineTo([152, 132]).cubicTo([200, 82], [262, 46], [330, 48]).cubicTo([392, 52], [414, 92], [408, 130])
-  .cubicTo([402, 172], [356, 192], [312, 188]).quadTo([282, 184], [286, 160]).quadTo([290, 146], [306, 150], 3)
-// P stem: a hooked top, down and a little left.
-const stem = new Pen()
-stem.moveTo([214, 150]).quadTo([226, 126], [262, 124], 4).cubicTo([270, 160], [258, 240], [246, 312]).quadTo([238, 352], [244, 384], 4)
-// P scroll: the curl inside, round the left, along the bottom and away under "epsi" into the C.
-heavy.moveTo([146, 332]).quadTo([186, 300], [152, 282], 4).cubicTo([100, 270], [66, 326], [84, 374])
-  .cubicTo([100, 422], [176, 424], [244, 410]).cubicTo([400, 402], [600, 412], [700, 356]).quadTo([738, 336], [770, 322], 4)
-// C: the flag swash from its left point, hooking down, then rising right into the top curl.
-heavy.moveTo([438, 44]).lineTo([446, 54]).cubicTo([480, 80], [468, 128], [508, 128], 8)
-  .cubicTo([610, 126], [700, 112], [790, 64]).cubicTo([834, 38], [920, 30], [924, 76])
-  .cubicTo([928, 112], [878, 124], [862, 104]).quadTo([852, 84], [880, 84], 3)
-// C stem: from the top loop down round to the looped foot.
-stem.moveTo([842, 62]).cubicTo([790, 110], [756, 240], [772, 330])
-  .cubicTo([790, 424], [904, 432], [958, 400]).cubicTo([992, 380], [978, 318], [922, 306])
-  .cubicTo([872, 296], [830, 320], [838, 348])
+// ------------------------------------------------------------ the trace (reader's right, height; cm)
+const SCRIPT: Trace = [
+  [[624,2051,599,2101,547,2148,466,2183,396,2195,309,2190,212,2164,121,2123,29,2062,-105,2068,-248,2061,-441,2029,-724,1960,-867,1945,-973,1944,-1115,1963,-1213,1993,-1370,2081,-1313,1984,-1259,1935,-1187,1888,-1193,1830,-1205,1820,-1231,1821,-1255,1834,-1249,1852,-1253,1884,-1285,1906,-1303,1902,-1327,1871,-1317,1815,-1283,1780,-1233,1760,-1189,1754,-1107,1752,-953,1768,-659,1849,-457,1927,-305,1971,-125,2005,-62,2007,-49,1993,-135,1899,-203,1805,-270,1655,-303,1535,-319,1395,-315,1293,-288,1190,-298,1174,-607,1066,-927,980,-1161,942,-1471,924,-1618,935,-1755,957,-1963,1012,-2055,1051,-2016,1179,-1969,1480,-1946,1571,-1920,1581,-1777,1587,-1692,1609,-1618,1643,-1552,1686,-1505,1740,-1473,1820,-1469,1855,-1479,1869,-1471,1883,-1493,1951,-1535,2000,-1588,2044,-1635,2068,-1708,2089,-1785,2096,-1973,2089,-2168,2050,-2205,2070,-2345,1816,-2357,1781,-2193,1868,-2069,1915,-1936,1944,-1863,1947,-1789,1937,-1716,1902,-1690,1874,-1677,1843,-1675,1804,-1683,1778,-1714,1738,-1759,1715,-1852,1699,-1903,1699,-1908,1716,-1873,1778,-1787,1865,-1810,1874,-1885,1868,-1944,1840,-1998,1788,-2040,1711,-2053,1699,-2082,1700,-2104,1718,-2112,1755,-2096,1785,-2110,1796,-2174,1810,-2225,1787,-2242,1765,-2254,1730,-2254,1695,-2230,1643,-2182,1603,-2098,1584,-2084,1573,-2213,1121,-2225,1106,-2238,1105,-2281,1124,-2273,1157,-2279,1225,-2306,1273,-2343,1307,-2403,1329,-2451,1328,-2490,1317,-2525,1299,-2569,1259,-2590,1229,-2615,1171,-2633,1046,-2617,940,-2581,861,-2523,804,-2447,769,-2393,758,-2345,761,-2285,779,-2217,816,-2149,877,-2098,947,-1918,862,-1742,803,-1560,773,-1442,763,-1313,764,-1207,773,-899,840,-599,927,-233,1054,-211,1047,-139,976,-64,924,76,862,156,846,299,838,356,842,475,866,626,935,712,1007,729,1040,735,1083,724,1119,706,1144,647,1190,541,1239,439,1269,305,1292,150,1293,72,1285,-102,1245,-125,1290,-145,1383,-141,1493,-111,1626,-43,1788,25,1892,76,1953,113,1985,146,2002,185,1997,206,1968,185,1919,228,1896,294,1878,390,1877,485,1896,568,1937,603,1968,620,1997], [-37,1128,-16,1145,78,1177,179,1193,261,1193,377,1171,464,1141,512,1096,520,1050,487,1005,406,967,330,949,216,949,138,974,68,1012,0,1073,-33,1112], [-2486,1148,-2465,1158,-2442,1157,-2417,1136,-2415,1096,-2447,1044,-2442,1033,-2411,1020,-2364,1019,-2294,1053,-2256,1029,-2277,984,-2310,952,-2374,924,-2434,920,-2486,943,-2517,981,-2531,1039,-2521,1101], [276,2060,321,2074,377,2067,404,2048,408,2014,373,1975,330,1961,315,1973,332,2006,330,2018,276,2040,268,2050]],
+  [[-1584,1520,-1616,1513,-1700,1519,-1771,1499,-1818,1500,-1795,1469,-1795,1432,-1893,1090,-1912,1066,-1912,1054,-1871,1049,-1836,1061,-1744,1036,-1696,1037,-1651,1052,-1614,1086,-1600,1119,-1600,1165,-1618,1194,-1647,1214,-1683,1218,-1704,1205,-1692,1182,-1692,1162,-1714,1133,-1755,1128,-1769,1133,-1775,1147,-1742,1249,-1677,1249,-1637,1277,-1620,1315,-1621,1331,-1677,1347,-1700,1346,-1712,1356,-1700,1403,-1687,1413,-1651,1410,-1608,1392,-1580,1508]],
+  [[-1225,1520,-1283,1540,-1317,1539,-1382,1510,-1422,1524,-1453,1508,-1453,1498,-1430,1473,-1432,1438,-1495,1108,-1507,1074,-1543,1038,-1541,1032,-1503,1027,-1457,1042,-1430,1023,-1400,1020,-1402,1061,-1362,1288,-1346,1296,-1317,1260,-1265,1247,-1209,1276,-1179,1310,-1159,1360,-1159,1431,-1185,1482], [-1293,1428,-1269,1399,-1273,1357,-1291,1337,-1344,1330,-1352,1347,-1338,1418,-1321,1433]],
+  [[-845,1534,-925,1554,-959,1551,-1015,1528,-1055,1487,-1077,1429,-1073,1360,-1041,1304,-969,1232,-963,1195,-985,1163,-1025,1154,-1065,1173,-1079,1202,-1075,1242,-1115,1225,-1139,1189,-1145,1139,-1131,1102,-1103,1073,-1037,1047,-971,1052,-911,1087,-875,1132,-863,1173,-869,1239,-883,1268,-969,1377,-975,1408,-959,1434,-939,1443,-899,1440,-865,1415,-839,1520]],
+  [[-611,1652,-631,1649,-666,1624,-714,1631,-738,1614,-714,1591,-712,1552,-750,1174,-758,1148,-772,1134,-768,1128,-734,1131,-692,1156,-655,1150,-629,1163,-649,1184,-607,1598,-587,1632,-593,1644]],
+  [[-439,1402,-510,1376,-522,1292,-443,1324,-435,1374]],
+  [[-412,1542,-431,1541,-490,1516,-500,1434,-423,1464]],
+  [[253,1819,212,1813,177,1796,115,1738,68,1645,41,1546,41,1446,53,1402,94,1351,148,1329,220,1334,280,1380,321,1445,361,1559,371,1678,356,1739,313,1794], [247,1716,266,1705,278,1675,276,1613,259,1552,216,1457,193,1436,160,1433,144,1447,136,1479,150,1577,202,1689,224,1709]],
+  [[645,1830,620,1834,589,1817,535,1825,506,1806,529,1773,531,1738,458,1406,443,1380,414,1355,433,1338,470,1334,524,1360,608,1326,672,1329,718,1352,749,1400,747,1470,731,1500,699,1521,662,1524,639,1512,656,1488,656,1472,637,1447,587,1446,572,1458,635,1766,647,1798,664,1811,662,1821]],
+  [[969,1759,955,1751,965,1704,921,1572,904,1563,883,1581,852,1588,825,1577,804,1550,797,1526,841,1493,871,1419,829,1293,787,1255,820,1232,864,1231,894,1203,923,1200,927,1208,915,1226,921,1287,929,1313,938,1321,952,1320,997,1284,1013,1204,1068,1106,1140,1042,1214,1011,1218,1016,1157,1132,1133,1251,1207,1281,1237,1306,1260,1362,1256,1400,1249,1406,1203,1381,1150,1379,1112,1392,1121,1604,1131,1632,1163,1653,1159,1671,1125,1707,1089,1720,1055,1715,1011,1754], [1003,1580,1018,1410,965,1429]],
+]
+/** The neon: a tube 0.2 m inside every edge, drawn 0.11 m wide. */
+const TUBES: Trace = [
+  [[606,2049,574,2102,520,2143,458,2167,396,2177,309,2172,220,2148,129,2107,47,2051,29,2044,-105,2050,-248,2043,-439,2011,-724,1942,-813,1931,-973,1926,-1081,1938,-1221,1977,-1325,2033,-1297,1993,-1263,1960,-1187,1913,-1169,1888,-1177,1823,-1193,1807,-1215,1802,-1251,1809,-1271,1826,-1267,1871,-1277,1883,-1295,1886,-1309,1870,-1309,1844,-1295,1813,-1275,1796,-1225,1776,-1143,1769,-973,1784,-879,1804,-664,1866,-637,1881,-609,1886,-589,1899,-465,1942,-284,1994,-125,2023,-62,2025,-35,2008,-31,1994,-35,1982,-135,1871,-186,1797,-229,1714,-254,1648,-284,1535,-301,1395,-296,1294,-270,1191,-272,1177,-290,1159,-599,1050,-927,962,-1161,924,-1471,906,-1643,920,-1836,958,-1873,973,-2006,1007,-2053,1026,-2073,1050,-2026,1215,-1987,1480,-1961,1578,-1938,1596,-1779,1605,-1694,1627,-1625,1658,-1560,1701,-1521,1748,-1491,1819,-1487,1851,-1497,1870,-1489,1886,-1509,1942,-1550,1992,-1596,2028,-1643,2052,-1732,2074,-1785,2078,-1973,2072,-2080,2055,-2168,2032,-2201,2045,-2324,1819,-2201,1883,-2055,1936,-1936,1962,-1842,1963,-1753,1944,-1720,1928,-1683,1894,-1659,1843,-1657,1804,-1667,1771,-1706,1722,-1746,1702,-1791,1689,-1899,1680,-1926,1698,-1924,1724,-1883,1793,-1822,1856,-1883,1850,-1950,1815,-1989,1773,-2028,1697,-2053,1681,-2090,1684,-2119,1710,-2129,1737,-2121,1782,-2147,1791,-2174,1792,-2217,1772,-2234,1742,-2236,1697,-2215,1651,-2195,1632,-2153,1610,-2082,1596,-2067,1573,-2129,1369,-2197,1114,-2217,1090,-2238,1088,-2275,1097,-2296,1116,-2291,1157,-2293,1211,-2316,1257,-2351,1291,-2403,1311,-2451,1310,-2482,1302,-2517,1283,-2554,1251,-2575,1222,-2600,1163,-2615,1047,-2602,948,-2565,869,-2527,829,-2471,795,-2391,776,-2347,778,-2287,797,-2225,831,-2164,885,-2110,960,-2088,964,-1910,878,-1732,819,-1560,791,-1442,781,-1422,785,-1406,780,-1313,781,-1209,791,-901,858,-607,943,-225,1072,-203,1063,-131,992,-55,940,21,901,84,879,156,864,299,857,356,860,473,884,533,907,618,951,695,1015,712,1048,716,1082,708,1110,689,1136,639,1173,537,1221,431,1253,303,1274,117,1272,14,1255,-84,1227,-111,1228,-129,1248,-154,1325,-154,1351,-164,1383,-160,1493,-127,1633,-59,1795,8,1899,60,1961,105,2000,146,2020,181,2019,214,1994,222,1976,224,1956,212,1924,272,1899,390,1895,483,1914,545,1942,595,1988,608,2027], [597,2044,599,2030,589,1996,570,1973,537,1948,479,1922,385,1903,276,1908,228,1926,224,1932,232,1972,226,1992,202,2020,185,2027,142,2028,97,2006,53,1969,2,1907,-66,1803,-135,1637,-168,1497,-172,1379,-162,1347,-162,1321,-137,1244,-115,1220,-80,1219,18,1247,121,1264,299,1266,427,1245,491,1226,610,1179,666,1144,699,1106,708,1078,703,1052,689,1023,610,957,529,915,468,892,352,868,280,866,160,872,88,887,47,900,-47,946,-123,998,-194,1069,-221,1080,-245,1078,-611,951,-905,866,-1213,799,-1317,789,-1402,788,-1418,793,-1457,791,-1556,799,-1728,827,-1907,886,-2084,972,-2118,966,-2170,893,-2232,837,-2298,803,-2351,786,-2388,783,-2436,792,-2507,826,-2559,877,-2594,952,-2606,1014,-2606,1072,-2592,1159,-2569,1214,-2548,1244,-2509,1278,-2478,1294,-2447,1303,-2407,1304,-2358,1285,-2335,1266,-2300,1207,-2298,1160,-2306,1119,-2287,1093,-2254,1082,-2221,1080,-2209,1085,-2190,1110,-2059,1577,-2075,1602,-2166,1625,-2209,1659,-2228,1701,-2227,1738,-2209,1766,-2170,1785,-2131,1774,-2137,1733,-2119,1695,-2094,1676,-2049,1673,-2022,1690,-1983,1765,-1950,1803,-1907,1832,-1850,1847,-1895,1793,-1934,1722,-1932,1690,-1903,1672,-1787,1681,-1742,1694,-1698,1717,-1659,1767,-1649,1801,-1651,1848,-1677,1902,-1712,1934,-1750,1952,-1838,1971,-1940,1969,-2051,1946,-2205,1891,-2296,1845,-2197,2031,-2164,2024,-2077,2047,-1969,2064,-1789,2070,-1736,2066,-1663,2049,-1604,2022,-1556,1984,-1515,1934,-1499,1894,-1505,1874,-1495,1845,-1501,1815,-1527,1755,-1552,1721,-1576,1701,-1653,1653,-1720,1628,-1783,1613,-1942,1604,-1967,1586,-1991,1505,-2034,1219,-2055,1131,-2079,1070,-2080,1046,-2077,1035,-2057,1018,-1840,950,-1647,913,-1475,898,-1181,914,-1089,924,-923,955,-595,1043,-282,1153,-264,1173,-262,1195,-288,1298,-292,1392,-276,1532,-245,1644,-221,1711,-180,1790,-129,1863,-29,1974,-23,1990,-29,2016,-57,2033,-129,2031,-288,2002,-469,1950,-593,1906,-613,1894,-641,1889,-668,1874,-883,1812,-977,1791,-1139,1777,-1221,1784,-1257,1799,-1219,1794,-1185,1801,-1169,1819,-1161,1892,-1179,1919,-1243,1957,-1285,1999,-1225,1969,-1127,1939,-1047,1924,-935,1917,-778,1926,-698,1939,-412,2008,-243,2035,-109,2041,33,2036,55,2045,138,2102,224,2141,313,2164,392,2168,454,2158,512,2136,568,2094]],
+  [[-2502,1169,-2532,1136,-2550,1095,-2556,1061,-2554,1015,-2544,978,-2527,946,-2502,921,-2469,902,-2438,895,-2370,898,-2304,925,-2256,969,-2230,1018,-2232,1041,-2250,1060,-2283,1077,-2308,1078,-2370,1044,-2407,1045,-2388,1104,-2388,1129,-2399,1158,-2415,1173,-2438,1182,-2469,1184], [-2494,1164,-2465,1176,-2442,1175,-2422,1167,-2401,1144,-2395,1125,-2397,1096,-2424,1045,-2411,1037,-2366,1036,-2304,1071,-2287,1069,-2258,1054,-2240,1037,-2238,1022,-2261,976,-2302,937,-2374,906,-2434,903,-2465,910,-2494,927,-2532,973,-2548,1038,-2536,1108,-2521,1136]],
+  [[-1602,1498,-1700,1501,-1771,1482,-1783,1483,-1775,1462,-1777,1433,-1877,1082,-1887,1066,-1836,1079,-1744,1054,-1696,1055,-1659,1067,-1629,1093,-1618,1119,-1618,1162,-1633,1185,-1655,1199,-1683,1200,-1675,1182,-1677,1155,-1685,1137,-1706,1117,-1742,1110,-1769,1114,-1789,1129,-1793,1147,-1759,1255,-1732,1271,-1700,1264,-1679,1267,-1653,1285,-1637,1317,-1663,1320,-1681,1329,-1708,1331,-1728,1348,-1730,1367,-1716,1411,-1687,1431,-1643,1426,-1620,1415], [-1616,1488,-1627,1429,-1665,1439,-1690,1439,-1722,1418,-1738,1371,-1734,1340,-1712,1323,-1685,1321,-1651,1308,-1659,1293,-1683,1274,-1736,1279,-1765,1263,-1801,1150,-1795,1121,-1773,1106,-1708,1107,-1679,1129,-1667,1159,-1665,1193,-1645,1183,-1625,1158,-1625,1123,-1635,1101,-1667,1073,-1700,1062,-1759,1065,-1832,1087,-1867,1078,-1832,1218,-1767,1441,-1769,1472,-1696,1494]],
+  [[-1233,1504,-1285,1522,-1338,1515,-1382,1492,-1414,1505,-1432,1505,-1414,1481,-1414,1438,-1477,1108,-1491,1067,-1511,1045,-1457,1060,-1416,1037,-1420,1061,-1378,1296,-1362,1312,-1334,1310,-1309,1276,-1267,1265,-1217,1292,-1195,1318,-1177,1360,-1175,1417,-1193,1462], [-1289,1445,-1261,1422,-1253,1407,-1253,1358,-1283,1321,-1352,1314,-1370,1337,-1354,1426,-1328,1448], [-1241,1498,-1207,1465,-1185,1422,-1185,1363,-1201,1325,-1225,1297,-1255,1279,-1277,1272,-1301,1282,-1317,1307,-1279,1314,-1257,1332,-1241,1368,-1245,1411,-1255,1430,-1285,1453,-1325,1458,-1348,1448,-1366,1416,-1378,1333,-1370,1317,-1384,1303,-1428,1056,-1453,1068,-1479,1065,-1406,1434,-1408,1487,-1378,1484,-1311,1514,-1281,1513]],
+  [[-905,1533,-959,1533,-1007,1512,-1035,1486,-1057,1438,-1061,1394,-1053,1357,-1025,1312,-953,1241,-945,1219,-953,1171,-977,1147,-1015,1136,-1063,1147,-1081,1165,-1093,1188,-1097,1215,-1113,1201,-1127,1164,-1127,1140,-1115,1110,-1095,1089,-1035,1065,-973,1070,-939,1089,-907,1115,-885,1153,-885,1230,-899,1260,-985,1368,-993,1390,-983,1434,-955,1456,-911,1461,-873,1446,-859,1518], [-909,1525,-869,1510,-879,1462,-907,1469,-943,1468,-975,1456,-997,1425,-1001,1386,-991,1360,-921,1273,-893,1226,-893,1157,-913,1123,-947,1094,-987,1076,-1031,1073,-1087,1095,-1109,1119,-1119,1160,-1107,1194,-1087,1157,-1071,1141,-1029,1128,-995,1131,-969,1141,-947,1164,-937,1192,-937,1223,-947,1249,-1019,1320,-1039,1349,-1053,1398,-1049,1434,-1029,1478,-999,1506,-955,1525]],
+  [[-613,1634,-623,1633,-666,1606,-710,1613,-696,1594,-694,1552,-738,1149,-692,1173,-657,1168,-666,1176,-668,1200,-627,1582], [-631,1617,-676,1182,-704,1179,-722,1169,-686,1548,-688,1598,-653,1601]],
+  [[-453,1380,-496,1363,-504,1317,-459,1334]],
+  [[-431,1521,-473,1506,-479,1459,-439,1474]],
+  [[-64,1132,-62,1108,-35,1070,51,990,125,949,212,923,334,923,431,947,504,983,533,1012,547,1046,547,1083,535,1113,481,1164,404,1192,266,1219,175,1219,74,1203,-41,1162,-57,1148], [-55,1128,-51,1140,-25,1160,78,1195,179,1211,261,1211,385,1188,473,1157,529,1104,539,1078,539,1050,526,1020,495,989,427,955,330,931,216,931,129,958,60,996,-29,1078,-49,1104]],
+  [[251,1800,220,1798,185,1780,132,1731,84,1637,60,1547,60,1447,70,1411,103,1368,150,1347,212,1350,263,1388,305,1453,344,1568,352,1675,340,1731,305,1778], [247,1792,296,1772,332,1727,344,1671,336,1572,296,1457,257,1395,208,1358,154,1355,111,1374,78,1415,68,1451,68,1543,92,1634,138,1723,193,1775,224,1790]],
+  [[259,1741,224,1740,179,1704,144,1641,111,1532,109,1474,121,1430,148,1409,185,1406,216,1418,249,1457,284,1541,303,1609,305,1680,288,1721], [255,1732,282,1713,296,1675,294,1613,276,1544,232,1449,202,1420,181,1414,152,1417,127,1438,117,1478,119,1528,152,1637,185,1696,216,1725,237,1734]],
+  [[259,2082,243,2061,243,2037,259,2017,296,2005,288,1968,305,1943,325,1935,365,1940,396,1958,425,1987,437,2017,435,2047,427,2065,398,2088,356,2099,317,2100], [268,2076,321,2092,390,2082,421,2057,429,2021,419,1994,388,1963,361,1948,330,1943,313,1949,296,1972,301,1993,313,2009,268,2024,251,2041,251,2057]],
+  [[637,1814,622,1816,589,1798,547,1807,529,1803,549,1767,547,1727,475,1399,441,1354,468,1352,504,1375,524,1378,610,1344,670,1347,710,1368,733,1407,726,1472,710,1495,685,1507,666,1506,674,1489,672,1464,645,1431,578,1430,558,1445,554,1457,562,1520,616,1765], [614,1799,547,1491,547,1445,562,1427,583,1420,649,1423,674,1446,683,1469,681,1495,687,1497,701,1489,718,1467,724,1411,701,1374,666,1355,614,1352,529,1386,499,1383,468,1362,485,1403,556,1723,558,1771,549,1793,593,1791]],
+  [[978,1743,984,1705,938,1564,921,1548,904,1545,875,1564,852,1570,833,1561,818,1537,858,1501,881,1453,890,1419,846,1285,816,1254,829,1248,873,1247,898,1223,898,1264,913,1321,929,1337,961,1336,1013,1293,1030,1212,1085,1114,1123,1077,1178,1043,1131,1150,1114,1251,1133,1275,1178,1287,1220,1314,1237,1343,1239,1375,1203,1362,1150,1361,1117,1366,1095,1384,1093,1499,1102,1603,1114,1640,1142,1663,1117,1691,1087,1702,1047,1699,1013,1732], [994,1732,1034,1694,1051,1689,1089,1692,1114,1680,1127,1667,1108,1648,1093,1607,1085,1503,1089,1376,1112,1358,1146,1353,1230,1359,1226,1341,1203,1312,1173,1295,1125,1281,1106,1255,1106,1226,1123,1145,1157,1065,1104,1109,1074,1146,1039,1217,1020,1301,969,1342,934,1348,906,1329,885,1251,837,1258,860,1297,896,1407,898,1432,864,1510,831,1543,841,1555,860,1560,892,1539,917,1537,944,1556,988,1685]],
+  [[999,1606,986,1602,973,1583,938,1425,950,1405,1022,1384,1034,1389,1047,1409,1034,1571,1028,1595,1016,1605], [1003,1598,1011,1596,1024,1579,1039,1423,1037,1405,1018,1392,959,1411,946,1429,982,1579]],
+]
+const BOTTLE: Pt[] = [[16.53, 9.29], [16.85, 10.21], [17.49, 12.06], [18.24, 13.92], [18.88, 15.36], [19.42, 16.30], [19.96, 16.93], [20.71, 17.87], [21.36, 18.71], [22.01, 19.76], [22.55, 21.01], [22.68, 21.38], [22.76, 21.94], [23.09, 22.63], [23.31, 22.66], [24.50, 22.31], [24.72, 22.00], [24.61, 21.38], [24.28, 20.75], [24.13, 20.65], [23.85, 19.81], [23.41, 18.46], [23.20, 17.53], [23.02, 15.88], [22.87, 14.85], [22.55, 13.82], [21.68, 11.33], [20.82, 8.86], [20.28, 7.72], [19.96, 7.53], [19.10, 7.56], [17.81, 7.94], [16.74, 8.68]]
+const RED_LABEL: Pt[] = [[21.42, 18.55], [22.11, 18.34], [21.51, 16.66], [20.95, 16.57], [20.09, 16.91]]
+const BLUE_LABEL: Pt[] = [[23.15, 17.74], [23.09, 15.80], [21.98, 16.18], [22.33, 16.89]]
+const COLA: Pt[] = [[22.37, 18.82], [23.46, 18.57], [23.31, 17.99], [22.59, 18.26]]
+/** Centre-lines of the brown streaks between the bottle's painted flutes. */
+const STREAKS: Pt[][] = [
+  [[16.85, 9.39], [17.38, 11.24], [18.35, 13.51], [19.31, 15.17], [20.17, 16.42]],
+  [[17.49, 9.41], [18.24, 11.26], [19.31, 13.33], [20.39, 14.99], [21.14, 16.24]],
+  [[18.13, 9.21], [19.10, 11.07], [20.28, 13.05], [21.36, 14.71], [22.11, 16.07]],
+  [[18.78, 9.02], [19.96, 10.78], [21.03, 12.55], [22.11, 14.22], [22.76, 15.67]],
+  [[19.38, 8.56], [20.35, 10.24], [21.36, 12.04], [22.20, 13.69]],
+]
+const DISC: Pt = [21.92, 17.37]
 
-// The small letters, the colon and "ola".
-const light = new Pen()
-// e: a slanted stem with three flared arms (the script E of the sign).
-light.moveTo([336, 226]).lineTo([304, 352])
-light.moveTo([334, 226]).lineTo([378, 222]).lineTo([384, 236])
-light.moveTo([318, 290]).lineTo([358, 292])
-light.moveTo([302, 350]).lineTo([352, 348]).lineTo([376, 336])
-// p: stem and bowl, a foot serif.
-light.moveTo([444, 222]).lineTo([414, 354])
-light.moveTo([440, 228]).cubicTo([500, 216], [506, 290], [436, 292], 6)
-light.moveTo([396, 356]).lineTo([438, 356])
-// s
-light.moveTo([586, 238]).cubicTo([566, 210], [512, 222], [526, 266], 6).cubicTo([538, 300], [588, 290], [580, 330], 6)
-  .cubicTo([574, 362], [528, 364], [514, 338], 6)
-// i: a tall stem with a flared top and foot.
-light.moveTo([652, 196]).lineTo([620, 330])
-light.moveTo([636, 196]).lineTo([668, 192])
-light.moveTo([604, 332]).lineTo([636, 330])
-// o: a slanted oval ring.
-const oval = (cx: number, cy: number, rx: number, ry: number, slant: number) => {
-  const path: Pt[] = []
-  for (let i = 0; i <= 16; i++) {
-    const t = (2 * Math.PI * i) / 16, y = ry * Math.sin(t)
-    path.push([cx + rx * Math.cos(t) - y * slant, cy + y])
-  }
-  light.paths.push(path)
-}
-oval(893, 213, 38, 60, 0.18)
-// l: stem curling into a flared foot.
-light.moveTo([992, 152]).lineTo([966, 270]).lineTo([1042, 264])
-// a: the serif capital A, as wide as the O and its tail (p8 at 3x): a thick
-// left leg leaning right from a flared foot, a thinner right leg running
-// down into a long swash tail, a short crossbar below the small counter
-// ending in a flare past the right leg, a horn curling off the apex to the
-// right, and a spur on the left leg.
-heavy.moveTo([1058, 310]).quadTo([1078, 244], [1102, 178], 4)
-light.moveTo([1040, 318]).lineTo([1076, 314])
-light.moveTo([1120, 180]).quadTo([1140, 236], [1146, 298], 4).quadTo([1152, 346], [1178, 384], 4).lineTo([1184, 392])
-light.moveTo([1076, 266]).lineTo([1150, 268]).lineTo([1190, 276])
-light.moveTo([1100, 170]).quadTo([1140, 160], [1160, 200], 4)
-light.moveTo([1050, 226]).lineTo([1088, 234])
-// The colon: two short slanted dashes.
-light.moveTo([708, 190]).lineTo([702, 212])
-light.moveTo([700, 252]).lineTo([694, 274])
-
-const STEM = 2.0 * S, HEAVY = 1.65 * S, LIGHT = 1.3 * S
-// Ends that come to a point (flags, curl ends, spurs, the A's horn and tail):
-// the stroke narrows to a tip over about 1.8 stroke widths.
-const TIPS: Pt[] = [[142, 140], [306, 150], [146, 332], [214, 150], [438, 44], [880, 84], [838, 348], [384, 236], [376, 336],
-  [586, 238], [514, 338], [1184, 392], [1190, 276], [1100, 170], [1160, 200], [1050, 226], [1042, 264], [1040, 318]]
-const isTip = (p: Pt) => TIPS.some(t => Math.hypot(t[0] - p[0], t[1] - p[1]) < 4)
-const O = place(0, 0, 0)
-const dir = (u: number, v: number, w: number): V3 => { const q = place(u, v, w); return [q[0] - O[0], q[1] - O[1], q[2] - O[2]] }
-/**
- * One stroke as a solid ribbon: its face red, its sides and back aluminium
- * (the painted returns), tapering to a point at a tip end. One piece of
- * geometry per stroke, so no rim or second layer can show past the face.
- */
-function ribbon(raw: Pt[], width: number, depth: number) {
-  const pts = raw.filter((q, i) => i === 0 || Math.hypot(q[0] - raw[i - 1][0], q[1] - raw[i - 1][1]) > 1e-6)
-  if (pts.length < 2) return
-  const closed = pts.length > 2 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 1e-6
-  const ring = closed ? pts.slice(0, -1) : pts
-  const n = ring.length
-  const acc = [0]
-  for (let i = 1; i < n; i++) acc.push(acc[i - 1] + Math.hypot(ring[i][0] - ring[i - 1][0], ring[i][1] - ring[i - 1][1]))
-  const total = acc[n - 1], T = 1.8 * width
-  const tA = !closed && isTip(ring[0]), tB = !closed && isTip(ring[n - 1])
-  const L: Pt[] = [], R: Pt[] = [], N: Pt[] = []
-  for (let i = 0; i < n; i++) {
-    const prev = closed ? ring[(i + n - 1) % n] : ring[Math.max(0, i - 1)]
-    const next = closed ? ring[(i + 1) % n] : ring[Math.min(n - 1, i + 1)]
-    const un = (v: Pt): Pt => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l] }
-    const d0 = un(i === 0 && !closed ? [next[0] - ring[i][0], next[1] - ring[i][1]] : [ring[i][0] - prev[0], ring[i][1] - prev[1]])
-    const d1 = un(i === n - 1 && !closed ? [ring[i][0] - prev[0], ring[i][1] - prev[1]] : [next[0] - ring[i][0], next[1] - ring[i][1]])
-    const t = un([d0[0] + d1[0], d0[1] + d1[1]]), nl: Pt = [-t[1], t[0]]
-    const k = Math.min(2, 1 / Math.max(0.5, nl[0] * -d0[1] + nl[1] * d0[0]))
-    let f = 1
-    if (tA) f = Math.min(f, acc[i] / T)
-    if (tB) f = Math.min(f, (total - acc[i]) / T)
-    let h = (width / 2) * k * Math.max(0.04, Math.min(1, f)) ** 0.85
-    // on a tight bend keep the inner edge from folding back over itself
-    const cosT = d0[0] * d1[0] + d0[1] * d1[1]
-    if (cosT < 0.999 && (closed || (i > 0 && i < n - 1))) {
-      const half = Math.acos(Math.max(-1, Math.min(1, cosT))) / 2
-      const lp = Math.hypot(ring[i][0] - prev[0], ring[i][1] - prev[1]), ln = Math.hypot(next[0] - ring[i][0], next[1] - ring[i][1])
-      h = Math.min(h, (0.95 * Math.min(lp, ln)) / Math.max(1e-6, Math.sin(half)))
-    }
-    L.push([ring[i][0] + nl[0] * h, ring[i][1] + nl[1] * h]); R.push([ring[i][0] - nl[0] * h, ring[i][1] - nl[1] * h]); N.push(nl)
-  }
-  // where an edge would run backwards round a tight bend (a bow-tie face),
-  // hold it at its last point instead
-  for (let i = 1; i < n; i++) {
-    const c: Pt = [ring[i][0] - ring[i - 1][0], ring[i][1] - ring[i - 1][1]]
-    for (const E of [L, R]) if ((E[i][0] - E[i - 1][0]) * c[0] + (E[i][1] - E[i - 1][1]) * c[1] < 0) E[i] = [E[i - 1][0], E[i - 1][1]]
-  }
-  const P = (q: Pt, w: number) => place(q[0], q[1], w)
-  const front = dir(0, 0, 1), back = dir(0, 0, -1)
-  const segs = closed ? n : n - 1
-  for (let i = 0; i < segs; i++) {
-    const j = (i + 1) % n
-    qf(red, P(R[i], depth), P(R[j], depth), P(L[j], depth), P(L[i], depth), front)
-    qf(alu, P(R[i], 0), P(R[j], 0), P(L[j], 0), P(L[i], 0), back)
-    const nl: Pt = [(N[i][0] + N[j][0]) / 2, (N[i][1] + N[j][1]) / 2]
-    qf(alu, P(L[i], 0), P(L[j], 0), P(L[j], depth), P(L[i], depth), dir(nl[0], nl[1], 0))
-    qf(alu, P(R[i], 0), P(R[j], 0), P(R[j], depth), P(R[i], depth), dir(-nl[0], -nl[1], 0))
-  }
-  if (!closed) for (const [i, j] of [[0, 1], [n - 1, n - 2]]) {
-    const d = dir(ring[i][0] - ring[j][0], ring[i][1] - ring[j][1], 0)
-    qf(alu, P(L[i], 0), P(R[i], 0), P(R[i], depth), P(L[i], depth), d)
-  }
-}
-for (const [pen, w] of [[stem, STEM], [heavy, HEAVY], [light, LIGHT]] as [Pen, number][])
-  for (const path of pen.paths) ribbon(path, w, 0.6)
-
-// ------------------------------------------------------------ the bottle
-/** A quad (or a triangle, with d = c) wound to face `want`. */
-function qf(p: Part, a: V3, b: V3, c: V3, d: V3, want: V3) {
-  const u: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v: V3 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-  const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
-  const ok = n[0] * want[0] + n[1] * want[1] + n[2] * want[2] >= 0
-  if (c === d) { if (ok) p.tri(a, b, c); else p.tri(a, c, b); return }
-  if (ok) p.quad(a, b, c, d); else p.quad(d, c, b, a)
-}
-// Axis from the bottom middle (p8 px 1345, 438) to the lip (1488, 48);
-// half-widths along it, metres, from p8.
-{
-  const a = toM(1345, 438), b = toM(1488, 48)
-  const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-  const ax: [number, number] = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], nx: [number, number] = [ax[1], -ax[0]]
-  const prof: [number, number][] = [[0, 1.55], [0.03, 1.72], [0.56, 1.72], [0.66, 1.45], [0.76, 0.78], [0.83, 0.62], [0.95, 0.62], [0.96, 0.72], [1, 0.72]]
-  const at = (t: number, s: number, y: number): V3 => [a[0] + ax[0] * t * L + nx[0] * s, y, a[1] + ax[1] * t * L + nx[1] * s]
-  const y0 = FRONT + 0.2, y1 = FRONT - 0.05
-  // the white body: a slab, segment by segment (each piece convex)
-  for (let i = 0; i < prof.length - 1; i++) {
-    const [t0, h0] = prof[i], [t1, h1] = prof[i + 1]
-    const q = (s0: number, s1: number, y: number): V3[] => [at(t0, -h0, y), at(t0, h0, y), at(t1, h1, y), at(t1, -h1, y)]
-    const f = q(0, 0, y1), k = q(0, 0, y0)
-    const F: V3 = [0, -1, 0], B: V3 = [0, 1, 0]
-    qf(bottle, f[0], f[1], f[2], f[3], F)
-    qf(bottle, k[0], k[1], k[2], k[3], B)
-    qf(bottle, k[1], f[1], f[2], k[2], [nx[0], 0, nx[1]])
-    qf(bottle, f[0], k[0], k[3], f[3], [-nx[0], 0, -nx[1]])
-    if (i === 0) qf(bottle, k[0], f[0], f[1], k[1], [-ax[0], 0, -ax[1]])
-    if (i === prof.length - 2) qf(bottle, f[3], k[3], k[2], f[2], [ax[0], 0, ax[1]])
-  }
-  // the brown cola, a panel on the face from the base to the label
-  const yb = y1 - 0.04
-  qf(brown, at(0.07, 1.12, yb), at(0.07, -1.12, yb), at(0.53, -1.2, yb), at(0.53, 1.2, yb), [0, -1, 0])
-  qf(brown, at(0.53, 1.2, yb), at(0.53, -1.2, yb), at(0.56, -1.0, yb), at(0.56, 1.0, yb), [0, -1, 0])
-  // the label: a disc, red over blue, on a pale band
-  const c = 0.66 * L, r = 1.05, ys = y1 - 0.06
-  for (let i = 0; i < 16; i++) {
-    const t0 = (i / 16) * 2 * Math.PI, t1 = ((i + 1) / 16) * 2 * Math.PI
-    const P = (t: number): V3 => at(c / L + (r * Math.sin(t)) / L, r * Math.cos(t), ys)
-    const part = Math.sin((t0 + t1) / 2) > 0 ? red : blue
-    const q0 = P(t0)
-    qf(part, at(c / L, 0, ys), P(t1), q0, q0, [0, -1, 0])
-  }
-}
-
-// ------------------------------------------------------------ the frame
+/** An axis-aligned steel member. */
 function box(p: Part, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) {
   const r = (z: number): V3[] => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]
   p.loft([r(z0), r(z1)])
   p.cap(r(z1), true)
   p.cap(r(z0), false)
 }
-/** A square strut between two points, 2h across. */
+/** A square strut between two points, 2h across, its ends buried in what it joins. */
 function strut(p: Part, A: V3, B: V3, h: number) {
-  const d: V3 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]]
-  const L = Math.hypot(...d)
-  const u: V3 = [d[0] / L, d[1] / L, d[2] / L]
-  const ref: V3 = Math.abs(u[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]
-  const cr = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-  let s = cr(u, ref); const ls = Math.hypot(...s); s = [s[0] / ls, s[1] / ls, s[2] / ls]
-  const t = cr(u, s)
-  const ring = (P: V3) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) => [P[0] + (s[0] * a + t[0] * b) * h, P[1] + (s[1] * a + t[1] * b) * h, P[2] + (s[2] * a + t[2] * b) * h] as V3)
+  const d = sub(B, A), l = len(d), u: V3 = [d[0] / l, d[1] / l, d[2] / l]
+  const c = cross(u, Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]), m = len(c), s: V3 = [c[0] / m, c[1] / m, c[2] / m], t = cross(u, s)
+  const ring = (P: V3) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) => [0, 1, 2].map((i) => P[i] + (s[i] * a + t[i] * b) * h) as V3)
   p.loft([ring(A), ring(B)])
 }
-const COLS = Array.from({ length: 10 }, (_, i) => -21 + (i * 42) / 9)
-const YB = FRONT + 1.2, YK = FRONT + 3.8 // the frame's front and back planes
-for (const x of COLS) {
-  // round columns under the beam (one row, p1 and p3)
-  for (const y of [YB]) {
-    const ring = (z: number): V3[] => Array.from({ length: 8 }, (_, k) => [x + 0.38 * Math.cos((k / 8) * 2 * Math.PI), y + 0.38 * Math.sin((k / 8) * 2 * Math.PI), z] as V3)
-    steel.loft([ring(0), ring(6.2)])
+
+const FACE = 1.15, BACK = 0.65 // the letters' front and back planes, in front of the frame
+const GRID = 0.2, REAR = 3.2 // the frame's plane and the rear pipe, behind y = 0
+
+export function build(det: boolean) {
+  const red = new Part(), tube = new Part(), alu = new Part(), steel = new Part(), white = new Part(), brown = new Part(), blue = new Part()
+  const at = (y: number) => (u: number, z: number, w: number): V3 => [u, -(y + w), z]
+  const behind = (y: number) => (u: number, z: number, w: number): V3 => [u, -y + w, z]
+  const flat = (p: Part, g: Glyph[], y: number) => outlines(p, g, { depth: 0, flat: true, place: at(y) })
+  const back = (p: Part, g: Glyph[], y: number) => outlines(p, g, { depth: 0, flat: true, place: behind(y) })
+
+  // ---- the script: red faces, aluminium returns and backs, neon along the edges
+  const script = glyphs(SCRIPT, det ? 0 : 0.07)
+  if (det) {
+    outlines(red, script, { depth: FACE - BACK, side: alu, place: at(BACK) })
+    flat(tube, glyphs(TUBES, 0), FACE + 0.05)
+  } else flat(red, script, FACE)
+  back(alu, script, det ? BACK : FACE - 0.02)
+
+  // ---- the bottle, painted aluminium
+  const bottle = [{ ring: det ? BOTTLE : thin(BOTTLE, 0.06) }]
+  if (det) outlines(white, bottle, { depth: 0.24, side: alu, place: at(0.85) })
+  else flat(white, bottle, 1.09)
+  back(alu, bottle, det ? 0.85 : 1.07)
+  const on = (k: number) => 1.09 + k * (det ? 0.025 : 0.05)
+  for (const s of STREAKS) strokes(brown, [s], { width: det ? 0.34 : 0.4, depth: 0, flat: true, place: at(on(1)) })
+  flat(brown, [{ ring: COLA }], on(1))
+  flat(red, [{ ring: RED_LABEL }], on(1))
+  flat(blue, [{ ring: BLUE_LABEL }], on(1))
+  // the disc: white, a red cap over a blue bowl, PEPSI between them; it leans with the bottle
+  const lean = 0.36, ring = (r: number, a0: number, a1: number, n: number): Pt[] => Array.from({ length: n + 1 }, (_, i) => { const t = a0 + ((a1 - a0) * i) / n - lean; return [DISC[0] + r * Math.cos(t), DISC[1] + r * Math.sin(t)] })
+  const n = det ? 20 : 12
+  flat(white, [{ ring: ring(0.98, 0, 2 * Math.PI, n).slice(1) }], on(2))
+  flat(red, [{ ring: ring(0.8, 0.42, Math.PI - 0.42, n / 2) }], on(3))
+  flat(blue, [{ ring: ring(0.8, Math.PI + 0.42, 2 * Math.PI - 0.42, n / 2) }], on(3))
+  if (det) {
+    const word = new Pen()
+    const P = (x: number) => word.moveTo([x, -0.2]).lineTo([x, 0.2]).lineTo([x + 0.12, 0.2]).quadTo([x + 0.24, 0.1], [x + 0.12, 0], 3).lineTo([x, 0])
+    P(-0.62)
+    word.moveTo([-0.12, 0.2]).lineTo([-0.32, 0.2]).lineTo([-0.32, -0.2]).lineTo([-0.12, -0.2]); word.moveTo([-0.32, 0]).lineTo([-0.16, 0])
+    P(-0.02)
+    word.moveTo([0.46, 0.17]).cubicTo([0.26, 0.28], [0.22, 0.04], [0.36, 0], 4).cubicTo([0.52, -0.06], [0.44, -0.28], [0.25, -0.16], 4)
+    word.moveTo([0.6, 0.2]).lineTo([0.6, -0.2])
+    const c = Math.cos(lean), s = Math.sin(lean)
+    strokes(blue, word.paths, { width: 0.075, depth: 0, flat: true, place: (u, v, w) => at(on(3))(DISC[0] + u * c + v * s, DISC[1] - u * s + v * c, w) })
   }
-  // upright behind the letters, and a raking strut back to the rear beam
-  box(steel, x - 0.18, YB - 0.18, 6.2, x + 0.18, YB + 0.18, 20.6)
-  strut(steel, [x, YB, 19.6], [x, YK, 6.4], 0.13)
-  box(steel, x - 0.15, YB, 6.1, x + 0.15, YK, 6.5) // tie
-}
-// the big pipe beams along the front and back, and the rails
-box(steel, -23, YB - 0.35, 5.6, 23, YB + 0.35, 6.3)
-box(steel, -23, YK - 0.2, 6.0, 23, YK + 0.2, 6.4)
-for (const z of [10.6, 15.2, 20.2]) box(steel, -22.2, YB - 0.14, z, 22.2, YB + 0.14, z + 0.3)
-// the bottle's own back frame stands up behind it to its height
-box(steel, 19.6, YB - 0.15, 20.4, 22.6, YB + 0.15, 21.2)
-// TRADE MARK plate under the tail of the P (p8: px 655-800, 444-482)
-{
-  const [x0, z1] = toM(655, 444), [x1, z0] = toM(800, 482)
-  box(steel, x0, FRONT + 0.3, z0, x1, FRONT + 0.5, z1)
+
+  // ---- the plate: TRADE MARK / REG. U. S. PAT. OFF.
+  box(steel, -6.4, -0.55, 6.5, -1.15, -0.4, 7.75)
+  if (det) plate(alu, (u, v, w) => at(0.57)(-3.77 + u, v, w))
+
+  // ---- the steel: four pairs of columns, two pipes, and the open grid of trusses
+  const COLS = [-17.6, -6.45, 4.7, 15.85], S = det ? 10 : 6
+  const pipe = (a: V3, b: V3, r: number, up: boolean) => {
+    const ringAt = (c: V3) => Array.from({ length: S }, (_, k) => { const t = (2 * Math.PI * k) / S; return (up ? [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t), c[2]] : [c[0], c[1] + r * Math.cos(t), c[2] + r * Math.sin(t)]) as V3 })
+    steel.loft([ringAt(a), ringAt(b)])
+    if (!up) for (const [c, d] of [[a, false], [b, true]] as [V3, boolean][]) { const q = d ? ringAt(c) : ringAt(c).reverse(); for (let i = 1; i < S - 1; i++) steel.tri(q[0], q[i], q[i + 1]) }
+  }
+  for (const y of [GRID + 0.2, REAR]) {
+    for (const x of COLS) pipe([x, y, 0], [x, y, 6.3], 0.42, true)
+    pipe([y === REAR ? -21.8 : -24.4, y, 6.45], [y === REAR ? 18.6 : 21.9, y, 6.45], 0.33, false)
+  }
+  const h = det ? 0.11 : 0.15, TOP = 18.85
+  const ups = COLS.flatMap((x) => [x - 5.55, x]).concat(21.4)
+  for (const x of ups) {
+    box(steel, x - h, GRID - h, 6.6, x + h, GRID + h, TOP)
+    strut(steel, [x, GRID, TOP - 0.5], [x, REAR, 6.6], h) // the truss's raking back chord
+    if (det) for (const [z0, z1] of [[9.3, 6.7], [9.3, 11.6], [14, 11.6], [14, 16.6]]) { // its lacing
+      const y = (z: number) => GRID + ((REAR - GRID) * (TOP - 0.5 - z)) / (TOP - 7.1)
+      strut(steel, [x, GRID, z0], [x, y(z1), z1], 0.07)
+    }
+  }
+  for (const z of det ? [7.9, 9.3, 11.6, 14, 16.6, TOP - 0.1] : [9.3, 11.6, 14, 16.6, TOP - 0.1]) {
+    box(steel, z > 9 ? -23.4 : -26, GRID - 0.3, z - 0.1, 24.3, GRID + 0.1, z + 0.1)
+    if (det && z > 9) box(steel, -23.4, GRID - 0.75, z - 0.05, 24.3, GRID - 0.4, z + 0.05) // the catwalk along each rail
+  }
+  // wind braces across the bays, and what carries the letters above the grid and the bottle
+  for (let i = 0; i < ups.length - 1; i += det ? 1 : 2) strut(steel, [ups[i], GRID, i % 2 ? 9.3 : 16.6], [ups[i + 1], GRID, i % 2 ? 16.6 : 9.3], det ? 0.08 : 0.11)
+  box(steel, 20.4 - h, GRID - h, TOP, 20.4 + h, GRID + h, 21.4)
+  strut(steel, [20.4, GRID, 21.2], [22.6, -0.85, 21.2], h)
+  strut(steel, [20.4, GRID, 14], [21, -0.85, 14], h)
+  for (const [x, z] of [[-17, 20.4], [2.5, 21]]) box(steel, x - h, GRID - h, TOP, x + h, GRID + h, z)
+  if (det) { // stubs from the grid to the letters' backs
+    for (const x of ups.slice(0, 8)) for (const z of [9.3, 14, 18.75]) strut(steel, [x, GRID - 0.3, z], [x, -BACK, z], 0.07)
+  }
+  return { red, tube, alu, steel, white, brown, blue }
 }
 
-const parts = [
-  { part: red, material: finish('neon-pepsi-red', 0xe4642e) },
-  { part: alu, material: PALETTE.trim },
-  { part: steel, material: finish('sign-steel', 0x4a4f57) },
-  { part: bottle, material: finish('neon-pepsi-bottle', 0xefe9df) },
-  { part: brown, material: finish('cola-brown', 0x9a6d55) },
-  { part: blue, material: finish('pepsi-blue', 0x5d79a8) },
-]
-const triangles = parts.reduce((n, { part }) => n + part.triangles, 0)
-if (triangles > 6500) throw new Error(`Triangle budget exceeded: ${triangles}`)
-let top = 0
-for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) top = Math.max(top, part.pos[i])
-const glb = writeGlb('Pepsi-Cola Sign', parts, {
-  license: 'CC0-1.0', bearing: 110.7, elevation: 0, height: top,
-  frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground',
-  replaces: [],
-})
-if (glb.length > 250_000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/nyc-pepsi-cola-sign.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes, ${top.toFixed(1)} m`)
+/** The plate's two lines in its narrow sans capitals, centred on u = 0. */
+function plate(p: Part, place: (u: number, v: number, w: number) => V3) {
+  const A: Record<string, Pt[][]> = {
+    T: [[[0, 1], [0.6, 1]], [[0.3, 1], [0.3, 0]]], R: [[[0, 0], [0, 1], [0.4, 1], [0.58, 0.85], [0.58, 0.65], [0.4, 0.5], [0, 0.5]], [[0.3, 0.5], [0.6, 0]]],
+    A: [[[0, 0], [0.33, 1], [0.66, 0]], [[0.12, 0.32], [0.54, 0.32]]], D: [[[0, 0], [0, 1], [0.35, 1], [0.6, 0.72], [0.6, 0.28], [0.35, 0], [0, 0]]],
+    E: [[[0.5, 1], [0, 1], [0, 0], [0.5, 0]], [[0, 0.5], [0.42, 0.5]]], M: [[[0, 0], [0, 1], [0.38, 0.2], [0.76, 1], [0.76, 0]]], K: [[[0, 0], [0, 1]], [[0.55, 1], [0, 0.42]], [[0.2, 0.6], [0.6, 0]]],
+    G: [[[0.58, 0.82], [0.4, 1], [0.18, 1], [0, 0.75], [0, 0.25], [0.18, 0], [0.42, 0], [0.58, 0.18], [0.58, 0.45], [0.34, 0.45]]], U: [[[0, 1], [0, 0.2], [0.17, 0], [0.42, 0], [0.58, 0.2], [0.58, 1]]],
+    S: [[[0.54, 0.84], [0.38, 1], [0.16, 1], [0.02, 0.8], [0.1, 0.58], [0.46, 0.42], [0.55, 0.2], [0.4, 0], [0.16, 0], [0, 0.16]]], P: [[[0, 0], [0, 1], [0.4, 1], [0.58, 0.85], [0.58, 0.62], [0.4, 0.46], [0, 0.46]]],
+    O: [[[0.18, 0], [0, 0.25], [0, 0.75], [0.18, 1], [0.42, 1], [0.6, 0.75], [0.6, 0.25], [0.42, 0], [0.18, 0]]], F: [[[0.5, 1], [0, 1], [0, 0]], [[0, 0.5], [0.42, 0.5]]], '.': [[[0, 0.08], [0.14, 0.08]]],
+  }
+  for (const [text, v0, width] of [['TRADE MARK', 7.2, 4.1], ['REG. U. S. PAT. OFF.', 6.62, 4.95]] as [string, number, number][]) {
+    const paths: Pt[][] = []
+    let x = 0
+    for (const c of text) {
+      if (c === ' ') { x += 0.26; continue }
+      for (const q of A[c]) paths.push(q.map(([u, v]) => [x + u, v]))
+      x += Math.max(...A[c].flat().map((q) => q[0])) + 0.2
+    }
+    const k = width / (x - 0.2)
+    strokes(p, paths, { width: 0.17, depth: 0, flat: true, place: (u, v, w) => place(u * k - width / 2, v0 + v * 0.44, w) })
+  }
+}
+
+if (import.meta.main) for (const det of [false, true]) {
+  const m = build(det)
+  const parts = [
+    { part: m.red, material: finish('neon-pepsi-red', 0xdc4a2e) },
+    { part: m.tube, material: finish('neon-pepsi-tube', 0xf39a6c) },
+    { part: m.alu, material: finish('sign-aluminium', 0xd6d5d0) },
+    { part: m.steel, material: finish('sign-steel', 0x4a4f57) },
+    { part: m.white, material: finish('neon-pepsi-bottle', 0xefeeea) },
+    { part: m.brown, material: finish('neon-cola-brown', 0x8f6450) },
+    { part: m.blue, material: finish('neon-pepsi-blue', 0x4f6fa6) },
+  ].filter((x) => x.part.pos.length)
+  const triangles = parts.reduce((s, x) => s + x.part.triangles, 0)
+  let top = 0
+  for (const { part } of parts) for (let i = 1; i < part.pos.length; i += 3) top = Math.max(top, part.pos[i])
+  const glb = writeGlb('Pepsi-Cola Sign', parts, {
+    license: 'CC0-1.0', bearing: 110.7, elevation: 0, height: top,
+    frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground', replaces: [],
+  })
+  console.log(`nyc-pepsi-cola-sign${det ? '.detail' : ''}: ${triangles} triangles, ${glb.length} bytes, top ${top.toFixed(2)}; ${parts.map((x) => `${x.material.name} ${x.part.triangles}`).join(', ')}`)
+  if (triangles > (det ? 40000 : 5000) || glb.length > (det ? 1_500_000 : 250_000)) throw new Error('budget exceeded')
+  await Bun.write(new URL(`../models/nyc-pepsi-cola-sign${det ? '.detail' : ''}.glb`, import.meta.url).pathname, glb)
+}

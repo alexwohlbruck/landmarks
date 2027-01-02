@@ -131,7 +131,7 @@
  * the hillside street's level.
  */
 import { Part, writeGlb, type MaterialSpec, type V3 } from './mesh'
-import { finish, PALETTE } from './palette'
+import { finish, PALETTE, FLOODLIGHT } from './palette'
 import { face, strip, nrm3, rayHit, vadd, vmul } from './seoul-world-cup-stadium'
 import { beam, obox, rakeProfile } from './sao-paulo-morumbis'
 
@@ -166,7 +166,7 @@ const DETAIL: Lod = { detail: true }
 
 export function build(L: Lod) {
   const D = L.detail
-  const concrete = new Part(), render = new Part(), dark = new Part(), green = new Part(), yellow = new Part(), orange = new Part()
+  const concrete = new Part(), render = new Part(), dark = new Part(), lamp = new Part(), green = new Part(), yellow = new Part(), orange = new Part()
   const armN = D ? 16 : 10, curveN = D ? 56 : 40
   const armLen = CY - Y_END, curveLen = Math.PI * 60, total = 2 * armLen + curveLen
   const c0 = armLen / total, c1 = (armLen + curveLen) / total
@@ -238,7 +238,7 @@ export function build(L: Lod) {
   for (let i = 0; i < fm; i++) {
     const zt = zTop((front[i][0] + front[i + 1][0]) / 2), por = portico((front[i][0] + front[i + 1][0]) / 2)
     // the roof between the stand's back and the facade (flat at 17 m; the portico's own roof at 22.5 m, its back wall over the rim)
-    face(concrete, [v3(back[i], zt), v3(back[i + 1], zt), v3(front[i + 1], zt), v3(front[i], zt)], [0, 0, 1])
+    face(concrete, [v3(back[i], zt + 0.06), v3(back[i + 1], zt + 0.06), v3(front[i + 1], zt + 0.06), v3(front[i], zt + 0.06)], [0, 0, 1])
     if (por) face(render, [v3(back[i + 1], 17), v3(back[i], 17), v3(back[i], zt), v3(back[i + 1], zt)], [back[i][1] - back[i + 1][1], back[i + 1][0] - back[i][0], 0].map((v) => -v) as V3)
     const fa = front[i], fb = front[i + 1]
     const nrm: V3 = [fb[1] - fa[1], -(fb[0] - fa[0]), 0]
@@ -293,7 +293,7 @@ export function build(L: Lod) {
     beam(render, [p, [p[0], p[1], 21]], 0.8, 0.8, Hn(s))
   }
   beam(render, gs.map((s) => H(s, rimF, 21.4)), 1.4, 0.9, [0, 0, 1])
-  strip(concrete, gs.map((s) => H(s, rimF - 0.01, 21.85)), gs.map((s) => H(s, 1.16, 21.85)), () => [0, 0, 1], false, true)
+  strip(concrete, gs.map((s) => H(s, rimF - 0.01, 21.91)), gs.map((s) => H(s, 1.16, 21.91)), () => [0, 0, 1], false, true)
   // detail: the gallery's parapet between the piers, and a rail on posts along the pitch wall's top (soldon3, soldon5)
   if (D) {
     beam(render, gs.map((s) => H(s, rimF, 17.6)), 0.5, 1.1, [0, 0, 1])
@@ -321,7 +321,8 @@ export function build(L: Lod) {
     const x = east ? CX + RX(BAND_F) + 4 : CX - RX(BAND_F) - 4, sx = east ? -1 : 1
     const c: V3 = [x, y, 0]
     obox(render, c, [0, 1, 0], [1, 0, 0], 1.8, 1.3, 0, 46, render, false)
-    obox(dark, [x + sx * 1.9, y, 0], [0, 1, 0], [1, 0, 0], 1.6, 0.6, 39, 45.5, dark, false)
+    obox(concrete, [x + sx * 1.9, y, 0], [0, 1, 0], [1, 0, 0], 1.6, 0.6, 39, 45.5, concrete, false)
+    { const f = x + sx * 2.55; face(lamp, [[f, y - 1.5, 39.2], [f, y + 1.5, 39.2], [f, y + 1.5, 45.3], [f, y - 1.5, 45.3]], [sx, 0, 0]) } // the lenses, toward the pitch
     if (D) for (let k = 0; k < 4; k++) beam(concrete, [[x + sx * 1.3, y - 1.8, 39.5 + k * 1.6], [x + sx * 2.6, y - 1.8, 39.5 + k * 1.6], [x + sx * 2.6, y + 1.8, 39.5 + k * 1.6], [x + sx * 1.3, y + 1.8, 39.5 + k * 1.6]], 0.25, 0.25, [0, 0, 1])
   }
 
@@ -343,6 +344,7 @@ export function build(L: Lod) {
     { part: concrete, material: finish('pacaembu-concrete', 0xc9c6be) },
     { part: render, material: { ...finish('pacaembu-render', 0xece2cf), floodlight: lit } },
     { part: dark, material: { ...PALETTE.window, color: 0x67737c } },
+    { part: lamp, material: FLOODLIGHT },
     { part: green, material: finish('pacaembu-seat-green', 0x5f9a72) },
     { part: yellow, material: finish('pacaembu-seat-yellow', 0xe2c35a) },
     { part: orange, material: finish('pacaembu-seat-orange', 0xdc8a4e) },

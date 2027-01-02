@@ -1,0 +1,12 @@
+{
+  "id": "stuttgart-porscheplatz",
+  "name": "Inspiration 911",
+  "model": "stuttgart-porscheplatz",
+  "place": "stuttgart",
+  "lng": 9.152171,
+  "lat": 48.8348978,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}

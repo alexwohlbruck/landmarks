@@ -1,0 +1,20 @@
+{
+  "id": "dresden-palais-grosser-garten",
+  "name": "Palais im Großen Garten",
+  "model": "dresden-palais-grosser-garten",
+  "place": "dresden",
+  "wikidata": "Q2047292",
+  "lng": 13.762854586,
+  "lat": 51.037850019,
+  "bearing": 302.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/20675812",
+    "way/430332089",
+    "way/430332090",
+    "way/430332091",
+    "way/430332092",
+    "relation/2779501"
+  ]
+}

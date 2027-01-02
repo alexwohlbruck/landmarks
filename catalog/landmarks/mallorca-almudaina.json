@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-almudaina",
+  "name": "Palau Reial de l'Almudaina",
+  "model": "mallorca-almudaina",
+  "place": "palma",
+  "lng": 2.64718,
+  "lat": 39.56797,
+  "bearing": 25,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/2424202"
+  ],
+  "wikidata": "Q3176377"
+}

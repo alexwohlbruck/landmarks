@@ -1,0 +1,14 @@
+{
+  "id": "gso-guilford-building",
+  "name": "Guilford Building",
+  "model": "gso-guilford-building",
+  "place": "greensboro-area",
+  "lng": -79.790112,
+  "lat": 36.070024,
+  "bearing": 2.75,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/208194317"
+  ]
+}

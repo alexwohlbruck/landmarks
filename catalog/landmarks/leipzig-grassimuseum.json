@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-grassimuseum",
+  "name": "Grassimuseum",
+  "model": "leipzig-grassimuseum",
+  "place": "leipzig",
+  "lng": 12.388084,
+  "lat": 51.337137,
+  "bearing": 21.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/4746"
+  ],
+  "wikidata": "Q1543522"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "kyiv-saint-sophia-bell-tower",
+  "name": "Saint Sophia Bell Tower",
+  "model": "kyiv-saint-sophia-bell-tower",
+  "place": "kyiv",
+  "lng": 30.5152758,
+  "lat": 50.452864,
+  "bearing": 329.6,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q16697761",
+  "replaces": [
+    "way/27830522",
+    "way/425938064",
+    "way/425938065",
+    "way/425938066",
+    "way/425938067",
+    "way/425938068"
+  ]
+}

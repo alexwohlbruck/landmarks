@@ -69,7 +69,7 @@ function build() {
 
   // --- the body: end pavilions and wings to the attic cornice at 16 m
   const bodyRing: XY[] = [[-17, SS], [E, SS], [E, NN], [-18, NN], [-18, NS], [W, NS], [W, CN], [-19.4, CN], [-19.4, CS], [W, CS], [W, SN], [-17, SN]]
-  walls(stone, densify(bodyRing, 6), 0, 16)
+  walls(stone, densify(bodyRing, 6), 0, 15.2) // the cornice takes it from here up
   // the cornice: a pale band at 15.2-16 standing out a little all round
   walls(trim, densify(bodyRing, 12).map(([x, y]) => [x, y] as XY), 15.2, 16)
   hipRoof(roof, W, SS, E, NN, 16, 2.4, 0.3, 0.3, trim) // low: barely seen over the attic in the street photos
@@ -126,10 +126,10 @@ function build() {
   block(stone, stone, rect(PX0, PY0, PX1, PY1), 0, 0.5, 0)
   for (let k = 0; k < 6; k++) column(stone, trim, -23.0, PY0 + 0.9 + ((PY1 - PY0 - 1.8) * k) / 5, 0.55, 0.5, 10)
   for (const y of [PY0 + 0.9, PY1 - 0.9]) column(stone, trim, -20.4, y, 0.55, 0.5, 10)
-  const pe = rect(PX0, PY0, PX1, PY1)
+  const pe = rect(PX0, PY0, PX1 + 0.06, PY1) // its back inside the wall, not in its face
   block(trim, null, pe, 10, 11.5, 0)
   cap(trim, pe, 10, false)
-  gableRoof(roof, trim, PX0, PY0, PX1, PY1, 11.5, 4.5, true, 0.35, 0.3)
+  gableRoof(roof, trim, PX0, PY0, PX1 + 0.06, PY1, 11.5, 4.5, true, 0.35, 0.3)
   // the doorway behind the portico
   panel(win, [-19.4, CN], [-19.4, CS], 11.9, 15.9, 0.5, 7.0, 0.05)
 
@@ -140,8 +140,8 @@ function build() {
   walls(stone, drum.slice().reverse().map(([x, y]) => [x, y] as XY).reverse(), 0, 10)
   const rim = half(5.9)
   const ringTop = [...rim, ...half(4.0).reverse()]
-  block(trim, trim, ringTop.length ? rim.concat([[RC[0] + 0, RC[1]]] as XY[]) : rim, 10, 12, 0)
-  cap(trim, rim.concat([[RC[0], RC[1]]] as XY[]), 10, false)
+  block(trim, trim, ringTop.length ? rim.concat([[RC[0], RC[1] - 0.06]] as XY[]) : rim, 10, 12, 0)
+  cap(trim, rim.concat([[RC[0], RC[1] - 0.06]] as XY[]), 10, false)
   for (let k = 0; k <= 5; k++) {
     const t = Math.PI * (1 - k / 5)
     column(stone, trim, RC[0] + 5.2 * Math.cos(t), RC[1] + 5.2 * Math.sin(t), 0.5, 0, 10)

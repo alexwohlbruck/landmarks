@@ -1,0 +1,14 @@
+{
+  "id": "walibi-kiosk",
+  "name": "Main Street · Round pavilion",
+  "model": "walibi-kiosk",
+  "lng": 5.766425,
+  "lat": 52.4394969,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "place": "walibi-holland",
+  "replaces": [
+    "way/279641460"
+  ]
+}

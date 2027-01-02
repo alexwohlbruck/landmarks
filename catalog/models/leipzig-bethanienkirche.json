@@ -1,0 +1,112 @@
+{
+  "id": "leipzig-bethanienkirche",
+  "file": "models/leipzig-bethanienkirche.glb",
+  "source": "generators/leipzig-bethanienkirche.ts",
+  "detail": "models/leipzig-bethanienkirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "modernism",
+    "concrete",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Carl William Zweck",
+      "kind": "person",
+      "role": "architect, with Hans Voigt (1931-1933)",
+      "url": "https://de.wikipedia.org/wiki/Carl_William_Zweck"
+    },
+    {
+      "name": "Hans Voigt",
+      "kind": "person",
+      "role": "architect, with Carl William Zweck (1931-1933)",
+      "url": "https://de.wikipedia.org/wiki/Hans_Voigt_(Architekt)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bethanienkirche Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethanienkirche_Leipzig.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC0 1.0"
+    },
+    {
+      "title": "Bethanienkirche Leipzig Schleußig Sep2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethanienkirche_Leipzig_Schleu%C3%9Fig_Sep2008.jpg",
+      "author": "Langer Thomas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Bethanienkirche-Leipzig-Sep-2008-hs",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethanienkirche-Leipzig-Sep-2008-hs.jpg",
+      "author": "HubertSt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SchleußigBethanien",
+      "url": "https://commons.wikimedia.org/wiki/File:Schleu%C3%9FigBethanien.JPG",
+      "author": "Jwaller",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SchleußigBethanienR",
+      "url": "https://commons.wikimedia.org/wiki/File:Schleu%C3%9FigBethanienR.JPG",
+      "author": "Jwaller",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stieglitzstraße 42 Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Stieglitzstra%C3%9Fe_42_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stieglitzstraße 42-2 Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Stieglitzstra%C3%9Fe_42-2_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stieglitzstraße 42-3 Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Stieglitzstra%C3%9Fe_42-3_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bethanienkirche (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Bethanienkirche_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "OpenStreetMap way 40861886",
+      "url": "https://www.openstreetmap.org/way/40861886",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "LoD2, DOM1, DGM1 and orthophoto of Saxony",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "wikidata": "Q831184"
+}

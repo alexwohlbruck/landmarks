@@ -1,0 +1,20 @@
+{
+  "id": "kiel-u-boot-ehrenmal",
+  "name": "U-Boot-Ehrenmal Möltenort",
+  "model": "kiel-u-boot-ehrenmal",
+  "place": "heikendorf",
+  "lng": 10.194728,
+  "lat": 54.379344,
+  "bearing": 307.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1433215",
+  "replaces": [
+    "way/336066140",
+    "way/336066138",
+    "way/108831062",
+    "way/108831063",
+    "way/336066136",
+    "way/336066137"
+  ]
+}

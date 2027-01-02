@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-pokrovsky-st-nicholas-cathedral",
+  "name": "St. Nicholas Cathedral, Pokrovsky Convent",
+  "model": "kyiv-pokrovsky-st-nicholas-cathedral",
+  "place": "kyiv",
+  "lng": 30.4936997,
+  "lat": 50.4585767,
+  "bearing": 4.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q20082232",
+  "replaces": [
+    "way/139974078"
+  ]
+}

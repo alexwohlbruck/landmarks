@@ -1,0 +1,14 @@
+{
+  "id": "nyc-pulaski-skyway-tonnelle",
+  "name": "Pulaski Skyway, Tonnelle Circle viaduct",
+  "model": "nyc-pulaski-skyway-tonnelle",
+  "lng": -74.0703074,
+  "lat": 40.739003948,
+  "bearing": 82.554,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/988384680"
+  ],
+  "place": "new-york-area"
+}

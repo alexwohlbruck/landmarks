@@ -1,0 +1,29 @@
+{
+  "id": "kyiv-circus",
+  "name": "National Circus of Ukraine",
+  "model": "kyiv-circus",
+  "place": "kyiv",
+  "lng": 30.492509,
+  "lat": 50.447767,
+  "bearing": 14,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q4315140",
+  "replaces": [
+    "relation/7390464",
+    "relation/11593400",
+    "way/485130623",
+    "way/845191190",
+    "way/845191191",
+    "way/845191192",
+    "way/845191193",
+    "way/845191197",
+    "way/845191198",
+    "way/845191199",
+    "way/845191200",
+    "way/845191201",
+    "way/845191202",
+    "way/846406564",
+    "way/846406565"
+  ]
+}

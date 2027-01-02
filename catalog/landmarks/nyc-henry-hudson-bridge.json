@@ -1,0 +1,15 @@
+{
+  "id": "nyc-henry-hudson-bridge",
+  "name": "Henry Hudson Bridge",
+  "model": "nyc-henry-hudson-bridge",
+  "lng": -73.9219522,
+  "lat": 40.8779121,
+  "bearing": 48.87,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q7718385",
+  "replaces": [
+    "way/393475101"
+  ],
+  "place": "new-york-area"
+}

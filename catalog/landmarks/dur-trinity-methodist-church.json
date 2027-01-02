@@ -1,0 +1,15 @@
+{
+  "id": "dur-trinity-methodist-church",
+  "name": "Trinity United Methodist Church",
+  "model": "dur-trinity-methodist-church",
+  "place": "durham-area",
+  "lng": -78.8985751,
+  "lat": 35.99565,
+  "bearing": 34.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/3423713"
+  ],
+  "wikidata": "Q131447802"
+}

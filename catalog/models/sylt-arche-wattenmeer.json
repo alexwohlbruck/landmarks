@@ -1,0 +1,111 @@
+{
+  "id": "sylt-arche-wattenmeer",
+  "file": "models/sylt-arche-wattenmeer.glb",
+  "source": "generators/sylt-arche-wattenmeer.ts",
+  "detail": "models/sylt-arche-wattenmeer.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "former-church",
+    "modern",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "20261018 xl 1053-Arche Wattenmeer",
+      "url": "https://commons.wikimedia.org/wiki/File:20261018_xl_1053-Arche_Wattenmeer.jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20261018 xl 1053-Arche Wattenmeer (42693)",
+      "url": "https://commons.wikimedia.org/wiki/File:20261018_xl_1053-Arche_Wattenmeer_(42693).jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20261018 xl 1053-Arche Wattenmeer (83592)",
+      "url": "https://commons.wikimedia.org/wiki/File:20261018_xl_1053-Arche_Wattenmeer_(83592).jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20261018 xl 1139-Arche Wattenmeer",
+      "url": "https://commons.wikimedia.org/wiki/File:20261018_xl_1139-Arche_Wattenmeer.jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20261018 xl 1139-Arche Wattenmeer (81351)",
+      "url": "https://commons.wikimedia.org/wiki/File:20261018_xl_1139-Arche_Wattenmeer_(81351).jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20261018 xl 1139-Arche Wattenmeer (47326)",
+      "url": "https://commons.wikimedia.org/wiki/File:20261018_xl_1139-Arche_Wattenmeer_(47326).jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20261018 xl 1139-Arche Wattenmeer (31079)",
+      "url": "https://commons.wikimedia.org/wiki/File:20261018_xl_1139-Arche_Wattenmeer_(31079).jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20261018 xl 1139-Arche Wattenmeer (74279)",
+      "url": "https://commons.wikimedia.org/wiki/File:20261018_xl_1139-Arche_Wattenmeer_(74279).jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "20170410 xl P1100748-Hoernum-Arche-Wattenmeer",
+      "url": "https://commons.wikimedia.org/wiki/File:20170410_xl_P1100748-Hoernum-Arche-Wattenmeer.jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ehemalige St.Josefs-Kirche Hörnum 2018 NE",
+      "url": "https://commons.wikimedia.org/wiki/File:Ehemalige_St.Josefs-Kirche_H%C3%B6rnum_2018_NE.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Ehemalige St.Josefs-Kirche Hörnum 2018 SW",
+      "url": "https://commons.wikimedia.org/wiki/File:Ehemalige_St.Josefs-Kirche_H%C3%B6rnum_2018_SW.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Ehemalige St.Josefs-Kirche Hörnum 2024 E",
+      "url": "https://commons.wikimedia.org/wiki/File:Ehemalige_St.Josefs-Kirche_H%C3%B6rnum_2024_E.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

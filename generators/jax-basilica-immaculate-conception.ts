@@ -67,7 +67,7 @@ function build() {
 
   // ============================================================ nave (ridge through to the apse), aisles, transepts, apse
   prismY(stone, YF, YB, [[XC - NH, 0], [XC + NH, 0], [XC + NH, EAVE], [XC, RIDGE], [XC - NH, EAVE]])
-  roofY(tile, YF + 0.5, YB, XC, NH, EAVE, RIDGE + 0.05, 0.35, 0.3)
+  roofY(tile, YF + 0.5, YB, XC, NH, EAVE + 0.08, RIDGE + 0.08, 0.35, 0.3)
   // the front gable stands a little proud of the roof, with a coping
   prismY(stone, YF - 0.25, YF + 0.5, [[XC - NH, 0], [XC + NH, 0], [XC + NH, EAVE + 0.5], [XC, RIDGE + 0.6], [XC - NH, EAVE + 0.5]])
   // aisles: walls to 10, lean-to roofs up to the nave wall
@@ -79,7 +79,7 @@ function build() {
   // transepts: gable walls proud of a cross roof at the nave's ridge
   const TYC = 8.3, THW = 5.8, TE = 14.0
   prismX(stone, -13.2, 13.6, [[TYC - THW, 0], [TYC + THW, 0], [TYC + THW, TE], [TYC, RIDGE], [TYC - THW, TE]])
-  roofX(tile, -12.8, 13.2, TYC, THW, TE, RIDGE + 0.05, 0.35, 0.3)
+  roofX(tile, -12.8, 13.2, TYC, THW, TE + 0.08, RIDGE + 0.08, 0.35, 0.3)
   for (const [xa, xb] of [[-13.2, -12.6], [13.0, 13.6]]) prismX(stone, xa, xb, [[TYC - THW, TE - 0.5], [TYC + THW, TE - 0.5], [TYC + THW, TE + 0.5], [TYC, RIDGE + 0.6], [TYC - THW, TE + 0.5]])
   // apse: half dodecagon, conical tiled roof meeting the nave ridge
   lathe(stone, XC, YB, [[5.8, 0], [5.8, 13.0]], 6, 0, 180)

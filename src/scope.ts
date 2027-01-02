@@ -2,9 +2,9 @@
  * Which landmarks a local check needs to look at: the ones a branch adds or
  * changes, found with Git, rather than all 2,000-odd.
  *
- * A landmark is in scope when its placement, its model entry, a GLB of its
- * model, its model's generator or its place changed since the branch left
- * main. Everything is in scope when the check code itself changed (src/,
+ * A landmark is in scope when its placement, its surveyed roadways, its model
+ * entry, a GLB of its model, its model's generator or its place changed since
+ * the branch left main. Everything is in scope when the check code itself changed (src/,
  * test/, package.json, bun.lock, tsconfig.json), on CI, with --all or
  * LANDMARKS_ALL=1, or when Git can't say what changed.
  */
@@ -47,13 +47,13 @@ export function landmarksTouchedBy(paths: string[], catalog: Catalog): Set<strin
   const places = new Set<string>()
   const landmarks = new Set<string>()
   for (const p of paths) {
-    const m = /^catalog\/(landmarks|models|places)\/(.+)\.json$/.exec(p)
-    if (m?.[1] === 'landmarks') landmarks.add(m[2])
+    const m = /^catalog\/(landmarks|models|places|roadways)\/(.+)\.json$/.exec(p)
+    if (m?.[1] === 'landmarks' || m?.[1] === 'roadways') landmarks.add(m[2])
     else if (m?.[1] === 'models') models.add(m[2])
     else if (m?.[1] === 'places') places.add(m[2])
   }
   for (const m of catalog.models)
-    if ((m.file && changed.has(m.file)) || (m.detail && changed.has(m.detail)) || (m.source && changed.has(m.source))) models.add(m.id)
+    if ((m.file && changed.has(m.file)) || (m.detail && changed.has(m.detail)) || (m.opening?.below && changed.has(m.opening.below)) || (m.source && changed.has(m.source))) models.add(m.id)
   for (const l of catalog.landmarks) if (models.has(l.model) || (l.place && places.has(l.place))) landmarks.add(l.id)
   // A deleted landmark's file is in the diff but not in the catalog.
   const ids = new Set(catalog.landmarks.map(l => l.id))
@@ -69,9 +69,9 @@ export function catalogInScope(root: string, catalog: Catalog, fixtures: string[
   return scope.all ? catalog : scopeCatalog(catalog, new Set([...scope.landmarks, ...fixtures]))
 }
 
-/** The catalog cut down to some landmarks, the models they place and every place. */
+/** The catalog cut down to some landmarks, the models they place, the few generic models and every place. */
 export function scopeCatalog(catalog: Catalog, landmarks: Set<string>): Catalog {
   const kept = catalog.landmarks.filter(l => landmarks.has(l.id))
   const models = new Set(kept.map(l => l.model))
-  return { ...catalog, landmarks: kept, models: catalog.models.filter(m => models.has(m.id)) }
+  return { ...catalog, landmarks: kept, models: catalog.models.filter(m => m.generic || models.has(m.id)) }
 }

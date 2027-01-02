@@ -35,7 +35,7 @@
  * Doubts: only one licensed exterior photo, from one side and far off; the
  * north (landside) face is unseen; heights are from levels.
  */
-import { type XY, capPoly } from './nyc-570-lexington'
+import { type XY, capPoly, insetRing } from './nyc-570-lexington'
 import { prismRing, writeLod, newMats, ccw, simplify, clipRect, type Mats } from './tokyo-haneda-terminal-1'
 import { CDG, glassBlock } from './paris-cdg-terminal-1'
 
@@ -73,7 +73,8 @@ function build(detail: boolean) {
   glassBlock(S, sm(GALLERY), 0, G + 6, { fascia: 1.0, sill: G + 0.4 })
   for (const box of [[-140, -120, -100, -8], [60, -110, 100, -25]] as [number, number, number, number][]) {
     const piece = clipRect(ccw(GALLERY), box[0], box[1], box[2], box[3])
-    if (piece.length > 2) whiteBlock(M, sm(piece), G + 9, 2, detail)
+    // 6 cm out from the gallery's own walls, not in their plane
+    if (piece.length > 2) whiteBlock(M, insetRing(ccw(sm(piece)), -0.06), G + 9, 2, detail)
   }
   return [
     { part: M.con, material: CDG.concrete },

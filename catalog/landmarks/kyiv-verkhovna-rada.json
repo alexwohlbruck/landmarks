@@ -1,0 +1,16 @@
+{
+  "id": "kyiv-verkhovna-rada",
+  "name": "Verkhovna Rada",
+  "model": "kyiv-verkhovna-rada",
+  "place": "kyiv",
+  "lng": 30.53679,
+  "lat": 50.44743,
+  "bearing": 311,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q176296",
+  "replaces": [
+    "relation/2530104",
+    "way/452454466"
+  ]
+}

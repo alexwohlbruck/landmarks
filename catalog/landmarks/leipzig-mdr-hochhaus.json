@@ -1,0 +1,16 @@
+{
+  "id": "leipzig-mdr-hochhaus",
+  "name": "MDR-Hochhaus",
+  "model": "leipzig-mdr-hochhaus",
+  "place": "leipzig",
+  "lng": 12.385907,
+  "lat": 51.3163645,
+  "bearing": 0.85,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/15540822",
+    "way/36877539",
+    "way/1286570339"
+  ]
+}

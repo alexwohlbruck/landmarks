@@ -26,6 +26,18 @@ export type Credit = {
   model?: string
 }
 export type Reference = { title: string; url: string; author?: string; license?: string }
+/** Somebody's picture that a model shows or is drawn with, under a licence of its own. */
+export type Artwork = {
+  title: string
+  author: string
+  /** With its version, as `CC BY-SA 4.0`. */
+  license: string
+  licenseUrl: string
+  /** The page of the original. */
+  url: string
+  /** What was done to it, which Creative Commons licences ask to be said. */
+  changes?: string
+}
 export type Place = {
   /** Permanent catalog key; names may change without breaking references. */
   id: string
@@ -66,6 +78,37 @@ export type CatalogModel = {
   detail?: string
   /** Smallest zoom the detail model is drawn at; 17 when absent. */
   detailZoom?: number
+  /**
+   * A model of a kind of thing, not of one place: maps draw it from their own
+   * data. It has no placement, so it is in no release and on no map, only on
+   * the website's page of generic models. Needs a `name`.
+   */
+  generic?: true
+  /** What a generic model is called; a placed one is named by its landmark. */
+  name?: string
+  /** Pictures by others. `license` is the model's own and does not cover them. */
+  artwork?: Artwork[]
+  /** For a model with something below the ground: a pool, a pit, a stair down. */
+  opening?: Opening
+}
+
+/**
+ * Where a map that can open its ground does so. A map that cannot ignores it
+ * and draws the model as ever, so the model alone must look right on closed
+ * ground.
+ */
+export type Opening = {
+  /**
+   * Rings of [x, z] metres in the model's own frame (+X east, +Z south),
+   * not closed, on the ground's level. A ring inside another is a hole in it.
+   */
+  outline: [number, number][][]
+  /**
+   * A GLB in the same frame, drawn instead of the model while the ground is
+   * open: the whole landmark with all that is below. Absent when the model
+   * itself reaches down.
+   */
+  below?: string
 }
 
 export type CatalogLandmark = {
@@ -84,6 +127,12 @@ export type CatalogLandmark = {
    * doesn't map, a field below the street. Absent means 0.
    */
   elevation?: number
+  /**
+   * The terrain has a hole under this landmark that is not there: its lidar
+   * caught the site still dug out. The map then fills the ground up as well
+   * as down. Leave it out wherever the hole is real, as a sunk field is.
+   */
+  fillHoles?: true
   /** Smallest zoom a client should draw it at. */
   minzoom?: number
   replaces?: string[]
@@ -95,6 +144,7 @@ export type CatalogLandmark = {
 export type Catalog = { places?: Place[]; models: CatalogModel[]; landmarks: CatalogLandmark[] }
 export const creditsFor = (model: CatalogModel): Credit[] => model.credits ?? (model.author ? [{ name: model.author, kind: 'organization' }] : [])
 export const licenseFor = (model: CatalogModel) => model.license ?? DEFAULT_LICENSE
+export const genericModels = (catalog: Catalog) => catalog.models.filter(m => m.generic)
 const webUrl = (value: string) => { try { return ['https:', 'http:'].includes(new URL(value).protocol) } catch { return false } }
 const safePath = (file: string) => !file.includes('..') && !file.startsWith('/') && !file.includes('\\') && !file.includes(':')
 
@@ -104,6 +154,22 @@ const safePath = (file: string) => !file.includes('..') && !file.startsWith('/')
  * y = 0 is wrong, and should be fixed in the model.
  */
 export const MAX_ELEVATION_M = 200
+
+/** Most rings and points of an opening's outline, and metres from the origin. */
+export const MAX_OPENING = { rings: 64, points: 2048, reach: 2000 }
+
+/** What is wrong with an opening, for messages; nothing when it is fine. */
+function openingProblems({ outline, below }: Opening): string[] {
+  const problems: string[] = []
+  if (below !== undefined && !(below.endsWith('.glb') && safePath(below))) problems.push('opening.below must be a .glb inside the repo')
+  if (!Array.isArray(outline) || !outline.length || outline.some(r => !Array.isArray(r) || r.length < 3)) return [...problems, 'opening.outline needs rings of at least 3 points']
+  const points = outline.flat()
+  if (points.some(p => p.length !== 2 || !p.every(v => Number.isFinite(v) && Math.abs(v) <= MAX_OPENING.reach))) return [...problems, `opening.outline points must be [x, z] metres within ±${MAX_OPENING.reach}`]
+  if (outline.length > MAX_OPENING.rings || points.length > MAX_OPENING.points) problems.push(`opening.outline may have ${MAX_OPENING.rings} rings and ${MAX_OPENING.points} points`)
+  const area = (r: [number, number][]) => r.reduce((sum, [x, z], i) => sum + x * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * z, 0) / 2
+  if (outline.some(r => !(Math.abs(area(r)) >= 0.01))) problems.push('opening.outline has a ring without an area')
+  return problems
+}
 
 /** What a placement without `minzoom` gets: the zoom Barrelman has always used. */
 export const DEFAULT_MIN_ZOOM = 14
@@ -148,6 +214,7 @@ export function validateCatalog(catalog: Catalog): string[] {
     }
     if (m.detailZoom !== undefined && !(m.detail && m.detailZoom >= 0 && m.detailZoom <= 24))
       problems.push(`model "${m.id}": detailZoom must be 0-24, on a model with a detail file`)
+    if (m.opening) for (const problem of openingProblems(m.opening)) problems.push(`model "${m.id}": ${problem}`)
     if (m.license !== undefined && !m.license.trim()) problems.push(`model "${m.id}": license must not be empty`)
     if (!creditsFor(m).length) problems.push(`model "${m.id}": author or credits is required`)
     for (const credit of m.credits ?? []) {
@@ -167,9 +234,16 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (m.license && !/^(CC0-1\.0|CC-BY(-SA|-NC|-NC-SA|-ND|-NC-ND)?-(1\.0|2\.0|2\.5|3\.0|4\.0)|MIT|Apache-2\.0)$/.test(m.license) && !m.licenseUrl) problems.push(`model "${m.id}": custom license needs licenseUrl`)
     if (m.reviewStatus && !['unreviewed', 'draft', 'reviewed'].includes(m.reviewStatus)) problems.push(`model "${m.id}": invalid reviewStatus`)
     for (const ref of m.references ?? []) if (!ref.title?.trim() || !webUrl(ref.url)) problems.push(`model "${m.id}": reference needs a title and http(s) URL`)
+    if (m.generic !== undefined && m.generic !== true) problems.push(`model "${m.id}": generic is true or left out`)
+    if (m.generic && !m.name?.trim()) problems.push(`model "${m.id}": a generic model needs a name`)
+    if (!m.generic && m.name !== undefined) problems.push(`model "${m.id}": name is for generic models; a landmark has its own`)
+    for (const art of m.artwork ?? [])
+      if (![art.title, art.author, art.license].every(v => v?.trim()) || !webUrl(art.url) || !webUrl(art.licenseUrl))
+        problems.push(`model "${m.id}": artwork "${art.title ?? ''}" needs a title, author, license, licenseUrl and url`)
     if (/^CC-BY/i.test(m.license ?? '') && !m.attribution)
       problems.push(`model "${m.id}": a ${m.license} model needs an attribution`)
   }
+  const generic = new Set(genericModels({ ...catalog, models: catalog.models ?? [] }).map(m => m.id))
   const ids = new Set<string>()
   for (const l of catalog.landmarks ?? []) {
     const at = `landmark "${l.id}"`
@@ -178,6 +252,7 @@ export function validateCatalog(catalog: Catalog): string[] {
     ids.add(l.id)
     if (!l.name) problems.push(`${at}: name is required`)
     if (!models.has(l.model)) problems.push(`${at}: unknown model "${l.model}"`)
+    if (generic.has(l.model)) problems.push(`${at}: "${l.model}" is a generic model, which has no place`)
     if (l.place && !places.has(l.place)) problems.push(`${at}: unknown place "${l.place}"`)
     if (catalog.places && !l.place) problems.push(`${at}: place is required when the catalog defines places`)
     if (!(Math.abs(l.lng) <= 180 && Math.abs(l.lat) <= 85)) problems.push(`${at}: lng/lat out of range`)
@@ -185,6 +260,8 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (l.scale !== undefined && !(l.scale > 0)) problems.push(`${at}: scale must be positive`)
     if (l.elevation !== undefined && !(Number.isFinite(l.elevation) && Math.abs(l.elevation) <= MAX_ELEVATION_M))
       problems.push(`${at}: elevation must be a number of metres within ±${MAX_ELEVATION_M}`)
+    if (l.fillHoles !== undefined && l.fillHoles !== true) problems.push(`${at}: fillHoles is true or left out`)
+    if (l.fillHoles && (l.elevation ?? 0) > 0) problems.push(`${at}: fillHoles does nothing under a raised landmark`)
     if (l.minzoom !== undefined && !(l.minzoom >= 0 && l.minzoom <= 24)) problems.push(`${at}: minzoom must be 0-24`)
     if (l.wikidata !== undefined && !WIKIDATA_RE.test(l.wikidata)) problems.push(`${at}: "${l.wikidata}" is not a Wikidata id like Q243`)
     for (const ref of l.replaces ?? [])
@@ -192,6 +269,6 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (new Set(l.replaces ?? []).size !== (l.replaces ?? []).length) problems.push(`${at}: replaces lists a ref twice`)
   }
   for (const id of models)
-    if (!(catalog.landmarks ?? []).some((l) => l.model === id)) problems.push(`model "${id}": not placed anywhere`)
+    if (!generic.has(id) && !(catalog.landmarks ?? []).some((l) => l.model === id)) problems.push(`model "${id}": not placed anywhere`)
   return problems
 }

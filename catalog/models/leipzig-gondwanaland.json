@@ -1,0 +1,135 @@
+{
+  "id": "leipzig-gondwanaland",
+  "detail": "models/leipzig-gondwanaland.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "zoo",
+    "greenhouse",
+    "dome",
+    "modern",
+    "etfe"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Henchion Reuter Architects",
+      "kind": "organization",
+      "role": "architects of the hall, 2006-2011",
+      "url": "https://www.henchion-reuter.com/projects/gondwanaland-zoo-leipzig"
+    },
+    {
+      "name": "Eisenloffel Sattler + Partner",
+      "kind": "organization",
+      "role": "structural engineering of the hall, 2007-2011",
+      "url": "https://eisat.de/"
+    },
+    {
+      "name": "Obermeyer Albis-Bauplan",
+      "kind": "organization",
+      "role": "general planning of the hall with the architects, 2007-2011"
+    }
+  ],
+  "references": [
+    {
+      "title": "Gondwanaland Leipzig, Vogelperspektive.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gondwanaland_Leipzig,_Vogelperspektive.jpg",
+      "author": "Darkking3",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gondwanaland Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gondwanaland_Leipzig.jpg",
+      "author": "Giorno2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Tropenhalle Gondwanaland, Zoo Leipzig (Außenansicht).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Tropenhalle_Gondwanaland,_Zoo_Leipzig_(Au%C3%9Fenansicht).JPG",
+      "author": "Wilhelm Thomas Fiege",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Zoo leipzig gondwanaland.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoo_leipzig_gondwanaland.jpg",
+      "author": "Bananenfalter",
+      "license": "CC0"
+    },
+    {
+      "title": "Крыша лейпцигского зоопарка - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D1%8B%D1%88%D0%B0_%D0%BB%D0%B5%D0%B9%D0%BF%D1%86%D0%B8%D0%B3%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA%D0%B0_-_panoramio.jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Gondwanaland Gebaeude.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gondwanaland_Gebaeude.jpg",
+      "author": "michimaya",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Gondwanaland Zoo Leipzig - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gondwanaland_Zoo_Leipzig_-_panoramio.jpg",
+      "author": "Appaloosa_LE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gondwanaland, Zoo Leipzig - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gondwanaland,_Zoo_Leipzig_-_panoramio.jpg",
+      "author": "Appaloosa_LE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gondwanaland April 2011 - Pfaffendorfer Str. - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gondwanaland_April_2011_-_Pfaffendorfer_Str._-_panoramio.jpg",
+      "author": "Appaloosa_LE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Gondwanaland, Ausblick über die Dächer August 2011 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Gondwanaland,_Ausblick_%C3%BCber_die_D%C3%A4cher_August_2011_-_panoramio.jpg",
+      "author": "Sören Kusch",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig 20260912 Zoo 53.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_20260912_Zoo_53.jpg",
+      "author": "NutzerAusBerlin",
+      "license": "CC0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way/760560327",
+      "url": "https://www.openstreetmap.org/way/760560327",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Gondwanaland, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Gondwanaland",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-gondwanaland.glb",
+  "source": "generators/leipzig-gondwanaland.ts"
+}

@@ -1,0 +1,159 @@
+{
+  "id": "leipzig-sowjetischer-pavillon",
+  "detail": "models/leipzig-sowjetischer-pavillon.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "archive",
+    "trade-fair",
+    "historic",
+    "socialist-classicism",
+    "spire"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Walter Lucas",
+      "kind": "person",
+      "role": "architect of the rebuilding as Soviet pavilion with portal, tower and spire, 1950-1952",
+      "url": "https://de.wikipedia.org/wiki/Walter_Lucas"
+    },
+    {
+      "name": "Oskar Pusch",
+      "kind": "person",
+      "role": "architect of the columned front hall, 1923-1924",
+      "url": "https://de.wikipedia.org/wiki/Oskar_Pusch_(Architekt)"
+    },
+    {
+      "name": "Peter Zirkel Gesellschaft von Architekten",
+      "kind": "organization",
+      "role": "conversion of the head building to the city archive, 2016-2019",
+      "url": "https://peterzirkel.de/"
+    },
+    {
+      "name": "Pfau Architekten",
+      "kind": "organization",
+      "role": "archive building behind the front hall, 2016-2019"
+    }
+  ],
+  "references": [
+    {
+      "title": "Straße des 18. Oktober 42, Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fe_des_18._Oktober_42,_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Straße des 18. Oktober 42-2, Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fe_des_18._Oktober_42-2,_Leipzig.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig-Messehalle-12-02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Messehalle-12-02.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Leipzig-Messehalle-12-03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Messehalle-12-03.jpg",
+      "author": "Störfix",
+      "license": "CC BY-SA 3.0 DE"
+    },
+    {
+      "title": "Stadtarchiv Leipzig - Frontansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtarchiv_Leipzig_-_Frontansicht.jpg",
+      "author": "Cookroach",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadtarchiv Leipzig - Gebäudeansicht (2024).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtarchiv_Leipzig_-_Geb%C3%A4udeansicht_(2024).jpg",
+      "author": "Cookroach",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadtarchiv Leipzig - Ansicht Eingangsportal (2024).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtarchiv_Leipzig_-_Ansicht_Eingangsportal_(2024).jpg",
+      "author": "Cookroach",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Stadtarchiv Leipzig - Eingangsportal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtarchiv_Leipzig_-_Eingangsportal.jpg",
+      "author": "Cookroach",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lzg. Stadtarchiv Schrift.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lzg._Stadtarchiv_Schrift.jpg",
+      "author": "Martin Geisler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Alte Messe Sowjetischer Pavillon N.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Alte_Messe_Sowjetischer_Pavillon_N.jpg",
+      "author": "Dirk Bindmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Alte Messe Sowjetischer Pavillon Zierkeramik.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Alte_Messe_Sowjetischer_Pavillon_Zierkeramik.jpg",
+      "author": "Dirk Bindmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Reste der Messehalle 12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reste_der_Messehalle_12.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Von der Messehalle 12 steht fast nichts mehr.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Von_der_Messehalle_12_steht_fast_nichts_mehr.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way/865889976",
+      "url": "https://www.openstreetmap.org/way/865889976",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Achilleion (Leipzig), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Achilleion_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Alte Messe Leipzig, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Alte_Messe_Leipzig",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-sowjetischer-pavillon.glb",
+  "source": "generators/leipzig-sowjetischer-pavillon.ts"
+}

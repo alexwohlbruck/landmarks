@@ -1,0 +1,81 @@
+{
+  "id": "nyc-arthur-kill-lift-bridge",
+  "file": "models/nyc-arthur-kill-lift-bridge.glb",
+  "detail": "models/nyc-arthur-kill-lift-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-arthur-kill-lift-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "description": "The railway lift bridge of 1959, its span raised as it stands except when a train crosses, with the viaduct on the New Jersey side.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "lift-bridge",
+    "railway"
+  ],
+  "references": [
+    {
+      "title": "Arthur Kill Vertical Lift Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arthur_Kill_Vertical_Lift_Bridge"
+    },
+    {
+      "title": "33 CFR 117.702, Arthur Kill",
+      "url": "https://www.law.cornell.edu/cfr/text/33/117.702"
+    },
+    {
+      "title": "USGS 3DEP lidar, NJ_NE6County_B23 (flown March 2025)",
+      "url": "https://www.sciencebase.gov/catalog/item/6aab3c581ba49b8ae256f28d",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Arthur Kill Lift Bridge jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Kill_Lift_Bridge_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arthur Kill VLB from Goethals jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Kill_VLB_from_Goethals_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Arthur Kill Vertical Lift Bridge Elizabeth jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Kill_Vertical_Lift_Bridge_Elizabeth_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "New Goethals Bridge from airplane",
+      "url": "https://commons.wikimedia.org/wiki/File:New_Goethals_Bridge_from_airplane.jpg",
+      "author": "Siddharth Patil",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Arthur Kill Lift Bridge view of tracks",
+      "url": "https://commons.wikimedia.org/wiki/File:Arthur_Kill_Lift_Bridge_view_of_tracks.jpg",
+      "author": "Dave Frieder",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

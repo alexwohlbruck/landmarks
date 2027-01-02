@@ -1,0 +1,145 @@
+{
+  "id": "kyiv-pokrovsky-st-nicholas-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "russian-revival",
+    "orthodox",
+    "domes",
+    "convent"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Volodymyr Nikolaiev",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9D%D1%96%D0%BA%D0%BE%D0%BB%D0%B0%D1%94%D0%B2_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Grand Duke Peter Nikolaevich",
+      "kind": "person",
+      "role": "first sketch of the design",
+      "url": "https://en.wikipedia.org/wiki/Grand_Duke_Peter_Nikolaevich_of_Russia"
+    }
+  ],
+  "wikidata": "Q20082232",
+  "description": "The pale green cathedral of the Pokrovsky Convent, begun in 1896 and consecrated in 1911, with white kokoshnik gables, three tented porches and fifteen gilded onion domes, 64 metres to the tip of the main cross.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 139974078",
+      "url": "https://www.openstreetmap.org/way/139974078",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Покровський жіночий монастир (Київ)",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%B6%D1%96%D0%BD%D0%BE%D1%87%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_(%D0%9A%D0%B8%D1%97%D0%B2).jpg",
+      "author": "Liliia2022",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Monaster Opieki Matki Bożej w Kijowie (Panorama)",
+      "url": "https://commons.wikimedia.org/wiki/File:Monaster_Opieki_Matki_Bo%C5%BCej_w_Kijowie_(Panorama).jpg",
+      "author": "Posterrr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Покровський жіночий монастир УПЦ (Київ)",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%B6%D1%96%D0%BD%D0%BE%D1%87%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_%D0%A3%D0%9F%D0%A6_(%D0%9A%D0%B8%D1%97%D0%B2).jpg",
+      "author": "Posterrr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Миколаївський собор Покровського монастиря P1700664",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%8F_P1700664.jpg",
+      "author": "Posterrr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pokrovsky Monastery (Kiev) P1700673",
+      "url": "https://commons.wikimedia.org/wiki/File:Pokrovsky_Monastery_(Kiev)_P1700673.jpg",
+      "author": "Posterrr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Nikolaev Cathedral of the Intercession Monastery 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaev_Cathedral_of_the_Intercession_Monastery_01.jpg",
+      "author": "Vi Ko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Nikolaev Cathedral of the Intercession Monastery 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaev_Cathedral_of_the_Intercession_Monastery_02.jpg",
+      "author": "Vi Ko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Nikolaev Cathedral of the Intercession Monastery 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaev_Cathedral_of_the_Intercession_Monastery_03.jpg",
+      "author": "Vi Ko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Nikolaev Cathedral of the Intercession Monastery 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Nikolaev_Cathedral_of_the_Intercession_Monastery_04.jpg",
+      "author": "Vi Ko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pokrovsky Monastery (Kiev) St. Nicholas Cathedral",
+      "url": "https://commons.wikimedia.org/wiki/File:Pokrovsky_Monastery_(Kiev)_St._Nicholas_Cathedral.jpg",
+      "author": "Tatyana",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Покровський монастир. Миколаївський собор. 1896—1911 рр",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80._%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80._1896%E2%80%941911_%D1%80%D1%80.jpg",
+      "author": "Іван Биков",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Покровський монастир (Київ)",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_(%D0%9A%D0%B8%D1%97%D0%B2).jpg",
+      "author": "Revontulet",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "9.Київ Покровський монастир",
+      "url": "https://commons.wikimedia.org/wiki/File:9.%D0%9A%D0%B8%D1%97%D0%B2_%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80.jpg",
+      "author": "Neovitaha777",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Покровський монастир, Миколаївський собор",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80,_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+      "author": "Бабенко Наталія",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Покровський жіночий монастир 06",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%B6%D1%96%D0%BD%D0%BE%D1%87%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_06.jpg",
+      "author": "Ljudmila.tch",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-pokrovsky-st-nicholas-cathedral.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-pokrovsky-st-nicholas-cathedral.glb",
+  "source": "generators/kyiv-pokrovsky-st-nicholas-cathedral.ts"
+}

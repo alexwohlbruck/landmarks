@@ -1,0 +1,30 @@
+{
+  "id": "dortmund-rathaus",
+  "name": "Rathaus Dortmund",
+  "model": "dortmund-rathaus",
+  "place": "dortmund",
+  "lng": 7.46519,
+  "lat": 51.51134,
+  "bearing": 2.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q2132413",
+  "replaces": [
+    "way/17424916",
+    "way/699511722",
+    "way/699511723",
+    "way/699511724",
+    "way/699511725",
+    "way/699511728",
+    "way/699511729",
+    "way/699511730",
+    "way/699511731",
+    "way/699511732",
+    "way/699511733",
+    "way/699511734",
+    "way/699511735",
+    "way/699511736",
+    "way/699511737",
+    "way/699696111"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "wismar-alter-wasserturm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "town-wall",
+    "brick-gothic",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The last brick tower of Wismar's medieval town wall, flat to the town and half round to the field side, later used as the town's water tower.",
+  "detail": "models/wismar-alter-wasserturm.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.5",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wismar Alter Wasserturm 2009-04-21 014",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Wasserturm_2009-04-21_014.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Alter Wasserturm 2008-03-13 043",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Wasserturm_2008-03-13_043.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Alter Wasserturm 2009-04-21 015",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Wasserturm_2009-04-21_015.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Alter Wasserturm 2010-01-26 078",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Alter_Wasserturm_2010-01-26_078.jpg",
+      "author": "Niteshift",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar Bauhofstrasse 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Bauhofstrasse_09.jpg",
+      "author": "J.-H. Janßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Bauhofstrasse 15a",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Bauhofstrasse_15a.jpg",
+      "author": "E-W",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wismar Lindengarten ehemaliger Wasserturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Lindengarten_ehemaliger_Wasserturm.JPG",
+      "author": "Assenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Stadtbefestigung Wasserturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Stadtbefestigung_Wasserturm.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wismar Wasserturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar_Wasserturm.JPG",
+      "author": "Vwpolonia75 (Jens K. Müller)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Wismar-2026-09-msu-1-8737",
+      "url": "https://commons.wikimedia.org/wiki/File:Wismar-2026-09-msu-1-8737.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1 surface model",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "DGM bare earth",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital orthophoto",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ],
+  "file": "models/wismar-alter-wasserturm.glb",
+  "source": "generators/wismar-alter-wasserturm.ts"
+}

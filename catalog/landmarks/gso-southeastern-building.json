@@ -1,0 +1,15 @@
+{
+  "id": "gso-southeastern-building",
+  "name": "Southeastern Building",
+  "model": "gso-southeastern-building",
+  "place": "greensboro-area",
+  "lng": -79.789885,
+  "lat": 36.072726,
+  "bearing": 3.65,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/414240431"
+  ],
+  "wikidata": "Q123493678"
+}

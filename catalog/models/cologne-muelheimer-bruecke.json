@@ -1,0 +1,105 @@
+{
+  "id": "cologne-muelheimer-bruecke",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "bridge",
+  "tags": [
+    "bridge",
+    "suspension-bridge",
+    "tram"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "detail": "models/cologne-muelheimer-bruecke.detail.glb",
+  "detailZoom": 16,
+  "wikidata": "Q316377",
+  "references": [
+    {
+      "title": "Cologne Germany Mülheimer-Brücke-01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Mülheimer-Brücke-01.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Cologne Germany Mülheimer-Brücke-02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Cologne_Germany_Mülheimer-Brücke-02.jpg",
+      "author": "CEphoto, Uwe Aranas",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Köln Mülheim - Mülheimer Brücke.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Köln_Mülheim_-_Mülheimer_Brücke.jpg",
+      "author": "Wolfram.eberius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mülheimer Brücke Köln 2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mülheimer_Brücke_Köln_2024.jpg",
+      "author": "Nicola",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mülheimer Brücke Köln mit linksrheinischer Vorlandbrücke - Luftaufnahme-0796.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mülheimer_Brücke_Köln_mit_linksrheinischer_Vorlandbrücke_-_Luftaufnahme-0796.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mülheimer Brücke Köln mit linksrheinischer Vorlandbrücke und Zubringer - Luftaufnahme-0803.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mülheimer_Brücke_Köln_mit_linksrheinischer_Vorlandbrücke_und_Zubringer_-_Luftaufnahme-0803.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mülheimer Brücke, linksrheinischer Pylon-7849.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mülheimer_Brücke,_linksrheinischer_Pylon-7849.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rechtsrheinische Rampe der Mülheimer Brücke, Köln-7767.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rechtsrheinische_Rampe_der_Mülheimer_Brücke,_Köln-7767.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Typisch für die Nachkriegsversion der Mülheimer Brücke in Köln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Typisch_für_die_Nachkriegsversion_der_Mülheimer_Brücke_in_Köln.jpg",
+      "author": "Gerd Franke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mühlheimer Brücke, 5, Mülheim, Köln.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mühlheimer_Brücke,_5,_Mülheim,_Köln.jpg",
+      "author": "GeorgDerReisende",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Muelheimer-bruecke-pano.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Muelheimer-bruecke-pano.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Digitales Oberflächenmodell, Geländemodell und Orthophotos Nordrhein-Westfalen",
+      "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/cologne-muelheimer-bruecke.glb",
+  "source": "generators/cologne-muelheimer-bruecke.ts"
+}

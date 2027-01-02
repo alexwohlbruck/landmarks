@@ -1,0 +1,15 @@
+{
+  "id": "sylt-st-niels",
+  "name": "St. Niels",
+  "model": "sylt-st-niels",
+  "place": "sylt",
+  "lng": 8.316945,
+  "lat": 54.9075622,
+  "bearing": 358.3,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/266013692"
+  ],
+  "wikidata": "Q15129669"
+}

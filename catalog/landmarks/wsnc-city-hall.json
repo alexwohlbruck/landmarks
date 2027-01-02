@@ -1,0 +1,15 @@
+{
+  "id": "wsnc-city-hall",
+  "name": "Winston-Salem City Hall",
+  "model": "wsnc-city-hall",
+  "place": "winston-salem-area",
+  "lng": -80.24291,
+  "lat": 36.0952639,
+  "bearing": 351.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/342657497"
+  ],
+  "wikidata": "Q18706200"
+}

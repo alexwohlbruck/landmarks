@@ -1,0 +1,57 @@
+{
+  "id": "sylt-hotel-stadt-hamburg",
+  "file": "models/sylt-hotel-stadt-hamburg.glb",
+  "source": "generators/sylt-hotel-stadt-hamburg.ts",
+  "detail": "models/sylt-hotel-stadt-hamburg.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "historic",
+    "gabled",
+    "whitewashed"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Hotel Stadt Hamburg, Westerland (Sylt)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Stadt_Hamburg,_Westerland_(Sylt).jpg",
+      "author": "Gerd Fahrenhorst",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Sylt 26.08.2013 10-55-29",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_26.08.2013_10-55-29.jpg",
+      "author": "Dirk Ingo Franke",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Strandstr, Westerland, Sylt (LRM 20220313 085521)",
+      "url": "https://commons.wikimedia.org/wiki/File:Strandstr,_Westerland,_Sylt_(LRM_20220313_085521).jpg",
+      "author": "Matti Blume",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

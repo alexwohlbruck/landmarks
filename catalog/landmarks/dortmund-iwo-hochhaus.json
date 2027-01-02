@@ -1,0 +1,15 @@
+{
+  "id": "dortmund-iwo-hochhaus",
+  "name": "IWO-Hochhaus",
+  "model": "dortmund-iwo-hochhaus",
+  "place": "dortmund",
+  "lng": 7.462161,
+  "lat": 51.516866,
+  "bearing": 348,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23718377"
+  ],
+  "wikidata": "Q1637572"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "sylt-wasserturm",
+  "file": "models/sylt-wasserturm.glb",
+  "source": "generators/sylt-wasserturm.ts",
+  "detail": "models/sylt-wasserturm.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "industrial",
+    "brick",
+    "historic",
+    "railway"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Westerland Wasserturm 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Wasserturm_1.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Westerland Wasserturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Wasserturm.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Industrieweg 14",
+      "url": "https://commons.wikimedia.org/wiki/File:Industrieweg_14.JPG",
+      "author": "BBKurt",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

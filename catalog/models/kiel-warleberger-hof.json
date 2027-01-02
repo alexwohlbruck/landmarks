@@ -1,0 +1,111 @@
+{
+  "id": "kiel-warleberger-hof",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "historic",
+    "half-timbered",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-warleberger-hof.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 217359980",
+      "url": "https://www.openstreetmap.org/way/217359980",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Warleberger Hof, Kiel-Altstadt - 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof,_Kiel-Altstadt_-_01.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Warleberger Hof, Kiel-Altstadt - 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof,_Kiel-Altstadt_-_02.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Warleberger Hof (02) (33036574632)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof_%2802%29_%2833036574632%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Warleberger Hof (03) (34067297620)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof_%2803%29_%2834067297620%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Warleberger Hof (05) (34615325535)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof_%2805%29_%2834615325535%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Warleberger Hof (06) (34737526171)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof_%2806%29_%2834737526171%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Warleberger Hof (12) (34482108614)",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof_%2812%29_%2834482108614%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Warleberger Hof Rueckseite Kiel2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof_Rueckseite_Kiel2008.jpg",
+      "author": "VollwertBIT",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Warleberger Hof Eingang Kiel2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Warleberger_Hof_Eingang_Kiel2008.jpg",
+      "author": "VollwertBIT",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kiel Stadtmuseum 2015a",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Stadtmuseum_2015a.jpg",
+      "author": "Holger.Ellgaard",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Alte Feuerwache 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Alte_Feuerwache_2.jpg",
+      "author": "Michael Brandtner",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-warleberger-hof.glb",
+  "source": "generators/kiel-warleberger-hof.ts"
+}

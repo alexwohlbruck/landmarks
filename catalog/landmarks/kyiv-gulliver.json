@@ -1,0 +1,22 @@
+{
+  "id": "kyiv-gulliver",
+  "name": "Gulliver",
+  "model": "kyiv-gulliver",
+  "place": "kyiv",
+  "lng": 30.52312,
+  "lat": 50.43869,
+  "bearing": 325.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2333736",
+  "replaces": [
+    "way/272607734",
+    "way/300356986",
+    "way/153776629",
+    "way/272607735",
+    "way/300356987",
+    "way/153776632",
+    "way/300347479",
+    "way/300347477"
+  ]
+}

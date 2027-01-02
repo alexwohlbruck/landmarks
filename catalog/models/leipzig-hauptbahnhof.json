@@ -1,0 +1,128 @@
+{
+  "id": "leipzig-hauptbahnhof",
+  "file": "models/leipzig-hauptbahnhof.glb",
+  "source": "generators/leipzig-hauptbahnhof.ts",
+  "detail": "models/leipzig-hauptbahnhof.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "train-shed",
+    "reform-architecture",
+    "shopping-centre"
+  ],
+  "reviewStatus": "unreviewed",
+  "wikidata": "Q703916",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "William Lossow",
+      "kind": "person",
+      "role": "architect of the building, with Max Hans Kühne",
+      "url": "https://de.wikipedia.org/wiki/William_Lossow"
+    },
+    {
+      "name": "Max Hans Kühne",
+      "kind": "person",
+      "role": "architect of the building, with William Lossow",
+      "url": "https://de.wikipedia.org/wiki/Max_Hans_K%C3%BChne"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig-Willy-Brandt-Platz-ggüber-Hauptbahnhof-Westhalle-IMG 1914-8x5B-360x180G-PanoS-18-10-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Willy-Brandt-Platz-gg%C3%BCber-Hauptbahnhof-Westhalle-IMG_1914-8x5B-360x180G-PanoS-18-10-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Willy-Brandt-Platz-ggüber-Hauptbahnhof-IMG 1989-8x5B-360x180G-PanoS-18-10-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Willy-Brandt-Platz-gg%C3%BCber-Hauptbahnhof-IMG_1989-8x5B-360x180G-PanoS-18-10-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Willy-Brandt-Platz-Brandenburger-Straße-IMG 2099-8x5B-360x180G-PanoS-18-10-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Willy-Brandt-Platz-Brandenburger-Stra%C3%9Fe-IMG_2099-8x5B-360x180G-PanoS-18-10-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick vom City-Hochhaus Leipzig 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_City-Hochhaus_Leipzig_03.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Hauptbahnhof leipzig, Top View.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_leipzig,_Top_View.jpg",
+      "author": "Darkking3",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hauptbahnhof Leipzig August 2013 02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Hauptbahnhof_Leipzig_August_2013_02.JPG",
+      "author": "Don-kun",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Hauptbahnhof from the north.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Hauptbahnhof_from_the_north.jpg",
+      "author": "Matthew Blissett",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "J41 932 Bf Leipzig Hbf, Ostseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J41_932_Bf_Leipzig_Hbf,_Ostseite.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J39 187 Bf Leipzig Hbf, sächische Seite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J39_187_Bf_Leipzig_Hbf,_s%C3%A4chische_Seite.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Hbf (41571442441).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Hbf_(41571442441).jpg",
+      "author": "Billie Grace Ward",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2016-01-14 Leipzig Hauptbahnhof at night by DCB.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2016-01-14_Leipzig_Hauptbahnhof_at_night_by_DCB.jpg",
+      "author": "DCB",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Hauptbahnhof (126229663).jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Hauptbahnhof_(126229663).jpeg",
+      "author": "Constantin Müller",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig Hauptbahnhof (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Leipzig_Hauptbahnhof"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "mallorca-palau-march",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "palace",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-palau-march.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Luis Gutiérrez Soto",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://es.wikipedia.org/wiki/Luis_Guti%C3%A9rrez_Soto"
+    },
+    {
+      "name": "Gabriel Alomar i Esteve",
+      "kind": "person",
+      "role": "supervising architect of the building",
+      "url": "https://es.wikipedia.org/wiki/Gabriel_Alomar_Esteve"
+    }
+  ],
+  "references": [
+    {
+      "title": "023 Palau March, façana del c. Conquistador, i torre dels Caps de l'Almudaina (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:023_Palau_March,_fa%C3%A7ana_del_c._Conquistador,_i_torre_dels_Caps_de_l%27Almudaina_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "026 Palau March, façana de la costa de la Seu (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:026_Palau_March,_fa%C3%A7ana_de_la_costa_de_la_Seu_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "037 Palau March, vist des de la costa de la Seu (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:037_Palau_March,_vist_des_de_la_costa_de_la_Seu_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "360 Palau March, vist des del c. Palau Reial (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:360_Palau_March,_vist_des_del_c._Palau_Reial_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "025 Palau March, façana del c. Conquistador (Palma), al fons el Parlament Balear",
+      "url": "https://commons.wikimedia.org/wiki/File:025_Palau_March,_fa%C3%A7ana_del_c._Conquistador_%28Palma%29,_al_fons_el_Parlament_Balear.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "035 Palau March, façana de la costa de la Seu (Palma), galeria d'arcs",
+      "url": "https://commons.wikimedia.org/wiki/File:035_Palau_March,_fa%C3%A7ana_de_la_costa_de_la_Seu_%28Palma%29,_galeria_d%27arcs.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "027 Monument a la dona, de Joan Miró, amb el palau March al fons (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:027_Monument_a_la_dona,_de_Joan_Mir%C3%B3,_amb_el_palau_March_al_fons_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "030 Palau March, xamfrà c. Conquistador - costa de la Seu (Palma), escut",
+      "url": "https://commons.wikimedia.org/wiki/File:030_Palau_March,_xamfr%C3%A0_c._Conquistador_-_costa_de_la_Seu_%28Palma%29,_escut.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Der Palau March liegt mitten im historischen Stadtzentrum - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Der_Palau_March_liegt_mitten_im_historischen_Stadtzentrum_-_panoramio.jpg",
+      "author": "Martin Furtschegger",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Palma de Mallorca Haus an der Kathedrale 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma_de_Mallorca_Haus_an_der_Kathedrale_1.JPG",
+      "author": "Zairon",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Palma de Mallorca Haus an der Kathedrale 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma_de_Mallorca_Haus_an_der_Kathedrale_2.JPG",
+      "author": "Zairon",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Majorque Palma Costa Seu - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Majorque_Palma_Costa_Seu_-_panoramio.jpg",
+      "author": "rene boulay",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Palau Marche in Palma de Mallorca 2019-10-30",
+      "url": "https://commons.wikimedia.org/wiki/File:Palau_Marche_in_Palma_de_Mallorca_2019-10-30.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palau Marche Palma 2019-10-29 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Palau_Marche_Palma_2019-10-29_4.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palau Marche Palma 2019-10-29 7",
+      "url": "https://commons.wikimedia.org/wiki/File:Palau_Marche_Palma_2019-10-29_7.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palau Marche Palma 2019-10-29 8",
+      "url": "https://commons.wikimedia.org/wiki/File:Palau_Marche_Palma_2019-10-29_8.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palau Marche Palma 2019-10-29 11",
+      "url": "https://commons.wikimedia.org/wiki/File:Palau_Marche_Palma_2019-10-29_11.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Can March",
+      "url": "https://commons.wikimedia.org/wiki/File:Can_March.jpg",
+      "author": "Theklan",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palau March, Viquipèdia",
+      "url": "https://ca.wikipedia.org/wiki/Palau_March",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Cadastre, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/mallorca-palau-march.glb",
+  "source": "generators/mallorca-palau-march.ts"
+}

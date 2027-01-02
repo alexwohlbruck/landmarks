@@ -1,0 +1,15 @@
+{
+  "id": "dur-st-philips-church",
+  "name": "St. Philip's Episcopal Church",
+  "model": "dur-st-philips-church",
+  "place": "durham-area",
+  "lng": -78.8962754,
+  "lat": 35.9929841,
+  "bearing": 34.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/119077455"
+  ],
+  "wikidata": "Q131447816"
+}

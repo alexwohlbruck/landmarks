@@ -109,7 +109,11 @@ function block(ring: XY[], top: number, windows: boolean) {
     const at = (u: number, z: number, off = 0): V3 => [a[0] + ((b[0] - a[0]) * u) / L + o[0] * off, a[1] + ((b[1] - a[1]) * u) / L + o[1] * off, z]
     const n = Math.max(1, Math.ceil(L / 5))
     for (let k = 0; k < n; k++) quad(wall, [at((L * k) / n, 0), at((L * (k + 1)) / n, 0), at((L * (k + 1)) / n, top - 1), at((L * k) / n, top - 1)], o)
-    quad(trim, [at(0, top - 1), at(L, top - 1), at(L, top), at(0, top)], o)
+    // 6 cm proud: a neighbouring block's wall may run in the same plane
+    // (its ledge 6 cm under the roof, so it never lies in a neighbour's roof)
+    quad(trim, [at(0, top - 1, 0.06), at(L, top - 1, 0.06), at(L, top - 0.06, 0.06), at(0, top - 0.06, 0.06)], o)
+    quad(trim, [at(0, top - 0.06, 0.06), at(L, top - 0.06, 0.06), at(L, top - 0.06), at(0, top - 0.06)], [0, 0, 1])
+    quad(wall, [at(0, top - 0.06), at(L, top - 0.06), at(L, top), at(0, top)], o)
     if (!windows || L < 9) continue
     // The dark glazed ground floor: bays of about 10 m, from the ground
     // on this side, 4.5 m tall, between 2.5 m piers.
@@ -118,7 +122,7 @@ function block(ring: XY[], top: number, windows: boolean) {
       const u0 = (L * k) / m + 1.25, u1 = (L * (k + 1)) / m - 1.25
       const p = at((u0 + u1) / 2, 0), g = ground(p[0], p[1]) + 0.6
       if (g + 4.5 > top - 2) continue
-      quad(win, [at(u0, g, 0.05), at(u1, g, 0.05), at(u1, g + 4.5, 0.05), at(u0, g + 4.5, 0.05)], o)
+      quad(win, [at(u0, g, 0.12), at(u1, g, 0.12), at(u1, g + 4.5, 0.12), at(u0, g + 4.5, 0.12)], o) // clear of a neighbour's trim
     }
   }
   prism(R, top - 0.01, top, trim, roof)
@@ -141,7 +145,9 @@ for (let i = 0; i < ARC.length - 1; i++) {
     return [ARC[0][0] + (ARC[4][0] - ARC[0][0]) * t, ARC[0][1] + (ARC[4][1] - ARC[0][1]) * t, DRUM_TOP]
   }
   const a: V3 = [ARC[i][0], ARC[i][1], HALL], b: V3 = [ARC[i + 1][0], ARC[i + 1][1], HALL]
-  quad(spire, [a, b, ch(i + 1), ch(i)], [-1, 1, 1])
+  // 12 cm out from the chord, clear of the trim band: the end panes would lie in the drum's wall
+  const out = (p: V3): V3 => [p[0] - 0.084, p[1] + 0.087, p[2]]
+  quad(spire, [out(a), out(b), out(ch(i + 1)), out(ch(i))], [-1, 1, 1])
 }
 
 // The diagonal glass gallery between the spires, along x + y = 102.

@@ -13,7 +13,7 @@ Washington DC, Las Vegas, Seattle and a few theme parks.
 
 **Website: [landmarks.barrelman.dev](https://landmarks.barrelman.dev/) · [Dataset API](https://landmarks.barrelman.dev/api/v1/latest.json)**
 
-Browse landmarks on a MapLibre map, search names or credits, and filter by
+Browse landmarks on a 3D map, search names or credits, and filter by
 place, type, tag, or source. The collection combines local models with
 OpenLandmarks while preserving each model's license, provenance, and review
 status. Both sources remain selectable when they model the same feature.
@@ -35,19 +35,19 @@ and troubleshooting, or the **[technical reference](docs/reference.md)** for
 the catalog schema and published API.
 
 At street zoom, the actual GLB models are placed on the map at their catalog
-coordinates, among raised OpenFreeMap buildings. Their bearing, scale, and
-elevation are preserved. The OSM footprints listed by each landmark are hidden
-only after its model loads, replacing the default building extrusion. Stored
-OSM footprints also remove building parts from merged vector-tile features
-without hiding unrelated neighboring buildings. Zoom out
+coordinates, among the city's other buildings. Their bearing, scale, and
+elevation are preserved. The OSM buildings listed by each landmark are hidden
+only after its model loads. Zoom out
 to browse numbered clusters; click a model to inspect it. Visible models load
 on demand, animate where supported, and switch to High LOD at their
 configured zoom level.
 
-The demo uses [MapLibre GL JS](https://maplibre.org/), the free, keyless
-[OpenFreeMap](https://openfreemap.org/) Positron basemap,
-[Three.js](https://threejs.org/) for map models, and [`<model-viewer>`](https://modelviewer.dev/). Basemap tiles and fonts need an
-internet connection. Map and model viewer libraries are bundled with the site.
+The demo's map is drawn by Ressel, [Parchment](https://github.com/alexwohlbruck/parchment)'s
+own 3D map engine, from the map data Parchment's server passes on; the
+landmarks on it are this site's. Previews use [`<model-viewer>`](https://modelviewer.dev/).
+Map tiles need an internet connection. The engine and the model viewer are
+published with the site. Ressel is not covered by this repository's license:
+the build fetches it, and its files are never committed.
 
 The dataset is published alongside the demo, starting at
 **[api/v1/latest.json](https://landmarks.barrelman.dev/api/v1/latest.json)**,
@@ -88,9 +88,14 @@ python3 -m http.server 4173 --directory dist
 `web/` contains the demo's HTML, CSS, and TypeScript. The build bundles its
 browser dependencies and writes the demo, dataset API, and models into
 `dist/`. It reads the generated release directly, so every catalog placement
-appears automatically. `web/replacement-footprints.json` contains the OSM
-building outlines used to cut the original polygons out of the basemap.
-Refresh those when changing a landmark's `replaces` list:
+appears automatically. The build also downloads the current Ressel build (17 MB) from Parchment's
+server into `node_modules/.cache/` and publishes it under `dist/ressel/`; set
+`RESSEL_DIR` to use one on your computer.
+
+`web/replacement-footprints.json` contains OSM building outlines from when
+the demo cut them out of its basemap. The map hides buildings by their OSM IDs
+now, but the build still checks that the file is current, so refresh it when
+changing a landmark's `replaces` list:
 
 ```sh
 bun tools/replacement-footprints.ts
@@ -175,7 +180,7 @@ Most models here were built by [Claude Code](https://claude.com/claude-code).
 The repo ships two slash commands for it. Open Claude Code in the repo and
 run one.
 
-**Recommended models:** Astra, Claude Opus 5.5 or newer, or Claude Fable
+**Recommended models:** Astra, Claude Opus 5.6 or newer, or Claude Fable
 5.1 or newer. The hard part is judging renders against photos and getting
 proportions right, and other models tend to stop before the model matches.
 

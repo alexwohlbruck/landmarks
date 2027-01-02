@@ -1,0 +1,12 @@
+{
+  "id": "sylt-st-martin-glockenturm",
+  "name": "Glockenstapel St. Martin",
+  "model": "sylt-st-martin-glockenturm",
+  "place": "sylt",
+  "lng": 8.432354,
+  "lat": 54.867979,
+  "bearing": 9.41,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": []
+}

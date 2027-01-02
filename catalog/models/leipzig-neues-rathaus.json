@@ -1,0 +1,128 @@
+{
+  "id": "leipzig-neues-rathaus",
+  "file": "models/leipzig-neues-rathaus.glb",
+  "source": "generators/leipzig-neues-rathaus.ts",
+  "detail": "models/leipzig-neues-rathaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "historicism",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Hugo Licht",
+      "kind": "person",
+      "role": "architect of the building (1899-1905)",
+      "url": "https://de.wikipedia.org/wiki/Hugo_Licht"
+    },
+    {
+      "name": "Georg Wrba",
+      "kind": "person",
+      "role": "sculptor of the building's architectural decoration",
+      "url": "https://de.wikipedia.org/wiki/Georg_Wrba"
+    }
+  ],
+  "references": [
+    {
+      "title": "Neues Rathaus Leipzig von Panorama Tower 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Leipzig_von_Panorama_Tower_2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Rathaus Leipzig Süd-Fassade 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Leipzig_S%C3%BCd-Fassade_2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Rathaus Leipzig Süd-West-Fassade 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Leipzig_S%C3%BCd-West-Fassade_2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues RathausLeipzigFlankentürmedesSüdgiebelsvonobenL1040304.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_RathausLeipzigFlankent%C3%BCrmedesS%C3%BCdgiebelsvonobenL1040304.JPG",
+      "author": "Oktobersonne",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Neues Rathaus Leipzig, Rückseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Leipzig,_R%C3%BCckseite.jpg",
+      "author": "Florian Koppe",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "J36 290 Rathausturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:J36_290_Rathausturm.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Burgplatz - Rathaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Burgplatz_-_Rathaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Rathaus - Leipzig (DED5) - 2025-11-25 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_-_Leipzig_(DED5)_-_2025-11-25_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Neues Rathaus Giebel Uhr.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Neues_Rathaus_Giebel_Uhr.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Western facade of the New Town Hall, Leipzig, Germany - panoramio (137).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Western_facade_of_the_New_Town_Hall,_Leipzig,_Germany_-_panoramio_(137).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Northern facade (part) of New Town Hall Leipzig, Germany - panoramio (138).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Northern_facade_(part)_of_New_Town_Hall_Leipzig,_Germany_-_panoramio_(138).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Neues Rathaus Leipzig bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Leipzig_bei_Nacht.jpg",
+      "author": "DerHHO",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Neues Rathaus (Leipzig), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Neues_Rathaus_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

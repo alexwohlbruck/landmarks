@@ -1,0 +1,28 @@
+{
+  "id": "leipzig-neues-rathaus",
+  "name": "Neues Rathaus",
+  "model": "leipzig-neues-rathaus",
+  "place": "leipzig",
+  "lng": 12.372391,
+  "lat": 51.336271,
+  "bearing": 340.4,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/277361",
+    "relation/9649913",
+    "way/41803558",
+    "way/188725228",
+    "way/188725231",
+    "way/188725232",
+    "way/191616839",
+    "way/191616840",
+    "way/191616841",
+    "way/191616842",
+    "way/191616843",
+    "way/191616844",
+    "way/191616845",
+    "way/694353571"
+  ],
+  "wikidata": "Q676338"
+}

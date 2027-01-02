@@ -1,0 +1,20 @@
+{
+  "id": "nyc-bronx-whitestone-bridge",
+  "name": "Bronx-Whitestone Bridge",
+  "model": "nyc-bronx-whitestone-bridge",
+  "lng": -73.8297471,
+  "lat": 40.8020408,
+  "bearing": 334.03,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q125543",
+  "replaces": [
+    "way/392614465",
+    "way/1016686393",
+    "way/1016686394",
+    "way/1016686391",
+    "way/1016686396",
+    "way/1313374916"
+  ],
+  "place": "new-york-area"
+}

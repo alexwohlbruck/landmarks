@@ -1,0 +1,86 @@
+{
+  "id": "leipzig-messeturm",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "detail": "models/leipzig-messeturm.detail.glb",
+  "detailZoom": 16,
+  "tags": [
+    "tower",
+    "trade-fair",
+    "chimney",
+    "modern"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The tower of the New Leipzig Trade Fair (1995): four flue pipes round an open steel frame with a spiral stair, stayed by cables, with the polished double M of the fair on every side.",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "gmp Architekten von Gerkan, Marg und Partner",
+      "kind": "organization",
+      "role": "architects of the tower (1995)",
+      "url": "https://de.wikipedia.org/wiki/Gerkan,_Marg_und_Partner"
+    },
+    {
+      "name": "schlaich bergermann partner",
+      "kind": "organization",
+      "role": "structural design of the tower (1995)",
+      "url": "https://de.wikipedia.org/wiki/Schlaich_Bergermann_Partner"
+    }
+  ],
+  "references": [
+    {
+      "title": "Messeturm Leipzig (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Messeturm_Leipzig_(1).jpg",
+      "author": "Thomas Kohler",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Messeturm Leipzig geogames.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Messeturm_Leipzig_geogames.JPG",
+      "author": "Leon Öttl",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Messeturm Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Messeturm_Leipzig.jpg",
+      "author": "Prolineserver",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Messeturm Neue Messe Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Messeturm_Neue_Messe_Leipzig.jpg",
+      "author": "ubahnverleih",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Messeturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Messeturm.jpg",
+      "author": "Redrat72",
+      "license": "Public domain"
+    },
+    {
+      "title": "Messeturm Leipzig (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Messeturm_Leipzig"
+    },
+    {
+      "title": "DOM1, DGM1 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "file": "models/leipzig-messeturm.glb",
+  "source": "generators/leipzig-messeturm.ts"
+}

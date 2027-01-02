@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-sant-carles",
+  "name": "Castell de Sant Carles",
+  "model": "mallorca-sant-carles",
+  "place": "palma",
+  "lng": 2.62306,
+  "lat": 39.5464,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/2885399"
+  ],
+  "wikidata": "Q577830"
+}

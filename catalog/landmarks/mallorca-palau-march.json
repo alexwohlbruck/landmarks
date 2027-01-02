@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-palau-march",
+  "name": "Palau March",
+  "model": "mallorca-palau-march",
+  "place": "palma",
+  "lng": 2.64742,
+  "lat": 39.56866,
+  "bearing": 338,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/10348053"
+  ],
+  "wikidata": "Q20877005"
+}

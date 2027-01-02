@@ -154,7 +154,7 @@ export function archPanel(p: Part, f: ReturnType<typeof face>, s0: number, s1: n
 export function fins(fin: Part, recess: Part, a: XY, b: XY, z0: number, z1: number, pitch: number, fw: number, depth: number, s0 = 0, s1?: number) {
   const f = face(a, b), end = s1 ?? f.L
   const n = Math.max(1, Math.round((end - s0) / pitch)), p = (end - s0) / n
-  f.rect(recess, s0, end, z0, z1, -depth)
+  f.rect(recess, s0, end, z0, z1, -depth + 0.06) // 6 cm clear of the wall behind
   for (let k = 0; k <= n; k++) {
     const c = s0 + k * p
     const lo = Math.max(s0, c - fw / 2), hi = Math.min(end, c + fw / 2)

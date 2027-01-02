@@ -1,0 +1,84 @@
+{
+  "id": "kyiv-saint-sophia-bell-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "bell-tower",
+    "tower",
+    "baroque",
+    "church",
+    "world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Gottfried Schädel",
+      "kind": "person",
+      "role": "architect of the rebuilding of 1744-48",
+      "url": "https://uk.wikipedia.org/wiki/%D0%99%D0%BE%D0%B3%D0%B0%D0%BD-%D2%90%D0%BE%D1%82%D1%82%D1%84%D1%80%D1%96%D0%B4_%D0%A8%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C"
+    },
+    {
+      "name": "Pavlo Sparro",
+      "kind": "person",
+      "role": "architect of the fourth tier and dome, 1851-52",
+      "url": "https://uk.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B0%D1%80%D1%80%D0%BE_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q16697761",
+  "description": "The bell tower of Saint Sophia in Kyiv: four tiers of white stucco ornament on turquoise walls under a gilded pear dome, 76 metres tall.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 27830522 and its building parts",
+      "url": "https://www.openstreetmap.org/way/27830522",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Ансамбль Софії Київської 008",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C_%D0%A1%D0%BE%D1%84%D1%96%D1%97_%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D1%97_008.jpg",
+      "author": "Oleh Martsun",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Софія Київська 02.05.2024 01",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D1%84%D1%96%D1%8F_%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_02.05.2024_01.jpg",
+      "author": "Maryokhrimenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Софія Київська 02.05.2024 03",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D1%84%D1%96%D1%8F_%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_02.05.2024_03.jpg",
+      "author": "Maryokhrimenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Софійський Собор влітку",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D1%84%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%B2%D0%BB%D1%96%D1%82%D0%BA%D1%83.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Софіївський собор осінньої ночі, вид зверху",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D1%84%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%BE%D1%81%D1%96%D0%BD%D0%BD%D1%8C%D0%BE%D1%97_%D0%BD%D0%BE%D1%87%D1%96,_%D0%B2%D0%B8%D0%B4_%D0%B7%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg",
+      "author": "Wavemeart",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-saint-sophia-bell-tower.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-saint-sophia-bell-tower.glb",
+  "source": "generators/kyiv-saint-sophia-bell-tower.ts"
+}

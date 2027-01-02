@@ -116,21 +116,21 @@ function build() {
   block(stone, -110, GAP_X0, Y0, Y1, 0, H)
   // OSM's projections south and north of the pier: lower glass, as the
   // pond view shows nothing but glass forward of the stone face
-  block(win, -110, GAP_X0, -61.1, Y0, 0, 22, null)
-  block(stone, -110.3, GAP_X0, -61.4, Y0, 19.8, 22.4, roof, 0.4)
-  block(win, -110, GAP_X0, Y1, 53.5, 0, 22, null)
-  block(stone, -110, GAP_X0 + 0.3, Y1, 53.8, 19.8, 22.4, roof, 0.4)
-  block(win, -162, -110, -61.1, 47.5, 0, 34, null)
-  block(win, -171.1, -162, -10.8, 47.5, 0, 34, null)
-  block(win, -151.3, -110, 47.5, 53.5, 0, 34, null)
+  block(win, -110, GAP_X0, -61.1, Y0, 0, 19.8, null, 0) // up to the cap
+  block(stone, -110.3, GAP_X0, -61.4, Y0, 19.8, 22.4, roof, 0.4, true)
+  block(win, -110, GAP_X0, Y1, 53.5, 0, 19.8, null, 0)
+  block(stone, -110, GAP_X0 + 0.3, Y1, 53.8, 19.8, 22.4, roof, 0.4, true)
+  block(win, -162, -110, -61.1, 47.5, 0, 31.5, null, 0)
+  block(win, -171.1, -162, -10.8, 47.5, 0, 31.5, null, 0)
+  block(win, -151.3, -110, 47.5, 53.5, 0, 31.5, null, 0)
   // the glass wing's roof: a stone cap band and a roof
-  block(stone, -162, -110, -61.1, 47.5, 31.5, 34.4, roof, 0.4)
-  block(stone, -171.1, -162, -10.8, 47.5, 31.5, 34.4, roof, 0.4)
-  block(stone, -151.3, -110, 47.5, 53.5, 31.5, 34.4, roof, 0.4)
+  block(stone, -162, -110, -61.1, 47.5, 31.5, 34.4, roof, 0.4, true)
+  block(stone, -171.1, -162, -10.8, 47.5, 31.5, 34.4, roof, 0.4, true)
+  block(stone, -151.3, -110, 47.5, 53.5, 31.5, 34.4, roof, 0.4, true)
   // mullion/floor lines on the glass wing: a few pale bands
   for (const z of [10.5, 21]) {
     block(stone, -162.3, -109.8, -61.4, 47.8, z, z + 0.7, null, 0.2)
-    block(stone, -171.4, -162, -11.1, 47.8, z, z + 0.7, null, 0.2)
+    block(stone, -171.4, -161.7, -11.1, 47.8, z, z + 0.7, null, 0.2)
   }
   for (let x = -154; x > -165; x -= 13) block(stone, x - 0.4, x + 0.4, -61.4, -61.0, 0, 31.5, null, 0.1)
   for (let x = -147; x < -112; x += 12.5) block(stone, x - 0.4, x + 0.4, -61.4, -61.0, 0, 31.5, null, 0.1)

@@ -1,0 +1,101 @@
+{
+  "id": "nyc-hell-gate-bridge-queens-viaduct",
+  "file": "models/nyc-hell-gate-bridge-queens-viaduct.glb",
+  "detail": "models/nyc-hell-gate-bridge-queens-viaduct.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-hell-gate-bridge-queens-viaduct.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Gustav Lindenthal",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Gustav_Lindenthal"
+    },
+    {
+      "name": "Henry Hornbostel",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Henry_Hornbostel"
+    }
+  ],
+  "tags": [
+    "viaduct",
+    "railway",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Hell Gate Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hell_Gate_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "New York Connecting RR viaduct approaching Hell Gate Bridge from S. Queens, Queens Co., NY. Sec. 4207, MP 7.29. - Northe",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Connecting_RR_viaduct_approaching_Hell_Gate_Bridge_from_S._Queens,_Queens_Co.,_NY._Sec._4207,_MP_7.29._-_Northeast_Railroad_Corridor,_Amtrak_Route_between_New_Jersey_HAER_NY,31-NEYO,167-10.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "NEW YORK CONNECTING RR VIADUCT CROSSING 35TH STREET. QUEENS, QUEENS CO., NY. Sec. 4207, MP 6.31. - Northeast Railroad Co",
+      "url": "https://commons.wikimedia.org/wiki/File:NEW_YORK_CONNECTING_RR_VIADUCT_CROSSING_35TH_STREET._QUEENS,_QUEENS_CO.,_NY._Sec._4207,_MP_6.31._-_Northeast_Railroad_Corridor,_Amtrak_Route_between_New_Jersey-New_York_and_New_HAER_NY,31-NEYO,167-6.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "NEW YORK CONNECTING RR VIADUCT CROSSING 31ST STREET. QUEENS, QUEENS CO., NY. Sec. 4207, MP 6.45. - Northeast Railroad Co",
+      "url": "https://commons.wikimedia.org/wiki/File:NEW_YORK_CONNECTING_RR_VIADUCT_CROSSING_31ST_STREET._QUEENS,_QUEENS_CO.,_NY._Sec._4207,_MP_6.45._-_Northeast_Railroad_Corridor,_Amtrak_Route_between_New_Jersey-New_York_and_New_HAER_NY,31-NEYO,167-7.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "New York Connecting RR viaduct crossing 27th Street. Queens, Queens Co., NY. Sec. 4207, MP 6.62. - Northeast Railroad Co",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Connecting_RR_viaduct_crossing_27th_Street._Queens,_Queens_Co.,_NY._Sec._4207,_MP_6.62._-_Northeast_Railroad_Corridor,_Amtrak_Route_between_New_Jersey-New_York_and_New_HAER_NY,31-NEYO,167-8.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "New York Connecting RR viaduct crossing 25th Street. Queens, Queens Co., NY. Sec. 4207, MP 6.71. - Northeast Railroad Co",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Connecting_RR_viaduct_crossing_25th_Street._Queens,_Queens_Co.,_NY._Sec._4207,_MP_6.71._-_Northeast_Railroad_Corridor,_Amtrak_Route_between_New_Jersey-New_York_and_New_HAER_NY,31-NEYO,167-9.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "2024-05-24 13 57 10 View west along the Grand Central Parkway and east along Interstate 278 from the overpass for 43rd S",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-05-24_13_57_10_View_west_along_the_Grand_Central_Parkway_and_east_along_Interstate_278_from_the_overpass_for_43rd_Street_in_Queens,_New_York_City,_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2024-05-24 14 04 43 View southeast along the westbound lanes of Grand Central Parkway and the eastbound lanes of Interst",
+      "url": "https://commons.wikimedia.org/wiki/File:2024-05-24_14_04_43_View_southeast_along_the_westbound_lanes_of_Grand_Central_Parkway_and_the_eastbound_lanes_of_Interstate_278_from_the_overpass_for_Steinway_Street_in_Queens,_New_York_City,_New_York.jpg",
+      "author": "Famartin",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

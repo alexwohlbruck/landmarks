@@ -1,0 +1,113 @@
+{
+  "id": "kyiv-national-bank",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "bank",
+    "government",
+    "renaissance-revival",
+    "landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Oleksandr Kobeliev",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%BE%D0%B1%D0%B5%D0%BB%D1%94%D0%B2_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Oleksandr Verbytskyi",
+      "kind": "person",
+      "role": "architect of the facade",
+      "url": "https://uk.wikipedia.org/wiki/%D0%92%D0%B5%D1%80%D0%B1%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9C%D0%B0%D1%82%D0%B2%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Elio Salya",
+      "kind": "person",
+      "role": "sculptor of the facade ornament",
+      "url": "https://uk.wikipedia.org/wiki/%D0%95%D0%BB%D1%96%D0%BE_%D0%A1%D0%B0%D0%BB%D1%8F"
+    }
+  ],
+  "wikidata": "Q2687273",
+  "description": "The National Bank of Ukraine in Kyiv, built in 1902-05 by Oleksandr Kobeliev and Oleksandr Verbytskyi as the State Bank's office and raised by two storeys in 1934: a purple-red and grey front with round arches, twisted corner turrets on griffins, two crowned projections and a portico.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 62805198",
+      "url": "https://www.openstreetmap.org/way/62805198",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Національний Банк України",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%91%D0%B0%D0%BD%D0%BA_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Інститутська вул. 9-а",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%86%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%D1%81%D1%8C%D0%BA%D0%B0_%D0%B2%D1%83%D0%BB._9-%D0%B0.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "National Bank of Ukraine new",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Bank_of_Ukraine_new.jpg",
+      "author": "Julia Berezovska",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "National Bank of Ukraine Building. East. - Instytutska Street, Pechersk Raion, Kiev",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Bank_of_Ukraine_Building._East._-_Instytutska_Street,_Pechersk_Raion,_Kiev.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Нац банк грифон (2020-09-02)",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%86_%D0%B1%D0%B0%D0%BD%D0%BA_%D0%B3%D1%80%D0%B8%D1%84%D0%BE%D0%BD_(2020-09-02).jpg",
+      "author": "Rasal Hague",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 152",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_152.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 153",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_153.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 172",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_172.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "WLM - 2020 - Національний банк України увечері",
+      "url": "https://commons.wikimedia.org/wiki/File:WLM_-_2020_-_%D0%9D%D0%B0%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%B1%D0%B0%D0%BD%D0%BA_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8_%D1%83%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D1%96.jpg",
+      "author": "Moahim",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-national-bank.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-national-bank.glb",
+  "source": "generators/kyiv-national-bank.ts"
+}

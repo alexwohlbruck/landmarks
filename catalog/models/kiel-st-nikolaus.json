@@ -1,0 +1,111 @@
+{
+  "id": "kiel-st-nikolaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "gothic-revival",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Arnold Güldenpfennig",
+      "kind": "person",
+      "role": "architect of the church",
+      "url": "https://de.wikipedia.org/wiki/Arnold_G%C3%BCldenpfennig"
+    }
+  ],
+  "detail": "models/kiel-st-nikolaus.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 186837066",
+      "url": "https://www.openstreetmap.org/way/186837066",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "St. Nikolaus Kiel 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nikolaus_Kiel_2021.jpg",
+      "author": "Michael Brandtner",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Iglesia católica San Nicolás, Kiel, Alemania, 2019-09-10, DD 46",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_cat%C3%B3lica_San_Nicol%C3%A1s,_Kiel,_Alemania,_2019-09-10,_DD_46.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kirche St Nikolaus Kiel",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_St_Nikolaus_Kiel.jpg",
+      "author": "KarleHorn",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Rathausstrasse 1 Kiel St Nikolaus",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausstrasse_1_Kiel_St_Nikolaus.jpg",
+      "author": "Siegbert Brey",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St. Nikolaus Kiel (02) (53304283876)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nikolaus_Kiel_%2802%29_%2853304283876%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Nikolaus Kiel (03) (53655144724)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nikolaus_Kiel_%2803%29_%2853655144724%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Nikolaus Kiel (04) (53654791921)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nikolaus_Kiel_%2804%29_%2853654791921%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Rathausstraße (14) (53677579095)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausstra%C3%9Fe_%2814%29_%2853677579095%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Rathausstraße (15) (53677579910)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathausstra%C3%9Fe_%2815%29_%2853677579910%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Nikolaus (Kiel)",
+      "url": "https://de.wikipedia.org/wiki/St._Nikolaus_(Kiel)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-st-nikolaus.glb",
+  "source": "generators/kiel-st-nikolaus.ts"
+}

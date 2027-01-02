@@ -1,0 +1,18 @@
+{
+  "id": "kyiv-mariinskyi-palace",
+  "name": "Mariinskyi Palace",
+  "model": "kyiv-mariinskyi-palace",
+  "place": "kyiv",
+  "lng": 30.53798,
+  "lat": 50.44813,
+  "bearing": 310.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q732489",
+  "replaces": [
+    "relation/15053407",
+    "way/498836067",
+    "way/498836068",
+    "way/498836069"
+  ]
+}

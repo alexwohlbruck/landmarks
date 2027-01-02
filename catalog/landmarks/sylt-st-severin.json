@@ -1,0 +1,15 @@
+{
+  "id": "sylt-st-severin",
+  "name": "St. Severin",
+  "model": "sylt-st-severin",
+  "place": "sylt",
+  "lng": 8.3638,
+  "lat": 54.902,
+  "bearing": 354.08,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/93703817"
+  ],
+  "wikidata": "Q1619026"
+}

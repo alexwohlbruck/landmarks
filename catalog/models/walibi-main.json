@@ -1,0 +1,79 @@
+{
+  "id": "walibi-main",
+  "file": "models/walibi-main.glb",
+  "detail": "models/walibi-main.detail.glb",
+  "detailZoom": 17,
+  "license": "CC-BY-4.0",
+  "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
+  "source": "generators/walibi-main.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Anne van der Veen",
+      "kind": "person",
+      "role": "creator",
+      "github": "vdveen"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Hall of Fame Walibi Holland at night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hall_of_Fame_Walibi_Holland_at_night.jpg",
+      "author": "TBloemink",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hollywood The Main Street Walibi World.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Hollywood_The_Main_Street_Walibi_World.jpg",
+      "author": "Mezelf14",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Walibi Holland view 2015.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_view_2015.JPG",
+      "author": "Steven Lek",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mapterhorn · local foundation levels",
+      "author": "Mapterhorn contributors",
+      "url": "https://mapterhorn.com/attribution/"
+    },
+    {
+      "title": "AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000",
+      "url": "https://www.ahn.nl/dataroom",
+      "author": "Actueel Hoogtebestand Nederland",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026 orthophoto · 8 cm RGB",
+      "author": "Beeldmateriaal / PDOK",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities",
+      "license": "CC BY"
+    },
+    {
+      "title": "Flevoland · track and building geometry",
+      "url": "https://download.geofabrik.de/europe/netherlands/flevoland.html",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "author": "Anne van der Veen"
+}

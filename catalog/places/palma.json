@@ -1,0 +1,7 @@
+{
+  "id": "palma",
+  "name": "Palma",
+  "kind": "city",
+  "parent": "mallorca",
+  "wikidata": "Q8826"
+}

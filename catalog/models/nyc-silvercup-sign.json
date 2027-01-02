@@ -22,6 +22,18 @@
       "model": "Claude Opus 5.5",
       "role": "procedural modeling",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "sign and facade rework"
+    },
+    {
+      "name": "Artkraft Strauss",
+      "kind": "organization",
+      "url": "https://en.wikipedia.org/wiki/Artkraft_Strauss",
+      "role": "maker of the Silvercup sign (1961-62) and of its STUDIOS lettering"
     }
   ],
   "references": [
@@ -54,8 +66,40 @@
       "url": "https://commons.wikimedia.org/wiki/File:Silvercup.jpg",
       "author": "unknown",
       "license": "Public domain"
+    },
+    {
+      "title": "New York Neon: The Artkraft Files (2012)",
+      "url": "http://nyneon.blogspot.com/2012/03/artkraft-files.html",
+      "author": "Thomas Rinaldi"
+    },
+    {
+      "title": "Arkaden at Silvercup Studios.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Arkaden_at_Silvercup_Studios.jpg",
+      "author": "Dynamiiclabel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Newell Reinvention Silver Spider Web (55398786908).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Newell_Reinvention_Silver_Spider_Web_(55398786908).jpg",
+      "author": "Newell Reinvention",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Silvercup Studios.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Silvercup_Studios.jpg",
+      "author": "Brooklyn4083",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Silvercup Queens NYC (17303174930).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Silvercup_Queens_NYC_(17303174930).jpg",
+      "author": "Tony Webster",
+      "license": "CC BY 2.0"
     }
   ],
   "file": "models/nyc-silvercup-sign.glb",
-  "source": "generators/nyc-silvercup-sign.ts"
+  "source": "generators/nyc-silvercup-sign.ts",
+  "detail": "models/nyc-silvercup-sign.detail.glb",
+  "detailZoom": 16,
+  "description": "The SILVERCUP STUDIOS roof sign in Long Island City, once a bakery's, on its open steel frame."
 }

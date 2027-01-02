@@ -1,0 +1,13 @@
+{
+  "id": "dortmund-hohensyburg",
+  "name": "Hohensyburg",
+  "model": "dortmund-hohensyburg",
+  "place": "dortmund",
+  "lng": 7.48703,
+  "lat": 51.42008,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [],
+  "wikidata": "Q25247879"
+}

@@ -1,0 +1,133 @@
+{
+  "id": "nyc-henry-hudson-bridge",
+  "file": "models/nyc-henry-hudson-bridge.glb",
+  "detail": "models/nyc-henry-hudson-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-henry-hudson-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "tags": [
+    "arch",
+    "double-deck"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "David B. Steinman",
+      "kind": "person",
+      "role": "designer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/David_B._Steinman"
+    }
+  ],
+  "references": [
+    {
+      "title": "Henry Hudson Bridge",
+      "url": "https://en.wikipedia.org/wiki/Henry_Hudson_Bridge",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2017 NYC Topobathy Lidar",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9306/index.html",
+      "author": "NOAA Office for Coastal Management",
+      "license": "Public domain"
+    },
+    {
+      "title": "Henry Hudson Bridge 20171010-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Henry_Hudson_Bridge_20171010-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Henry Hudson Bridge and the Spuyten Duyvil Train Bridge in the Background",
+      "url": "https://commons.wikimedia.org/wiki/File:Henry_Hudson_Bridge_and_the_Spuyten_Duyvil_Train_Bridge_in_the_Background.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Henry Hudson Bridge from Spuyten Duyvil Station",
+      "url": "https://commons.wikimedia.org/wiki/File:Henry_Hudson_Bridge_from_Spuyten_Duyvil_Station.jpg",
+      "author": "RoySmith",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Spuyten Duyvil Metro North station under Henry Hudson Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Spuyten_Duyvil_Metro_North_station_under_Henry_Hudson_Bridge.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "HHudson Bridge se jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:HHudson_Bridge_se_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "Underside of Henry Hudson Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Underside_of_Henry_Hudson_Bridge.jpg",
+      "author": "Sixlocal",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Spuyten Duyvil Creek - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Spuyten_Duyvil_Creek_-_panoramio.jpg",
+      "author": "qwesy qwesy",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Henry Hudson Bridge NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Henry_Hudson_Bridge_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Inwood Hill Park May 2026 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Inwood_Hill_Park_May_2026_01.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Henry Hudson Bridge Walkway",
+      "url": "https://commons.wikimedia.org/wiki/File:Henry_Hudson_Bridge_Walkway.jpg",
+      "author": "Kidfly182",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Henry Hudson Bridge (7263772500)",
+      "url": "https://commons.wikimedia.org/wiki/File:Henry_Hudson_Bridge_(7263772500).jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Henry Hudson Bridge HH RAS 6 19 1936",
+      "url": "https://commons.wikimedia.org/wiki/File:Henry_Hudson_Bridge_HH_RAS_6_19_1936.jpg",
+      "author": "Metropolitan Transportation Authority of the State of New York",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Triborough Bridge and Tunnel Authority police during interdiction on Henry Hudson Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Triborough_Bridge_and_Tunnel_Authority_police_during_interdiction_on_Henry_Hudson_Bridge.jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Nighttime repair work after Spuyten Duyvil derailment",
+      "url": "https://commons.wikimedia.org/wiki/File:Nighttime_repair_work_after_Spuyten_Duyvil_derailment.jpg",
+      "author": "Patrick Cashin / MTA",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

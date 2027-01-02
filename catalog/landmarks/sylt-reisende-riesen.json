@@ -1,0 +1,13 @@
+{
+  "id": "sylt-reisende-riesen",
+  "name": "Reisende Riesen im Wind",
+  "model": "sylt-reisende-riesen",
+  "place": "sylt",
+  "lng": 8.30952,
+  "lat": 54.90771,
+  "bearing": 41.5,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [],
+  "wikidata": "Q20878840"
+}

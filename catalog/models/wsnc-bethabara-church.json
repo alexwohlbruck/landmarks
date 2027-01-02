@@ -1,0 +1,89 @@
+{
+  "id": "wsnc-bethabara-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "moravian",
+    "cupola",
+    "museum"
+  ],
+  "description": "The 1788 Gemeinhaus of Bethabara, the first Moravian settlement in North Carolina: a stuccoed stone chapel and minister's house under one roof line, with a white cupola between them.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Bethabara Moravian Church.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethabara_Moravian_Church.JPG",
+      "author": "Jelliclegerbils",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Steeple of Bethabara Moravian Church.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Steeple_of_Bethabara_Moravian_Church.JPG",
+      "author": "Jelliclegerbils",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Winston-Salem - Bethabara 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Bethabara_03.jpg",
+      "author": "P. Hughes",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Winston-Salem - Bethabara 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Bethabara_05.jpg",
+      "author": "P. Hughes",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Winston-Salem - Bethabara 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Winston-Salem_-_Bethabara_06.jpg",
+      "author": "P. Hughes",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bethabara Historic Park-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bethabara_Historic_Park-1.jpg",
+      "author": "David Bjorgen",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NC OneMap state orthophotos (latest)",
+      "url": "https://www.nconemap.gov/",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "USGS_LPC_NC_Phase4_Forsyth_2017_LAS_2019 (3DEP lidar, flown 2017)",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "author": "USGS",
+      "license": "Public domain"
+    },
+    {
+      "title": "NAIP orthoimagery",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "author": "USDA / USGS",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/wsnc-bethabara-church.glb",
+  "source": "generators/wsnc-bethabara-church.ts",
+  "detail": "models/wsnc-bethabara-church.detail.glb",
+  "detailZoom": 16
+}

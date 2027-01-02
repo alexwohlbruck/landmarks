@@ -1,0 +1,31 @@
+{
+  "id": "bremen-kunsthalle",
+  "name": "Kunsthalle Bremen",
+  "model": "bremen-kunsthalle",
+  "place": "bremen",
+  "wikidata": "Q693591",
+  "lng": 8.81348,
+  "lat": 53.07275,
+  "bearing": 22.13,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/192685359",
+    "way/246319400",
+    "way/246319433",
+    "way/313504586",
+    "way/313504587",
+    "way/313504594",
+    "way/313504595",
+    "way/313504596",
+    "way/313504597",
+    "way/313504598",
+    "way/313504599",
+    "way/313504600",
+    "way/313504601",
+    "way/313504602",
+    "way/313504603",
+    "way/313504604",
+    "way/313504605"
+  ]
+}

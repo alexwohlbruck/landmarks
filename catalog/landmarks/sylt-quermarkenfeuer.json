@@ -1,0 +1,15 @@
+{
+  "id": "sylt-quermarkenfeuer",
+  "name": "Quermarkenfeuer Rotes Kliff",
+  "model": "sylt-quermarkenfeuer",
+  "place": "sylt",
+  "lng": 8.3377945,
+  "lat": 54.9656725,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/33970568"
+  ],
+  "wikidata": "Q1821460"
+}

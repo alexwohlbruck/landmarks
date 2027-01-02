@@ -41,6 +41,8 @@ export class CampusShell {
   window = new Part()
   entrance = new Part()
   spandrel = new Part()
+  /** How proud a lobby's glazing stands; its backing is at 0.03. */
+  lobbyGlass = 0.035
 
   /** Vertical precast walls, a pale coping, and a roof face for a concave plan. */
   mass(outline: XY[], base: number, top: number, underside = false) {
@@ -51,7 +53,7 @@ export class CampusShell {
   }
 
   /** Even paired windows laid into one real wall segment, in wall metres. */
-  bays(a: XY, b: XY, sill: number, head: number, pitch: number, fill = 0.68) {
+  bays(a: XY, b: XY, sill: number, head: number, pitch: number, fill = 0.68, off = 0.035) {
     const length = Math.hypot(b[0] - a[0], b[1] - a[1])
     const count = Math.floor(length / pitch)
     if (count < 1) return
@@ -60,7 +62,7 @@ export class CampusShell {
     for (let i = 0; i < count; i++) {
       const center = (i + 0.5) * spacing
       const half = Math.min(spacing * fill / 2, spacing / 2 - 0.25)
-      flatShape(this.window, face, rect(center - half, sill, center + half, head), 0.035)
+      flatShape(this.window, face, rect(center - half, sill, center + half, head), off)
     }
   }
 
@@ -88,9 +90,9 @@ export class CampusShell {
     const length = Math.hypot(b[0] - a[0], b[1] - a[1])
     const face = { o: [a[0], a[1], 0] as [number, number, number], n: outward(a, b) }
     flatShape(this.spandrel, face, rect(0.6, 0.45, length - 0.6, clearHeight), 0.03)
-    this.bays(a, b, 0.75, clearHeight - 0.23, 3.6, 0.87)
+    this.bays(a, b, 0.75, clearHeight - 0.23, 3.6, 0.87, this.lobbyGlass)
     const center = length / 2
-    flatShape(this.entrance, face, rect(center - 0.85, 0.10, center + 0.85, 2.5), 0.052)
+    flatShape(this.entrance, face, rect(center - 0.85, 0.10, center + 0.85, 2.5), this.lobbyGlass + 0.017)
   }
 
   async save(id: string, title: string) {
@@ -107,6 +109,7 @@ export class CampusShell {
 
 if (import.meta.main) {
   const hall = new CampusShell()
+  hall.lobbyGlass = 0.095 // clear of the backing
   const top = 19.8, clear = 5.3
   const body: XY[] = [
   [-8.77, -0.45], [-8.62, -6.14], [-8.47, -11.53], [-8.46, -12.41],

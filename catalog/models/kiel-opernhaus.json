@@ -1,0 +1,135 @@
+{
+  "id": "kiel-opernhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "opera-house",
+    "theatre",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Heinrich Seeling",
+      "kind": "person",
+      "role": "architect of the theatre",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Seeling"
+    },
+    {
+      "name": "Heinrich Hansen",
+      "kind": "person",
+      "role": "architect of the rebuilding (1953)",
+      "url": "https://de.wikipedia.org/wiki/Heinrich_Hansen_(Architekt)"
+    },
+    {
+      "name": "Werner Kallmorgen",
+      "kind": "person",
+      "role": "architect of the black glass building",
+      "url": "https://de.wikipedia.org/wiki/Werner_Kallmorgen"
+    }
+  ],
+  "detail": "models/kiel-opernhaus.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Opernhaus (way 18921257 and its building parts)",
+      "url": "https://www.openstreetmap.org/way/18921257",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Opernhaus Kiel",
+      "url": "https://de.wikipedia.org/wiki/Opernhaus_Kiel",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "OpernhausKiel-msu-1057.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:OpernhausKiel-msu-1057.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Town hall of Kiel-2026-09-msu-121211-.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_hall_of_Kiel-2026-09-msu-121211-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Opernhaus Kiel im Streiflicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Opernhaus_Kiel_im_Streiflicht.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "KielOpernhausVomRathausplatz001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:KielOpernhausVomRathausplatz001.jpg",
+      "author": "Sipalius",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Opera House.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Opera_House.JPG",
+      "author": "Robert Schediwy",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2020-12-09 - Kieler Opernhaus bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-12-09_-_Kieler_Opernhaus_bei_Nacht.jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2019-09-11 Luftbildaufnahmen Kieler Foerde Hiroshima Park Sonnenaufgang-02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2019-09-11_Luftbildaufnahmen_Kieler_Foerde_Hiroshima_Park_Sonnenaufgang-02.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Am Opernhaus (21) (53677581865).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Opernhaus_(21)_(53677581865).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Am Opernhaus (30) (53679954965).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Opernhaus_(30)_(53679954965).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Am Opernhaus (34) (53679849084).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Opernhaus_(34)_(53679849084).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Im Hiroshima-Park (02) (18714304395).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Im_Hiroshima-Park_(02)_(18714304395).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    }
+  ],
+  "file": "models/kiel-opernhaus.glb",
+  "source": "generators/kiel-opernhaus.ts"
+}

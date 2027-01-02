@@ -25,15 +25,23 @@
  * Estimated: the mast (about 21 m to the frame, 23.5 m to the tip), the
  * frame's span (14 m), the drum under the platform (12 m across), the ships
  * (4.6 m long). The lattice mast is drawn solid and the cables as slim bars,
- * one per ship, so the ships don't float. The rotor (frame, cables, ships) is
- * its own node about the mast, ready to turn, but ships static, at rest.
+ * one per ship, so the ships don't float.
+ *
+ * It moves (see "Animation" in STYLE.md), one ride in 60 s from the ships at
+ * rest over the deck: the frame turns counter-clockwise from above, the way
+ * the noses point in the photo from the Jellyfish, and each ship, a child of
+ * the frame, swings out on its cable about the frame's edge, as far as the
+ * turning throws it: nothing else lifts it. Published: about 90 s a ride
+ * (Wikipedia), shortened here. Estimated, as no source gives them: 6.3 turns a
+ * minute, at which a cable this long hangs 30 degrees out.
  */
-import { Part, cross, sub, writeGlb, type NodeSpec, type V3 } from './mesh'
+import { Part, cross, sub, writeGlb, type ChannelSpec, type NodeSpec, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import { about, flungOut, keyTimes, pace, topRate, turned } from './ride-motion'
 
 const TAU = Math.PI * 2
 const red = new Part(), deck = new Part(), stripe = new Part(), sun = new Part()
-const rotorRed = new Part(), silver = new Part()
+const rotorRed = new Part()
 
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
@@ -117,10 +125,14 @@ for (let i = 0; i < 6; i++) {
   beam(rotorRed, hex(i, ZF - 0.6), [0, 0, ZF - 4.5], rect(0.12, 0.12), rect(0.12, 0.12), false)  // lower brace
 }
 // Six ships, hanging at rest just above the deck, nose along the turn.
+// Each is its own node, pivoted where its cable meets the frame's edge.
 const SHIP_R = 8.2, SHIP_Z = DECK + 2.2
-for (let i = 0; i < 6; i++) {
+const PIVOT_R = R_FRAME * 0.866 // the hexagon's edge midpoint sits at 0.866 R
+const ships = Array.from({ length: 6 }, (_, i) => {
+  const fins = new Part(), silver = new Part()
   const t = (i + 0.5) / 6 * TAU
-  const c: V3 = [SHIP_R * Math.cos(t), SHIP_R * Math.sin(t), SHIP_Z]
+  const pivot: V3 = [PIVOT_R * Math.cos(t), PIVOT_R * Math.sin(t), ZF - 0.6]
+  const c = sub([SHIP_R * Math.cos(t), SHIP_R * Math.sin(t), SHIP_Z], pivot)
   const fwd: V3 = [-Math.sin(t), Math.cos(t), 0]
   const nose = add(c, mul(fwd, 2.4)), tail = add(c, mul(fwd, -2.2))
   beam(silver, add(c, mul(fwd, -0.4)), add(c, mul(fwd, 1.5)), circle(0.85, 10), circle(0.75, 10), false, true)
@@ -128,13 +140,11 @@ for (let i = 0; i < 6; i++) {
   beam(silver, tail, add(c, mul(fwd, -0.4)), circle(0.5, 10), circle(0.85, 10), true, true)
   // Red tail fins: one up, two splayed.
   for (const d of [[0, 0, 1], [Math.cos(t) * 0.8, Math.sin(t) * 0.8, -0.6], [-Math.cos(t) * 0.8, -Math.sin(t) * 0.8, -0.6]] as V3[])
-    beam(rotorRed, add(tail, mul(fwd, 0.5)), add(add(tail, mul(fwd, -0.2)), mul(unit(d), 1.3)), rect(0.4, 0.06), rect(0.2, 0.05))
+    beam(fins, add(tail, mul(fwd, 0.5)), add(add(tail, mul(fwd, -0.2)), mul(unit(d), 1.3)), rect(0.4, 0.06), rect(0.2, 0.05))
   // Its cable, from the frame's corner above it.
-  const top = [R_FRAME * 0.97 * Math.cos(t), R_FRAME * 0.97 * Math.sin(t), ZF - 0.6] as V3
-  const k = 0.866 // the hexagon's edge midpoint sits at 0.866 R
-  top[0] *= k / 0.97; top[1] *= k / 0.97
-  beam(silver, top, add(c, [0, 0, 0.8]), rect(0.1, 0.1), rect(0.1, 0.1), false)
-}
+  beam(silver, [0, 0, 0], add(c, [0, 0, 0.8]), rect(0.1, 0.1), rect(0.1, 0.1), false)
+  return { pivot, fwd, fins, silver }
+})
 
 // ----------------------------------------------------------------------------------
 // Colours from the photos: the red mast and frame, the silver ships, the
@@ -143,18 +153,36 @@ const RED = finish('zephyr-red', 0xc0473f)
 const nodes: NodeSpec[] = [{
   name: 'rotor',
   translation: [0, 0, 0],
-  parts: [{ part: rotorRed, material: RED }, { part: silver, material: finish('zephyr-silver', 0xd5d8dc, 0.4) }],
-}]
+  parts: [{ part: rotorRed, material: RED }],
+}, ...ships.map(({ pivot, fins, silver }, i) => ({
+  name: `ship ${i + 1}`,
+  parent: 0,
+  translation: pivot,
+  parts: [{ part: fins, material: RED }, { part: silver, material: finish('zephyr-silver', 0xd5d8dc, 0.4) }],
+}))]
+// The ride. Standing, the ships already hang a little out from plumb; they
+// leave that place, without a jolt, once the turning throws them further.
+const LOOP = 60, TURNS = 4, run = { start: 4, up: 15, down: 15, end: 57 }, TOP_RATE = topRate(run, TURNS)
+const DROP = ZF - 0.6 - SHIP_Z, CABLE = Math.hypot(SHIP_R - PIVOT_R, DROP), REST = Math.atan2(SHIP_R - PIVOT_R, DROP)
+const eased = (x: number) => (x + Math.hypot(x, 0.06)) / 2
+const lift = (t: number) => eased(flungOut(TOP_RATE * pace(run, t), PIVOT_R, CABLE) - REST) - eased(-REST)
+const angle = (t: number) => turned(run, TURNS, t)
+const times = keyTimes(LOOP, 0.1, 0.004, [angle, lift])
+const channels: ChannelSpec[] = [
+  { node: 0, path: 'rotation', values: times.map((t) => about([0, 0, 1], angle(t))) },
+  // About the line of flight, bow to stern: outward is clockwise seen from astern.
+  ...ships.map(({ fwd }, i): ChannelSpec => ({ node: i + 1, path: 'rotation', values: times.map((t) => about(fwd, -lift(t))) })),
+]
 const parts = [
   { part: red, material: RED },
   { part: deck, material: PALETTE.roof },
   { part: stripe, material: finish('zephyr-orange', 0xe39a55) },
   { part: sun, material: finish('zephyr-gold', 0xe2be66) },
 ]
-const triangles = [...parts, ...nodes[0].parts].reduce((s, { part }) => s + part.triangles, 0)
+const triangles = [...parts, ...nodes.flatMap((n) => n.parts)].reduce((s, { part }) => s + part.triangles, 0)
 if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
 const glb = writeGlb('Golden Zephyr', parts, {
   license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres, origin at ground', height: TIP, bearing: 0,
-}, { nodes })
+}, { nodes, animation: { name: 'ride', times, channels } })
 await Bun.write(new URL('../models/dlr-golden-zephyr.glb', import.meta.url), glb)
-console.log(`dlr-golden-zephyr.glb: ${triangles} triangles, ${glb.length} bytes`)
+console.log(`dlr-golden-zephyr.glb: ${triangles} triangles, ${glb.length} bytes; ${times.length} keys, ${((TOP_RATE * 30) / Math.PI).toFixed(1)} turns a minute, ships ${(((REST + lift(30)) * 180) / Math.PI).toFixed(0)} degrees out at ${(PIVOT_R + CABLE * Math.sin(REST + lift(30))).toFixed(1)} m`)

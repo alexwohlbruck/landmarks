@@ -1,0 +1,20 @@
+{
+  "id": "hyd-charminar",
+  "name": "Charminar",
+  "model": "hyd-charminar",
+  "place": "hyderabad",
+  "lng": 78.4746421,
+  "lat": 17.3616024,
+  "bearing": 11,
+  "minzoom": 15,
+  "wikidata": "Q1771696",
+  "replaces": [
+    "way/238186115",
+    "way/579939303",
+    "way/579939304",
+    "way/579939306",
+    "way/579939307",
+    "way/579939310",
+    "way/579939314"
+  ]
+}

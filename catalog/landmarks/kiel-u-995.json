@@ -1,0 +1,15 @@
+{
+  "id": "kiel-u-995",
+  "name": "U 995",
+  "model": "kiel-u-995",
+  "place": "laboe",
+  "lng": 10.22886,
+  "lat": 54.41244,
+  "bearing": 54.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q655319",
+  "replaces": [
+    "way/97878196"
+  ]
+}

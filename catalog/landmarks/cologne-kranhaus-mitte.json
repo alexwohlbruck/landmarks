@@ -1,0 +1,18 @@
+{
+  "id": "cologne-kranhaus-mitte",
+  "name": "Kranhaus Mitte",
+  "model": "cologne-kranhaus-mitte",
+  "place": "cologne",
+  "lng": 6.965876,
+  "lat": 50.9274077,
+  "bearing": 346.28,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/184729",
+    "way/234160733",
+    "way/234160742",
+    "way/690422913",
+    "way/690422915"
+  ]
+}

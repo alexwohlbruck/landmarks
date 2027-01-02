@@ -1,0 +1,44 @@
+{
+  "id": "sylt-walkiefer",
+  "file": "models/sylt-walkiefer.glb",
+  "source": "generators/sylt-walkiefer.ts",
+  "detail": "models/sylt-walkiefer.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "gate",
+    "whale-bone",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Sild-Museum Kejtum 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Sild-Museum_Kejtum_1.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    }
+  ]
+}

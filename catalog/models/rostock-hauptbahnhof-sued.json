@@ -1,0 +1,95 @@
+{
+  "id": "rostock-hauptbahnhof-sued",
+  "file": "models/rostock-hauptbahnhof-sued.glb",
+  "detail": "models/rostock-hauptbahnhof-sued.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/rostock-hauptbahnhof.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "contemporary",
+    "glass"
+  ],
+  "description": "The south station building of Rostock Hauptbahnhof, from the 2000s: a concave wall of dark blue glass between pale pink stone blocks, under a bent oval roof on two columns.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Sonnet 5.5",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "references": [
+    {
+      "title": "Rostock main station",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_main_station.jpg",
+      "author": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Rostock Hauptbahnhof building south 20070518",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof_building_south_20070518.jpg",
+      "author": "Wieder at Japanese Wikipedia",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2010-Rostock-Hauptbahnhof-Empfangsgebaeude-Sued",
+      "url": "https://commons.wikimedia.org/wiki/File:2010-Rostock-Hauptbahnhof-Empfangsgebaeude-Sued.jpg",
+      "author": "Gunnar Klack",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rostock-hbf-süd",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock-hbf-s%C3%BCd.jpg",
+      "author": "Armin Emde (BR 146)",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Rostock Hauptbahnhof - Zugang von Süden (6512456955)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof_-_Zugang_von_S%C3%BCden_(6512456955).jpg",
+      "author": "IngolfBLN",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Rostock Hauptbahnhof - Zugang von Süden (6512467239)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rostock_Hauptbahnhof_-_Zugang_von_S%C3%BCden_(6512467239).jpg",
+      "author": "IngolfBLN",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Digital orthophoto 2024 (WMS_MV_DOP)",
+      "url": "https://www.geodaten-mv.de/dienste/adv_dop?SERVICE=WMS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital surface model, 1 m (mv_dom1)",
+      "url": "https://www.geodaten-mv.de/dienste/dom_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V 2024",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    },
+    {
+      "title": "Digital terrain model (mv_dgm)",
+      "url": "https://www.geodaten-mv.de/dienste/dgm_wcs?SERVICE=WCS&REQUEST=GetCapabilities",
+      "author": "© GeoBasis-DE/M-V",
+      "license": "Attribution required (GeoBasis-DE/M-V)"
+    }
+  ]
+}

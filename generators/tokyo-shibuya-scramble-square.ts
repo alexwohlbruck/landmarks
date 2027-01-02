@@ -105,7 +105,7 @@ function build(L: Lod): Layer[] {
     const a = ring[i], b = ring[(i + 1) % ring.length]
     const za = edgeZ(a) - 2, zb = edgeZ(b) - 2
     for (let k = 0; k < levels.length; k++) {
-      const z0 = levels[k], z1a = k + 1 < levels.length ? levels[k + 1] : za, z1b = k + 1 < levels.length ? levels[k + 1] : zb
+      const z0 = levels[k], z1a = k + 1 < levels.length ? levels[k + 1] : za - 1.5, z1b = k + 1 < levels.length ? levels[k + 1] : zb - 1.5 // up to the fascia's foot
       glass.quad(at(a, z0), at(b, z0), at(b, z1b), at(a, z1a))
     }
     // the slab's fascia, a bold 3.5 m pale band

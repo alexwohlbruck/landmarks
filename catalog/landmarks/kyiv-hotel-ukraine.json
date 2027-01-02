@@ -1,0 +1,19 @@
+{
+  "id": "kyiv-hotel-ukraine",
+  "name": "Hotel Ukraine",
+  "model": "kyiv-hotel-ukraine",
+  "place": "kyiv",
+  "lng": 30.527257,
+  "lat": 50.448558,
+  "bearing": 129.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q633737",
+  "replaces": [
+    "way/30643028",
+    "way/533340867",
+    "way/548105346",
+    "way/870674213",
+    "way/1030908503"
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "kyiv-st-cyrils-church",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "ukrainian-baroque",
+    "medieval",
+    "orthodox",
+    "domes",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Ivan Hryhorovych-Barskyi",
+      "kind": "person",
+      "role": "architect of the Baroque rebuilding, 1748–1760",
+      "url": "https://uk.wikipedia.org/wiki/%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%87-%D0%91%D0%B0%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%86%D0%B2%D0%B0%D0%BD_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q2660180",
+  "description": "A three-apsed church of the 12th century, known for its medieval frescoes and Mikhail Vrubel's murals inside, with the white Baroque dress, waving west gable and five green domes that Ivan Hryhorovych-Barskyi gave it in the mid-18th century.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 31835025",
+      "url": "https://www.openstreetmap.org/way/31835025",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Кирилівська церква, Київ 17.11.25",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0,_%D0%9A%D0%B8%D1%97%D0%B2_17.11.25.jpg",
+      "author": "Liliia2022",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+      "author": "Oleksandr Malyon",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_1.jpg",
+      "author": "Oleksandr Malyon",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 2",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_2.jpg",
+      "author": "Oleksandr Malyon",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 22",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_22.jpg",
+      "author": "Oleksandr Malyon",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 33",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_33.jpg",
+      "author": "Oleksandr Malyon",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 80-385-0351 02",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_80-385-0351_02.jpg",
+      "author": "Klymenko Tatyana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 80-385-0351 04",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_80-385-0351_04.jpg",
+      "author": "Klymenko Tatyana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 80-385-0351 05",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_80-385-0351_05.jpg",
+      "author": "Klymenko Tatyana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 80-385-0351 06",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_80-385-0351_06.jpg",
+      "author": "Klymenko Tatyana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква Київ 80-385-0351 07",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_80-385-0351_07.jpg",
+      "author": "Klymenko Tatyana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "10 Кирилівська церква (Церква святих Кирила та Афанасія Александрійських)",
+      "url": "https://commons.wikimedia.org/wiki/File:10_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_(%D0%A6%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%85_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D0%B0_%D1%82%D0%B0_%D0%90%D1%84%D0%B0%D0%BD%D0%B0%D1%81%D1%96%D1%8F_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D1%85).jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "12 Кирилівська церква (Церква святих Кирила та Афанасія Александрійських)",
+      "url": "https://commons.wikimedia.org/wiki/File:12_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_(%D0%A6%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%85_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D0%B0_%D1%82%D0%B0_%D0%90%D1%84%D0%B0%D0%BD%D0%B0%D1%81%D1%96%D1%8F_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D1%85).jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "13 Кирилівська церква (Церква святих Кирила та Афанасія Александрійських)",
+      "url": "https://commons.wikimedia.org/wiki/File:13_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_(%D0%A6%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%85_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D0%B0_%D1%82%D0%B0_%D0%90%D1%84%D0%B0%D0%BD%D0%B0%D1%81%D1%96%D1%8F_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D1%85).jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "15 Кирилівська церква (Церква святих Кирила та Афанасія Александрійських)",
+      "url": "https://commons.wikimedia.org/wiki/File:15_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_(%D0%A6%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%85_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D0%B0_%D1%82%D0%B0_%D0%90%D1%84%D0%B0%D0%BD%D0%B0%D1%81%D1%96%D1%8F_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D1%85).jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "19 Кирилівська церква (Церква святих Кирила та Афанасія Александрійських)",
+      "url": "https://commons.wikimedia.org/wiki/File:19_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_(%D0%A6%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%85_%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D0%B0_%D1%82%D0%B0_%D0%90%D1%84%D0%B0%D0%BD%D0%B0%D1%81%D1%96%D1%8F_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B8%D1%85).jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква-1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0-1.JPG",
+      "author": "Nick Grapsy",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква-2",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0-2.JPG",
+      "author": "Nick Grapsy",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0.jpg",
+      "author": "AlexanderVovck",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кирилівська церква (Київ)",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%80%D0%B8%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B0_(%D0%9A%D0%B8%D1%97%D0%B2).jpg",
+      "author": "Елвіс",
+      "license": "CC-BY-SA-3.0"
+    }
+  ],
+  "detail": "models/kyiv-st-cyrils-church.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-st-cyrils-church.glb",
+  "source": "generators/kyiv-st-cyrils-church.ts"
+}

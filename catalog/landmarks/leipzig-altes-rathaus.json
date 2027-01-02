@@ -1,0 +1,27 @@
+{
+  "id": "leipzig-altes-rathaus",
+  "name": "Altes Rathaus",
+  "model": "leipzig-altes-rathaus",
+  "place": "leipzig",
+  "lng": 12.375356,
+  "lat": 51.340382,
+  "bearing": 1.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/8031319",
+    "way/131032307",
+    "way/132277350",
+    "way/188679347",
+    "way/188679348",
+    "way/188679349",
+    "way/188679350",
+    "way/188679351",
+    "way/188679352",
+    "way/188679353",
+    "way/188679354",
+    "way/226219856",
+    "way/226219857"
+  ],
+  "wikidata": "Q439431"
+}

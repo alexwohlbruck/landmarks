@@ -54,6 +54,13 @@ describe('validateCatalog', () => {
     expect(validateCatalog({ ...ok, landmarks: [{ ...ok.landmarks[0], replaces: ['5013364'] }] })[0]).toContain('not an OSM ref')
   })
 
+  test('takes fillHoles as true or not at all, and not on a raised landmark', () => {
+    const at = (extra: object) => validateCatalog({ ...ok, landmarks: [{ ...ok.landmarks[0], ...extra }] })
+    expect(at({ fillHoles: true })).toEqual([])
+    expect(at({ fillHoles: false })).toEqual(['landmark "the-tower": fillHoles is true or left out'])
+    expect(at({ fillHoles: true, elevation: 5 })).toEqual(['landmark "the-tower": fillHoles does nothing under a raised landmark'])
+  })
+
   test('takes an elevation within ±200 m either way, and nothing past it', () => {
     const at = (elevation: number) => validateCatalog({ ...ok, landmarks: [{ ...ok.landmarks[0], elevation }] })
     expect(at(10)).toEqual([])
@@ -69,6 +76,16 @@ describe('validateCatalog', () => {
     expect(at({ detail: 'models/tower.detail.glb', detailZoom: 16 })).toEqual([])
     expect(at({ detail: 'models/tower.obj' })).toEqual(['model "tower": detail must be a .glb'])
     expect(at({ detailZoom: 16 })).toEqual(['model "tower": detailZoom must be 0-24, on a model with a detail file'])
+  })
+
+  test('takes an opening of sound rings, with or without a model for what is below', () => {
+    const at = (opening: object) => validateCatalog({ ...ok, models: [{ ...ok.models[0], opening: opening as never }] })
+    const square = [[-5, -5], [5, -5], [5, 5], [-5, 5]]
+    expect(at({ outline: [square, [[-1, -1], [1, -1], [0, 1]]] })).toEqual([])
+    expect(at({ outline: [square], below: 'models/tower.below.glb' })).toEqual([])
+    expect(at({ outline: [square], below: '../tower.glb' })).toEqual(['model "tower": opening.below must be a .glb inside the repo'])
+    for (const outline of [undefined, [], [square.slice(0, 2)], [[[0, 0], [1, 1], [2, 2]]], [[[0, 0], [9000, 0], [0, 1]]], [[[0, 0], [NaN, 0], [0, 1]]]])
+      expect(at({ outline })).toHaveLength(1)
   })
 
   test('flags a model nothing places', () => {
@@ -110,15 +127,16 @@ describe('glbBounds', () => {
 
   test('keeps the moving Skytower cabin within the tower’s reach', () => {
     const { height, radius } = glbBounds(model('carowinds-skytower'))
-    expect(height).toBeCloseTo(87, 0)
+    expect(height).toBeCloseTo(101.3, 0) // the flagpole's top, above the pit's floor
     expect(radius).toBeLessThan(10)
   })
 
   test('keeps the turning Wonder Wheel at its full height', () => {
-    const { height, radius } = glbBounds(model('wonder-wheel'))
-    expect(height).toBeGreaterThanOrEqual(46)
-    expect(height).toBeLessThan(50)
-    expect(radius).toBeGreaterThanOrEqual(22.4)
-    expect(radius).toBeLessThan(26)
+    const { height, radius } = glbBounds(model('wonder-wheel.detail'))
+    expect(height).toBeGreaterThanOrEqual(41.8)
+    expect(height).toBeLessThan(46)
+    // Its street sign stands 37 m west of the axle.
+    expect(radius).toBeGreaterThanOrEqual(37)
+    expect(radius).toBeLessThan(42)
   })
 })

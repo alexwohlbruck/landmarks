@@ -1,0 +1,15 @@
+{
+  "id": "sylt-leuchtturm-hoernum",
+  "name": "Leuchtturm Hörnum",
+  "model": "sylt-leuchtturm-hoernum",
+  "place": "sylt",
+  "lng": 8.292196,
+  "lat": 54.754079,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/198473719"
+  ],
+  "wikidata": "Q1821434"
+}

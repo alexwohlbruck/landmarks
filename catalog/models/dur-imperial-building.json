@@ -1,0 +1,123 @@
+{
+  "id": "dur-imperial-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "tobacco",
+    "factory",
+    "historic",
+    "romanesque-revival"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/dur-imperial-building.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "South-east corner (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49139675488).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "South-east corner, upright (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49140365912).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Morris Street: banners, lettering traced, and awning",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49140367387).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "South-east corner and the office door",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49139674808).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "North front (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49140374007).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "North front, upright (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49140176846).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Fernway Avenue (camera fit)",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49139682668).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Morris Street windows",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49140171741).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "North end of the Morris Street front",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49139678593).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Morris Street windows and gutter",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49140367872).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "North front and Fernway Avenue",
+      "url": "https://commons.wikimedia.org/wiki/File:Imperial_Tobacco_Company_Building,_Durham,_NC_(49140178211).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Bright Leaf Historic District nomination (National Register, 1999)",
+      "url": "https://files.nc.gov/ncdcr/nr/DH0071.pdf",
+      "author": "National Register of Historic Places",
+      "license": "Public record, cited for facts"
+    },
+    {
+      "title": "Open Durham: The Imperial Tobacco Company",
+      "url": "https://www.opendurham.org/buildings/imperial-tobacco-company",
+      "author": "Open Durham",
+      "license": "Cited for facts"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_2016_2019",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2016_2019/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    },
+    {
+      "title": "NC OneMap orthophoto, Orthoimagery_Latest",
+      "url": "https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_Latest/ImageServer",
+      "author": "NC OneMap",
+      "license": "NC OneMap terms: free and unrestricted use"
+    }
+  ],
+  "file": "models/dur-imperial-building.glb",
+  "source": "generators/dur-imperial-building.ts"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "avl-hotel-arras",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "skyscraper",
+    "art-deco"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "The Arras, the former BB&T Building (1965), reclad and reopened as a hotel and residences in 2019.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "github": "alexwohlbruck",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "The Arras, Asheville (March 2023) 13",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Arras,_Asheville_(March_2023)_13.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Arras, Asheville (March 2023)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Arras,_Asheville_(March_2023).jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The Arras",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Arras.jpg",
+      "author": "LittleT889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Moonlightmakers Bus 2022 Asheville NC",
+      "url": "https://commons.wikimedia.org/wiki/File:Moonlightmakers_Bus_2022_Asheville_NC.jpg",
+      "author": "anoldent",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Asheville North Carolina Skyline July 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Asheville_North_Carolina_Skyline_July_2023.jpg",
+      "author": "Asheville Photography",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Old BB&T Building, Asheville, NC (32869275498)",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_BB%26T_Building,_Asheville,_NC_(32869275498).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old BB&T Building, Asheville, NC (45829077065)",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_BB%26T_Building,_Asheville,_NC_(45829077065).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    },
+    {
+      "title": "Old BB&T Building, Asheville, NC (46019898304)",
+      "url": "https://commons.wikimedia.org/wiki/File:Old_BB%26T_Building,_Asheville,_NC_(46019898304).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0"
+    }
+  ],
+  "file": "models/avl-hotel-arras.glb",
+  "source": "generators/avl-hotel-arras.ts",
+  "detail": "models/avl-hotel-arras.detail.glb",
+  "detailZoom": 16
+}

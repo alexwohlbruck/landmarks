@@ -25,7 +25,6 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('landmarks-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}</script>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/geist-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./maplibre-gl.css">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
@@ -73,6 +72,7 @@
     </div>
     <p id="collection-status" class="notice" role="status"></p>
     <div id="results" class="results" aria-label="Search results"></div>
+    <p class="fine generic-link"><a href="./generic.html">Generic models and artwork credits</a></p>
   </aside>
 
   <div id="map-status" class="map-status" role="status">Loading map…</div>

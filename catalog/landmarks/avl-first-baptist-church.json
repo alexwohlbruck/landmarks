@@ -1,0 +1,15 @@
+{
+  "id": "avl-first-baptist-church",
+  "name": "First Baptist Church",
+  "model": "avl-first-baptist-church",
+  "wikidata": "Q18150091",
+  "lng": -82.5474763,
+  "lat": 35.5989042,
+  "bearing": -15,
+  "elevation": 0,
+  "minzoom": 15,
+  "place": "asheville-area",
+  "replaces": [
+    "way/490448509"
+  ]
+}

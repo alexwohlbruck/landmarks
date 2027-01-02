@@ -1,0 +1,142 @@
+{
+  "id": "leipzig-bibliotheca-albertina",
+  "file": "models/leipzig-bibliotheca-albertina.glb",
+  "source": "generators/leipzig-bibliotheca-albertina.ts",
+  "detail": "models/leipzig-bibliotheca-albertina.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "library",
+    "university",
+    "historicism",
+    "neo-renaissance"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Arwed Roßbach",
+      "kind": "person",
+      "role": "architect of the building (1887-1891)",
+      "url": "https://de.wikipedia.org/wiki/Arwed_Ro%C3%9Fbach"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Bibliotheca Albertina (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Bibliotheca_Albertina_(1).jpg",
+      "author": "Fred Romero from Paris, France",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Bibliotheca Albertina, Außenansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Bibliotheca_Albertina,_Au%C3%9Fenansicht.jpg",
+      "author": "Universitätsbibliothek Leipzig",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bibliotheca Albertina, Haupteingang",
+      "url": "https://commons.wikimedia.org/wiki/File:Bibliotheca_Albertina,_Haupteingang.jpg",
+      "author": "Universitätsbibliothek Leipzig",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "20090314155DR Leipzig Universitätsbibliothek Albertina",
+      "url": "https://commons.wikimedia.org/wiki/File:20090314155DR_Leipzig_Universit%C3%A4tsbibliothek_Albertina.jpg",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "BibliothecaAlbertina Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:BibliothecaAlbertina_Leipzig.jpg",
+      "author": "L.E.rewi-sor",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig, die Universitätsbibliothek",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_die_Universit%C3%A4tsbibliothek.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "UBL Leipzig Albertina 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:UBL_Leipzig_Albertina_2022.jpg",
+      "author": "Dirk Bindmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Unibibliothek Hof",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Unibibliothek_Hof.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig-Bibliotheca-Albertina-vSüden-IMG 0938-8x3B-360x180G-PanoS-08-03-2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Bibliotheca-Albertina-vS%C3%BCden-IMG_0938-8x3B-360x180G-PanoS-08-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zentrum-Süd, Leipzig, Germany - panoramio (17)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zentrum-S%C3%BCd,_Leipzig,_Germany_-_panoramio_(17).jpg",
+      "author": "Timur Y",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig, April 2013 - panoramio (92)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_April_2013_-_panoramio_(92).jpg",
+      "author": "Nikolai Karaneschev",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Ub zentralbau 208",
+      "url": "https://commons.wikimedia.org/wiki/File:Ub_zentralbau_208.jpg",
+      "author": "Vereinigung Leipziger Architekten und Ingenieure",
+      "license": "public domain"
+    },
+    {
+      "title": "Ub eckbau 210",
+      "url": "https://commons.wikimedia.org/wiki/File:Ub_eckbau_210.jpg",
+      "author": "Vereinigung Leipziger Architekten und Ingenieure",
+      "license": "public domain"
+    },
+    {
+      "title": "Ub längsschnitt 209",
+      "url": "https://commons.wikimedia.org/wiki/File:Ub_l%C3%A4ngsschnitt_209.jpg",
+      "author": "Vereinigung Leipziger Architekten und Ingenieure",
+      "license": "public domain"
+    },
+    {
+      "title": "Ubl grundrisse (rossb 23, 25-26)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ubl_grundrisse_(rossb_23,_25-26).jpg",
+      "author": "Arwed Roßbach",
+      "license": "public domain"
+    },
+    {
+      "title": "Universitätsbibliothek Leipzig (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Universit%C3%A4tsbibliothek_Leipzig",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    }
+  ],
+  "wikidata": "Q49233985"
+}

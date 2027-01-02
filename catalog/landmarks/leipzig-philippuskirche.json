@@ -1,0 +1,17 @@
+{
+  "id": "leipzig-philippuskirche",
+  "name": "Philippuskirche",
+  "model": "leipzig-philippuskirche",
+  "place": "leipzig",
+  "lng": 12.329444,
+  "lat": 51.332302,
+  "bearing": 336.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/96992640",
+    "way/96992625",
+    "way/189238326"
+  ],
+  "wikidata": "Q23922250"
+}

@@ -29,6 +29,7 @@ const base = new Part()
 const solar = new Part()
 hall.trim = hall.stone
 hall.spandrel = base
+hall.lobbyGlass = 0.095 // clear of the backing
 const plan: XY[] = [
   [10.28, 32.18], [1.82, 32.2], [1.78, 2.81], [2.89, 2.8],
   [2.89, -1.87], [-32.0, -1.84], [-32.0, -9.57], [-31.1, -9.56],

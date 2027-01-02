@@ -1,7 +1,7 @@
 /**
  * The Evening Muse, NoDa, Charlotte (listening room in a one-storey brick
  * corner shop at 3227 N Davidson St) — procedural, CC0-1.0.
- * bun generators/evening-muse.ts
+ * bun generators/evening-muse.ts   (writes the low and the detail GLB)
  *
  * Map frame: x east, y north, z up, metres, placed at bearing 322°: the
  * model's +y runs back from North Davidson Street, so the Davidson front is
@@ -12,46 +12,56 @@
  *
  * A small venue is its front and its paint: red-painted brick with a stepped
  * parapet (raised end piers and a raised block where the Davidson front turns
- * the corner), lavender metal awnings over every opening, purple kickplates
- * under the windows, the purple name board over the doors (drawn as a plain
- * board, no lettering; its face is `entrance` so it lights at night), and on
- * the 36th Street wall the purple-and-yellow mural: a downward triangle with a
- * crescent moon, a horn player's trumpet with its bell, and his figure. The
- * rear and the party wall are plain painted brick.
+ * the corner), lavender metal awnings, white-framed shop windows over purple
+ * kickplates, brown double doors on the corner, and over them the purple name
+ * board with its crescent moon.
  *
- * The DEM is nearly flat here (0.3 m fall to the rear), so the front ground
- * sits at G above y = 0.
+ * Lettering is the exception to "no lettering" in STYLE.md that the owner
+ * asked for in the sign rework of 2026-12: the venue's own name board is
+ * lettered. "Eden Orion" is a small mosaic plaque with the building's name
+ * over it, in the detail model only.
  *
- * Rework (2026-10): no massing change. Lidar (Mecklenburg 2016, 0.5 m)
- * reads the roof about 4.5 m and the parapets 5.2-5.6 m above the sidewalk,
- * within its ~0.4 m noise of the old heights, and the 2024 photo scales to a
- * 5.0 m parapet. Only the red paint is pulled lighter (0xb44c42 -> 0xbf5f55)
- * to sit at the palette's lightness.
+ * Rework (2026-12, signs)
+ * - The name board is drawn for the first time: "THE EVENING MUSE" in white
+ *   small capitals, the curled MUSE larger, moon and three stars, traced from
+ *   photo 1 squared up on the board.
+ * - The board is measured on the corner wall in the same photo: 2.47 × 0.42 m,
+ *   its foot 3.46 m above the sidewalk (was 2.65 × 0.58, foot 3.37).
+ * - Windows, doors and kickplates moved to where photo 1 has them, with white
+ *   frames; the awnings lose a valance they do not have.
+ * - The purple-and-yellow mural on the 36th Street wall is taken off: Art
+ *   Walks CLT (https://artwalksclt.com/archives-1) records it, by Stencil
+ *   Spray and Jbird.the.vandal, 2020, as removed in August 2021. No later
+ *   photo shows that wall, so it is plain red paint like the rest.
+ * - The roof is white (NC OneMap latest orthophoto), not grey.
  *
- * References (visual only): City Dweller 2, "The Evening Muse Mid-April 2024"
- * and "The Rat's Nest Mid-April 2024" (Commons, CC BY-SA 4.0); James
- * Willamor, "NoDa, Charlotte, NC, USA - panoramio (2)" (Commons, CC BY-SA 3.0);
- * the venue's own exterior photos on eveningmuse.com (mural and queue views);
- * USGS NAIP aerial (public domain) for the flat roof.
+ * Measured: the plan (OSM), the parapets (USGS 3DEP lidar, NC Phase 4
+ * Mecklenburg 2016: roof about 4.5 m, parapets 5.2-5.6 m above the sidewalk,
+ * within 0.4 m of the walls here), the fronts (photo 1). The DEM falls 0.3 m to
+ * the rear, so the sidewalk sits at G above y = 0.
+ * Doubts: no open night photo shows this board. It is a deep cabinet with a
+ * power conduit running into its top and no lamps aimed at it, so it is drawn
+ * lit from inside. The two small arched windows on 36th Street are kept from
+ * the earlier model, which saw them in the venue's own photos. The Davidson
+ * front's window is partly hidden by a pole in photo 1.
+ *
+ * Photos (evidence)
+ *  1 City Dweller 2, "The Evening Muse Mid-April 2024", CC BY-SA 4.0
+ *    https://commons.wikimedia.org/wiki/File:The_Evening_Muse_Mid-April_2024.jpg
+ *  2 James Willamor, "NoDa, Charlotte, NC, USA - panoramio (2)", 2007, CC BY-SA 3.0
+ *    https://commons.wikimedia.org/wiki/File:NoDa,_Charlotte,_NC,_USA_-_panoramio_(2).jpg
+ *  3 City Dweller 2, "Neighborhood Theatre along 36th St Mid-April 2024",
+ *    CC BY-SA 4.0 (the front from across the junction)
+ *    https://commons.wikimedia.org/wiki/File:Neighborhood_Theatre_along_36th_St_Mid-April_2024.jpg
  */
+import { Pen, strokes, type Pt } from './lettering'
 import { Part, writeGlb, type V3 } from './mesh'
 import { PALETTE, finish } from './palette'
+import { flat as quad, facing as tri, rect, shape, type Face } from './venue-kit'
 
-const brick = new Part(), purple = new Part(), yellow = new Part()
-const win = new Part(), lit = new Part(), roof = new Part()
-
-type XY = [number, number]
+type XY = Pt
 const unit = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l] }
-const UP: V3 = [0, 0, 1], DN: V3 = [0, 0, -1]
-
-/** A triangle with a flat normal, flipped if needed so it faces along `n`. */
-function tri(p: Part, a: V3, b: V3, c: V3, n: V3) {
-  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]
-  const cr = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
-  if (cr[0] * n[0] + cr[1] * n[1] + cr[2] * n[2] < 0) [b, c] = [c, b]
-  p.tri(a, b, c, undefined, undefined, undefined, [n, n, n])
-}
-const quad = (p: Part, a: V3, b: V3, c: V3, d: V3, n: V3) => { tri(p, a, b, c, n); tri(p, a, c, d, n) }
+const UP: V3 = [0, 0, 1]
 
 // ---------------------------------------------------------------------------
 // The OSM outline in the model frame, anticlockwise from the party wall's
@@ -92,12 +102,14 @@ const innerAt = (i: number, s: number): XY => {
   return at(i, s, -T)
 }
 
+type Parts = { brick: Part; purple: Part; board: Part; yellow: Part; white: Part; win: Part }
+
 // ---------------------------------------------------------------------------
 // Walls: each edge is split into runs, each run its own parapet height, with
 // a chamfered top. Steps between runs get end caps.
 
 type Run = [number, number, number] // s0, s1, top
-function walls(i: number, runs: Run[]) {
+function walls(brick: Part, i: number, runs: Run[]) {
   const e = edge(i), n = e.n
   runs.forEach(([s0, s1, z1], k) => {
     const A = at(i, s0), Bp = at(i, s1), Ai = innerAt(i, s0), Bi = innerAt(i, s1)
@@ -113,7 +125,8 @@ function walls(i: number, runs: Run[]) {
     const cap = (S: XY, Sb: XY, Si: XY, zlo: number, dir: number) => {
       if (zlo >= z1 - 1e-6) return
       const cn: V3 = [e.d[0] * dir, e.d[1] * dir, 0]
-      quad(brick, [S[0], S[1], zlo], [Si[0], Si[1], zlo], [Si[0], Si[1], z1], [S[0], S[1], zc], cn)
+      // The lower run's own chamfer leaves its outer edge B lower.
+      quad(brick, [S[0], S[1], zlo - B], [Si[0], Si[1], zlo], [Si[0], Si[1], z1], [S[0], S[1], zc], cn)
       tri(brick, [S[0], S[1], zc], [Si[0], Si[1], z1], [Sb[0], Sb[1], z1], cn)
     }
     if (k > 0) cap(A, Ab, Ai, Math.max(runs[k - 1][2], Z_ROOF), -1)
@@ -124,134 +137,162 @@ function walls(i: number, runs: Run[]) {
 const L = [0, 1, 2, 3, 4].map(i => edge(i).L)
 const Z = 5.0                 // the main parapet, OSM's height
 const ZP = 5.45               // raised piers and the corner blocks
-walls(0, [[0, 0.6, ZP], [0.6, L[0] - 1.05, Z], [L[0] - 1.05, L[0], ZP]])
-walls(1, [[0, 0.45, ZP], [0.45, L[1] - 1.15, Z + 0.1], [L[1] - 1.15, L[1], ZP + 0.1]])
-walls(2, [[0, 0.6, ZP + 0.1], [0.6, 3.6, Z + 0.2], [3.6, L[2] - 0.6, 4.85], [L[2] - 0.6, L[2], 5.2]])
-walls(3, [[0, 0.6, 5.2], [0.6, L[3], 4.85]])
-walls(4, [[0, L[4] - 0.6, 4.85], [L[4] - 0.6, L[4], ZP]])
-
-// The flat roof inside the parapets (the outline is convex).
-for (let i = 1; i < N - 1; i++) {
-  tri(roof, [IN[0][0], IN[0][1], Z_ROOF], [IN[i][0], IN[i][1], Z_ROOF], [IN[i + 1][0], IN[i + 1][1], Z_ROOF], UP)
-}
-
-// ---------------------------------------------------------------------------
-// Facade helpers, in (s along the edge, z) on an edge's outer face.
-
-const pt = (i: number, s: number, z: number, out: number): V3 => { const p = at(i, s, out); return [p[0], p[1], z] }
-function panel(p: Part, i: number, s0: number, s1: number, z0: number, z1: number, out = 0.04) {
-  quad(p, pt(i, s0, z0, out), pt(i, s1, z0, out), pt(i, s1, z1, out), pt(i, s0, z1, out), edge(i).n)
-}
-/** A flat convex shape on an edge's face. */
-function shape(p: Part, i: number, pts: XY[], out = 0.05) {
-  const n = edge(i).n
-  for (let k = 1; k < pts.length - 1; k++) tri(p, pt(i, ...pts[0], out), pt(i, ...pts[k], out), pt(i, ...pts[k + 1], out), n)
-}
-const circle = (c: XY, r: number, a0 = 0, a1 = 2 * Math.PI, seg = 14): XY[] =>
-  Array.from({ length: seg + 1 }, (_, k) => { const a = a0 + (a1 - a0) * k / seg; return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)] as XY })
-/** A window with a semicircular head. */
-function arched(p: Part, i: number, s0: number, s1: number, z0: number, zs: number) {
-  const r = (s1 - s0) / 2
-  shape(p, i, [[s0, z0], [s1, z0], ...circle([s0 + r, zs], r, 0, Math.PI, 8)])
-}
-/** A sloped metal awning: from the wall at zt out by `dep`, down to zf. */
-function awning(i: number, s0: number, s1: number, zt: number, zf: number, dep: number) {
-  const n = edge(i).n
-  const a = pt(i, s0, zt, 0.02), b = pt(i, s1, zt, 0.02), c = pt(i, s1, zf, dep), d = pt(i, s0, zf, dep)
-  const up = unit([n[0] * (zt - zf), n[1] * (zt - zf), dep])
-  quad(purple, a, b, c, d, up)
-  quad(purple, a, b, c, d, [-up[0], -up[1], -up[2]])
-  // A short valance along the front edge, and the two side cheeks.
-  const c2 = pt(i, s1, zf - 0.22, dep), d2 = pt(i, s0, zf - 0.22, dep)
-  quad(purple, d2, c2, c, d, n)
-  const e = edge(i), side = (s: number, dir: number) => {
-    const sn: V3 = [e.d[0] * dir, e.d[1] * dir, 0]
-    tri(purple, pt(i, s, zt, 0.02), pt(i, s, zf, dep), pt(i, s, zf - 0.22, dep), sn)
-    tri(purple, pt(i, s, zt, 0.02), pt(i, s, zf - 0.22, dep), pt(i, s, zf - 0.22, 0.02), sn)
-  }
-  side(s0, -1); side(s1, 1)
-}
-
-// --- The Davidson front: a poster-covered side door and a poster window,
-// each under its own small awning.
-panel(win, 0, 0.75, 1.45, G, G + 2.2)
-panel(win, 0, 2.15, 4.15, G + 0.85, G + 2.45)
-panel(purple, 0, 2.15, 4.15, G + 0.15, G + 0.75)
-awning(0, 0.1, 1.95, 3.3, 2.75, 0.85)
-awning(0, 2.0, 4.35, 3.3, 2.75, 0.85)
-
-// --- The corner face: the main entrance. Shop windows over purple
-// kickplates either side of the double doors, one long awning, the name board.
-{
-  const l = L[1]
-  panel(win, 1, 0.3, 1.65, G + 0.8, G + 2.3)
-  panel(purple, 1, 0.3, 1.65, G + 0.1, G + 0.7)
-  panel(lit, 1, 1.8, 3.1, G, G + 2.35)
-  panel(win, 1, 3.25, l - 0.4, G + 0.8, G + 2.3)
-  panel(purple, 1, 3.25, l - 0.4, G + 0.1, G + 0.7)
-  awning(1, 0.15, l - 0.2, 3.45, 2.6, 1.05)
-  // The name board: a purple box, its face lit.
-  const s0 = 1.1, s1 = 3.75, z0 = 3.62, z1 = 4.2, o = 0.14, n = edge(1).n, d = edge(1).d
-  quad(purple, pt(1, s0, z0, o), pt(1, s1, z0, o), pt(1, s1, z1, o), pt(1, s0, z1, o), n)
-  quad(purple, pt(1, s0, z1, 0), pt(1, s1, z1, 0), pt(1, s1, z1, o), pt(1, s0, z1, o), UP)
-  quad(purple, pt(1, s0, z0, 0), pt(1, s1, z0, 0), pt(1, s1, z0, o), pt(1, s0, z0, o), DN)
-  quad(purple, pt(1, s0, z0, 0), pt(1, s0, z1, 0), pt(1, s0, z1, o), pt(1, s0, z0, o), [-d[0], -d[1], 0])
-  quad(purple, pt(1, s1, z0, 0), pt(1, s1, z1, 0), pt(1, s1, z1, o), pt(1, s1, z0, o), [d[0], d[1], 0])
-  panel(lit, 1, s0 + 0.55, s1 - 0.12, z0 + 0.12, z1 - 0.12, o + 0.02)
-  // The crescent at the board's left end, as on the real sign.
-  panel(yellow, 1, s0 + 0.12, s0 + 0.42, z0 + 0.12, z1 - 0.12, o + 0.02)
-}
-
-// --- The 36th Street wall: two small arched windows high up, and the mural,
-// which fills the front two thirds of the wall from the sidewalk to the
-// parapet.
-arched(win, 2, 2.8, 3.4, 2.85, 3.3)
-arched(win, 2, 6.45, 7.05, 3.05, 3.5)
-{
-  // A downward triangle with a yellow crescent moon.
-  shape(purple, 2, [[0.75, 4.75], [2.65, 4.75], [1.7, 2.8]])
-  const outer = circle([1.75, 4.05], 0.58, Math.PI * 0.5, Math.PI * 1.5, 8)
-  const inner = circle([1.97, 4.05], 0.5, Math.PI * 0.56, Math.PI * 1.44, 8)
-  for (let k = 0; k < 8; k++) {
-    shape(yellow, 2, [outer[k], outer[k + 1], inner[k + 1]], 0.07)
-    shape(yellow, 2, [outer[k], inner[k + 1], inner[k]], 0.07)
-  }
-  // The trumpet: a purple bell ring with a yellow mouth up by the parapet, a
-  // long purple horn running down to the player's yellow hands.
-  shape(purple, 2, circle([3.95, 4.15], 0.8), 0.05)
-  shape(yellow, 2, circle([3.95, 4.15], 0.55), 0.07)
-  const a: XY = [4.25, 3.5], b: XY = [6.55, 0.95], w = 0.3
-  const nx = -(b[1] - a[1]), ny = b[0] - a[0], nl = Math.hypot(nx, ny)
-  const o: XY = [nx / nl * w, ny / nl * w]
-  shape(purple, 2, [[a[0] - o[0], a[1] - o[1]], [b[0] - o[0], b[1] - o[1]], [b[0] + o[0], b[1] + o[1]], [a[0] + o[0], a[1] + o[1]]])
-  shape(yellow, 2, circle([6.4, 1.15], 0.6, 0, 2 * Math.PI, 10), 0.07)
-  // The player: a purple head and shoulders, his face picked out in yellow.
-  shape(purple, 2, [[7.0, 0.1], [10.9, 0.1], [11.0, 1.8], [10.5, 3.5], [9.6, 4.3], [8.5, 4.25], [7.6, 3.5], [7.1, 2.0]])
-  shape(yellow, 2, [[8.0, 1.7], [9.7, 1.5], [10.0, 2.9], [9.3, 3.7], [8.3, 3.4]], 0.07)
-  shape(yellow, 2, [[7.3, 0.25], [8.6, 0.25], [8.4, 1.05], [7.4, 1.2]], 0.07)
-}
-
-// ---------------------------------------------------------------------------
-
-// Colours from the daylight photos: the red paint on the brick, pulled a
-// little light; one lavender-purple for the awnings, kickplates, name board
-// and the mural's purple; the mural's yellow.
-const parts = [
-  { part: brick, material: finish('red-brick', 0xbf5f55) },
-  { part: purple, material: finish('muse-purple', 0x8a84cc) },
-  { part: yellow, material: finish('muse-yellow', 0xe6c25c) },
-  { part: win, material: PALETTE.window },
-  { part: lit, material: PALETTE.entrance },
-  { part: roof, material: PALETTE.roof },
+const RUNS: Run[][] = [
+  [[0, 0.6, ZP], [0.6, L[0] - 1.05, Z], [L[0] - 1.05, L[0], ZP]],
+  [[0, 0.45, ZP], [0.45, L[1] - 1.15, Z + 0.1], [L[1] - 1.15, L[1], ZP + 0.1]],
+  [[0, 0.6, ZP + 0.1], [0.6, 3.6, Z + 0.2], [3.6, L[2] - 0.6, 4.85], [L[2] - 0.6, L[2], 5.2]],
+  [[0, 0.6, 5.2], [0.6, L[3], 4.85]],
+  [[0, L[4] - 0.6, 4.85], [L[4] - 0.6, L[4], ZP]],
 ]
-const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
-console.log(parts.map(({ part, material }) => `${material.name}: ${part.triangles}`).join(', '))
-if (triangles > 5000) throw new Error(`Triangle budget exceeded: ${triangles}`)
-const glb = writeGlb('The Evening Muse', parts, {
-  license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
-  bearing: 322, osm: 'way/1192512105', height: ZP + 0.1,
-})
-if (glb.length > 256000) throw new Error(`File budget exceeded: ${glb.length}`)
-const out = new URL('../models/evening-muse.glb', import.meta.url).pathname
-await Bun.write(out, glb)
-console.log(`${out}: ${triangles} triangles, ${glb.length} bytes`)
+
+// ---------------------------------------------------------------------------
+// The name board, traced on a 3.0 x 0.62 grid: u from its left end, v from its
+// foot. Bars are [u0, u1, v0, v1]; the thin bars and serifs of the real
+// letters are kept a little heavier than life.
+
+const STEMS: [number, number, number, number][] = [
+  [0.64, 0.692, 0.15, 0.455], [0.576, 0.745, 0.42, 0.455],                                                    // T
+  [0.765, 0.805, 0.155, 0.39], [0.838, 0.878, 0.155, 0.39], [0.805, 0.838, 0.26, 0.29],                        // H
+  [0.925, 0.967, 0.155, 0.39], [0.967, 1.012, 0.36, 0.39], [0.967, 0.998, 0.262, 0.29], [0.967, 1.022, 0.155, 0.187], // E
+  [1.12, 1.172, 0.15, 0.455], [1.172, 1.245, 0.42, 0.455], [1.172, 1.225, 0.292, 0.326], [1.172, 1.262, 0.15, 0.188], // E
+  [1.43, 1.472, 0.155, 0.39], [1.472, 1.525, 0.36, 0.39], [1.472, 1.51, 0.262, 0.29], [1.472, 1.54, 0.155, 0.187], // E
+  [1.555, 1.583, 0.155, 0.39], [1.65, 1.678, 0.155, 0.39],                                                     // N
+  [1.708, 1.75, 0.155, 0.39],                                                                                 // I
+  [1.78, 1.808, 0.155, 0.39], [1.872, 1.9, 0.155, 0.39],                                                       // N
+  [2.18, 2.225, 0.1, 0.5], [2.72, 2.756, 0.165, 0.42], [2.756, 2.8, 0.39, 0.42], [2.756, 2.782, 0.285, 0.312], // M, E
+]
+const SLANTS: Pt[][] = [
+  [[1.27, 0.39], [1.318, 0.39], [1.352, 0.24], [1.345, 0.15]], [[1.385, 0.39], [1.41, 0.39], [1.345, 0.15], [1.33, 0.19]], // V
+  [[1.555, 0.39], [1.6, 0.39], [1.678, 0.155], [1.645, 0.155]], [[1.78, 0.39], [1.825, 0.39], [1.9, 0.155], [1.867, 0.155]], // N, N
+  [[2.18, 0.5], [2.228, 0.5], [2.302, 0.26], [2.285, 0.19]], [[2.34, 0.5], [2.365, 0.5], [2.302, 0.23], [2.285, 0.19]],     // M
+]
+// Slab serifs, detail model only: [u centre, v, half width].
+const SERIFS: [number, number, number][] = [
+  [0.666, 0.15, 0.05], [0.785, 0.155, 0.03], [0.785, 0.378, 0.03], [0.858, 0.155, 0.03], [0.858, 0.378, 0.03],
+  [0.935, 0.155, 0.03], [0.935, 0.378, 0.03], [1.13, 0.15, 0.043], [1.13, 0.443, 0.043], [1.294, 0.378, 0.034], [1.398, 0.378, 0.027],
+  [1.44, 0.155, 0.03], [1.44, 0.378, 0.03], [1.569, 0.155, 0.027], [1.56, 0.378, 0.025], [1.664, 0.378, 0.027],
+  [1.729, 0.155, 0.031], [1.729, 0.378, 0.031], [1.794, 0.155, 0.027], [1.785, 0.378, 0.025], [1.886, 0.378, 0.027],
+  [2.2, 0.095, 0.055], [2.368, 0.488, 0.057], [2.728, 0.165, 0.026], [2.728, 0.408, 0.026],
+]
+const curls = (n: number) => new Pen()
+  .moveTo([2.052, 0.345]).cubicTo([2.02, 0.42], [1.932, 0.4], [1.932, 0.272], n).cubicTo([1.932, 0.135], [2.02, 0.14], [2.042, 0.19], n).lineTo([2.042, 0.265]).lineTo([2.0, 0.265]) // G
+  .moveTo([2.2, 0.488]).cubicTo([2.13, 0.5], [2.095, 0.43], [2.125, 0.385], n).quadTo([2.165, 0.36], [2.168, 0.415], n)                    // M, its curl
+  .moveTo([2.365, 0.49]).lineTo([2.35, 0.17]).cubicTo([2.35, 0.06], [2.43, 0.07], [2.425, 0.14], n).quadTo([2.4, 0.18], [2.385, 0.135], n) // M, its tail
+  .moveTo([2.425, 0.355]).cubicTo([2.4, 0.42], [2.47, 0.43], [2.468, 0.36], n).lineTo([2.46, 0.25]).cubicTo([2.465, 0.15], [2.55, 0.15], [2.568, 0.23], n).lineTo([2.572, 0.41]) // U
+  .moveTo([2.572, 0.24]).quadTo([2.575, 0.17], [2.615, 0.165], n)
+  .moveTo([2.695, 0.375]).cubicTo([2.68, 0.45], [2.59, 0.43], [2.6, 0.35], n).cubicTo([2.62, 0.29], [2.7, 0.3], [2.69, 0.215], n).cubicTo([2.67, 0.14], [2.59, 0.17], [2.605, 0.225], n) // S
+  .moveTo([2.745, 0.182]).lineTo([2.78, 0.182]).quadTo([2.83, 0.2], [2.808, 0.25], n)                                                      // E, its curl
+  .paths
+const MOON: Pt[] = [
+  [0.4, 0.495], [0.345, 0.54], [0.275, 0.555], [0.2, 0.525], [0.14, 0.45], [0.107, 0.35], [0.11, 0.25], [0.15, 0.15], [0.2, 0.09], [0.275, 0.062],
+  [0.232, 0.13], [0.212, 0.2], [0.21, 0.3], [0.24, 0.4], [0.3, 0.47],
+]
+const MOON_LOW = [0, 2, 4, 6, 8, 9, 11, 13].map((i) => MOON[i])
+
+/** A face laid along an edge's wall: u from the edge's start, v above the sidewalk. */
+const onEdge = (i: number): Face => (u, v, w) => { const p = at(i, u, w); return [p[0], p[1], G + v] }
+
+function nameBoard({ purple, board, yellow, white }: Parts, detail: boolean) {
+  const U0 = 1.285, V0 = 3.46, W = 2.47, H = 0.425, OUT = 0.22, e = onEdge(1)
+  // Its frame and sides, then the lit purple face.
+  shape(purple, e, rect(U0, U0 + W, V0, V0 + H), OUT, 0)
+  const f: Face = (u, v, w) => e(U0 + u * W / 3, V0 + v * H / 0.62, OUT + w)
+  shape(board, f, rect(0.045, 2.955, 0.05, 0.57), 0.012)
+  const w = 0.026
+  shape(yellow, f, detail ? MOON : MOON_LOW, w)
+  for (const b of STEMS) shape(white, f, rect(...b), w)
+  for (const p of SLANTS) shape(white, f, p, w)
+  strokes(white, curls(detail ? 5 : 2), { width: detail ? 0.034 : 0.042, depth: w, flat: true, place: f })
+  if (!detail) return
+  for (const [u, v, h] of SERIFS) shape(white, f, rect(u - h, u + h, v, v + 0.013), w + 0.004)
+  for (const [u, v] of [[0.36, 0.38], [0.43, 0.22], [0.305, 0.18]]) shape(yellow, f, [[u - 0.03, v], [u, v - 0.035], [u + 0.03, v], [u, v + 0.035]], w)
+  // The Eden Orion mosaic over it, its letters 0.12 m high.
+  const o: Face = (u, v, d) => e(1.95 + u, 4.03 + v, d)
+  shape(purple, o, rect(0, 1, 0, 0.29), 0.02)
+  const pen = new Pen(), a = 0.09, b = 0.2, m = 0.145
+  const E = (u: number) => pen.moveTo([u + 0.055, b]).lineTo([u, b]).lineTo([u, a]).lineTo([u + 0.055, a]).moveTo([u, m]).lineTo([u + 0.05, m])
+  const N = (u: number) => pen.moveTo([u, a]).lineTo([u, b]).lineTo([u + 0.065, a]).lineTo([u + 0.065, b])
+  const O = (u: number) => pen.circle([u, m], 0.045, 0.055, 8)
+  E(0.06); pen.moveTo([0.145, a]).lineTo([0.145, b]).quadTo([0.225, b], [0.22, m], 3).quadTo([0.225, a], [0.145, a], 3); E(0.25); N(0.33)
+  O(0.63); pen.moveTo([0.705, a]).lineTo([0.705, b]).quadTo([0.775, 0.195], [0.765, 0.165], 2).lineTo([0.705, 0.14]).lineTo([0.77, a])
+  pen.moveTo([0.8, a]).lineTo([0.8, b]); O(0.845); N(0.905)
+  strokes(white, pen.paths, { width: 0.018, depth: 0.03, flat: true, place: o })
+}
+
+/** A sloped metal awning: from the wall at zt out by `dep`, down to zf. */
+function awning(p: Part, i: number, s0: number, s1: number, zt: number, zf: number, dep: number) {
+  const f = onEdge(i), n = edge(i).n
+  const a = f(s0, zt, 0.02), b = f(s1, zt, 0.02), c = f(s1, zf, dep), d = f(s0, zf, dep)
+  const up: V3 = [n[0] * (zt - zf), n[1] * (zt - zf), dep]
+  quad(p, a, b, c, d, up)
+  quad(p, a, b, c, d, [-up[0], -up[1], -up[2]])
+}
+
+/** A white-framed shop window over a purple kickplate. */
+function shopWindow({ purple, white, win }: Parts, detail: boolean, i: number, s0: number, s1: number) {
+  const f = onEdge(i)
+  shape(white, f, rect(s0, s1, 0.24, 2.55), 0.03)
+  const lights = detail ? [[s0 + 0.08, (s0 + s1) / 2 - 0.04], [(s0 + s1) / 2 + 0.04, s1 - 0.08]] : [[s0 + 0.08, s1 - 0.08]]
+  for (const [a, b] of lights) shape(win, f, rect(a, b, 0.94, 2.5), 0.045)
+  shape(purple, f, rect(s0 + 0.08, s1 - 0.08, 0.3, 0.86), 0.045)
+  if (detail) for (const [a, b] of lights) shape(white, f, rect(a + 0.07, b - 0.07, 0.4, 0.78), 0.055)
+}
+
+function build(detail: boolean) {
+  const parts: Parts = { brick: new Part(), purple: new Part(), board: new Part(), yellow: new Part(), white: new Part(), win: new Part() }
+  const { brick, purple, white, win } = parts
+  RUNS.forEach((r, i) => walls(brick, i, r))
+  // The flat white roof inside the parapets (the outline is convex).
+  for (let i = 1; i < N - 1; i++) tri(white, [...IN[0], Z_ROOF], [...IN[i], Z_ROOF], [...IN[i + 1], Z_ROOF], UP)
+
+  // The Davidson front: a side door and a shop window, each under an awning.
+  const front = onEdge(0)
+  shape(white, front, rect(0.58, 1.42, 0, 2.55), 0.03)
+  shape(win, front, rect(0.66, 1.34, 0.04, 2.05), 0.045)
+  if (detail) shape(win, front, rect(0.66, 1.34, 2.17, 2.47), 0.045)
+  shopWindow(parts, detail, 0, 2.15, 4.5)
+  awning(purple, 0, 0.4, 1.6, 3.2, 2.45, 0.85)
+  awning(purple, 0, 2.05, 4.55, 3.2, 2.45, 0.85)
+
+  // The corner: shop windows either side of the double doors, one long awning.
+  const corner = onEdge(1)
+  shopWindow(parts, detail, 1, 0.1, 1.73)
+  shopWindow(parts, detail, 1, 3.14, 4.85)
+  shape(white, corner, rect(1.73, 3.14, 0, 2.55), 0.03)
+  for (const [a, b] of [[1.82, 2.43], [2.45, 3.06]]) {
+    shape(brick, corner, rect(a, b, 0.05, 2.5), 0.045)
+    shape(win, corner, rect(a + 0.11, b - 0.11, 1.05, 2.35), 0.06)
+  }
+  awning(purple, 1, 0.05, 4.9, 3.25, 2.4, 1.05)
+  nameBoard(parts, detail)
+
+  // The 36th Street wall: two small arched windows high up.
+  for (const [a, z] of [[2.8, 2.6], [6.45, 2.8]]) {
+    const n = detail ? 6 : 4, r = 0.3
+    shape(win, onEdge(2), [[a, z], [a + 2 * r, z], ...Array.from({ length: n + 1 }, (_, k): Pt => [a + r + r * Math.cos(Math.PI * k / n), z + 0.45 + r * Math.sin(Math.PI * k / n)])], 0.04)
+  }
+
+  const lit = (p: V3, n: V3) => (p[2] > G + 3.46 && p[2] < G + 3.89 && Math.abs(n[2]) < 0.5 ? 1 : 0)
+  return [
+    { part: brick, material: finish('red-brick', 0xb9594f) },
+    { part: purple, material: finish('muse-awning', 0x8f93d2) },
+    { part: parts.board, material: finish('neon-muse-purple', 0x6a56a8) },
+    { part: parts.yellow, material: finish('neon-muse-yellow', 0xf2cf4a) },
+    // The letters share the white of the frames and the roof; only they glow.
+    { part: white, material: { ...finish('muse-white', 0xf1f0ea), floodlight: lit } },
+    { part: win, material: PALETTE.window },
+  ]
+}
+
+for (const [suffix, detail, limit] of [['', false, 1500], ['.detail', true, 5000]] as const) {
+  const parts = build(detail)
+  const triangles = parts.reduce((s, { part }) => s + part.triangles, 0)
+  if (triangles > limit) throw new Error(`Triangle budget exceeded: ${triangles}`)
+  const glb = writeGlb('The Evening Muse', parts, {
+    license: 'CC0-1.0', frame: 'Y up, -Z north, +X east, metres; origin at the ground anchor',
+    bearing: 322, osm: 'way/1192512105', height: ZP + 0.1,
+  })
+  const out = new URL(`../models/evening-muse${suffix}.glb`, import.meta.url).pathname
+  await Bun.write(out, glb)
+  console.log(`${out}: ${triangles} triangles, ${glb.length} bytes; ${parts.map(({ part, material }) => `${material.name} ${part.triangles}`).join(', ')}`)
+}

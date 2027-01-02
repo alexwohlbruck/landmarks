@@ -1,0 +1,174 @@
+{
+  "id": "kyiv-golden-gate",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "gate",
+    "museum",
+    "church",
+    "medieval",
+    "reconstruction"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Yevhenia Lopushynska",
+      "kind": "person",
+      "role": "architect of the 1982 reconstruction",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9B%D0%BE%D0%BF%D1%83%D1%88%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B0_%D0%84%D0%B2%D0%B3%D0%B5%D0%BD%D1%96%D1%8F_%D0%86%D0%B2%D0%B0%D0%BD%D1%96%D0%B2%D0%BD%D0%B0"
+    },
+    {
+      "name": "Mykola Kholostenko",
+      "kind": "person",
+      "role": "architect of the 1982 reconstruction",
+      "url": "https://uk.wikipedia.org/wiki/%D0%A5%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B5%D0%BD%D0%BA%D0%BE_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%92%27%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Serhii Vysotskyi",
+      "kind": "person",
+      "role": "archaeologist and co-author of the reconstruction project",
+      "url": "https://uk.wikipedia.org/wiki/%D0%92%D0%B8%D1%81%D0%BE%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%A1%D0%B5%D1%80%D0%B3%D1%96%D0%B9_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q1427503",
+  "description": "The Golden Gate in Kyiv: the 1982 brick and timber pavilion over the ruins of the 11th-century city gate, with log ramparts and a gold-domed gate church.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 27830130 and its building parts",
+      "url": "https://www.openstreetmap.org/way/27830130",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Башта Золотих Воріт",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D1%88%D1%82%D0%B0_%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%85_%D0%92%D0%BE%D1%80%D1%96%D1%82.jpg",
+      "author": "Володимир Байдуков",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Золоті Ворота у Києві",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D1%83_%D0%9A%D0%B8%D1%94%D0%B2%D1%96.jpg",
+      "author": "Володимир Байдуков",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kyiv - Golden gate view",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_-_Golden_gate_view.jpg",
+      "author": "Віктор Полянко",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kyiv - Golden gate wall",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_-_Golden_gate_wall.jpg",
+      "author": "Віктор Полянко",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Золоті ворота м. Київ 01",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%BC._%D0%9A%D0%B8%D1%97%D0%B2_01.jpg",
+      "author": "Valchuk Taisiia",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Золоті ворота м. Київ 03",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%BC._%D0%9A%D0%B8%D1%97%D0%B2_03.jpg",
+      "author": "Valchuk Taisiia",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Золотоворітський сквер. Вид на Золоті ворота",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B2%D0%BE%D1%80%D1%96%D1%82%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B2%D0%B5%D1%80._%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0.jpg",
+      "author": "Віолета Зайдліна",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Золоті ворота film",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0_film.jpg",
+      "author": "Hrybiuk",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Золоті ворота Київ 21",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%9A%D0%B8%D1%97%D0%B2_21.jpg",
+      "author": "ViktoriaLi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Golden Gate Kiev 2018 G1",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Kiev_2018_G1.jpg",
+      "author": "George Chernilevsky",
+      "license": "Public domain"
+    },
+    {
+      "title": "Golden Gate Kiev top 2018 G1",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Kiev_top_2018_G1.jpg",
+      "author": "George Chernilevsky",
+      "license": "Public domain"
+    },
+    {
+      "title": "Золоті ворота вхід центр",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%B2%D1%85%D1%96%D0%B4_%D1%86%D0%B5%D0%BD%D1%82%D1%80.jpg",
+      "author": "Ольжич Мушинський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Золоті Ворота Вигляд Збоку 2",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%92%D0%B8%D0%B3%D0%BB%D1%8F%D0%B4_%D0%97%D0%B1%D0%BE%D0%BA%D1%83_2.jpg",
+      "author": "Ольжич Мушинський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Золоті Ворота 01",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_01.jpg",
+      "author": "Kon v ant",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Zolotovoritskyi Square (2019-12-15) 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Zolotovoritskyi_Square_%282019-12-15%29_01.jpg",
+      "author": "Oleh Kushch",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Golden Gate, Kyiv (2019-12-15) 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_Gate%2C_Kyiv_%282019-12-15%29_02.jpg",
+      "author": "Oleh Kushch",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Golden Gate (Kiev) 20190505-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Golden_Gate_%28Kiev%29_20190505-2.jpg",
+      "author": "Suicasmo",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "80-391-0169 Volodymyrska 40 A 2",
+      "url": "https://commons.wikimedia.org/wiki/File:80-391-0169_Volodymyrska_40_A_2.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Золоті ворота - вечірнє підсвічування",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D1%96_%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0_-_%D0%B2%D0%B5%D1%87%D1%96%D1%80%D0%BD%D1%94_%D0%BF%D1%96%D0%B4%D1%81%D0%B2%D1%96%D1%87%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F.jpg",
+      "author": "Alexey laa",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-golden-gate.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-golden-gate.glb",
+  "source": "generators/kyiv-golden-gate.ts"
+}

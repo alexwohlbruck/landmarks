@@ -9,6 +9,7 @@
     "football"
   ],
   "reviewStatus": "unreviewed",
+  "description": "Football stadium of Borussia Dortmund, opened in 1974 as the Westfalenstadion, with a roof hung from eight yellow pylons.",
   "detail": "models/dortmund-signal-iduna-park.detail.glb",
   "detailZoom": 16,
   "credits": [
@@ -23,6 +24,19 @@
       "kind": "ai",
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "rework",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "rework",
+      "model": "Claude Opus 5.6",
       "url": "https://claude.ai/"
     }
   ],
@@ -68,6 +82,102 @@
       "url": "https://commons.wikimedia.org/wiki/File:Westfalenstadion_Signal-Iduna-Park_Westtrib%C3%BCne_von-NW_M%C3%A4rz-2013.JPG",
       "author": "Matthias Nonnenmacher",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Signal iduna park stadium dortmund 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Signal_iduna_park_stadium_dortmund_1.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Signal iduna park stadium dortmund 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Signal_iduna_park_stadium_dortmund_3.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Signal iduna park stadium dortmund 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Signal_iduna_park_stadium_dortmund_4.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Signal iduna park stadium dortmund 7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Signal_iduna_park_stadium_dortmund_7.jpg",
+      "author": "Arne Müseler / www.arne-mueseler.com",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Dortmund Stadion von NE bei Nebel März 2013.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Stadion_von_NE_bei_Nebel_M%C3%A4rz_2013.JPG",
+      "author": "Matthias Nonnenmacher",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Sip nachts.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Sip_nachts.JPG",
+      "author": "Chin tin tin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Borusseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Borusseum.jpg",
+      "author": "Tbachner",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westfalenstadion - Südeingang - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenstadion_-_S%C3%BCdeingang_-_panoramio.jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westfalenstadion - Südeingang - panoramio (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfalenstadion_-_S%C3%BCdeingang_-_panoramio_(3).jpg",
+      "author": "Helfmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Signal Iduna Park 2013 by-RaBoe 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Signal_Iduna_Park_2013_by-RaBoe_01.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Signal Iduna Park 2013 by-RaBoe 10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Signal_Iduna_Park_2013_by-RaBoe_10.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Signal Iduna Park 2013 by-RaBoe 68.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Signal_Iduna_Park_2013_by-RaBoe_68.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Leeres Westfalenstadion.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leeres_Westfalenstadion.jpg",
+      "author": "Tbachner",
+      "license": "Public domain"
+    },
+    {
+      "title": "Dortmund Signal Iduna Park 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Signal_Iduna_Park_1.jpg",
+      "author": "Валерий Дед",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dortmund Signal Iduna Park 5.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Signal_Iduna_Park_5.jpg",
+      "author": "Валерий Дед",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
     }
   ],
   "file": "models/dortmund-signal-iduna-park.glb",

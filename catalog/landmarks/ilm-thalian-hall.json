@@ -1,0 +1,15 @@
+{
+  "id": "ilm-thalian-hall",
+  "name": "Thalian Hall and City Hall",
+  "model": "ilm-thalian-hall",
+  "place": "wilmington-area",
+  "lng": -77.9456536,
+  "lat": 34.2371362,
+  "bearing": 354.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q20679849",
+  "replaces": [
+    "way/747395001"
+  ]
+}

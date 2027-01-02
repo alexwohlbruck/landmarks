@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-parlament",
+  "name": "Parlament de les Illes Balears",
+  "model": "mallorca-parlament",
+  "place": "palma",
+  "lng": 2.648091,
+  "lat": 39.56891,
+  "bearing": 339.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/134795788"
+  ],
+  "wikidata": "Q62618853"
+}

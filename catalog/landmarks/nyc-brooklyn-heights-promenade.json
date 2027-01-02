@@ -1,0 +1,16 @@
+{
+  "id": "nyc-brooklyn-heights-promenade",
+  "name": "Brooklyn Heights Promenade",
+  "model": "nyc-brooklyn-heights-promenade",
+  "lng": -73.9972359,
+  "lat": 40.6976839,
+  "bearing": 20,
+  "elevation": -6.01,
+  "minzoom": 14,
+  "wikidata": "Q15205111",
+  "replaces": [
+    "way/230757260",
+    "way/1257037959"
+  ],
+  "place": "new-york-area"
+}

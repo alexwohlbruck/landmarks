@@ -58,7 +58,7 @@
  *   the addition's stairs.
  */
 import { Part, writeGlb, type V3 } from './mesh'
-import { PALETTE, finish, type Swatch } from './palette'
+import { PALETTE, finish, materialLimit, type Swatch } from './palette'
 
 // ================================================================ helpers
 // Shared by my Tacoma/Olympia models (union station, museum of glass,
@@ -232,7 +232,7 @@ export function disc(part: Part, cx: number, cy: number, r: number, z: number, s
 }
 export function finishGlb(name: string, parts: { part: Part; material: Swatch }[], extras: Record<string, unknown>, maxTri = 5000) {
   const live = parts.filter((p) => p.part.triangles)
-  if (live.length > 6) throw new Error(`Too many materials: ${live.length}`)
+  if (live.length > materialLimit(live.map((p) => p.material.name))) throw new Error(`Too many materials: ${live.length}`)
   const triangles = live.reduce((n, { part }) => n + part.triangles, 0)
   if (triangles > maxTri) throw new Error(`Triangle budget exceeded: ${triangles}`)
   const glb = writeGlb(name, live, { license: 'CC0-1.0', elevation: 0, frame: 'Y up, -Z north, +X east, metres; origin at the anchor on the ground', ...extras })

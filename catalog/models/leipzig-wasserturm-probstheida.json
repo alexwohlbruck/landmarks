@@ -1,0 +1,78 @@
+{
+  "id": "leipzig-wasserturm-probstheida",
+  "file": "models/leipzig-wasserturm-probstheida.glb",
+  "source": "generators/leipzig-wasserturm-probstheida.ts",
+  "detail": "models/leipzig-wasserturm-probstheida.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "brick",
+    "industrial"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wasserturm Probstheida",
+      "url": "http://www.wasserturm-leipzig.de/html/probstheida.htm"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Historický vodojem v Lipsku",
+      "url": "https://commons.wikimedia.org/wiki/File:Historick%C3%BD_vodojem_v_Lipsku.jpg",
+      "author": "Ladislav Boháč",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wasserturm Leipzig-Probstheida, 5",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Leipzig-Probstheida,_5.jpeg",
+      "author": "Aisano",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Wasserturm Leipzig-Probstheida, 7",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Leipzig-Probstheida,_7.jpeg",
+      "author": "Aisano",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Probstheida Wasserturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Probstheida_Wasserturm.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "LE-Stoetteritz Wasserturm Probstheida",
+      "url": "https://commons.wikimedia.org/wiki/File:LE-Stoetteritz_Wasserturm_Probstheida.jpg",
+      "author": "Radler59",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Wasserturm Leipzig-Probstheida - 2019-05-15 14-07-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Wasserturm_Leipzig-Probstheida_-_2019-05-15_14-07-02.jpg",
+      "author": "Radosław Drożdżewski",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

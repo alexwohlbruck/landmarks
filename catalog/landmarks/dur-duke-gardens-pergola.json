@@ -1,0 +1,12 @@
+{
+  "id": "dur-duke-gardens-pergola",
+  "name": "Cindy Brodhead Pergola, Duke Gardens",
+  "model": "dur-duke-gardens-pergola",
+  "place": "durham-area",
+  "lng": -78.934448,
+  "lat": 36.001132,
+  "bearing": 297,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": []
+}

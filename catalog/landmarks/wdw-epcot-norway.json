@@ -1,0 +1,14 @@
+{
+  "id": "wdw-epcot-norway",
+  "name": "Stave Church (Norway, EPCOT)",
+  "model": "wdw-epcot-norway",
+  "lng": -81.5470424,
+  "lat": 28.3706388,
+  "bearing": 315,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/199705813"
+  ],
+  "place": "walt-disney-world"
+}

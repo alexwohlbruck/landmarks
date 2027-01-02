@@ -1,0 +1,117 @@
+{
+  "id": "cologne-hahnentorburg",
+  "file": "models/cologne-hahnentorburg.glb",
+  "detail": "models/cologne-hahnentorburg.detail.glb",
+  "detailZoom": 16,
+  "source": "generators/cologne-hahnentorburg.ts",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "fortification",
+    "medieval",
+    "city-wall"
+  ],
+  "description": "The western gate of Köln's medieval city wall on Rudolfplatz: two half-round towers of basalt and tuff with battlements towards the field, an eagle shield over the pointed gateway, and on the town side a crenellated block with a round arch, a stair turret and modern glazed additions.",
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 28",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882%2C_Blatt_28.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 29",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882%2C_Blatt_29.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cölner Thorburgen und Befestigungen 1180 - 1882, Blatt 30",
+      "url": "https://commons.wikimedia.org/wiki/File:C%C3%B6lner_Thorburgen_und_Befestigungen_1180_-_1882%2C_Blatt_30.jpg",
+      "author": "Architecten- und Ingenieur-Verein für Niederrhein und Westfalen",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hahnentorburg Köln - 2007",
+      "url": "https://commons.wikimedia.org/wiki/File:Hahnentorburg_K%C3%B6ln_-_2007.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hahnentorburg nach Abriss Verbindungsbrücke-1519",
+      "url": "https://commons.wikimedia.org/wiki/File:Hahnentorburg_nach_Abriss_Verbindungsbr%C3%BCcke-1519.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hahnentorburg nach Abriss Verbindungsbrücke-1522",
+      "url": "https://commons.wikimedia.org/wiki/File:Hahnentorburg_nach_Abriss_Verbindungsbr%C3%BCcke-1522.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hahnentorburg nach Abriss Verbindungsbrücke-1523",
+      "url": "https://commons.wikimedia.org/wiki/File:Hahnentorburg_nach_Abriss_Verbindungsbr%C3%BCcke-1523.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rudolfplatz und Hahnentorburg - Rückseite-9708",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolfplatz_und_Hahnentorburg_-_R%C3%BCckseite-9708.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Hahnentorburg Ostseite, Köln-7178",
+      "url": "https://commons.wikimedia.org/wiki/File:Hahnentorburg_Ostseite%2C_K%C3%B6ln-7178.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hahnentorburg Köln - Ostseite (3309-11)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hahnentorburg_K%C3%B6ln_-_Ostseite_%283309-11%29.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hahnentorburg Köln - Wappen",
+      "url": "https://commons.wikimedia.org/wiki/File:Hahnentorburg_K%C3%B6ln_-_Wappen.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Hahnentorburg-",
+      "url": "https://commons.wikimedia.org/wiki/File:Hahnentorburg-.jpg",
+      "author": "Yair-haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rudolfplatz Weihnachtsmarkt 2014 Hahnentorburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rudolfplatz_Weihnachtsmarkt_2014_Hahnentorburg.jpg",
+      "author": "Geolina163",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Geobasis NRW: DOM/DGM, DOP, LoD2",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ]
+}

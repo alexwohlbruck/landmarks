@@ -1,0 +1,16 @@
+{
+  "id": "dortmund-konzerthaus",
+  "name": "Konzerthaus Dortmund",
+  "model": "dortmund-konzerthaus",
+  "place": "dortmund",
+  "lng": 7.46658,
+  "lat": 51.51623,
+  "bearing": 40.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q895965",
+  "replaces": [
+    "way/1221515757",
+    "way/1221611509"
+  ]
+}

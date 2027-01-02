@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-lavra-trinity-gate-church",
+  "name": "Trinity Gate Church",
+  "model": "kyiv-lavra-trinity-gate-church",
+  "place": "kyiv",
+  "lng": 30.555148,
+  "lat": 50.434705,
+  "bearing": 335,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2660193",
+  "replaces": [
+    "way/81247718"
+  ]
+}

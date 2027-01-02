@@ -1,0 +1,102 @@
+{
+  "id": "sylt-bahnhof-westerland",
+  "file": "models/sylt-bahnhof-westerland.glb",
+  "source": "generators/sylt-bahnhof-westerland.ts",
+  "detail": "models/sylt-bahnhof-westerland.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "railway-station",
+    "brick",
+    "clock"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Friedrich Georg Arnold",
+      "kind": "person",
+      "role": "architect of the station (1927)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Bahnhof Westerland.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Westerland.jpg",
+      "author": "Helmlechner",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Bahnhof Westerland (Sylt).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Westerland_%28Sylt%29.jpg",
+      "author": "Wilhelm II. Hohenzollern",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bahnhof Westerland (Sylt) 1903021238.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Westerland_%28Sylt%29_1903021238.jpg",
+      "author": "Clic",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bahnhof Westerland (Sylt) 1903021241.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bahnhof_Westerland_%28Sylt%29_1903021241.jpg",
+      "author": "Clic",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Westerland (Sylt) Railway station 3318652.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_%28Sylt%29_Railway_station_3318652.jpg",
+      "author": "hpgruesen on Pixabay",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Westerland - Bahnhof (25087617625).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_-_Bahnhof_%2825087617625%29.jpg",
+      "author": "Ingolf from Berlin, Deutschland",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "20150322 xl 3517-Sylt-Westerland-Bahnhof mit Skulptur Reisende im Wind von Bildhauer Martin Wolke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:20150322_xl_3517-Sylt-Westerland-Bahnhof_mit_Skulptur_Reisende_im_Wind_von_Bildhauer_Martin_Wolke.JPG",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "20150322 xl 3523-Sylt-Westerland-Bahnhof mit Skulptur Reisende im Wind von Bildhauer Martin Wolke.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:20150322_xl_3523-Sylt-Westerland-Bahnhof_mit_Skulptur_Reisende_im_Wind_von_Bildhauer_Martin_Wolke.JPG",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Reisende im Wind Martin Wolke Westerland 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reisende_im_Wind_Martin_Wolke_Westerland_01.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Bahnhof Westerland, Denkmaldatenbank Schleswig-Holstein (object 3119)",
+      "url": "https://efi2.schleswig-holstein.de/dish/dish_pdf/dish_pdfgenerate.php?id=3119",
+      "author": "Landesamt für Denkmalpflege Schleswig-Holstein"
+    }
+  ]
+}

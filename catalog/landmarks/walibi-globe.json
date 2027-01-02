@@ -1,0 +1,12 @@
+{
+  "id": "walibi-globe",
+  "name": "Main Street · Globe fountain",
+  "model": "walibi-globe",
+  "lng": 5.7665577,
+  "lat": 52.4390298,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 16,
+  "place": "walibi-holland",
+  "replaces": []
+}

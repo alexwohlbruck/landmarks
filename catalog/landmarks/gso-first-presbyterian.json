@@ -1,0 +1,15 @@
+{
+  "id": "gso-first-presbyterian",
+  "name": "First Presbyterian Church",
+  "model": "gso-first-presbyterian",
+  "place": "greensboro-area",
+  "lng": -79.7905137,
+  "lat": 36.0811548,
+  "bearing": 3.65,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1338976977"
+  ],
+  "wikidata": "Q20639099"
+}
