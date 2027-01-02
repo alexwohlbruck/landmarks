@@ -5,6 +5,7 @@ import { reflectSky } from './metal'
 import { lightPreview, nightGlb } from './night-model'
 import { terrainPatch, withTerrain } from './terrain-patch'
 import { LandmarkMap } from './landmark-map'
+import { readView, writeView } from './last-view'
 import { mapLandmark } from './landmark-tiles'
 import { matchesAsset, mapAssets } from './collection'
 import { renderCredit } from './credits'
@@ -132,8 +133,8 @@ function clearFilters() {
   applyFilters()
 }
 
-function fitAll() {
-  map?.fit(filtered.map(({ anchor: [lng, lat] }) => [lng, lat, lng, lat]), { pitch: filtered.length === 1 ? 60 : 0 })
+function fitAll(seconds?: number) {
+  map?.fit(filtered.map(({ anchor: [lng, lat] }) => [lng, lat, lng, lat]), { pitch: filtered.length === 1 ? 60 : 0, seconds })
 }
 function renderResults() {
   filtered = assets.filter(a => matchesAsset(a, { term: search.value, place: placeSelect.value, type: typeSelect.value, tag: tagSelect.value, source: sourceSelect.value }))
@@ -523,6 +524,8 @@ function layout() {
     browse.prepend(brandBar)
     delete browse.dataset.snap
     delete inspector.dataset.snap
+    // With nothing selected there are no details to show.
+    if (!selected) document.body.classList.add('inspector-closed')
   }
   document.body.style.setProperty('--sheet-visible', `${mobile.matches ? Math.min(sheetVisible(), innerHeight * 0.6) : 0}px`)
   updateMapPadding()
@@ -588,8 +591,7 @@ function draggable(sheet: HTMLElement, handles: string) {
 draggable(browse, '.sheet-grip, .results-bar, .brand-bar')
 draggable(inspector, '.sheet-grip, .inspector-head')
 function assetFromUrl() {
-  return assets.find(a => a.id === urlSelection().id) ??
-    assets.find(a => a.id === 'empire-state-building') ?? assets[0]
+  return assets.find(a => a.id === urlSelection().id)
 }
 window.addEventListener('hashchange', () => {
   const asset = assetFromUrl()
@@ -607,6 +609,15 @@ async function getJSON(url: string) {
   if (!response.ok) throw new Error(`Dataset request failed (${response.status})`)
   return response.json()
 }
+/** Remember where the map is, for the next visit. */
+let viewTimer: ReturnType<typeof setTimeout> | undefined
+let unsavedView: string | undefined
+function saveView() {
+  clearTimeout(viewTimer)
+  if (unsavedView) saveSetting('landmarks-view', unsavedView)
+  unsavedView = undefined
+}
+window.addEventListener('pagehide', saveView)
 async function init() {
   const local = async () => {
     const pointer = await getJSON(assetUrl('api/v1/latest.json'))
@@ -619,17 +630,23 @@ async function init() {
   $('collection-status').textContent = sources.some(r => r.status === 'rejected') ? 'One collection could not load. Refresh to retry.' : ''
   fillFilters()
   renderResults()
-  const linked = !!location.hash
   layout()
-  selectAsset(assetFromUrl(), false, urlSelection().revision)
-  if (mobile.matches && !linked) showSheet(browse, 'peek')
+  const linked = assetFromUrl()
+  if (linked) selectAsset(linked, false, urlSelection().revision)
+  else if (mobile.matches) showSheet(browse, 'peek')
+  const lastView = readView(stored('landmarks-view'))
   map = new LandmarkMap($('map'), {
-    landmarks: mapCollection(), center: selected!.anchor, dark, points: true,
+    landmarks: mapCollection(), center: linked?.anchor ?? [0, 0], dark, points: true,
     onSelect: id => {
       const a = assets.find(a => a.id === id)
       if (!a) return
       selectAsset(a)
       document.querySelector<HTMLButtonElement>(`.result[data-id="${a.id}"]`)?.scrollIntoView({ block: 'nearest' })
+    },
+    onMove: camera => {
+      unsavedView = writeView(camera)
+      clearTimeout(viewTimer)
+      viewTimer = setTimeout(saveView, 400)
     },
     onStatus: (text, error) => {
       if (error) $('map-status').title = error.message
@@ -638,7 +655,10 @@ async function init() {
   })
   updateMapPadding()
   updatePoints()
-  map.focus(selected!.id)
+  // A link's landmark, or else where the map was last time, or else the world.
+  if (linked) map.focus(linked.id)
+  else if (lastView) map.go(lastView)
+  else fitAll(0)
 }
 init().catch(error => {
   console.error(error)

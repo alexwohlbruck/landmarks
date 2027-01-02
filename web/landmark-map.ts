@@ -42,6 +42,7 @@ export type LandmarkMapOptions = {
   /** Whether landmarks show as points from afar. */
   points?: boolean
   onSelect?: (id: string) => void
+  onMove?: (camera: CameraState) => void
   /** What could not load, or nothing once it has. */
   onStatus: (message: string, error?: Error) => void
 }
@@ -120,7 +121,7 @@ export class LandmarkMap {
 
   private listen(engine: ResselMap) {
     let failed = false
-    engine.on('camera', ({ camera }) => { this.camera = camera; this.turned(camera) })
+    engine.on('camera', ({ camera }) => { this.camera = camera; this.turned(camera); this.options.onMove?.(camera) })
     engine.on('credits', ({ credits }) => this.credit(credits))
     engine.on('error', ({ error }) => { failed = true; console.error(error); this.options.onStatus(OUTAGE, error) })
     engine.on('status', ({ failing }) => {
@@ -187,7 +188,7 @@ export class LandmarkMap {
     this.engine?.camera.setCovered(covered)
   }
 
-  private go(camera: CameraState, seconds?: number) {
+  go(camera: CameraState, seconds?: number) {
     this.camera = camera
     this.framing = undefined
     void this.engine?.camera.fly(camera, reducedMotion() ? { seconds: 0 } : { seconds })
@@ -213,11 +214,18 @@ export class LandmarkMap {
     // Two ends of the world don't fit on one side of the globe: show the side with the most.
     if (east - west > 180) {
       const places = bounds.map(b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]), middle = (k: number) => places.map(p => p[k]).sort((a, b) => a - b)[places.length >> 1]
-      this.go({ center: { lon: middle(0), lat: middle(1) }, zoom: 2, pitch: 0, bearing: 0 }, seconds)
+      this.go({ center: { lon: middle(0), lat: middle(1) }, zoom: this.worldZoom(), pitch: 0, bearing: 0 }, seconds)
       return
     }
     const frame = () => void this.engine?.camera.show({ west, south, east, north }, { margin: 50, pitch, bearing: pitch ? VIEW.bearing : 0, maxZoom, seconds: reducedMotion() ? 0 : seconds })
     if (this.engine) frame(); else this.framing = frame
+  }
+
+  /** The globe whole in the part of the map that nothing covers, and no larger than it needs to be. */
+  private worldZoom() {
+    const { top = 0, bottom = 0, left = 0, right = 0 } = this.covered
+    const free = Math.max(1, Math.min(this.container.clientWidth - left - right, this.container.clientHeight - top - bottom))
+    return Math.max(0, Math.min(2, Math.log2(free * 0.9 * Math.PI / 512)))
   }
 
   /** Select the model under a tap: of several, the one whose foot is lowest on the screen, which is the nearest. */
