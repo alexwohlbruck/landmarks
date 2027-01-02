@@ -1,0 +1,191 @@
+{
+  "id": "mallorca-santa-eulalia",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "gothic",
+    "gothic-revival",
+    "church"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-santa-eulalia.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Joan Sureda i Veri",
+      "kind": "person",
+      "role": "architect of the neo-Gothic west front"
+    }
+  ],
+  "references": [
+    {
+      "title": "Palma Església de Santa Eulàlia fachada 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma_Esgl%C3%A9sia_de_Santa_Eul%C3%A0lia_fachada_2019.jpg",
+      "author": "Adrian Tync",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "150 Església de Santa Eulàlia (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:150_Esgl%C3%A9sia_de_Santa_Eul%C3%A0lia_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "094 Església de Santa Eulàlia (Palma), detall de la façana",
+      "url": "https://commons.wikimedia.org/wiki/File:094_Esgl%C3%A9sia_de_Santa_Eul%C3%A0lia_%28Palma%29%2C_detall_de_la_fa%C3%A7ana.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "146 Pinacle de l'església de Santa Eulàlia, des del c. Campana (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:146_Pinacle_de_l'esgl%C3%A9sia_de_Santa_Eul%C3%A0lia%2C_des_del_c._Campana_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "148 Església de Santa Eulàlia (Palma), portal de llevant, c. Sant Crist",
+      "url": "https://commons.wikimedia.org/wiki/File:148_Esgl%C3%A9sia_de_Santa_Eul%C3%A0lia_%28Palma%29%2C_portal_de_llevant%2C_c._Sant_Crist.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "309 Església de Santa Eulàlia (Palma), detall de la façana de ponent",
+      "url": "https://commons.wikimedia.org/wiki/File:309_Esgl%C3%A9sia_de_Santa_Eul%C3%A0lia_%28Palma%29%2C_detall_de_la_fa%C3%A7ana_de_ponent.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma, Santa Eulàlia, 2013-08 CN-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Santa_Eul%C3%A0lia%2C_2013-08_CN-01.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma, Santa Eulàlia, 2013-08 CN-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Santa_Eul%C3%A0lia%2C_2013-08_CN-02.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma, Santa Eulàlia, 2013-08 CN-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Santa_Eul%C3%A0lia%2C_2013-08_CN-03.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma, Santa Eulàlia, 2013-08 CN-04",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Santa_Eul%C3%A0lia%2C_2013-08_CN-04.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Campanar de Santa Eulàlia",
+      "url": "https://commons.wikimedia.org/wiki/File:Campanar_de_Santa_Eul%C3%A0lia.jpg",
+      "author": "Chixoy",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Església de Santa Eulària de Palma - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_Santa_Eul%C3%A0ria_de_Palma_-_panoramio.jpg",
+      "author": "Николай Максимович",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Kirche in Palma 2019-10-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_in_Palma_2019-10-28.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Santa Eulàlia (Mallorca)",
+      "url": "https://commons.wikimedia.org/wiki/File:Santa_Eul%C3%A0lia_%28Mallorca%29.jpg",
+      "author": "Vicenç Salvador Torres Guerola",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Cort, Palma, Illes Balears, Spain - panoramio (9)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cort%2C_Palma%2C_Illes_Balears%2C_Spain_-_panoramio_%289%29.jpg",
+      "author": "Foto Fitti",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Cort, Palma, Illes Balears, Spain - panoramio (13)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cort%2C_Palma%2C_Illes_Balears%2C_Spain_-_panoramio_%2813%29.jpg",
+      "author": "Foto Fitti",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Cort, Palma, Illes Balears, Spain - panoramio (14)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cort%2C_Palma%2C_Illes_Balears%2C_Spain_-_panoramio_%2814%29.jpg",
+      "author": "Foto Fitti",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Cort, Palma, Illes Balears, Spain - panoramio (61)",
+      "url": "https://commons.wikimedia.org/wiki/File:Cort%2C_Palma%2C_Illes_Balears%2C_Spain_-_panoramio_%2861%29.jpg",
+      "author": "Foto Fitti",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Iglesia de Santa Eulalia -RI-51-0000407-",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Eulalia_-RI-51-0000407-.JPG",
+      "author": "Beaudroit",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Iglesia de Santa Eulalia. Portada lateral",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santa_Eulalia._Portada_lateral.jpg",
+      "author": "José Luis Filpo Cabana",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Portada de la Iglesia de Santa Eulalia, Palma de Mallorca",
+      "url": "https://commons.wikimedia.org/wiki/File:Portada_de_la_Iglesia_de_Santa_Eulalia%2C_Palma_de_Mallorca.jpg",
+      "author": "José Luis Filpo Cabana",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Palma. Església de Santa Eulàlia. Finestral del col·legi dels sabaters",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma._Esgl%C3%A9sia_de_Santa_Eul%C3%A0lia._Finestral_del_col%C2%B7legi_dels_sabaters.jpg",
+      "author": "Joan Gené",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Cadastre, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Església de Santa Eulàlia, Palma de Mallorca (Nomads Travel Guide)",
+      "url": "https://www.nomads-travel-guide.com/places/esglesia-de-santa-eulalia-church-of-santa-eulalia-palma-de-mallorca"
+    }
+  ],
+  "file": "models/mallorca-santa-eulalia.glb",
+  "source": "generators/mallorca-santa-eulalia.ts"
+}

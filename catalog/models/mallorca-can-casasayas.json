@@ -1,0 +1,137 @@
+{
+  "id": "mallorca-can-casasayas",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "modernisme",
+    "art-nouveau",
+    "residential",
+    "house"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-can-casasayas.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Francesc Roca i Simó",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://ca.wikipedia.org/wiki/Francesc_Roca_i_Sim%C3%B3"
+    },
+    {
+      "name": "Guillem Reynés i Font",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://ca.wikipedia.org/wiki/Guillem_Reyn%C3%A9s_i_Font"
+    }
+  ],
+  "references": [
+    {
+      "title": "257 Cases Casasayas, plaça del Mercat 13-14 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:257_Cases_Casasayas%2C_pla%C3%A7a_del_Mercat_13-14_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "244 Cases Casasayas, plaça del Mercat 13-14 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:244_Cases_Casasayas%2C_pla%C3%A7a_del_Mercat_13-14_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "248 Cases Casasayas, plaça del Mercat 13-14 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:248_Cases_Casasayas%2C_pla%C3%A7a_del_Mercat_13-14_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "249 Cases Casasayas, plaça del Mercat 13-14 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:249_Cases_Casasayas%2C_pla%C3%A7a_del_Mercat_13-14_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "250 Cases Casasayas, plaça del Mercat 13-14 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:250_Cases_Casasayas%2C_pla%C3%A7a_del_Mercat_13-14_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "256 Cases Casasayas, plaça del Mercat 13-14 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:256_Cases_Casasayas%2C_pla%C3%A7a_del_Mercat_13-14_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "251 Cases Casasayas, plaça del Mercat 13-14 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:251_Cases_Casasayas%2C_pla%C3%A7a_del_Mercat_13-14_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "254 Cases Casasayas, pl. del Mercat (Palma), entrada per la costa de Can Santacília",
+      "url": "https://commons.wikimedia.org/wiki/File:254_Cases_Casasayas%2C_pl._del_Mercat_%28Palma%29%2C_entrada_per_la_costa_de_Can_Santac%C3%ADlia.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Plaça del Mercat Palma",
+      "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_del_Mercat_Palma.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Can Casasayas IMG 4342",
+      "url": "https://commons.wikimedia.org/wiki/File:Can_Casasayas_IMG_4342.JPG",
+      "author": "Anatoliy Smaga",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Edificis Casasayas - 2011 - 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Edificis_Casasayas_-_2011_-_02.jpg",
+      "author": "Alainbs",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Downtown Facade - Palma de Mallorca - Mallorca - Spain - 01 (14295345248)",
+      "url": "https://commons.wikimedia.org/wiki/File:Downtown_Facade_-_Palma_de_Mallorca_-_Mallorca_-_Spain_-_01_%2814295345248%29.jpg",
+      "author": "Adam Jones",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Cadastre 0004001DD7800C, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Can Casasayas (Viquipèdia)",
+      "url": "https://ca.wikipedia.org/wiki/Can_Casasayas"
+    },
+    {
+      "title": "Francesc Roca i Simó (Viquipèdia)",
+      "url": "https://ca.wikipedia.org/wiki/Francesc_Roca_i_Sim%C3%B3"
+    }
+  ],
+  "file": "models/mallorca-can-casasayas.glb",
+  "source": "generators/mallorca-can-casasayas.ts"
+}

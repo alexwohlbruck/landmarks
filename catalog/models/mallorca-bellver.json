@@ -1,0 +1,206 @@
+{
+  "id": "mallorca-bellver",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "gothic",
+    "castle",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-bellver.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Pere Salvà",
+      "kind": "person",
+      "role": "master of works of the castle, about 1309"
+    }
+  ],
+  "references": [
+    {
+      "title": "001 Castell de Bellver (Palma), des del sud",
+      "url": "https://commons.wikimedia.org/wiki/File:001_Castell_de_Bellver_(Palma),_des_del_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "005 Castell de Bellver (Palma), torre sud, o torre de la Reina",
+      "url": "https://commons.wikimedia.org/wiki/File:005_Castell_de_Bellver_(Palma),_torre_sud,_o_torre_de_la_Reina.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "006 Castell de Bellver (Palma), torre oest i talaia",
+      "url": "https://commons.wikimedia.org/wiki/File:006_Castell_de_Bellver_(Palma),_torre_oest_i_talaia.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "008 Castell de Bellver (Palma), accés al recinte per l'est",
+      "url": "https://commons.wikimedia.org/wiki/File:008_Castell_de_Bellver_(Palma),_acc%C3%A9s_al_recinte_per_l%27est.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "011 Castell de Bellver (Palma), torre est, al fons la torre mestra",
+      "url": "https://commons.wikimedia.org/wiki/File:011_Castell_de_Bellver_(Palma),_torre_est,_al_fons_la_torre_mestra.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "014 Castell de Bellver (Palma), torre est i talaia",
+      "url": "https://commons.wikimedia.org/wiki/File:014_Castell_de_Bellver_(Palma),_torre_est_i_talaia.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "016 Castell de Bellver (Palma), portal major i torre oest, des del revellí",
+      "url": "https://commons.wikimedia.org/wiki/File:016_Castell_de_Bellver_(Palma),_portal_major_i_torre_oest,_des_del_revell%C3%AD.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "017 Castell de Bellver (Palma), pont d'accés a la torre mestra",
+      "url": "https://commons.wikimedia.org/wiki/File:017_Castell_de_Bellver_(Palma),_pont_d%27acc%C3%A9s_a_la_torre_mestra.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "026 Castell de Bellver (Palma), barbacana, torre oest i talaia, des del revellí",
+      "url": "https://commons.wikimedia.org/wiki/File:026_Castell_de_Bellver_(Palma),_barbacana,_torre_oest_i_talaia,_des_del_revell%C3%AD.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "063 Castell de Bellver (Palma), pati d'armes i torre mestra, des de la galeria superior",
+      "url": "https://commons.wikimedia.org/wiki/File:063_Castell_de_Bellver_(Palma),_pati_d%27armes_i_torre_mestra,_des_de_la_galeria_superior.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "118 Castell de Bellver (Palma), terrassa, al fons la torre mestra",
+      "url": "https://commons.wikimedia.org/wiki/File:118_Castell_de_Bellver_(Palma),_terrassa,_al_fons_la_torre_mestra.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "120 Castell de Bellver (Palma), el pati d'armes i la torre mestra des de la terrassa",
+      "url": "https://commons.wikimedia.org/wiki/File:120_Castell_de_Bellver_(Palma),_el_pati_d%27armes_i_la_torre_mestra_des_de_la_terrassa.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "136 Castell de Bellver (Palma), fossat, al fons el pont del portal major",
+      "url": "https://commons.wikimedia.org/wiki/File:136_Castell_de_Bellver_(Palma),_fossat,_al_fons_el_pont_del_portal_major.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "138 Castell de Bellver (Palma), pont del portal de la Reina, al fons torre oest i barbacana",
+      "url": "https://commons.wikimedia.org/wiki/File:138_Castell_de_Bellver_(Palma),_pont_del_portal_de_la_Reina,_al_fons_torre_oest_i_barbacana.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "139 Castell de Bellver (Palma), talaia sud-oest i finestra geminada",
+      "url": "https://commons.wikimedia.org/wiki/File:139_Castell_de_Bellver_(Palma),_talaia_sud-oest_i_finestra_geminada.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Castillo de Bellver (Palma de Mallorca) -- 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Bellver_(Palma_de_Mallorca)_--_07.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Castillo de Bellver (Palma de Mallorca) -- 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Bellver_(Palma_de_Mallorca)_--_12.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Castillo de Bellver (Palma de Mallorca) -- 16",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Bellver_(Palma_de_Mallorca)_--_16.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Castillo de Bellver (Palma de Mallorca) -- 19",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Bellver_(Palma_de_Mallorca)_--_19.jpg",
+      "author": "Fernando Domínguez Cerejido",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Bellver Castle Palma de Mallorca Keep 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Bellver_Castle_Palma_de_Mallorca_Keep_2.jpg",
+      "author": "Wolfgang Moroder",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Castillo de Bellver (Palma de Mallorca)",
+      "url": "https://commons.wikimedia.org/wiki/File:Castillo_de_Bellver_(Palma_de_Mallorca).jpg",
+      "author": "Luis Alfonso Escudero",
+      "license": "CC-BY-SA-3.0-ES"
+    },
+    {
+      "title": "DIMG 2878 (3966375153)",
+      "url": "https://commons.wikimedia.org/wiki/File:DIMG_2878_(3966375153).jpg",
+      "author": "Bengt Nyman",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Castell Bellver 2022 WLM 60",
+      "url": "https://commons.wikimedia.org/wiki/File:Castell_Bellver_2022_WLM_60.jpg",
+      "author": "MiguelAlanCS",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Planta castell bellver",
+      "url": "https://commons.wikimedia.org/wiki/File:Planta_castell_bellver.jpg",
+      "author": "Antoni I. Alomar",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Bellver-seccio-exterior",
+      "url": "https://commons.wikimedia.org/wiki/File:Bellver-seccio-exterior.jpg",
+      "author": "Unknown",
+      "license": "Public domain"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Castell de Bellver, Viquipèdia (master of works)",
+      "url": "https://ca.wikipedia.org/wiki/Castell_de_Bellver",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/mallorca-bellver.glb",
+  "source": "generators/mallorca-bellver.ts"
+}

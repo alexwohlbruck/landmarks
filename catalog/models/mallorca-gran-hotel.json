@@ -1,0 +1,202 @@
+{
+  "id": "mallorca-gran-hotel",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "modernisme",
+    "art-nouveau",
+    "hotel",
+    "museum",
+    "cultural-center"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-gran-hotel.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Lluís Domènech i Montaner",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://ca.wikipedia.org/wiki/Llu%C3%ADs_Dom%C3%A8nech_i_Montaner"
+    },
+    {
+      "name": "Alfons Juyol i Bachs",
+      "kind": "person",
+      "role": "sculptor of the stone carving",
+      "url": "https://ca.wikipedia.org/wiki/Alfons_Juyol_i_Bachs"
+    }
+  ],
+  "references": [
+    {
+      "title": "098 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:098_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "106 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), façana sud",
+      "url": "https://commons.wikimedia.org/wiki/File:106_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_fa%C3%A7ana_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "099 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), angle sud-oest",
+      "url": "https://commons.wikimedia.org/wiki/File:099_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_angle_sud-oest.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "100 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), tribuna cantonera",
+      "url": "https://commons.wikimedia.org/wiki/File:100_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_tribuna_cantonera.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "101 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), escut",
+      "url": "https://commons.wikimedia.org/wiki/File:101_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_escut.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "102 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), façana oest, detall",
+      "url": "https://commons.wikimedia.org/wiki/File:102_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_fa%C3%A7ana_oest%2C_detall.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "103 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), tribuna cantonera",
+      "url": "https://commons.wikimedia.org/wiki/File:103_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_tribuna_cantonera.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "105 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), tribuna de la façana sud",
+      "url": "https://commons.wikimedia.org/wiki/File:105_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_tribuna_de_la_fa%C3%A7ana_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "107 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), façana sud, detall",
+      "url": "https://commons.wikimedia.org/wiki/File:107_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_fa%C3%A7ana_sud%2C_detall.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "182 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma), façana sud",
+      "url": "https://commons.wikimedia.org/wiki/File:182_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29%2C_fa%C3%A7ana_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "185 CaixaForum Palma, antic Grand Hotel, pl. Weyler 3 (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:185_CaixaForum_Palma%2C_antic_Grand_Hotel%2C_pl._Weyler_3_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma, Gran Hotel, 2013-08 CN-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Gran_Hotel%2C_2013-08_CN-01.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma, Gran Hotel, 2013-08 CN-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Gran_Hotel%2C_2013-08_CN-02.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma, Gran Hotel, 2013-08 CN-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Gran_Hotel%2C_2013-08_CN-03.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma, Gran Hotel, 2013-08 CN-04",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Gran_Hotel%2C_2013-08_CN-04.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Palma, Gran Hotel, 2013-08 CN-05",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma%2C_Gran_Hotel%2C_2013-08_CN-05.jpg",
+      "author": "kaʁstn Disk/Cat",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "PALMA de MALLORCA, AB-108",
+      "url": "https://commons.wikimedia.org/wiki/File:PALMA_de_MALLORCA%2C_AB-108.jpg",
+      "author": "Antekbojar",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "PALMA de MALLORCA, AB-142",
+      "url": "https://commons.wikimedia.org/wiki/File:PALMA_de_MALLORCA%2C_AB-142.jpg",
+      "author": "Antekbojar",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Caixa Forum Palma 2019-10-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Caixa_Forum_Palma_2019-10-28.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Caixa Forum Palma 2019-10-28 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Caixa_Forum_Palma_2019-10-28_2.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Façana del Gran Hotel de Mallorca (AFCEC VIDAL DV 011-00517)",
+      "url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_del_Gran_Hotel_de_Mallorca_%28AFCEC_VIDAL_DV_011-00517%29.jpeg",
+      "author": "Vidal",
+      "license": "PD"
+    },
+    {
+      "title": "Cadastre 0005512DD7800E, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Lluís Domènech i Montaner (Viquipèdia)",
+      "url": "https://ca.wikipedia.org/wiki/Llu%C3%ADs_Dom%C3%A8nech_i_Montaner"
+    },
+    {
+      "title": "Alfons Juyol i Bachs (Viquipèdia)",
+      "url": "https://ca.wikipedia.org/wiki/Alfons_Juyol_i_Bachs"
+    },
+    {
+      "title": "Gran Hotel, Palma de Mallorca (Wikipedia)",
+      "url": "https://es.wikipedia.org/wiki/Gran_Hotel_(Palma_de_Mallorca)"
+    }
+  ],
+  "file": "models/mallorca-gran-hotel.glb",
+  "source": "generators/mallorca-gran-hotel.ts"
+}

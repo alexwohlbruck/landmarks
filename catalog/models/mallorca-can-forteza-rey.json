@@ -1,0 +1,144 @@
+{
+  "id": "mallorca-can-forteza-rey",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "modernisme",
+    "art-nouveau",
+    "trencadis",
+    "house"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-can-forteza-rey.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Lluís Forteza-Rey",
+      "kind": "person",
+      "role": "designer of the facade"
+    }
+  ],
+  "references": [
+    {
+      "title": "Palma de Mallorca Can Forteza Rey-3943",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma_de_Mallorca_Can_Forteza_Rey-3943.jpg",
+      "author": "Isiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "117 Can Forteza-Rey, c. Monges 2 (Palma), façana pl. Marquès del Palmer",
+      "url": "https://commons.wikimedia.org/wiki/File:117_Can_Forteza-Rey%2C_c._Monges_2_%28Palma%29%2C_fa%C3%A7ana_pl._Marqu%C3%A8s_del_Palmer.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "118 Can Forteza-Rey, c. Monges 2 (Palma), façana pl. Marquès del Palmer, tribuna",
+      "url": "https://commons.wikimedia.org/wiki/File:118_Can_Forteza-Rey%2C_c._Monges_2_%28Palma%29%2C_fa%C3%A7ana_pl._Marqu%C3%A8s_del_Palmer%2C_tribuna.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "119 Can Forteza-Rey, c. Monges 2 (Palma), façana pl. Marquès del Palmer, balconada",
+      "url": "https://commons.wikimedia.org/wiki/File:119_Can_Forteza-Rey%2C_c._Monges_2_%28Palma%29%2C_fa%C3%A7ana_pl._Marqu%C3%A8s_del_Palmer%2C_balconada.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "122 Can Forteza-Rey, c. Monges 2 (Palma), façana pl. Marquès del Palmer, balcó",
+      "url": "https://commons.wikimedia.org/wiki/File:122_Can_Forteza-Rey%2C_c._Monges_2_%28Palma%29%2C_fa%C3%A7ana_pl._Marqu%C3%A8s_del_Palmer%2C_balc%C3%B3.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "123 Can Forteza-Rey, c. Monges 2 (Palma), tribuna cantonera, detall",
+      "url": "https://commons.wikimedia.org/wiki/File:123_Can_Forteza-Rey%2C_c._Monges_2_%28Palma%29%2C_tribuna_cantonera%2C_detall.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "162 Can Forteza-Rey, c. Monges 2 (Palma), antiga farmàcia dels baixos",
+      "url": "https://commons.wikimedia.org/wiki/File:162_Can_Forteza-Rey%2C_c._Monges_2_%28Palma%29%2C_antiga_farm%C3%A0cia_dels_baixos.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Can Forteza Rey 01 by Line1",
+      "url": "https://commons.wikimedia.org/wiki/File:Can_Forteza_Rey_01_by_Line1.JPG",
+      "author": "Liné1",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Can Forteza Rey 02 by Line1",
+      "url": "https://commons.wikimedia.org/wiki/File:Can_Forteza_Rey_02_by_Line1.JPG",
+      "author": "Liné1",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Can Forteza Rey Details 02 by Line1",
+      "url": "https://commons.wikimedia.org/wiki/File:Can_Forteza_Rey_Details_02_by_Line1.JPG",
+      "author": "Liné1",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Can Forteza Rey 2022 WLM 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Can_Forteza_Rey_2022_WLM_03.jpg",
+      "author": "MiguelAlanCS",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Mallorca 8363",
+      "url": "https://commons.wikimedia.org/wiki/File:Mallorca_8363.jpg",
+      "author": "T meltzer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Mallorca 4995",
+      "url": "https://commons.wikimedia.org/wiki/File:Mallorca_4995.jpg",
+      "author": "T meltzer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Can Forteza Rey 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Can_Forteza_Rey_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Casa Forteza Rey (Palma) - 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Casa_Forteza_Rey_%28Palma%29_-_3.jpg",
+      "author": "MARIA ROSA FERRE",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Cadastre 0004020DD7800C, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Can Forteza Rey (Visit Palma)",
+      "url": "https://visitpalma.com/es/dir/can-forteza-rey/"
+    }
+  ],
+  "file": "models/mallorca-can-forteza-rey.glb",
+  "source": "generators/mallorca-can-forteza-rey.ts"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "mallorca-sant-francesc",
+  "name": "Basílica de Sant Francesc",
+  "model": "mallorca-sant-francesc",
+  "place": "palma",
+  "lng": 2.65306,
+  "lat": 39.56889,
+  "bearing": -40.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/962195378",
+    "way/962195377"
+  ],
+  "wikidata": "Q355575"
+}

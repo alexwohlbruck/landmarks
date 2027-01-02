@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-consolat-de-mar",
+  "name": "Consolat de Mar",
+  "model": "mallorca-consolat-de-mar",
+  "place": "palma",
+  "lng": 2.643707,
+  "lat": 39.568786,
+  "bearing": 44,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/72851662"
+  ],
+  "wikidata": "Q8462260"
+}
