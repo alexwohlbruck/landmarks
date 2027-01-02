@@ -1,0 +1,17 @@
+{
+  "name": "walibi-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun serve.js",
+    "check": "bun serve.js --check"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "6.0.2",
+    "lucide": "0.562.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}
