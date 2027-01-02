@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-opera-house",
+  "name": "National Opera of Ukraine",
+  "model": "kyiv-opera-house",
+  "place": "kyiv",
+  "lng": 30.512632,
+  "lat": 50.446678,
+  "bearing": 284.8,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q195957",
+  "replaces": [
+    "way/27830097"
+  ]
+}

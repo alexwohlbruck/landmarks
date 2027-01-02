@@ -1,0 +1,153 @@
+{
+  "id": "dortmund-reinoldikirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "tower"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Dortmund's Protestant city church, a 13th-century nave and transept with a tall Late Gothic choir and a massive west tower under a copper-clad baroque-style hood, rebuilt after the war by 1956.",
+  "detail": "models/dortmund-reinoldikirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Reinoldikirche von oben.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche_von_oben.jpg",
+      "author": "Matrixplay at German Wikipedia",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Dortmund Reinoldikirche Kirchturm 2018.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Reinoldikirche_Kirchturm_2018.jpg",
+      "author": "Unukorno",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DO Reinoldikirche Turm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO_Reinoldikirche_Turm.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_4.jpg",
+      "author": "kallerna",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "IMG 1944-retusche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_1944-retusche.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Reinoldikirche.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche.jpg",
+      "author": "Riessdo",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dortmunder Kirchen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmunder_Kirchen.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund1reinoldikierch1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund1reinoldikierch1.jpg",
+      "author": "JimHawk",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund, Altstadt - St. Reinoldi 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Altstadt_-_St._Reinoldi_02.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Reinoldikirche 2013 - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche_2013_-_panoramio.jpg",
+      "author": "Валерий Дед",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Reinoldikirche2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche2.jpg",
+      "author": "Rhein-Main-erleben.de - Artikel Dortmund",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Reinoldikirche-Chor-IMG 1949.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche-Chor-IMG_1949.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Reinoldikirche Dortmund 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche_Dortmund_02.jpg",
+      "author": "H.Helmlechner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Reinoldikirche Dortmund 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche_Dortmund_01.jpg",
+      "author": "H.Helmlechner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Reinoldikirche, Dortmund, 09.11.2013 - panoramio (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche,_Dortmund,_09.11.2013_-_panoramio_(4).jpg",
+      "author": "Sebastian “sebrem” B…",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Reinoldiforum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldiforum.jpg",
+      "author": "Ralf Schulte-Ladbeck, Architekt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Reinoldikirche in der Nacht. Церковь св.Райнольди ночью - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche_in_der_Nacht._%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D1%81%D0%B2.%D0%A0%D0%B0%D0%B9%D0%BD%D0%BE%D0%BB%D1%8C%D0%B4%D0%B8_%D0%BD%D0%BE%D1%87%D1%8C%D1%8E_-_panoramio.jpg",
+      "author": "al_len",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "St. Reinold's Church, Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Reinold%27s_Church,_Dortmund.jpg",
+      "author": "Rasulnrasul",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Reinoldikirche-1894-Ludorff-IMG 2392.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Reinoldikirche-1894-Ludorff-IMG_2392.jpg",
+      "author": "Albert Ludorff",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-reinoldikirche.glb",
+  "source": "generators/dortmund-reinoldikirche.ts"
+}

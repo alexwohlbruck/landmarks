@@ -1,0 +1,15 @@
+{
+  "id": "sylt-friesenkapelle",
+  "name": "Friesenkapelle",
+  "model": "sylt-friesenkapelle",
+  "place": "sylt",
+  "lng": 8.3287189,
+  "lat": 54.9397757,
+  "bearing": 17.9,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/201413442"
+  ],
+  "wikidata": "Q54901539"
+}

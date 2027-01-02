@@ -1,0 +1,18 @@
+{
+  "id": "kyiv-pivnichnyi-bridge",
+  "name": "Pivnichnyi Bridge",
+  "model": "kyiv-pivnichnyi-bridge",
+  "place": "kyiv",
+  "lng": 30.53591,
+  "lat": 50.49068,
+  "bearing": 64.66,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q2467654",
+  "replaces": [
+    "way/227851465",
+    "way/1382246764",
+    "way/1382246765",
+    "way/1382246766"
+  ]
+}

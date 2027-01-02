@@ -1,0 +1,109 @@
+{
+  "id": "leipzig-romanushaus",
+  "file": "models/leipzig-romanushaus.glb",
+  "source": "generators/leipzig-romanushaus.ts",
+  "detail": "models/leipzig-romanushaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "baroque"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Gregor Fuchs",
+      "kind": "person",
+      "role": "master builder (1701-1704)",
+      "url": "https://de.wikipedia.org/wiki/Johann_Gregor_Fuchs"
+    }
+  ],
+  "references": [
+    {
+      "title": "Romanushaus Ostseite Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Romanushaus_Ostseite_Leipzig.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Romanushaus Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Romanushaus_Leipzig.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig Romanushaus Nordseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Romanushaus_Nordseite.jpg",
+      "author": "Jungpionier",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Romanushaus in Leipzig (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Romanushaus_in_Leipzig_(1).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Romanushaus in Leipzig (4).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Romanushaus_in_Leipzig_(4).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Brühl - 18Romanushaus 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Br%C3%BChl_-_18Romanushaus_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Brühl + 18Romanushaus + Höfe am Brühl 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Br%C3%BChl_%2B_18Romanushaus_%2B_H%C3%B6fe_am_Br%C3%BChl_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Katharinenstraße - 21 + Brühl + 18Romanushaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Katharinenstra%C3%9Fe_-_21_%2B_Br%C3%BChl_%2B_18Romanushaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Innenhof Romanushaus - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Innenhof_Romanushaus_-_panoramio.jpg",
+      "author": "Appaloosa_LE",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Romanushaus in Leipzig.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Romanushaus_in_Leipzig.JPG",
+      "author": "H.-P.Haack",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Romanushaus, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Romanushaus",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

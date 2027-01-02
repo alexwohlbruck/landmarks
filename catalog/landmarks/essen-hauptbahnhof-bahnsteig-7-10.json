@@ -1,0 +1,14 @@
+{
+  "id": "essen-hauptbahnhof-bahnsteig-7-10",
+  "name": "Essen Hauptbahnhof, Bahnsteigdach Gleis 7–10",
+  "model": "essen-hauptbahnhof-bahnsteig-7-10",
+  "place": "essen",
+  "lng": 7.01415,
+  "lat": 51.451269,
+  "bearing": 353,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/259200333"
+  ]
+}

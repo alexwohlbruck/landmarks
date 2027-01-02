@@ -1,0 +1,105 @@
+{
+  "id": "kiel-leuchtturm-friedrichsort",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "tower",
+    "maritime",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-leuchtturm-friedrichsort.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Faro Friedrichsort, Kiel, Alemania, 2019-08-30, DD 24",
+      "url": "https://commons.wikimedia.org/wiki/File:Faro_Friedrichsort,_Kiel,_Alemania,_2019-08-30,_DD_24.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Faro Friedrichsort, Kiel, Alemania, 2019-08-30, DD 27",
+      "url": "https://commons.wikimedia.org/wiki/File:Faro_Friedrichsort,_Kiel,_Alemania,_2019-08-30,_DD_27.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Faro Friedrichsort, Kiel, Alemania, 2019-08-30, DD 28",
+      "url": "https://commons.wikimedia.org/wiki/File:Faro_Friedrichsort,_Kiel,_Alemania,_2019-08-30,_DD_28.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm Friedrichsortmsu-2023-0I9A-5000-5000",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Friedrichsortmsu-2023-0I9A-5000-5000.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm Friedrichsort Sonnenwende Nacht 2023-msu-2023-0I9A6148-",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Friedrichsort_Sonnenwende_Nacht_2023-msu-2023-0I9A6148-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm Friedrichsort Kiel 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Friedrichsort_Kiel_2022.jpg",
+      "author": "Niels Johannes",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm Friedrichsort (Kiel 50.625)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Friedrichsort_(Kiel_50.625).jpg",
+      "author": "Friedrich Magnussen",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Leuchtturm Friedrichsort von See",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Friedrichsort_von_See.jpg",
+      "author": "Wusel007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Friedrichtsort Leuchtturm2",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedrichtsort_Leuchtturm2.jpg",
+      "author": "Isderion",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Leuchtturm Friedrichsort von Land",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Friedrichsort_von_Land.JPG",
+      "author": "Wusel007",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Leuchtturm Friedrichsort",
+      "url": "https://de.wikipedia.org/wiki/Leuchtturm_Friedrichsort",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-leuchtturm-friedrichsort.glb",
+  "source": "generators/kiel-leuchtturm-friedrichsort.ts"
+}

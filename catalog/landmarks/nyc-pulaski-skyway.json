@@ -1,0 +1,15 @@
+{
+  "id": "nyc-pulaski-skyway",
+  "name": "Pulaski Skyway",
+  "model": "nyc-pulaski-skyway",
+  "lng": -74.094377109,
+  "lat": 40.735137506,
+  "bearing": 83.462,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/988384680"
+  ],
+  "wikidata": "Q452447",
+  "place": "new-york-area"
+}

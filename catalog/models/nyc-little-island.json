@@ -25,6 +25,24 @@
       "role": "procedural modeling",
       "model": "Claude Opus 5.5",
       "url": "https://claude.ai/"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Heatherwick Studio",
+      "kind": "organization",
+      "role": "designer of the park and its pots",
+      "url": "https://heatherwick.com/project/little-island/"
+    },
+    {
+      "name": "MNLA (Mathews Nielsen Landscape Architects)",
+      "kind": "organization",
+      "role": "landscape architect of the park",
+      "url": "https://www.mnlandscape.com/"
     }
   ],
   "references": [
@@ -81,6 +99,30 @@
       "url": "https://commons.wikimedia.org/wiki/File:Little_Island_Amphitheater,_New_York_City,_20231001_1824_1523.jpg",
       "author": "Jakub Hałun",
       "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "24.LittleIsland.NYC.25June2021",
+      "url": "https://www.flickr.com/photos/95413346@N00/51321452404",
+      "author": "Elvert Barnes",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "42.LittleIsland.NYC.25June2021",
+      "url": "https://www.flickr.com/photos/95413346@N00/51321805435",
+      "author": "Elvert Barnes",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "72a.LittleIsland.NYC.25June2021",
+      "url": "https://www.flickr.com/photos/95413346@N00/51321576061",
+      "author": "Elvert Barnes",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "12a.LittleIsland.HRP.NYC.24June2021",
+      "url": "https://www.flickr.com/photos/95413346@N00/51391186969",
+      "author": "Elvert Barnes",
+      "license": "CC BY-SA 2.0"
     }
   ],
   "file": "models/nyc-little-island.glb",

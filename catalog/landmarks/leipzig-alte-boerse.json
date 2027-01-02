@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-alte-boerse",
+  "name": "Alte Handelsbörse",
+  "model": "leipzig-alte-boerse",
+  "place": "leipzig",
+  "lng": 12.375737,
+  "lat": 51.340666,
+  "bearing": 3.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/24606480"
+  ],
+  "wikidata": "Q435606"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "dortmund-konzerthaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "music",
+    "glass",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Concert hall opened in 2002 in the Brückstraße quarter, a black hall with a gently arched roof rising out of a skin of pale green glass over a glazed corner foyer.",
+  "detail": "models/dortmund-konzerthaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund - Konzerthaus Dortmund (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Konzerthaus_Dortmund_(1).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund - Konzerthaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Konzerthaus_Dortmund.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund Konzerthaus02.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Konzerthaus02.JPG",
+      "author": "JosefLehmkuhl",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Konzerthaus Brückstraße Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Br%C3%BCckstra%C3%9Fe_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Konzerthaus Dortmud Detail.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Dortmud_Detail.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Konzerthaus Dortmund (6).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Dortmund_(6).jpg",
+      "author": "Immanuel Giel",
+      "license": "CC0"
+    },
+    {
+      "title": "Konzerthaus Dortmund Außenansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Dortmund_Au%C3%9Fenansicht.jpg",
+      "author": "Daniel Sumesgutner",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Konzerthaus Dortmund Eingang Stubengasse.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Dortmund_Eingang_Stubengasse.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Konzerthaus Dortmund Ticketshop (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Dortmund_Ticketshop_(1).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Konzerthaus Dortmund Ticketshop (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Dortmund_Ticketshop_(2).jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Konzerthaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Konzerthaus Front.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzerthaus_Front.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Rwe tower 025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rwe_tower_025.jpg",
+      "author": "Matrixplay",
+      "license": "Public domain"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-konzerthaus.glb",
+  "source": "generators/dortmund-konzerthaus.ts"
+}

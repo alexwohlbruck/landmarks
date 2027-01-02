@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-llotja",
+  "name": "Sa Llotja",
+  "model": "mallorca-llotja",
+  "place": "palma",
+  "lng": 2.644316,
+  "lat": 39.568372,
+  "bearing": 43.2,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/23282751"
+  ],
+  "wikidata": "Q1866881"
+}

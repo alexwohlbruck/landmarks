@@ -1,0 +1,12 @@
+{
+  "id": "kiel-portalkran",
+  "name": "Portalkran German Naval Yards",
+  "model": "kiel-portalkran",
+  "place": "kiel",
+  "lng": 10.154381,
+  "lat": 54.32097,
+  "bearing": -16,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": []
+}

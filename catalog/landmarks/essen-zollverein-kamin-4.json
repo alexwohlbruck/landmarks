@@ -1,0 +1,14 @@
+{
+  "id": "essen-zollverein-kamin-4",
+  "name": "Kokerei Zollverein, Kamin 4",
+  "model": "essen-zollverein-kamin-81",
+  "place": "essen",
+  "lng": 7.0352047,
+  "lat": 51.4893981,
+  "bearing": 339.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/37208303"
+  ]
+}

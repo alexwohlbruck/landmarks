@@ -1,0 +1,15 @@
+{
+  "id": "sylt-st-nicolai",
+  "name": "St. Nicolai",
+  "model": "sylt-st-nicolai",
+  "place": "sylt",
+  "lng": 8.308081,
+  "lat": 54.90647,
+  "bearing": 357.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/356898124"
+  ],
+  "wikidata": "Q1670310"
+}

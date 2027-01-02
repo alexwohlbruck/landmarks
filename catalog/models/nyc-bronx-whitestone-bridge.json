@@ -1,0 +1,125 @@
+{
+  "id": "nyc-bronx-whitestone-bridge",
+  "file": "models/nyc-bronx-whitestone-bridge.glb",
+  "detail": "models/nyc-bronx-whitestone-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-bronx-whitestone-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    }
+  ],
+  "tags": [
+    "suspension-bridge",
+    "road",
+    "art-deco"
+  ],
+  "references": [
+    {
+      "title": "Bronx-Whitestone Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bronx%E2%80%93Whitestone_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Whitestone Bridge 2007-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Whitestone_Bridge_2007-2.jpg",
+      "author": "Dav5nyc",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Whitestone Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Whitestone_Bridge.jpg",
+      "author": "Daniel Schwen and wife",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "BWBafter copy (13720407785)",
+      "url": "https://commons.wikimedia.org/wiki/File:BWBafter_copy_(13720407785).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "BW1 (13720411995)",
+      "url": "https://commons.wikimedia.org/wiki/File:BW1_(13720411995).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "SOUTH TOWER IN PERSPECTIVE LOOKING SOUTHWEST - Bronx-Whitestone Bridge, Spanning East River between Whitestone",
+      "url": "https://commons.wikimedia.org/wiki/File:SOUTH_TOWER_IN_PERSPECTIVE_LOOKING_SOUTHWEST_-_Bronx-Whitestone_Bridge,_Spanning_East_River_between_Whitestone,_Queens_and_the_Bronx,_Bronx,_Bronx_County,_NY_HAER_NY,3-BRONX,14-9.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "BRONX ANCHORAGE AT NORTH END, LOOKING NORTHWEST - Bronx-Whitestone Bridge, Spanning East River between Whitest",
+      "url": "https://commons.wikimedia.org/wiki/File:BRONX_ANCHORAGE_AT_NORTH_END,_LOOKING_NORTHWEST_-_Bronx-Whitestone_Bridge,_Spanning_East_River_between_Whitestone,_Queens_and_the_Bronx,_Bronx,_Bronx_County,_NY_HAER_NY,3-BRONX,14-11.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "QUEENS TOWER, BRONX-WHITESTONE BRIDGE, NOTE PLATE GIRDER DECK TRUSS AND LATER ADDED WARREN TRUSS IN ADDITION T",
+      "url": "https://commons.wikimedia.org/wiki/File:QUEENS_TOWER,_BRONX-WHITESTONE_BRIDGE,_NOTE_PLATE_GIRDER_DECK_TRUSS_AND_LATER_ADDED_WARREN_TRUSS_IN_ADDITION_TO_DIAGONAL_STAYS_-_Bronx-Whitestone_Bridge,_Spanning_East_River_HAER_NY,3-BRONX,14-10.tif",
+      "author": "Lowe, Jet",
+      "license": "Public domain"
+    },
+    {
+      "title": "BWB Pat Cashin 2008 017 (13720411865)",
+      "url": "https://commons.wikimedia.org/wiki/File:BWB_Pat_Cashin_2008_017_(13720411865).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Under BWB Malba jeh",
+      "url": "https://commons.wikimedia.org/wiki/File:Under_BWB_Malba_jeh.JPG",
+      "author": "Jim.henderson",
+      "license": "Public domain"
+    },
+    {
+      "title": "BWApproach Center Lane (6902287890)",
+      "url": "https://commons.wikimedia.org/wiki/File:BWApproach_Center_Lane_(6902287890).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "LED Lights Installed at Bronx-Whitestone Bridge (26383603684)",
+      "url": "https://commons.wikimedia.org/wiki/File:LED_Lights_Installed_at_Bronx-Whitestone_Bridge_(26383603684).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "LED Lights Installed at Bronx-Whitestone Bridge (26383711714)",
+      "url": "https://commons.wikimedia.org/wiki/File:LED_Lights_Installed_at_Bronx-Whitestone_Bridge_(26383711714).jpg",
+      "author": "Metropolitan Transportation Authority",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

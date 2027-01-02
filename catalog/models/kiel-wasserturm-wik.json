@@ -1,0 +1,99 @@
+{
+  "id": "kiel-wasserturm-wik",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "water-tower",
+    "tower",
+    "brick",
+    "historicism"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Adalbert Kelm",
+      "kind": "person",
+      "role": "architect of the water tower (1904)",
+      "url": "https://de.wikipedia.org/wiki/Adalbert_Kelm"
+    }
+  ],
+  "detail": "models/kiel-wasserturm-wik.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "2017-10-29 - Wasserturm Kiel Wik (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-10-29_-_Wasserturm_Kiel_Wik_(1).jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2017-10-29 - Wasserturm Kiel Wik (2)",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-10-29_-_Wasserturm_Kiel_Wik_(2).jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wasserturm Kiel-Wik-msu-0493",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Kiel-Wik-msu-0493.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wasserturm Wik Kiel msu2017-8650",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Wik_Kiel_msu2017-8650.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Rostocker Straße Wasserturm",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Rostocker_Straße_Wasserturm.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Wasserturm Wik 01 (16741150031)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Wik_01_(16741150031).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Wasserturm Wik 02 (16556257489)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Wik_02_(16556257489).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Wasserturm Wik 03 (16554579348)",
+      "url": "https://commons.wikimedia.org/wiki/File:Wasserturm_Wik_03_(16554579348).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Wasserturm Kiel-Wik",
+      "url": "https://de.wikipedia.org/wiki/Wasserturm_Kiel-Wik",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-wasserturm-wik.glb",
+  "source": "generators/kiel-wasserturm-wik.ts"
+}

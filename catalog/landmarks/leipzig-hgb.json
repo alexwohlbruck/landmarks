@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-hgb",
+  "name": "Hochschule für Grafik und Buchkunst",
+  "model": "leipzig-hgb",
+  "place": "leipzig",
+  "lng": 12.367957,
+  "lat": 51.33319,
+  "bearing": 165.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q315175",
+  "replaces": [
+    "way/44950086"
+  ]
+}

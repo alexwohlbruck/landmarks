@@ -1,0 +1,15 @@
+{
+  "id": "kiel-weisser-riese",
+  "name": "Weißer Riese",
+  "model": "kiel-weisser-riese",
+  "place": "kiel",
+  "lng": 10.05279,
+  "lat": 54.32242,
+  "bearing": 22.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/26149984"
+  ],
+  "wikidata": "Q101229980"
+}

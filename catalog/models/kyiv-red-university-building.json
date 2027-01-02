@@ -1,0 +1,132 @@
+{
+  "id": "kyiv-red-university-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "neoclassical",
+    "portico",
+    "courtyard",
+    "red"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Vikentiy Beretti",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B5%D1%80%D0%B5%D1%82%D1%82%D1%96_%D0%92%D1%96%D0%BA%D0%B5%D0%BD%D1%82%D1%96%D0%B9_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q2075319",
+  "description": "The late neoclassical main building of Kyiv's Taras Shevchenko University, built from 1837 to 1842 round a closed court and painted oxblood red, with an eight-column Ionic portico, black cast-iron capitals and two rotundas facing the botanical garden.",
+  "references": [
+    {
+      "title": "OpenStreetMap relation 31531",
+      "url": "https://www.openstreetmap.org/relation/31531",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Червоний корпус на заході сонця",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%BD%D0%B0_%D0%B7%D0%B0%D1%85%D0%BE%D0%B4%D1%96_%D1%81%D0%BE%D0%BD%D1%86%D1%8F.jpg",
+      "author": "Ryzhkov Oleksandr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Червоний корпус КНУ DSC 7984 Володимирська вул., 60",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%9A%D0%9D%D0%A3_DSC_7984_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%B2%D1%83%D0%BB.%2C_60.jpg",
+      "author": "Posterrr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Університет св. Володимира, вигляд зі сторони ботанічного саду",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%BD%D1%96%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82_%D1%81%D0%B2._%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%B0%2C_%D0%B2%D0%B8%D0%B3%D0%BB%D1%8F%D0%B4_%D0%B7%D1%96_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B8_%D0%B1%D0%BE%D1%82%D0%B0%D0%BD%D1%96%D1%87%D0%BD%D0%BE%D0%B3%D0%BE_%D1%81%D0%B0%D0%B4%D1%83.JPG",
+      "author": "Kiyanka",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "KNU panorama",
+      "url": "https://commons.wikimedia.org/wiki/File:KNU_panorama.jpg",
+      "author": "Аимаина хикари",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Западный и северный фасады Красного корпуса университета",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D1%8B%D0%B9_%D0%B8_%D1%81%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D1%84%D0%B0%D1%81%D0%B0%D0%B4%D1%8B_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%D0%B0_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D0%B0.jpg",
+      "author": "Artemka",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Володимирська вул. 60",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%B2%D1%83%D0%BB._60.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Червоний корпус КНУ 6",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%9A%D0%9D%D0%A3_6.jpg",
+      "author": "SnizhokAM",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Червоний корпус КНУ 3",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%9A%D0%9D%D0%A3_3.jpg",
+      "author": "SnizhokAM",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Red University Building-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_University_Building-2026.jpg",
+      "author": "Maxim Gavrilyuk",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Червоний корпус центр панорама",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D1%86%D0%B5%D0%BD%D1%82%D1%80_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg",
+      "author": "Ольжич Мушинський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Чкрвоний корпус детально",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%BA%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE.jpg",
+      "author": "Ольжич Мушинський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Червоний корпус ввечері 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%B2%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D1%96_2021.jpg",
+      "author": "Сергій Венцеславський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kyiv university illuminated in the evening",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_university_illuminated_in_the_evening.jpg",
+      "author": "Alexey laa",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Західний фасад Червоного корпусу вночі",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D1%85%D1%96%D0%B4%D0%BD%D0%B8%D0%B9_%D1%84%D0%B0%D1%81%D0%B0%D0%B4_%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81%D1%83_%D0%B2%D0%BD%D0%BE%D1%87%D1%96.jpg",
+      "author": "Олексій Якубін",
+      "license": "CC-BY-SA-2.5"
+    }
+  ],
+  "detail": "models/kyiv-red-university-building.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-red-university-building.glb",
+  "source": "generators/kyiv-red-university-building.ts"
+}

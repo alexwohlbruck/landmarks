@@ -1,0 +1,118 @@
+{
+  "id": "kyiv-river-port",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "river-terminal",
+    "soviet-architecture",
+    "sgraffito",
+    "colonnade",
+    "university"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Vadym Hopkalo",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%93%D0%BE%D0%BF%D0%BA%D0%B0%D0%BB%D0%BE_%D0%92%D0%B0%D0%B4%D0%B8%D0%BC_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Vadym Ladnyi",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9B%D0%B0%D0%B4%D0%BD%D0%B8%D0%B9_%D0%92%D0%B0%D0%B4%D0%B8%D0%BC_%D0%84%D0%B2%D1%81%D1%82%D0%B0%D1%85%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Hryhorii Slutskyi",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%A1%D0%BB%D1%83%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D1%96%D0%B9_%D0%9C%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q2657970",
+  "detail": "models/kyiv-river-port.detail.glb",
+  "detailZoom": 16,
+  "description": "River passenger terminal on Poshtova Square, built from 1957 to 1961 like a ship at the quay: a long colonnade with a round end to the south, portholes, and a stepped tower with a sailing-ship weather vane. Restored from 2021 to 2023 as the home of American University Kyiv.",
+  "references": [
+    {
+      "title": "Kyiv - River station with reflection.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_-_River_station_with_reflection.jpg",
+      "author": "Віктор Полянко",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Вид на речной вокзал, Подол, город Киев.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D1%80%D0%B5%D1%87%D0%BD%D0%BE%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB%2C_%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%2C_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9A%D0%B8%D0%B5%D0%B2.jpg",
+      "author": "U+1EGE13",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Вид на речной вокзал, Украина, город Киев, Подол.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D1%80%D0%B5%D1%87%D0%BD%D0%BE%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB%2C_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0%2C_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9A%D0%B8%D0%B5%D0%B2%2C_%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB.jpg",
+      "author": "U+1EGE13",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Вхідна група. Загальний вигляд.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%85%D1%96%D0%B4%D0%BD%D0%B0_%D0%B3%D1%80%D1%83%D0%BF%D0%B0._%D0%97%D0%B0%D0%B3%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B3%D0%BB%D1%8F%D0%B4.jpg",
+      "author": "Gala Agieieva",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Weather vane at the river station in Kyiv.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Weather_vane_at_the_river_station_in_Kyiv.jpg",
+      "author": "Kiyanka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "80-385-0239 Річковий вокзал.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:80-385-0239_%D0%A0%D1%96%D1%87%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB.jpg",
+      "author": "Константинъ",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Річковий вокзал, Київ 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D1%87%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB%2C_%D0%9A%D0%B8%D1%97%D0%B2_03.jpg",
+      "author": "Ірина Бучнєва",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Київський річковий вокзал.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%80%D1%96%D1%87%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB.jpg",
+      "author": "Navigator334",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Річковий вокзал 05.11.2023 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D1%87%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_05.11.2023_01.jpg",
+      "author": "Maryokhrimenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Річковий вокзал 05.11.2023 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D1%87%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_05.11.2023_03.jpg",
+      "author": "Maryokhrimenko",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Київський річковий вокзал, Wikipedia",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%80%D1%96%D1%87%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB"
+    }
+  ],
+  "file": "models/kyiv-river-port.glb",
+  "source": "generators/kyiv-river-port.ts"
+}

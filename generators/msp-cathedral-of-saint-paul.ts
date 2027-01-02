@@ -145,6 +145,7 @@ export function build() {
   }
   /** A gable roof with its ridge along x. */
   const gableX = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, end0: Part | null, end1: Part | null) => {
+    ;(z0 += 0.06), (z1 += 0.06) // the roof over the stone gable tops, not in them
     const ym = (y0 + y1) / 2
     roof.quad([x0, y0, z0], [x1, y0, z0], [x1, ym, z1], [x0, ym, z1])
     roof.quad([x1, y1, z0], [x0, y1, z0], [x0, ym, z1], [x1, ym, z1])
@@ -153,6 +154,7 @@ export function build() {
   }
   /** A gable roof with its ridge along y (the gable ends come from the portals). */
   const gableY = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => {
+    ;(z0 += 0.06), (z1 += 0.06)
     const xm = (x0 + x1) / 2
     roof.quad([x1, y0, z0], [x1, y1, z0], [xm, y1, z1], [xm, y0, z1])
     roof.quad([x0, y1, z0], [x0, y0, z0], [xm, y0, z1], [xm, y1, z1])
@@ -181,7 +183,7 @@ export function build() {
 
   // ---------------------------------------------------------------- the transept
   box(granite, TX0, -TY + RD, TX1, TY - RD, 0, T_EAVE, roof)
-  for (const [x0, x1] of [[TX0 - 0.35, TX0 + 0.5], [TX1 - 0.5, TX1 + 0.35]]) box(trim, x0, -TY - 0.3, x1, TY + 0.3, T_EAVE - 1.2, T_EAVE, trim)
+  for (const [x0, x1] of [[TX0 - 0.35, TX0 + 0.5], [TX1 - 0.5, TX1 + 0.35]]) box(trim, x0, -TY - 0.3, x1, TY + 0.3, T_EAVE - 1.2, T_EAVE + 0.06, trim)
   gableY(TX0, TX1, -TY, TY, T_EAVE, T_RIDGE)
   mirror((s) => {
     const g = s > 0 ? 3 : 4.5 // ground at the north and south ends
@@ -210,8 +212,8 @@ export function build() {
   box(granite, EX0, -EY, EX1 - RD, EY, 0, E_EAVE, roof)
   mirror((s) => {
     box(granite, EX1 - RD, s * 20, EX1, s * EY, 0, E_EAVE, roof) // the low corners beyond the towers
-    box(trim, EX0, s * (EY - 0.5), EX1 + 0.35, s * (EY + 0.35), E_EAVE - 1.2, E_EAVE, trim)
-    box(trim, EX1 - 0.5, s * (GY + 0.2), EX1 + 0.8, s * (EY + 0.35), E_EAVE - 1.2, E_EAVE, trim)
+    box(trim, EX0, s * (EY - 0.5), EX1 + 0.35, s * (EY + 0.35), E_EAVE - 1.2, E_EAVE + 0.06, trim)
+    box(trim, EX1 - 0.5, s * (GY + 0.2), EX1 + 0.8, s * (EY + 0.35), E_EAVE - 1.2, E_EAVE + 0.06, trim)
   })
   gableX(EX0, EX1, -GY, GY, E_EAVE, E_RIDGE, null, null)
   const F = portal({ o: [EX1, 0, 0], n: [1, 0] }, GY, E_EAVE, E_RIDGE, 24.5, 8, FLOOR) // s = y
@@ -232,7 +234,7 @@ export function build() {
   mirror((s) => {
     const y0 = s * TWY0, y1 = s * TWY1, yc = (y0 + y1) / 2, hw = (TWY1 - TWY0) / 2, xc = (TWX0 + EX1) / 2
     box(granite, TWX0, y0, EX1 + 0.4, y1, 0, TW_SHAFT, roof)
-    box(trim, TWX0 - 0.3, Math.min(y0, y1) - 0.3, EX1 + 0.7, Math.max(y0, y1) + 0.3, TW_SHAFT - 1.0, TW_SHAFT, trim)
+    box(trim, TWX0 - 0.3, Math.min(y0, y1) - 0.3, EX1 + 0.7, Math.max(y0, y1) + 0.3, TW_SHAFT - 1.0, TW_SHAFT + 0.06, trim)
     box(granite, TWX0 + 0.6, yc - hw + 0.6, EX1 - 0.2, yc + hw - 0.6, TW_SHAFT, TW_BELL, null, 0.4)
     box(trim, TWX0 + 0.2, yc - hw + 0.2, EX1 + 0.2, yc + hw + 0.2, TW_BELL, TW_BELL + 1.0, trim, 0.4)
     // belfry openings on the four faces, slit windows below

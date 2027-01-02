@@ -1,0 +1,113 @@
+{
+  "id": "kyiv-october-palace",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "concert-hall",
+    "neoclassical",
+    "landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Vikentiy Beretti",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B5%D1%80%D0%B5%D1%82%D1%82%D1%96_%D0%92%D1%96%D0%BA%D0%B5%D0%BD%D1%82%D1%96%D0%B9_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q4333119",
+  "description": "The October Palace above Independence Square in Kyiv, built around 1840 as the Institute for Noble Maidens and rebuilt as a concert hall in the 1950s: a yellow and white palace with a half-round Corinthian colonnade.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 62805186",
+      "url": "https://www.openstreetmap.org/way/62805186",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Алея Героїв Небесної Сотні 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D1%8F_%D0%93%D0%B5%D1%80%D0%BE%D1%97%D0%B2_%D0%9D%D0%B5%D0%B1%D0%B5%D1%81%D0%BD%D0%BE%D1%97_%D0%A1%D0%BE%D1%82%D0%BD%D1%96_1.jpg",
+      "author": "AndriiDydiuk",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Будівля Інституту шляхетних дівчат (Жовтневий палац культури) Київ",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D1%96%D0%B2%D0%BB%D1%8F_%D0%86%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%D1%83_%D1%88%D0%BB%D1%8F%D1%85%D0%B5%D1%82%D0%BD%D0%B8%D1%85_%D0%B4%D1%96%D0%B2%D1%87%D0%B0%D1%82_(%D0%96%D0%BE%D0%B2%D1%82%D0%BD%D0%B5%D0%B2%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%B8)_%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+      "author": "Сергій Венцеславський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 227",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_227.JPG",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Вид на Октябрьский дворец с севера",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D1%81_%D1%81%D0%B5%D0%B2%D0%B5%D1%80%D0%B0.JPG",
+      "author": "Artemka",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Будівля Інституту шляхетних дівчат (Жовтневий палац культури). Київ 21",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D1%96%D0%B2%D0%BB%D1%8F_%D0%86%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%D1%83_%D1%88%D0%BB%D1%8F%D1%85%D0%B5%D1%82%D0%BD%D0%B8%D1%85_%D0%B4%D1%96%D0%B2%D1%87%D0%B0%D1%82_(%D0%96%D0%BE%D0%B2%D1%82%D0%BD%D0%B5%D0%B2%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%B8)._%D0%9A%D0%B8%D1%97%D0%B2_21.jpg",
+      "author": "Мандрівниця",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Будівля Інституту шляхетних дівчат (Жовтневий палац культури). Київ 22",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D1%96%D0%B2%D0%BB%D1%8F_%D0%86%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%D1%83_%D1%88%D0%BB%D1%8F%D1%85%D0%B5%D1%82%D0%BD%D0%B8%D1%85_%D0%B4%D1%96%D0%B2%D1%87%D0%B0%D1%82_(%D0%96%D0%BE%D0%B2%D1%82%D0%BD%D0%B5%D0%B2%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%B8)._%D0%9A%D0%B8%D1%97%D0%B2_22.jpg",
+      "author": "Мандрівниця",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2019 - Жовтневий палац",
+      "url": "https://commons.wikimedia.org/wiki/File:2019_-_%D0%96%D0%BE%D0%B2%D1%82%D0%BD%D0%B5%D0%B2%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86.jpg",
+      "author": "Moahim",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Жовтневий палац 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%BE%D0%B2%D1%82%D0%BD%D0%B5%D0%B2%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_1.JPG",
+      "author": "Klymenko Tatyana",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Жовтневий палац 1 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%BE%D0%B2%D1%82%D0%BD%D0%B5%D0%B2%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_1_2021.jpg",
+      "author": "Сергій Венцеславський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Октябский дворец - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86_-_panoramio.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Международный центр культуры и искусств - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D0%B6%D0%B4%D1%83%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D1%86%D0%B5%D0%BD%D1%82%D1%80_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B_%D0%B8_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2_-_panoramio.jpg",
+      "author": "Наталья Филатова",
+      "license": "CC-BY-3.0"
+    }
+  ],
+  "detail": "models/kyiv-october-palace.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-october-palace.glb",
+  "source": "generators/kyiv-october-palace.ts"
+}

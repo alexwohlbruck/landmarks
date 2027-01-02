@@ -1,0 +1,25 @@
+{
+  "id": "nyc-moma",
+  "name": "Museum of Modern Art",
+  "model": "nyc-moma",
+  "lng": -73.9770476,
+  "lat": 40.7613363,
+  "bearing": 29,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q188740",
+  "replaces": [
+    "way/278346578",
+    "way/278346573",
+    "way/278346567",
+    "way/278346550",
+    "way/148251196",
+    "way/282907125",
+    "way/282907127",
+    "way/282907128",
+    "way/282907131",
+    "way/282907132",
+    "way/282907449"
+  ],
+  "place": "new-york-area"
+}

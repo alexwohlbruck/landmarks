@@ -1,0 +1,125 @@
+{
+  "id": "nyc-university-heights-bridge",
+  "file": "models/nyc-university-heights-bridge.glb",
+  "detail": "models/nyc-university-heights-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-university-heights-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "William Hubert Burr",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/William_Hubert_Burr"
+    },
+    {
+      "name": "Alfred Pancoast Boller",
+      "kind": "person",
+      "role": "engineer of the bridge, responsible for its appearance",
+      "url": "https://en.wikipedia.org/wiki/Alfred_P._Boller"
+    }
+  ],
+  "tags": [
+    "swing-bridge",
+    "truss",
+    "road",
+    "footway",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "University Heights Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/University_Heights_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Drawbridge operation: 33 CFR 117.789",
+      "url": "https://www.law.cornell.edu/cfr/text/33/117.789"
+    },
+    {
+      "title": "2014 University Heights Bridge from north",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_University_Heights_Bridge_from_north.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2014 University Heights Bridge from West 206th Street in Manhattan",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_University_Heights_Bridge_from_West_206th_Street_in_Manhattan.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "University Heights Bridge 20060916-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:University_Heights_Bridge_20060916-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2014 University Heights Bridge sidewalk shelters 1",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_University_Heights_Bridge_sidewalk_shelters_1.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2014 University Heights Bridge sidewalk shelters 2",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_University_Heights_Bridge_sidewalk_shelters_2.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2014 University Heights Bridge sidewalk shelters 3",
+      "url": "https://commons.wikimedia.org/wiki/File:2014_University_Heights_Bridge_sidewalk_shelters_3.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Pivot pier of University Heights Bridge viewed from boat passing under bridge (2020)",
+      "url": "https://commons.wikimedia.org/wiki/File:Pivot_pier_of_University_Heights_Bridge_viewed_from_boat_passing_under_bridge_(2020).jpg",
+      "author": "Felton Davis",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "University Heights Bridge Looking from Manhattan",
+      "url": "https://commons.wikimedia.org/wiki/File:University_Heights_Bridge_Looking_from_Manhattan.jpg",
+      "author": "Ronavni",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "View looking toward northwest from southern oiler's platform, showing swing-span draw, masonry rest pier with gatehouse and ornamental railing (Nov. 25, 1988) - University HAER NY,31-NEYO,178-6",
+      "url": "https://commons.wikimedia.org/wiki/File:View_looking_toward_northwest_from_southern_oiler's_platform,_showing_swing-span_draw,_masonry_rest_pier_with_gatehouse_and_ornamental_railing_(Nov._25,_1988)_-_University_HAER_NY,31-NEYO,178-6.tif",
+      "author": "Peter Neumann (HAER)",
+      "license": "Public domain"
+    },
+    {
+      "title": "View of masonry gatehouse, safety gates and pedestrian waiting shelter with ripped copper roofing and missing columns. (Nov. 30, 1988) - University Heights Bridge, Spanning HAER NY,31-NEYO,178-17",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_masonry_gatehouse,_safety_gates_and_pedestrian_waiting_shelter_with_ripped_copper_roofing_and_missing_columns._(Nov._30,_1988)_-_University_Heights_Bridge,_Spanning_HAER_NY,31-NEYO,178-17.tif",
+      "author": "Peter Neumann (HAER)",
+      "license": "Public domain"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

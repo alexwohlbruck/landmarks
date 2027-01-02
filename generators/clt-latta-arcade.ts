@@ -110,13 +110,13 @@ const CORNICE = 10.2, FRONT_TOP = 12.5, RANGE = 9.3, DEPTH = 0.7
 // --- The arcade's two-storey ranges, and the skylit spine between them.
 {
   const A: XY[] = [[-27.6, -14.1], [0.9, -14.1], [0.9, -15.1], [FX0, -15.1], [FX0, 15.3], [3.0, 15.3], [3.0, 14.1], [-27.6, 14.1]]
-  walls(stucco, A, 0, RANGE)
+  walls(stucco, A, 0, RANGE - 0.4) // the coping takes it from here up
   cap(roof, A, RANGE)
   // a pale coping
   walls(trim, A, RANGE - 0.4, RANGE + 0.15)
   // spine: clerestory walls and a glass gable along the arcade
   const S: XY[] = rect(-27.6, -4, FX0, 4)
-  walls(stucco, S, RANGE, 10.2)
+  walls(stucco, S, RANGE + 0.15, 10.2) // from the coping's top
   const r = (x: number, y: number, z: number): V3 => [x, y, z]
   const xs = -27.6, xe = FX0
   sky.quad(r(xs, -4, 10.2), r(xe, -4, 10.2), r(xe, 0, 11.4), r(xs, 0, 11.4))
@@ -136,15 +136,14 @@ const CORNICE = 10.2, FRONT_TOP = 12.5, RANGE = 9.3, DEPTH = 0.7
   const F: XY[] = [[FX0, FY0], [FX1, FY0], [FX1, -2.1], [FX1 - DEPTH, -2.1], [FX1 - DEPTH, 2.1], [FX1, 2.1], [FX1, FY1], [FX0, FY1]]
   walls(stucco, F, 0, CORNICE)
   // cornice: a projecting pale band across the front, returning at the ends
-  const C: XY[] = rect(FX0, FY0 - 0.3, FX1 + 0.45, FY1 + 0.3)
+  const C: XY[] = rect(FX0 - 0.06, FY0 - 0.3, FX1 + 0.45, FY1 + 0.3)
   walls(trim, C, CORNICE - 0.7, CORNICE)
   cap(trim, C, CORNICE - 0.7, false)
   cap(trim, C, CORNICE)
   // the tile band: a slope from the cornice up to the flat roof, closed at the ends
   const xi = FX1 - 2.0
   tile.quad([FX1 + 0.3, FY0 - 0.2, CORNICE], [FX1 + 0.3, FY1 + 0.2, CORNICE], [xi, FY1 + 0.2, FRONT_TOP], [xi, FY0 - 0.2, FRONT_TOP])
-  tile.tri([FX1 + 0.3, FY1 + 0.2, CORNICE], [FX0, FY1 + 0.2, CORNICE], [xi, FY1 + 0.2, FRONT_TOP])
-  tile.quad([FX0, FY1 + 0.2, CORNICE], [FX0, FY1 + 0.2, FRONT_TOP], [xi, FY1 + 0.2, FRONT_TOP], [xi, FY1 + 0.2, FRONT_TOP])
+  stucco.tri([FX1 + 0.3, FY1 + 0.2, CORNICE], [FX0, FY1 + 0.2, CORNICE], [xi, FY1 + 0.2, FRONT_TOP]) // this end like the south one, once
   stucco.quad([FX0, FY1 + 0.2, CORNICE], [FX0, FY0 - 0.2, CORNICE], [FX0, FY0 - 0.2, FRONT_TOP], [FX0, FY1 + 0.2, FRONT_TOP])
   stucco.quad([FX0, FY0 - 0.2, CORNICE], [xi, FY0 - 0.2, FRONT_TOP], [FX0, FY0 - 0.2, FRONT_TOP], [FX0, FY0 - 0.2, FRONT_TOP])
   stucco.tri([FX0, FY0 - 0.2, CORNICE], [FX1 + 0.3, FY0 - 0.2, CORNICE], [xi, FY0 - 0.2, FRONT_TOP])
@@ -267,7 +266,7 @@ for (const B of [
   [[-39.2, 3.0], [-27.6, 3.3], [-27.6, 14.1], [-39.4, 14.2]],
   [[-49.3, 2.8], [-39.2, 3.0], [-39.4, 14.2], [-49.6, 14.0]],
 ] as XY[][]) {
-  walls(stucco, B, 0, 7.5)
+  walls(stucco, B, 0, 7.1)
   walls(trim, B, 7.1, 7.6)
   cap(roof, B, 7.6)
   // shopfronts on the court side (the south face) and upper windows

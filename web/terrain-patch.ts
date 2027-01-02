@@ -13,11 +13,11 @@
  * bakePlacement), x east, y up, z south, metres. Free of Node.
  */
 import { parseGlb, writeGlb } from '../src/glb'
-import { fillAt, groundFill, type GroundFill } from '../tools/parchment/fill'
+import { fillAt, groundFill, laid, type GroundFill } from '../tools/parchment/fill'
 import { planCoverage } from '../tools/parchment/landmark-coverage'
 import { groundContacts, groundModel, groundSink, modelGround } from './landmark-ground'
 
-export type Anchor = { lng: number; lat: number; elevation?: number }
+export type Anchor = { lng: number; lat: number; elevation?: number; fillHoles?: boolean }
 /** A DEM tile's heights in metres, SIZE x SIZE; null where there is no tile, as over open sea. */
 export type TileSource = (z: number, x: number, y: number) => Promise<Float32Array | null>
 
@@ -90,7 +90,7 @@ export class Dem {
       if (tile === undefined) return null
       const raw = tile ? tile[(gy - ty * SIZE) * SIZE + (gx - tx * SIZE)] : 0
       const f = fill ? fillAt(fill, [(gx + 0.5) / SIZE / n, (gy + 0.5) / SIZE / n]) : null
-      return f === null ? raw : Math.min(raw, f)
+      return f === null ? raw : laid(fill!, raw, f)
     }
     const v = [at(x0, y0), at(x0 + 1, y0), at(x0, y0 + 1), at(x0 + 1, y0 + 1)]
     if (v.some(h => h === null)) return null
@@ -171,8 +171,8 @@ function readPrimitives(glb: Uint8Array): Primitive[] {
   return out
 }
 
-/** The ground round a model and the one rise that stands the model on it, both over the lowest ground under it. */
-export type TerrainPatch = { shift: number; position: Float32Array; normal: Float32Array; index: Uint32Array }
+/** The ground round a model and the one rise that stands the model on it, both over the lowest ground under it; and where its y = 0 then is, in metres above sea level. */
+export type TerrainPatch = { floor: number; shift: number; position: Float32Array; normal: Float32Array; index: Uint32Array }
 
 /** Stand a model on the terrain as the map does (`placeOnTerrain` in tools/terrain.ts) and read the ground round it. */
 export async function terrainPatch(glb: Uint8Array, anchor: Anchor, source: TileSource = fetchTile): Promise<TerrainPatch> {
@@ -199,7 +199,7 @@ export async function terrainPatch(glb: Uint8Array, anchor: Anchor, source: Tile
   const own = modelGround(contacts, contacts.map(([x, , z]) => bare(x, z)), 1)
   // No fill under a raised model, nor under one built on the DEM.
   const coverage = planCoverage({ min: [minX, minY, minZ], max: [maxX, maxY, maxZ], primitives: prims.map(p => ({ ...p, node: -1 })) })
-  const fill = (anchor.elevation ?? 0) <= 0 && !own.follows ? groundFill(coverage, at, 1, p => dem.height(p)) : null
+  const fill = (anchor.elevation ?? 0) <= 0 && !own.follows ? groundFill(coverage, at, 1, p => dem.height(p), anchor.fillHoles) : null
   const ground = (x: number, z: number) => dem.height(at(x, z), fill) ?? 0
 
   const n = GROUND_GRID - 1
@@ -229,7 +229,8 @@ export async function terrainPatch(glb: Uint8Array, anchor: Anchor, source: Tile
     const a = j * row + i, b = a + 1, c = a + row, d = c + 1
     index.set([a, c, b, b, c, d], t); t += 6
   }
-  return { shift: offset - sink + (anchor.elevation ?? 0), position, normal, index }
+  const shift = offset - sink + (anchor.elevation ?? 0)
+  return { floor: lowest + shift, shift, position, normal, index }
 }
 
 /** The model with the ground added: the model raised by the patch's shift, the ground under it as one more mesh. */

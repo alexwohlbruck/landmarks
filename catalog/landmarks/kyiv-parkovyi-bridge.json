@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-parkovyi-bridge",
+  "name": "Parkovyi Bridge",
+  "model": "kyiv-parkovyi-bridge",
+  "place": "kyiv",
+  "lng": 30.534077,
+  "lat": 50.456621,
+  "bearing": 33.09,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q4362165",
+  "replaces": [
+    "way/696988570"
+  ]
+}

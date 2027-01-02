@@ -1,0 +1,151 @@
+{
+  "id": "leipzig-bildermuseum",
+  "file": "models/leipzig-bildermuseum.glb",
+  "source": "generators/leipzig-bildermuseum.ts",
+  "detail": "models/leipzig-bildermuseum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "contemporary",
+    "glass",
+    "art"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Karl Hufnagel",
+      "kind": "person",
+      "role": "architect, with Peter Pütz and Michael Rafaelian (opened 2004)"
+    },
+    {
+      "name": "Peter Pütz",
+      "kind": "person",
+      "role": "architect, with Karl Hufnagel and Michael Rafaelian (opened 2004)"
+    },
+    {
+      "name": "Michael Rafaelian",
+      "kind": "person",
+      "role": "architect, with Karl Hufnagel and Peter Pütz (opened 2004)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Museum der Bildenden Künste",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_der_Bildenden_K%C3%BCnste.JPG",
+      "author": "LutzBruno",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig, April 2013 - panoramio (67)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_April_2013_-_panoramio_(67).jpg",
+      "author": "Nikolai Karaneschev",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig - Katharinenstraße - 10Museum der bildenden Künste 01 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Katharinenstra%C3%9Fe_-_10Museum_der_bildenden_K%C3%BCnste_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Katharinenstraße - 10Museum der bildenden Künste 02 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Katharinenstra%C3%9Fe_-_10Museum_der_bildenden_K%C3%BCnste_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Katharinenstraße - 10Museum der bildenden Künste 03 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Katharinenstra%C3%9Fe_-_10Museum_der_bildenden_K%C3%BCnste_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Katharinenstraße - 10Museum der bildenden Künste 08 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Katharinenstra%C3%9Fe_-_10Museum_der_bildenden_K%C3%BCnste_08_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Museum der bildenden Künste Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Museum_der_bildenden_K%C3%BCnste_Leipzig.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Leipzig - Museum der bildenden Künste Leipzig (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Museum_der_bildenden_K%C3%BCnste_Leipzig_(1).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "J41 180 Museum der bildenden Künste",
+      "url": "https://commons.wikimedia.org/wiki/File:J41_180_Museum_der_bildenden_K%C3%BCnste.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "J41 181 Museumsquartier",
+      "url": "https://commons.wikimedia.org/wiki/File:J41_181_Museumsquartier.jpg",
+      "author": "Falk2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum der bildenden Künste (IMG 20220726 162732)",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_der_bildenden_K%C3%BCnste_(IMG_20220726_162732).jpg",
+      "author": "Simon Legner (User:simon04)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig, Museum der bildenden Künste",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_Museum_der_bildenden_K%C3%BCnste.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Bildermuseumleipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Bildermuseumleipzig.jpg",
+      "author": "Michimaya",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Museum der bildenden Künste Leipzig (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Museum_der_bildenden_K%C3%BCnste_Leipzig",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The museum (height of 36 metres)",
+      "url": "https://mdbk.de/en/museum/",
+      "author": "Museum der bildenden Künste Leipzig",
+      "license": "All rights reserved (facts only)"
+    },
+    {
+      "title": "OpenStreetMap way 22734771",
+      "url": "https://www.openstreetmap.org/way/22734771",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "LoD2, DOM1, DGM1 and orthophoto of Saxony",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "dl-de/by-2-0"
+    }
+  ],
+  "wikidata": "Q566661"
+}

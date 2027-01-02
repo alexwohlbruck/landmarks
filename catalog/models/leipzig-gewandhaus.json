@@ -1,0 +1,161 @@
+{
+  "id": "leipzig-gewandhaus",
+  "file": "models/leipzig-gewandhaus.glb",
+  "source": "generators/leipzig-gewandhaus.ts",
+  "detail": "models/leipzig-gewandhaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "music",
+    "modernism",
+    "gdr"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Rudolf Skoda",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Rudolf_Skoda"
+    },
+    {
+      "name": "Eberhard Göschel",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Volker Sieg",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Winfried Sziegoleit",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Winfried_Sziegoleit"
+    },
+    {
+      "name": "Sighard Gille",
+      "kind": "person",
+      "role": "painter of the ceiling painting \"Gesang vom Leben\"",
+      "url": "https://de.wikipedia.org/wiki/Sighard_Gille"
+    }
+  ],
+  "references": [
+    {
+      "title": "Neues Gewandhaus Leipzig 2011 Alupus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Gewandhaus_Leipzig_2011_Alupus.jpg",
+      "author": "Appaloosa, edited by Alupus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Gewandhaus (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Gewandhaus_(3).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Leipzig - Gewandhaus (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Gewandhaus_(2).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Konzertgebäude (Gewandhaus).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Konzertgeb%C3%A4ude_(Gewandhaus).jpg",
+      "author": "Saarländer1950",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Neues Gewandhaus (close).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Gewandhaus_(close).jpg",
+      "author": "Illustratedjc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Das Gewandhaus und der Mendebrunnen in Leipzig bei Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Das_Gewandhaus_und_der_Mendebrunnen_in_Leipzig_bei_Nacht.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - BlickVonHauptpostAufGewandhausPaulinumAbends002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_BlickVonHauptpostAufGewandhausPaulinumAbends002.jpg",
+      "author": "Sipalius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick vom Hauptpostamt Leipzig auf den Augustusplatz 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Hauptpostamt_Leipzig_auf_den_Augustusplatz_01.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig Neues Gewandhaus Seitenansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Neues_Gewandhaus_Seitenansicht.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Leipzig - Universitätsstraße + Moritzbastei + Neues Gewandhaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Universit%C3%A4tsstra%C3%9Fe_+_Moritzbastei_+_Neues_Gewandhaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Augustusplatz - Neues Gewandhaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_-_Neues_Gewandhaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Gewandhaus 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Gewandhaus_02.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig-Kurt-Masur-Platz-und-Moritzbastei-vNordOst-IMG 2256-8x3B-360x180G-PanoS-28-03-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Kurt-Masur-Platz-und-Moritzbastei-vNordOst-IMG_2256-8x3B-360x180G-PanoS-28-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Moritzbastei-und-City-Hochhaus-vSüdOst-IMG 2292-8x3B-360x180G-PanoS-28-03-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Moritzbastei-und-City-Hochhaus-vS%C3%BCdOst-IMG_2292-8x3B-360x180G-PanoS-28-03-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig-Roßplatz-vSüdOst-nGoldschmidtstraße -IMG 6811-5x5B-360x180G-PanoS-20-10-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Ro%C3%9Fplatz-vS%C3%BCdOst-nGoldschmidtstra%C3%9Fe_-IMG_6811-5x5B-360x180G-PanoS-20-10-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Gewandhaus (Leipzig) (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Gewandhaus_(Leipzig)"
+    }
+  ]
+}

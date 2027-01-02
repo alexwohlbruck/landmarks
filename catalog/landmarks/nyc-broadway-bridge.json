@@ -1,0 +1,15 @@
+{
+  "id": "nyc-broadway-bridge",
+  "name": "Broadway Bridge",
+  "model": "nyc-broadway-bridge",
+  "lng": -73.9111064,
+  "lat": 40.873628,
+  "bearing": 44.17,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q922869",
+  "replaces": [
+    "way/393475098"
+  ],
+  "place": "new-york-area"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sylt-st-christophorus",
+  "name": "St. Christophorus",
+  "model": "sylt-st-christophorus",
+  "place": "sylt",
+  "lng": 8.30138,
+  "lat": 54.905654,
+  "bearing": 20.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/241049167"
+  ],
+  "wikidata": "Q1264338"
+}

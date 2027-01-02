@@ -1,0 +1,122 @@
+{
+  "id": "essen-kreuzeskirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "tower"
+  ],
+  "description": "Protestant church of 1894 to 1896 by August Orth in brick and sandstone, with an octagonal belfry and spire over the porch. Rebuilt after the war and an event venue since 2014.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-kreuzeskirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 51254929",
+      "url": "https://www.openstreetmap.org/way/51254929",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Essen - Kreuzeskirche (49454461928)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Kreuzeskirche_(49454461928).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Kreuzeskirche (49454936021)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Kreuzeskirche_(49454936021).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kreuzeskirche -2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreuzeskirche_-2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kreuzeskirche -Weberplatz-Essen-2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreuzeskirche_-Weberplatz-Essen-2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen, Kreuzeskirche (18)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Kreuzeskirche_(18).jpg",
+      "author": "Subbass1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Kreuzeskirche (19)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Kreuzeskirche_(19).jpg",
+      "author": "Subbass1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Kreuzeskirche (46)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Kreuzeskirche_(46).jpg",
+      "author": "Subbass1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kreuzeskirche Essen 2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreuzeskirche_Essen_2013.JPG",
+      "author": "Palnatoke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kreuzeskirche (Essen)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreuzeskirche_(Essen).jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Kreuzeskirche m Gerüst",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Kreuzeskirche_m_Gerüst.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Essen, Stadtkern - Kreuzes Kirche",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen,_Stadtkern_-_Kreuzes_Kirche.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Essen - Kreuzeskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen_-_Kreuzeskirche.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Light Festival 2016 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Light_Festival_2016_12.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/essen-kreuzeskirche.glb",
+  "source": "generators/essen-kreuzeskirche.ts"
+}

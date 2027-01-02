@@ -1,0 +1,148 @@
+{
+  "id": "essen-zollverein-kokerei",
+  "description": "The 620 metre block of coke oven batteries of the Zollverein coking plant (1957 to 1961, Fritz Schupp) with its coal towers, conveyor gallery and coke screening building.",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "infrastructure",
+  "tags": [
+    "coking-plant",
+    "industrial-heritage",
+    "unesco-world-heritage",
+    "zollverein"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-zollverein-kokerei.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/344127949",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Kokerei Zollverein (Südseite).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_(S%C3%BCdseite).jpg",
+      "author": "Dominik Wesche",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kokerei Zollverein (Südseite)-1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_(S%C3%BCdseite)-1.jpg",
+      "author": "Dominik Wesche",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kokerei Zollverein (Südseite-Panorama).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_(S%C3%BCdseite-Panorama).jpg",
+      "author": "Dominik Wesche",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kokerei Zollverein (NE-Seite).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_(NE-Seite).jpg",
+      "author": "Dominik Wesche",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kokerei Zollverein (NW-Seite).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_(NW-Seite).jpg",
+      "author": "Dominik Wesche",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "0 Kokerei Kohlenbunker.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Kokerei_Kohlenbunker.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "0 Kokerei Kohlenbunker2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Kokerei_Kohlenbunker2.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "0 Kokerei Koksöfen10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Kokerei_Koks%C3%B6fen10.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "0 Kokerei Koksöfen11.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Kokerei_Koks%C3%B6fen11.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "0 Kokerei Koksöfen12.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Kokerei_Koks%C3%B6fen12.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "0 Kokerei Löschgleisbecken.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Kokerei_L%C3%B6schgleisbecken.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "0 Kokerei Löschturm Ost4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:0_Kokerei_L%C3%B6schturm_Ost4.jpg",
+      "author": "Freddo213",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Kokerei Zollverein - Weisse Seite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_-_Weisse_Seite.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Kokerei Zollverein - Maschinenseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_-_Maschinenseite.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Kokerei Zollverein - Koksbatterien2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_-_Koksbatterien2.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Zollverein4001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zollverein4001.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20180114 An den Koksöfen der Kokerei Zollverein, Essen (02050).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20180114_An_den_Koks%C3%B6fen_der_Kokerei_Zollverein,_Essen_(02050).jpg",
+      "author": "Günter Seggebäing",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-zollverein-kokerei.glb",
+  "source": "generators/essen-zollverein-kokerei.ts"
+}

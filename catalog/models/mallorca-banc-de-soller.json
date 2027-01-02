@@ -1,0 +1,131 @@
+{
+  "id": "mallorca-banc-de-soller",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "modernisme",
+    "art-nouveau",
+    "bank",
+    "stone"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-banc-de-soller.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Joan Rubió i Bellver",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://ca.wikipedia.org/wiki/Joan_Rubi%C3%B3_i_Bellver"
+    }
+  ],
+  "references": [
+    {
+      "title": "Mallorca, Soller, Bank",
+      "url": "https://commons.wikimedia.org/wiki/File:Mallorca%2C_Soller%2C_Bank.JPG",
+      "author": "Wistula",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sóller Banc de Sóller-4295",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%B3ller_Banc_de_S%C3%B3ller-4295.jpg",
+      "author": "Isiwal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Mallorca - Banco de Soller building",
+      "url": "https://commons.wikimedia.org/wiki/File:Mallorca_-_Banco_de_Soller_building.jpg",
+      "author": "Ingo Mehling",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Mallorca - Banco de Soller",
+      "url": "https://commons.wikimedia.org/wiki/File:Mallorca_-_Banco_de_Soller.jpg",
+      "author": "Ingo Mehling",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "007 Plaça de la Constitució (Sóller), font, al fons l'antic Banc de Sóller",
+      "url": "https://commons.wikimedia.org/wiki/File:007_Pla%C3%A7a_de_la_Constituci%C3%B3_%28S%C3%B3ller%29%2C_font%2C_al_fons_l%27antic_Banc_de_S%C3%B3ller.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "011 Antic Banc de Sóller, pl. Constitució",
+      "url": "https://commons.wikimedia.org/wiki/File:011_Antic_Banc_de_S%C3%B3ller%2C_pl._Constituci%C3%B3.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "012 Plaça de la Constitució (Sóller), al fons l'antic Banc de Sóller",
+      "url": "https://commons.wikimedia.org/wiki/File:012_Pla%C3%A7a_de_la_Constituci%C3%B3_%28S%C3%B3ller%29%2C_al_fons_l%27antic_Banc_de_S%C3%B3ller.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "084 Antic Banc de Sóller, pl. Constitució, reixa del portal d'entrada",
+      "url": "https://commons.wikimedia.org/wiki/File:084_Antic_Banc_de_S%C3%B3ller%2C_pl._Constituci%C3%B3%2C_reixa_del_portal_d%27entrada.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Banco de Sóller - 2013-Aug-08 - by Stromare",
+      "url": "https://commons.wikimedia.org/wiki/File:Banco_de_S%C3%B3ller_-_2013-Aug-08_-_by_Stromare.JPG",
+      "author": "Stromare",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Bank Soller Mallorca",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_Soller_Mallorca.jpg",
+      "author": "Olaf Meister",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Christmas decorations in Sóller 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Christmas_decorations_in_S%C3%B3ller_12.jpg",
+      "author": "Kritzolina",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Plaza de la Constitución. Sóller",
+      "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_la_Constituci%C3%B3n._S%C3%B3ller.jpg",
+      "author": "José Luis Filpo Cabana",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Cadastre 5820001DE7052S, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Banc de Sóller (Viquipèdia)",
+      "url": "https://ca.wikipedia.org/wiki/Banc_de_S%C3%B3ller"
+    },
+    {
+      "title": "Joan Rubió i Bellver (Viquipèdia)",
+      "url": "https://ca.wikipedia.org/wiki/Joan_Rubi%C3%B3_i_Bellver"
+    }
+  ],
+  "file": "models/mallorca-banc-de-soller.glb",
+  "source": "generators/mallorca-banc-de-soller.ts"
+}

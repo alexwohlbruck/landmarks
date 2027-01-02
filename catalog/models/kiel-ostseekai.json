@@ -1,0 +1,125 @@
+{
+  "id": "kiel-ostseekai",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cruise-terminal",
+    "port",
+    "glass-facade",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "eins:eins architekten",
+      "kind": "organization",
+      "role": "architects of terminal 28 (2020)"
+    },
+    {
+      "name": "Ralf Dieter Ladwig",
+      "kind": "person",
+      "role": "architect of terminal 28 (2020), with eins:eins architekten"
+    }
+  ],
+  "detail": "models/kiel-ostseekai.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Ostseekai",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseekai.jpg",
+      "author": "Pedemann",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseekai (53774)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseekai_(53774).jpg",
+      "author": "Lee Vilenski",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseekai Kiel msu2017-8838",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseekai_Kiel_msu2017-8838.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseekai Kiel msu2017-8846",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseekai_Kiel_msu2017-8846.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "AIDAnova am Cruise Terminal Ostseekai in Kiel (2024)",
+      "url": "https://commons.wikimedia.org/wiki/File:AIDAnova_am_Cruise_Terminal_Ostseekai_in_Kiel_(2024).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseekai new terminal under construction I",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseekai_new_terminal_under_construction_I.jpg",
+      "author": "HenSti",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ostseekai new terminal under construction II",
+      "url": "https://commons.wikimedia.org/wiki/File:Ostseekai_new_terminal_under_construction_II.jpg",
+      "author": "HenSti",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Landstromanlage-Ostseekai-Kiel-msu-2021-209-5186",
+      "url": "https://commons.wikimedia.org/wiki/File:Landstromanlage-Ostseekai-Kiel-msu-2021-209-5186.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Landstromanlage-Ostseekai-Kiel-msu-2021-209-5204",
+      "url": "https://commons.wikimedia.org/wiki/File:Landstromanlage-Ostseekai-Kiel-msu-2021-209-5204.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Landstromanlage-Ostseekai-Kiel-msu-2021-209-5210",
+      "url": "https://commons.wikimedia.org/wiki/File:Landstromanlage-Ostseekai-Kiel-msu-2021-209-5210.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Landstromanlage-Ostseekai-Kiel-msu-2021-209-5220",
+      "url": "https://commons.wikimedia.org/wiki/File:Landstromanlage-Ostseekai-Kiel-msu-2021-209-5220.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Kiel gets second Cruise Passenger Handling Terminal at the Ostseekai",
+      "url": "https://www.hafen-hamburg.de/en/news/kiel-gets-second-cruise-passenger-handling-terminal-at-the-ostseekai---35677",
+      "author": "Port of Hamburg"
+    },
+    {
+      "title": "Foundation stone ceremony for second Ostseekai cruise terminal building",
+      "url": "https://www.shippax.com/en/press-releases/foundation-stone-ceremony-for-second-ostseekai-cruise-terminal-building.aspx",
+      "author": "Port of Kiel, via ShipPax"
+    }
+  ],
+  "file": "models/kiel-ostseekai.glb",
+  "source": "generators/kiel-ostseekai.ts"
+}

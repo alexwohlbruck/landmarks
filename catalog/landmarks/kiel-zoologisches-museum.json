@@ -1,0 +1,16 @@
+{
+  "id": "kiel-zoologisches-museum",
+  "name": "Zoologisches Museum",
+  "model": "kiel-zoologisches-museum",
+  "place": "kiel",
+  "lng": 10.14435,
+  "lat": 54.32819,
+  "bearing": 22.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/90219178",
+    "way/243625574"
+  ],
+  "wikidata": "Q220268"
+}

@@ -69,7 +69,7 @@ function build() {
   // the block's roof: plant behind a low screen, and a lantern of roof lights
   const plant: XY[] = [[-150, -150], [-20, -150], [-20, 200], [-150, 200]]
   screen(M.trim, plant, 0, H_BLOCK - 0.3, H_BLOCK + 3, 0.5)
-  capPoly(M.roof, insetRing(plant, 0.5), H_BLOCK + 1.2)
+  capPoly(M.roof, insetRing(plant, 0.5), H_BLOCK + 1.1) // 10 cm under the tops of the roof lights
   const block = clipRect(body, -175, -200, 12, 230)
   skylights(M.glass, block, [-160, -160, 5, 215], H_BLOCK, { axis: 'y', pitch: 40, w: 6, margin: 10 })
 
@@ -80,7 +80,7 @@ function build() {
     for (let y = -125; y <= 170; y += 14) posts.push([x1 + 1, y])
     canopy(M.glass, M.trim, [[x1, -130], [x0, -130], [x0, 175], [x1, 175]], 12, 0.6, posts)
     // its steel ribs, across the drive every 7 m
-    for (let y = -127; y <= 172; y += 7) beam(M.trim, [x1, y], [x0, y], 0.5, 11.2, 12.25, true)
+    for (let y = -127; y <= 172; y += 7) beam(M.trim, [x1 - 0.06, y], [x0 + 0.06, y], 0.5, 11.2, 12.25, true) // ends proud of the glass edge
   }
 
   // jet-bridge stubs on both faces of each pier

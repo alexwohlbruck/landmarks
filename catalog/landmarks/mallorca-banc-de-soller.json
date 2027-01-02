@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-banc-de-soller",
+  "name": "Banc de Sóller",
+  "model": "mallorca-banc-de-soller",
+  "place": "soller",
+  "lng": 2.7157215,
+  "lat": 39.7662108,
+  "bearing": 70.9,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/696730889"
+  ],
+  "wikidata": "Q11907782"
+}

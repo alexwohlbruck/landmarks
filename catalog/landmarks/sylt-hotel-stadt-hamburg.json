@@ -1,0 +1,15 @@
+{
+  "id": "sylt-hotel-stadt-hamburg",
+  "name": "Hotel Stadt Hamburg",
+  "model": "sylt-hotel-stadt-hamburg",
+  "place": "sylt",
+  "lng": 8.305266743821461,
+  "lat": 54.9091291260741,
+  "bearing": 357.8,
+  "elevation": 0,
+  "minzoom": 16,
+  "replaces": [
+    "way/200199699"
+  ],
+  "wikidata": "Q111388511"
+}

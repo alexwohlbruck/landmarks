@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-october-palace",
+  "name": "October Palace",
+  "model": "kyiv-october-palace",
+  "place": "kyiv",
+  "lng": 30.52782,
+  "lat": 50.449893,
+  "bearing": 59.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q4333119",
+  "replaces": [
+    "way/62805186"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "kiel-u-995",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "other",
+  "tags": [
+    "ship",
+    "submarine",
+    "museum-ship",
+    "museum",
+    "historic",
+    "military"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-u-995.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "U995-Seitenansicht-msu-2021-0694-",
+      "url": "https://commons.wikimedia.org/wiki/File:U995-Seitenansicht-msu-2021-0694-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U995-Laboe-2025-09-msu-4991",
+      "url": "https://commons.wikimedia.org/wiki/File:U995-Laboe-2025-09-msu-4991.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U995-Laboe-2025-09-msu-5003",
+      "url": "https://commons.wikimedia.org/wiki/File:U995-Laboe-2025-09-msu-5003.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U995-Laboe-2025-09-msu-5013",
+      "url": "https://commons.wikimedia.org/wiki/File:U995-Laboe-2025-09-msu-5013.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U-995 (submarine, 1943)-msu-2023-0I9A-9493-",
+      "url": "https://commons.wikimedia.org/wiki/File:U-995_(submarine,_1943)-msu-2023-0I9A-9493-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Submarino U995, Kiel, Alemania, 2019-09-11, DD 04",
+      "url": "https://commons.wikimedia.org/wiki/File:Submarino_U995,_Kiel,_Alemania,_2019-09-11,_DD_04.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Submarino U995, Kiel, Alemania, 2019-09-11, DD 05",
+      "url": "https://commons.wikimedia.org/wiki/File:Submarino_U995,_Kiel,_Alemania,_2019-09-11,_DD_05.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Submarino U995, Kiel, Alemania, 2019-09-11, DD 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Submarino_U995,_Kiel,_Alemania,_2019-09-11,_DD_06.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U995 vom Dach des Marine-Ehrenmals aus",
+      "url": "https://commons.wikimedia.org/wiki/File:U995_vom_Dach_des_Marine-Ehrenmals_aus.jpg",
+      "author": "SmilingDevil",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "U995-Heck",
+      "url": "https://commons.wikimedia.org/wiki/File:U995-Heck.JPG",
+      "author": "McKarri",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "U995-Heck2",
+      "url": "https://commons.wikimedia.org/wiki/File:U995-Heck2.JPG",
+      "author": "McKarri",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "U995Bugansicht",
+      "url": "https://commons.wikimedia.org/wiki/File:U995Bugansicht.jpg",
+      "author": "McKarri",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "U995-Turm",
+      "url": "https://commons.wikimedia.org/wiki/File:U995-Turm.JPG",
+      "author": "McKarri",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "U-995",
+      "url": "https://commons.wikimedia.org/wiki/File:U-995.jpg",
+      "author": "CrimsonUD",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "U995Steuerbordbug",
+      "url": "https://commons.wikimedia.org/wiki/File:U995Steuerbordbug.JPG",
+      "author": "Ralf Stöcker",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "VII C U-Boot Flak",
+      "url": "https://commons.wikimedia.org/wiki/File:VII_C_U-Boot_Flak.jpg",
+      "author": "Noop1958",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "U 995",
+      "url": "https://de.wikipedia.org/wiki/U_995",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-u-995.glb",
+  "source": "generators/kiel-u-995.ts"
+}

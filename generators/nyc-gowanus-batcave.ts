@@ -66,7 +66,7 @@ const dense = (r: XY[], step = 2): XY[] => r.flatMap((a, i) => {
   const b = r[(i + 1) % r.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step))
   return Array.from({ length: n }, (_, k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n] as XY)
 })
-prism({ wall: brick, win: null, roof: null, ring: dense(rect(X0 - 0.2, Y0 - 0.2, X1 + 0.2, Y1 + 0.2)), z0: 0, z1: 1.3, facade: null, bevel: 0.1 })
+prism({ wall: brick, win: null, roof: null, ring: dense(rect(X0 - 0.26, Y0 - 0.26, X1 + 0.2, Y1 + 0.26)), z0: 0, z1: 1.3, facade: null, bevel: 0.1 })
 prism({ wall: brick, win: null, roof: null, ring: dense(rect(X1, -14.5, 28.9, 15.0)), z0: 0, z1: 1.3, facade: null, bevel: 0.1 })
 // The cornice: a projecting band under the parapet.
 prism({ wall: brick, win: null, roof: null, ring: rect(X0 - 0.45, Y0 - 0.45, X1 + 0.45, Y1 + 0.45), z0: WALL - 3.2, z1: WALL - 2.2, facade: null, bevel: 0.25 })

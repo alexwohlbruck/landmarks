@@ -1,0 +1,123 @@
+{
+  "id": "dortmund-museum-fuer-kunst-und-kulturgeschichte",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "art-deco",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Art and cultural history museum in the former savings bank that Hugo Steinbach finished in 1924, a sandstone block around a glazed court with a concave corner front and a round entrance building.",
+  "detail": "models/dortmund-museum-fuer-kunst-und-kulturgeschichte.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Museum für Kunst und Kulturgeschichte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Kunst_und_Kulturgeschichte.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Denkmalnummer A 0292 Dortmund - Aussenansicht Museum für Kunst und Kulturgeschichte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Denkmalnummer_A_0292_Dortmund_-_Aussenansicht_Museum_f%C3%BCr_Kunst_und_Kulturgeschichte.jpg",
+      "author": "PfauM",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DO-Die Trauernden-Fritz Bagdon 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO-Die_Trauernden-Fritz_Bagdon_01.jpg",
+      "author": "Dat doris",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DO-Die Trauernden-Fritz Bagdon 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO-Die_Trauernden-Fritz_Bagdon_02.jpg",
+      "author": "Dat doris",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DO-Museum für Kunst und Kulturgeschichte Eingang.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO-Museum_f%C3%BCr_Kunst_und_Kulturgeschichte_Eingang.jpg",
+      "author": "Dat doris",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Platz von Amiens, Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Platz_von_Amiens,_Dortmund.jpg",
+      "author": "Gerd Fahrenhorst",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Dortmund - Museum für Kunst und Kulturgeschichte.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Museum_f%C3%BCr_Kunst_und_Kulturgeschichte.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund Museum KuKG.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Museum_KuKG.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund Museum Kunst Kulturgeschichte IMGP8258.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Museum_Kunst_Kulturgeschichte_IMGP8258.jpg",
+      "author": "Smial",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Dortmund Museum Kunst Kulturgeschichte IMGP8267.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Museum_Kunst_Kulturgeschichte_IMGP8267.jpg",
+      "author": "Smial",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Dortmund Museum Kunst Kulturgeschichte Detail IMGP8277.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Museum_Kunst_Kulturgeschichte_Detail_IMGP8277.jpg",
+      "author": "Smial",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "Dortmund Museum Kunst Kulturgeschichte IMGP8282.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Museum_Kunst_Kulturgeschichte_IMGP8282.jpg",
+      "author": "Smial",
+      "license": "CC BY-SA 2.0 de"
+    },
+    {
+      "title": "MKK-IMG 2369.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MKK-IMG_2369.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "MKK-IMG 2372 Kopie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MKK-IMG_2372_Kopie.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-museum-fuer-kunst-und-kulturgeschichte.glb",
+  "source": "generators/dortmund-museum-fuer-kunst-und-kulturgeschichte.ts"
+}

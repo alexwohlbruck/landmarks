@@ -929,7 +929,8 @@ function build(detail: boolean): Mats {
   }
   /** A white parapet band standing on a roof edge, inside the outline (detail). */
   function parapet(ring: XY[], z: number, h: number, t: number) {
-    const outer = ccw(ring), inner = offsetRing(outer, -t)
+    // 6 cm proud, clear of the ends of the roof rows
+    const outer = offsetRing(ccw(ring), 0.06), inner = offsetRing(outer, -t)
     walls(M.white, outer, z, z + h)
     inner.slice().reverse().forEach((p, i, r) => wall(M.white, p, r[(i + 1) % r.length], z, z + h))
     cap(M.white, outer, z + h, true, [inner])

@@ -1,0 +1,15 @@
+{
+  "id": "nyc-high-bridge",
+  "name": "High Bridge",
+  "model": "nyc-high-bridge",
+  "lng": -73.9294766,
+  "lat": 40.8422467,
+  "bearing": 96.93,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q5754953",
+  "replaces": [
+    "way/393767161"
+  ],
+  "place": "new-york-area"
+}

@@ -1,0 +1,159 @@
+{
+  "id": "leipzig-oper",
+  "detail": "models/leipzig-oper.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "opera-house",
+    "theater",
+    "historic",
+    "neoclassical"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Kunz Nierade",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Kunz_Nierade"
+    },
+    {
+      "name": "Kurt Hemmerling",
+      "kind": "person",
+      "role": "theatre engineer, design of the building with Kunz Nierade",
+      "url": "https://de.wikipedia.org/wiki/Kurt_Hemmerling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Opernhaus Leipzig (frontal).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Opernhaus_Leipzig_%28frontal%29.jpg",
+      "author": "Herr Commonsense",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Opera in Leipzig (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Opera_in_Leipzig_%283%29.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Opera in Leipzig (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Opera_in_Leipzig_%281%29.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig 0100 68.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_0100_68.jpg",
+      "author": "FrDr",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Opera - Front Doors.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Opera_-_Front_Doors.jpg",
+      "author": "Illustratedjc",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig Universität lub 2025-03-22 img10 Aussicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Universit%C3%A4t_lub_2025-03-22_img10_Aussicht.jpg",
+      "author": "Lukas Beck",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig Opernhaus Seitenansicht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_Opernhaus_Seitenansicht.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Opéra Leipzig - Leipzig (DED5) - 2025-11-24 - 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Op%C3%A9ra_Leipzig_-_Leipzig_%28DED5%29_-_2025-11-24_-_4.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Georgiring + Opernhaus 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Georgiring_%2B_Opernhaus_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Georgiring - Opernhaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Georgiring_-_Opernhaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schwanenteich in Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwanenteich_in_Leipzig.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Goethestraße - Park am Schwanenteich + Opernhaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Goethestra%C3%9Fe_-_Park_am_Schwanenteich_%2B_Opernhaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Goethestraße - Park am Schwanenteich + Opernhaus 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Goethestra%C3%9Fe_-_Park_am_Schwanenteich_%2B_Opernhaus_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig-Park-am-Schwanenteich-Südseite-DJI 0167-360x180G-PanoS-29-10-2025.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Park-am-Schwanenteich-S%C3%BCdseite-DJI_0167-360x180G-PanoS-29-10-2025.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Blick vom Hauptpostamt Leipzig auf den Augustusplatz 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Hauptpostamt_Leipzig_auf_den_Augustusplatz_04.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Ópera de Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%93pera_de_Leipzig.jpg",
+      "author": "Noked",
+      "license": "CC0"
+    },
+    {
+      "title": "Leipzig jm5879.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_jm5879.jpg",
+      "author": "joergens.mi",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Opernhaus (Leipzig), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Opernhaus_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-oper.glb",
+  "source": "generators/leipzig-oper.ts"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "nyc-hell-gate-bridge-wards-island-viaduct",
+  "file": "models/nyc-hell-gate-bridge-wards-island-viaduct.glb",
+  "detail": "models/nyc-hell-gate-bridge-wards-island-viaduct.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-hell-gate-bridge-wards-island-viaduct.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Gustav Lindenthal",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Gustav_Lindenthal"
+    },
+    {
+      "name": "Henry Hornbostel",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Henry_Hornbostel"
+    }
+  ],
+  "tags": [
+    "viaduct",
+    "railway",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Hell Gate Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hell_Gate_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "New York Connecting Railroad- Wards Island Viaduct. Wards Island, New York Co., NY. Sec. 4207, MP 7.65. - Northeast Rail",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Connecting_Railroad-_Wards_Island_Viaduct._Wards_Island,_New_York_Co.,_NY._Sec._4207,_MP_7.65._-_Northeast_Railroad_Corridor,_Amtrak_Route_between_New_Jersey-New_York_HAER_NY,31-NEYO,167-15.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "Little Hell Gate Bridge with Big Hell Gate Bridge in background. Wards Island, New York Co., NY. Sec. 4207, MP 8.02. - N",
+      "url": "https://commons.wikimedia.org/wiki/File:Little_Hell_Gate_Bridge_with_Big_Hell_Gate_Bridge_in_background._Wards_Island,_New_York_Co.,_NY._Sec._4207,_MP_8.02._-_Northeast_Railroad_Corridor,_Amtrak_Route_between_New_HAER_NY,31-NEYO,167-16.tif",
+      "author": "Jack E. Boucher, HAER",
+      "license": "Public domain"
+    },
+    {
+      "title": "New York Connecting Railroad- Little Hell Gate Bridge. Wards Island, New York Co., NY. Sec. 4207, MP 8.02. - Northeast R",
+      "url": "https://commons.wikimedia.org/wiki/File:New_York_Connecting_Railroad-_Little_Hell_Gate_Bridge._Wards_Island,_New_York_Co.,_NY._Sec._4207,_MP_8.02._-_Northeast_Railroad_Corridor,_Amtrak_Route_between_New_Jersey-New_HAER_NY,31-NEYO,167-17.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "View looking NE up corridor showing Wards Island Viaduct in foreground and Randalls Island Viaduct in background. Wards ",
+      "url": "https://commons.wikimedia.org/wiki/File:View_looking_NE_up_corridor_showing_Wards_Island_Viaduct_in_foreground_and_Randalls_Island_Viaduct_in_background._Wards_Island,_New_York_Co.,_NY._Sec._4207,_MP_8.02._-_Northeast_HAER_NY,31-NEYO,167-18.tif",
+      "author": "Historic American Engineering Record",
+      "license": "Public domain"
+    },
+    {
+      "title": "Approach to Hell Gate Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Approach_to_Hell_Gate_Bridge.jpg",
+      "author": "Fletcher",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Randall's Island Park td (2021-06-07) 030 - Sunken Meadow Field 21, Hell Gate Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Randall%27s_Island_Park_td_(2021-06-07)_030_-_Sunken_Meadow_Field_21,_Hell_Gate_Bridge.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

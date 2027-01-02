@@ -1,0 +1,21 @@
+{
+  "id": "kiel-fernmeldeturm",
+  "name": "Fernmeldeturm Kiel",
+  "model": "kiel-fernmeldeturm",
+  "place": "kiel",
+  "lng": 10.118445,
+  "lat": 54.300639,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q895816",
+  "replaces": [
+    "way/188616124",
+    "way/188616127",
+    "way/188616128",
+    "way/188616130",
+    "way/188616132",
+    "way/188616133",
+    "way/188616135"
+  ]
+}

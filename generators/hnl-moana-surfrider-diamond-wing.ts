@@ -103,7 +103,7 @@ function build(det: boolean): D {
   }
   // the set-back roof storey, the plant room and the stair tower
   blk(d.wall, X0 + 1.5, X1 - 1.5, Y0 + 3.0, Y1 - 2.0, EDGE, ROOF)
-  cap(d.roof, [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]], EDGE)
+  cap(d.roof, [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]], EDGE + 0.06) // over the slab's own top
   flatTop(m, X0 + 1.5, X1 - 1.5, Y0 + 3.0, Y1 - 2.0, ROOF, 0.3)
   blk(d.wall, 67.5 - OX, 73.0 - OX, 13.5 - OY, 21.0 - OY, ROOF, 31.1)
   flatTop(m, 67.5 - OX, 73.0 - OX, 13.5 - OY, 21.0 - OY, 31.1, 0.2)

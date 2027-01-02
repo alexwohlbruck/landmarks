@@ -120,7 +120,7 @@ sweep(PATH, PATH.map(({ p, n }) => {
   for (let i = 0; i < ring.length - 1; i++) {
     const a = ring[i], b = ring[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1])
     const t: V3 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L, 0]
-    const nn: XY = [t[1], -t[0]] // outward (the outline runs clockwise)
+    const nn: XY = [-t[1], t[0]] // outward: left of travel, as the outline runs clockwise
     for (let u = carry; u < L; u += 4.6) {
       const zb = finBottom(nn), zt = Z_BACK - 1.6, h = zt - zb
       const lean = (18 * Math.PI) / 180

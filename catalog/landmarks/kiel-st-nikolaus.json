@@ -1,0 +1,27 @@
+{
+  "id": "kiel-st-nikolaus",
+  "name": "St. Nikolaus",
+  "model": "kiel-st-nikolaus",
+  "place": "kiel",
+  "lng": 10.13157,
+  "lat": 54.32251,
+  "bearing": 43.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/186837066",
+    "way/731201329",
+    "way/731201330",
+    "way/731201331",
+    "way/731201332",
+    "way/731201333",
+    "way/731201334",
+    "way/731201335",
+    "way/731201336",
+    "way/731201337",
+    "way/731201338",
+    "way/731201339",
+    "way/731201340"
+  ],
+  "wikidata": "Q255357"
+}

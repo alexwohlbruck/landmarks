@@ -1,0 +1,80 @@
+{
+  "id": "sylt-leuchtturm-list-west",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "historic",
+    "cast-iron"
+  ],
+  "reviewStatus": "unreviewed",
+  "file": "models/sylt-leuchtturm-list-west.glb",
+  "source": "generators/sylt-leuchtturm-list-west.ts",
+  "detail": "models/sylt-leuchtturm-list-west.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leuchtturm List West in 2026.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_List_West_in_2026.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Leuchtturm List West 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_List_West_01.jpg",
+      "author": "Arnoldius",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm List West 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_List_West_02.jpg",
+      "author": "Arnoldius",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "List West Leuchtturm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:List_West_Leuchtturm.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sylt Leuchtturm List West 2021.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_Leuchtturm_List_West_2021.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sylt Ellenbogen Leuchtturm List Ost (38388156574).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_Ellenbogen_Leuchtturm_List_Ost_(38388156574).jpg",
+      "author": "dronepicr",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Leuchtturm List–West@Ellenbogen Sylt (1).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_List%E2%80%93West@Ellenbogen_Sylt_(1).JPG",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Digital surface and terrain model, orthophoto and LoD2 buildings of Schleswig-Holstein",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "(c) GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

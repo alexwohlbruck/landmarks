@@ -1,0 +1,106 @@
+{
+  "id": "essen-sanaa-gebaeude",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "modern",
+    "concrete",
+    "education",
+    "zollverein"
+  ],
+  "description": "Near-cubic exposed-concrete building by SANAA at the Zollverein site in Essen, completed in 2006 as a design school, with square windows of four sizes scattered over every face.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-sanaa-gebaeude.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 35573631",
+      "url": "https://www.openstreetmap.org/way/35573631",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "SANAA-Gebäude-Morgenlicht-2026-01-2",
+      "url": "https://commons.wikimedia.org/wiki/File:SANAA-Geb%C3%A4ude-Morgenlicht-2026-01-2.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SANAA-Gebäude-Morgenlicht-2026-02",
+      "url": "https://commons.wikimedia.org/wiki/File:SANAA-Geb%C3%A4ude-Morgenlicht-2026-02.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "SANAA-Gebäude-Morgenlicht-2026-01",
+      "url": "https://commons.wikimedia.org/wiki/File:SANAA-Geb%C3%A4ude-Morgenlicht-2026-01.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollverein SANAA",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollverein_SANAA.jpg",
+      "author": "Till Niermann",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Zeche Zollverein - Sanaa-Gebäude",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollverein_-_Sanaa-Geb%C3%A4ude.jpg",
+      "author": "Guido Radig",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Sanaa Cube - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:Sanaa_Cube_-_panoramio.jpg",
+      "author": "Willi Heidelbach",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "SANAA-essen-025",
+      "url": "https://commons.wikimedia.org/wiki/File:SANAA-essen-025.jpg",
+      "author": "Myriam Thyes",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Sanaa-essen-Zollverein-School-of-Management-and-Design-220409-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Sanaa-essen-Zollverein-School-of-Management-and-Design-220409-03.jpg",
+      "author": "Hpschaefer",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Betong huset Essen - panoramio (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Betong_huset_Essen_-_panoramio_(1).jpg",
+      "author": "lespilles",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "SANAA-Gebäude (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/SANAA-Geb%C3%A4ude",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/essen-sanaa-gebaeude.glb",
+  "source": "generators/essen-sanaa-gebaeude.ts"
+}

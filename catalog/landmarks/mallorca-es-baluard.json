@@ -1,0 +1,16 @@
+{
+  "id": "mallorca-es-baluard",
+  "name": "Es Baluard Museu d'Art Contemporani",
+  "model": "mallorca-es-baluard",
+  "place": "palma",
+  "lng": 2.6411,
+  "lat": 39.5701,
+  "bearing": 37.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/126968888",
+    "way/23267466"
+  ],
+  "wikidata": "Q357917"
+}

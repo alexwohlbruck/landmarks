@@ -1,0 +1,123 @@
+{
+  "id": "essen-abtei-werden",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "abbey",
+    "palace",
+    "university"
+  ],
+  "description": "Baroque residence and convent of the former imperial abbey, ochre-rendered wings with mansard roofs around a court of honour and an inner court, with a white Prussian wing and its battlemented tower. Today it is the main building of the Folkwang University of the Arts.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-abtei-werden.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap relation 12930727",
+      "url": "https://www.openstreetmap.org/relation/12930727",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 163742522",
+      "url": "https://www.openstreetmap.org/way/163742522",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 961619090",
+      "url": "https://www.openstreetmap.org/way/961619090",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Fassade-Abtei-Werden-Mittelrisalit-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Fassade-Abtei-Werden-Mittelrisalit-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Abtei-Werden-Essen-Wappenportal-am-Ehrenhof-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Abtei-Werden-Essen-Wappenportal-am-Ehrenhof-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Abtei-Werden-Essen-Ehrenhof-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Abtei-Werden-Essen-Ehrenhof-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen-Werden, Klemensborn 39, Ehrenhof der Abteilichen Residenz, nach N",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Werden,_Klemensborn_39,_Ehrenhof_der_Abteilichen_Residenz,_nach_N.jpg",
+      "author": "Im Fokus",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen-Werden, Klemensborn 39, Ehrenhof der Abteilichen Residenz, nach NO",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Werden,_Klemensborn_39,_Ehrenhof_der_Abteilichen_Residenz,_nach_NO.jpg",
+      "author": "Im Fokus",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen-Werden, Brückstr. 54, Konventsgebäude der Abtei, Ostflügel, nördl. Kopfbau",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Werden,_Brückstr._54,_Konventsgebäude_der_Abtei,_Ostflügel,_nördl._Kopfbau.jpg",
+      "author": "Im Fokus",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen-Werden, Klemensborn 39, Konventsgebäude der Abtei, Ostflügel, Mittelrisalit, Bild 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Werden,_Klemensborn_39,_Konventsgebäude_der_Abtei,_Ostflügel,_Mittelrisalit,_Bild_1.jpg",
+      "author": "Im Fokus",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen-Werden, Klemensborn 39, Konventsgebäude der Abtei, Ostflügel, Mittelrisalit, Bild 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Werden,_Klemensborn_39,_Konventsgebäude_der_Abtei,_Ostflügel,_Mittelrisalit,_Bild_2.jpg",
+      "author": "Im Fokus",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen Werden - Folkwang-Hochschule 02 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Werden_-_Folkwang-Hochschule_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Werden - Folkwang-Hochschule 03 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Werden_-_Folkwang-Hochschule_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Werden - Folkwang-Hochschule 05 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Werden_-_Folkwang-Hochschule_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-abtei-werden.glb",
+  "source": "generators/essen-abtei-werden.ts"
+}

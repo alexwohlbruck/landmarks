@@ -104,7 +104,7 @@ function parcTower(x0: number, x1: number, y0: number, y1: number, R: number, C:
   piers(core, x0, x1, y0, y1, 6, R, 3, 6.5)
   // open top floor: recessed glass, canopy above
   box(canopy, x0 + 4, x1 - 4, y0 + 4, y1 - 4, R, C, 0, false) // the open floor reads as a dark void
-  roof.cap([[x0 + 0.01, y0 + 0.01, R], [x1 - 0.01, y0 + 0.01, R], [x1 - 0.01, y1 - 0.01, R], [x0 + 0.01, y1 - 0.01, R]], true)
+  roof.cap([[x0 + 0.01, y0 + 0.01, R + 0.06], [x1 - 0.01, y0 + 0.01, R + 0.06], [x1 - 0.01, y1 - 0.01, R + 0.06], [x0 + 0.01, y1 - 0.01, R + 0.06]], true) // over the glass box's top
   box(canopy, x0 - 3.5, x1 + 3.5, y0 - 3.5, y1 + 3.5, C, C + 2.6, 0.5)
   box(roof, x0 + 6, x1 - 6, y0 + 6, y1 - 6, C + 2.6, C + 5, 0.4)
 

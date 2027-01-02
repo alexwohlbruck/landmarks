@@ -1,0 +1,17 @@
+{
+  "id": "leipzig-europahaus",
+  "name": "Europahaus",
+  "model": "leipzig-europahaus",
+  "place": "leipzig",
+  "lng": 12.381614,
+  "lat": 51.337467,
+  "bearing": 22.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1375330",
+  "replaces": [
+    "relation/6294045",
+    "relation/6294056",
+    "relation/6294058"
+  ]
+}

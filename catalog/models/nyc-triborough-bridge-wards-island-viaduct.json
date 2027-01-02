@@ -1,0 +1,89 @@
+{
+  "id": "nyc-triborough-bridge-wards-island-viaduct",
+  "file": "models/nyc-triborough-bridge-wards-island-viaduct.glb",
+  "detail": "models/nyc-triborough-bridge-wards-island-viaduct.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-triborough-bridge-wards-island-viaduct.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    },
+    {
+      "name": "Othmar Ammann",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Othmar_Ammann"
+    },
+    {
+      "name": "Aymar Embury II",
+      "kind": "person",
+      "role": "architect of the bridge",
+      "url": "https://en.wikipedia.org/wiki/Aymar_Embury_II"
+    }
+  ],
+  "tags": [
+    "viaduct",
+    "road",
+    "historic"
+  ],
+  "references": [
+    {
+      "title": "Triborough Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Triborough_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (2017)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Randall's Island td (2021-06-07) 18 - Triborough Bridge Viaduct",
+      "url": "https://commons.wikimedia.org/wiki/File:Randall%27s_Island_td_(2021-06-07)_18_-_Triborough_Bridge_Viaduct.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Randall's Island td (2021-06-07) 40",
+      "url": "https://commons.wikimedia.org/wiki/File:Randall%27s_Island_td_(2021-06-07)_40.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "USA-NYC-Manhattan from Amtrak1",
+      "url": "https://commons.wikimedia.org/wiki/File:USA-NYC-Manhattan_from_Amtrak1.jpg",
+      "author": "Ingfbruno",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20210626 25 Robert F Kennedy Bridge (51619358137)",
+      "url": "https://commons.wikimedia.org/wiki/File:20210626_25_Robert_F_Kennedy_Bridge_(51619358137).jpg",
+      "author": "David Wilson from Oak Park, Illinois, USA",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Manhattan Psychiatric Center",
+      "url": "https://commons.wikimedia.org/wiki/File:Manhattan_Psychiatric_Center.jpg",
+      "author": "Fletcher6",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sylt-st-juergen",
+  "name": "St. Jürgen",
+  "model": "sylt-st-juergen",
+  "place": "sylt",
+  "lng": 8.4306235,
+  "lat": 55.0193865,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/254815225"
+  ],
+  "wikidata": "Q18123781"
+}

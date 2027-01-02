@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-bethanienkirche",
+  "name": "Bethanienkirche",
+  "model": "leipzig-bethanienkirche",
+  "place": "leipzig",
+  "lng": 12.34703,
+  "lat": 51.321125,
+  "bearing": 49.61,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/40861886"
+  ],
+  "wikidata": "Q831184"
+}

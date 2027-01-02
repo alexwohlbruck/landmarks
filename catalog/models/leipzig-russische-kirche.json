@@ -1,0 +1,215 @@
+{
+  "id": "leipzig-russische-kirche",
+  "file": "models/leipzig-russische-kirche.glb",
+  "source": "generators/leipzig-russische-kirche.ts",
+  "detail": "models/leipzig-russische-kirche.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "orthodox",
+    "russian-revival",
+    "tower",
+    "memorial"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Wladimir Pokrowski",
+      "kind": "person",
+      "role": "architect of the church, original design (1912)",
+      "url": "https://de.wikipedia.org/wiki/Wladimir_Alexandrowitsch_Pokrowski"
+    },
+    {
+      "name": "Georg Weidenbach",
+      "kind": "person",
+      "role": "architect of the simplified executed design and site management, with Richard Tschammer (1912-1913)",
+      "url": "https://de.wikipedia.org/wiki/Georg_Weidenbach"
+    },
+    {
+      "name": "Richard Tschammer",
+      "kind": "person",
+      "role": "architect of the simplified executed design and site management, with Georg Weidenbach (1912-1913)",
+      "url": "https://de.wikipedia.org/wiki/Richard_Tschammer"
+    },
+    {
+      "name": "Grigori Kriwoschein",
+      "kind": "person",
+      "role": "engineer of the church (1912-1913)",
+      "url": "https://de.wikipedia.org/wiki/Grigori_Grigorjewitsch_Kriwoschein"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Philipp-Rosenthal-Straße+Semmelweisstraße - Russische Gedächtniskirche 01 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Philipp-Rosenthal-Stra%C3%9Fe%2BSemmelweisstra%C3%9Fe_-_Russische_Ged%C3%A4chtniskirche_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Philipp-Rosenthal-Straße+Semmelweisstraße - Russische Gedächtniskirche 03 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Philipp-Rosenthal-Stra%C3%9Fe%2BSemmelweisstra%C3%9Fe_-_Russische_Ged%C3%A4chtniskirche_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Philipp-Rosenthal-Straße+Semmelweisstraße - Russische Gedächtniskirche 08 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Philipp-Rosenthal-Stra%C3%9Fe%2BSemmelweisstra%C3%9Fe_-_Russische_Ged%C3%A4chtniskirche_08_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Philipp-Rosenthal-Straße+Semmelweisstraße - Russische Gedächtniskirche 13 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Philipp-Rosenthal-Stra%C3%9Fe%2BSemmelweisstra%C3%9Fe_-_Russische_Ged%C3%A4chtniskirche_13_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Philipp-Rosenthal-Straße+Semmelweisstraße - Russische Gedächtniskirche 21 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Philipp-Rosenthal-Stra%C3%9Fe%2BSemmelweisstra%C3%9Fe_-_Russische_Ged%C3%A4chtniskirche_21_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A7964WI1",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A7964WI1.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A7972WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A7972WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A7986WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A7986WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A7991WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A7991WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A7997WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A7997WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A7999WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A7999WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A8002WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A8002WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A8026WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A8026WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A8033WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A8033WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtnisskirche in Leipzig 2H1A8017WI",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtnisskirche_in_Leipzig_2H1A8017WI.jpg",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtniskirche 20200809 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtniskirche_20200809_01.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtniskirche 20200809 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtniskirche_20200809_03.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtniskirche 20200809 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtniskirche_20200809_06.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtniskirche 20200809 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtniskirche_20200809_08.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtniskirche 20200809 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtniskirche_20200809_10.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtniskirche north side panorama 2020-08-09",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtniskirche_north_side_panorama_2020-08-09.jpg",
+      "author": "Roy Zuo",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Russische Gedächtniskirche Leipzig",
+      "url": "https://commons.wikimedia.org/wiki/File:Russische_Ged%C3%A4chtniskirche_Leipzig.jpg",
+      "author": "GZagatta",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig, the Russian Orthodox Church, the backside",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_the_Russian_Orthodox_Church,_the_backside.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Russische Gedächtniskirche (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Russische_Ged%C3%A4chtniskirche",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "OpenStreetMap way/23566049, way/189241206, way/189241207",
+      "url": "https://www.openstreetmap.org/way/23566049",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "wikidata": "Q455058"
+}

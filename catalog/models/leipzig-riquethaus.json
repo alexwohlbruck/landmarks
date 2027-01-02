@@ -1,0 +1,126 @@
+{
+  "id": "leipzig-riquethaus",
+  "file": "models/leipzig-riquethaus.glb",
+  "source": "generators/leipzig-riquethaus.ts",
+  "detail": "models/leipzig-riquethaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cafe",
+    "art-nouveau"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Paul Lange",
+      "kind": "person",
+      "role": "architect (1908-1909)",
+      "url": "https://de.wikipedia.org/wiki/Paul_Lange_(Architekt,_1853)"
+    },
+    {
+      "name": "Knut Bienhaus",
+      "kind": "person",
+      "role": "architect of the restoration and the rebuilt turret (1994-1995)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Riquethaus in Leipzig.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Riquethaus_in_Leipzig.jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig, das Riquethaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig,_das_Riquethaus.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Eingang Riquethaus Leipzig 2010.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingang_Riquethaus_Leipzig_2010.jpg",
+      "author": "Appaloosa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Schumachergäßchen 1 Leipzig 20180810 001.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Schumacherg%C3%A4%C3%9Fchen_1_Leipzig_20180810_001.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Schuhmachergäßchen + 1Riquethaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Schuhmacherg%C3%A4%C3%9Fchen_%2B_1Riquethaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Schuhmachergäßchen - 1Riquethaus 07 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Schuhmacherg%C3%A4%C3%9Fchen_-_1Riquethaus_07_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Riquet & Co AG (Leipzig).ajb.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Riquet_%26_Co_AG_(Leipzig).ajb.jpg",
+      "author": "Ajepbah",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Riquethaus - Leipzig (DED5) - 2025-11-25 - 3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Riquethaus_-_Leipzig_(DED5)_-_2025-11-25_-_3.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20200912 Riquethaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200912_Riquethaus.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig - Schuhmachergäßchen - 1Riquethaus 17 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Schuhmacherg%C3%A4%C3%9Fchen_-_1Riquethaus_17_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Schuhmachergäßchen - 1Riquethaus 12 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Schuhmacherg%C3%A4%C3%9Fchen_-_1Riquethaus_12_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20200913 Riquethaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20200913_Riquethaus.jpg",
+      "author": "Flocci Nivis",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Riquet & Co., Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Riquet_%26_Co.",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

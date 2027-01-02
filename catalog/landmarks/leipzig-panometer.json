@@ -1,0 +1,18 @@
+{
+  "id": "leipzig-panometer",
+  "name": "Panometer",
+  "model": "leipzig-panometer",
+  "place": "leipzig",
+  "lng": 12.386787,
+  "lat": 51.314249,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/19785236",
+    "way/184884619",
+    "way/184884620",
+    "way/129366124"
+  ],
+  "wikidata": "Q834488"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "kiel-sartori-speicher",
+  "name": "Sartori & Berger-Speicher",
+  "model": "kiel-sartori-speicher",
+  "place": "kiel",
+  "lng": 10.14283,
+  "lat": 54.32174,
+  "bearing": 299.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q54887857",
+  "replaces": [
+    "way/25903918"
+  ]
+}

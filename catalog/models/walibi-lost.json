@@ -1,0 +1,120 @@
+{
+  "id": "walibi-lost",
+  "file": "models/walibi-lost.glb",
+  "detail": "models/walibi-lost.detail.glb",
+  "detailZoom": 16,
+  "license": "CC-BY-4.0",
+  "attribution": "Adapted from AHN6 (2026), Actueel Hoogtebestand Nederland, CC BY 4.0. Beeldmateriaal / PDOK. Map data © OpenStreetMap contributors, ODbL 1.0.",
+  "source": "generators/walibi-lost.ts",
+  "type": "coaster",
+  "collection": "landmarks",
+  "tags": [
+    "theme-park"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Anne van der Veen",
+      "kind": "person",
+      "role": "creator",
+      "github": "vdveen"
+    },
+    {
+      "name": "Codex",
+      "kind": "ai",
+      "model": "GPT-6.3-Astra",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Mack Rides",
+      "kind": "organization",
+      "role": "ride manufacturer",
+      "url": "https://rcdb.com/12315.htm"
+    }
+  ],
+  "references": [
+    {
+      "title": "Lost Gravity · published specifications",
+      "url": "https://rcdb.com/12315.htm",
+      "author": "Roller Coaster DataBase"
+    },
+    {
+      "title": "Eingang von Lost Gravity mit Thematisierung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingang_von_Lost_Gravity_mit_Thematisierung.jpg",
+      "author": "Fuerst Fred",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Inversion mit fahrendem Zug.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Inversion_mit_fahrendem_Zug.jpg",
+      "author": "Fuerst Fred",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lost Gravity (Walibi Holland) 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lost_Gravity_(Walibi_Holland)_1.jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Panoramaansicht Lost Gravity.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Panoramaansicht_Lost_Gravity.jpg",
+      "author": "Fuerst Fred",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Lost Gravity (28177924400).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28177924400).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Lost Gravity (28391725921).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28391725921).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Lost Gravity (28459013685).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Lost_Gravity_(28459013685).jpg",
+      "author": "Martin Lewison",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Walibi Holland Lost Gravity.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Walibi_Holland_Lost_Gravity.jpg",
+      "author": "Rémih",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Mapterhorn · local foundation levels",
+      "author": "Mapterhorn contributors",
+      "url": "https://mapterhorn.com/attribution/"
+    },
+    {
+      "title": "AHN6 · 2026 lidar, tiles 180000_494000 and 180000_495000",
+      "url": "https://www.ahn.nl/dataroom",
+      "author": "Actueel Hoogtebestand Nederland",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "2026 orthophoto · 8 cm RGB",
+      "author": "Beeldmateriaal / PDOK",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities",
+      "license": "CC BY"
+    },
+    {
+      "title": "Flevoland · track and building geometry",
+      "url": "https://download.geofabrik.de/europe/netherlands/flevoland.html",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "author": "Anne van der Veen"
+}

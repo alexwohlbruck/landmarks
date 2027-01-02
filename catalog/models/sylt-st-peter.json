@@ -1,0 +1,89 @@
+{
+  "id": "sylt-st-peter",
+  "file": "models/sylt-st-peter.glb",
+  "source": "generators/sylt-st-peter.ts",
+  "detail": "models/sylt-st-peter.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "thatched",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Heinrich Bartzen",
+      "kind": "person",
+      "role": "architect of the church (1964)"
+    },
+    {
+      "name": "Otto Schnittger",
+      "kind": "person",
+      "role": "architect of the church (1964)"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Kirche Rantum 2015 NW",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Rantum_2015_NW.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kirche Rantum 2018 N",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Rantum_2018_N.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kirche Rantum 2018 Nordportal",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Rantum_2018_Nordportal.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kirche Rantum 2018 Glockenstuhl",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Rantum_2018_Glockenstuhl.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kirche Rantum 2015 Interior E",
+      "url": "https://commons.wikimedia.org/wiki/File:Kirche_Rantum_2015_Interior_E.jpg",
+      "author": "Hans G. Oberlack",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St. Peter, Rantum (Sylt)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Peter,_Rantum_(Sylt).jpg",
+      "author": "Till Niermann",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kirche St. Petri, Denkmaldatenbank Schleswig-Holstein (object 20814)",
+      "url": "https://efi2.schleswig-holstein.de/dish/dish_pdf/dish_pdfgenerate.php?id=20814",
+      "author": "Landesamt für Denkmalpflege Schleswig-Holstein"
+    }
+  ]
+}

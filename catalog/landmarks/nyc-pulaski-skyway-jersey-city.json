@@ -1,0 +1,14 @@
+{
+  "id": "nyc-pulaski-skyway-jersey-city",
+  "name": "Pulaski Skyway, Jersey City viaduct",
+  "model": "nyc-pulaski-skyway-jersey-city",
+  "lng": -74.08416643,
+  "lat": 40.736606863,
+  "bearing": 77.184,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/988384680"
+  ],
+  "place": "new-york-area"
+}

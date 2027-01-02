@@ -1,0 +1,30 @@
+{
+  "id": "leipzig-voelkerschlachtdenkmal",
+  "name": "Völkerschlachtdenkmal",
+  "model": "leipzig-voelkerschlachtdenkmal",
+  "place": "leipzig",
+  "lng": 12.41329,
+  "lat": 51.312338,
+  "bearing": 130.2,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q699448",
+  "replaces": [
+    "way/21357018",
+    "way/31679032",
+    "way/177812757",
+    "way/190647398",
+    "way/190647400",
+    "way/190647401",
+    "way/190647403",
+    "way/190647406",
+    "way/190647409",
+    "way/190647411",
+    "way/190647414",
+    "way/190647417",
+    "way/190647420",
+    "way/190647422",
+    "way/190650809",
+    "way/193321809"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "leipzig-bibliotheca-albertina",
+  "name": "Bibliotheca Albertina",
+  "model": "leipzig-bibliotheca-albertina",
+  "place": "leipzig",
+  "lng": 12.368229,
+  "lat": 51.332537,
+  "bearing": 345.77,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/766030632",
+    "way/766030633",
+    "way/766030634",
+    "way/766030635",
+    "way/766030636",
+    "way/766030637",
+    "way/867429536"
+  ],
+  "wikidata": "Q49233985"
+}

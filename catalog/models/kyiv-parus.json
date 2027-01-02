@@ -1,0 +1,105 @@
+{
+  "id": "kyiv-parus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "skyscraper",
+    "office-tower",
+    "glass-facade",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Serhii Babushkin",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B0%D0%B1%D1%83%D1%88%D0%BA%D1%96%D0%BD_%D0%A1%D0%B5%D1%80%D0%B3%D1%96%D0%B9_%D0%92'%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Oleksandr Komarovskyi",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q2083408",
+  "detail": "models/kyiv-parus.detail.glb",
+  "detailZoom": 16,
+  "description": "Office tower at the foot of Lesi Ukrainky Boulevard, opened in 2007: two curved leaves of glass meeting in sharp edges like a sail, with a round stair shaft, a lit sign and a lattice mast, over a podium with a round glass head.",
+  "references": [
+    {
+      "title": "Буль. Леси Украинки (Киев).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%BB%D1%8C._%D0%9B%D0%B5%D1%81%D0%B8_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%BA%D0%B8_(%D0%9A%D0%B8%D0%B5%D0%B2).JPG",
+      "author": "Artemka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "«Гулливер» и «Парус».JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%C2%AB%D0%93%D1%83%D0%BB%D0%BB%D0%B8%D0%B2%D0%B5%D1%80%C2%BB_%D0%B8_%C2%AB%D0%9F%D0%B0%D1%80%D1%83%D1%81%C2%BB.JPG",
+      "author": "Artemka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Спортивная площадь (Киев).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C_(%D0%9A%D0%B8%D0%B5%D0%B2).JPG",
+      "author": "Artemka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Початок бульвару Лесі Українки.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%87%D0%B0%D1%82%D0%BE%D0%BA_%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%D1%83_%D0%9B%D0%B5%D1%81%D1%96_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%BA%D0%B8.jpg",
+      "author": "Artemka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Бульвар Лесі Українки, Київ.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80_%D0%9B%D0%B5%D1%81%D1%96_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%BA%D0%B8,_%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+      "author": "V_Sykov",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Parus Kyiv.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Parus_Kyiv.jpg",
+      "author": "Max (friend of mine)",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Киев (2684209007).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D0%B5%D0%B2_(2684209007).jpg",
+      "author": "skhakirov from Donetsk",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Киев, 2020 (116).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D0%B5%D0%B2,_2020_(116).jpg",
+      "author": "V_Sykov",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Kyiv Ukraine - September 2012 Dark Night.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_Ukraine_-_September_2012_Dark_Night.jpg",
+      "author": "Sharon Hahn Darlin",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Парус (хмарочос), Wikipedia",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D1%83%D1%81_%28%D1%85%D0%BC%D0%B0%D1%80%D0%BE%D1%87%D0%BE%D1%81%29"
+    }
+  ],
+  "file": "models/kyiv-parus.glb",
+  "source": "generators/kyiv-parus.ts"
+}

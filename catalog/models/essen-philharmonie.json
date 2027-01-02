@@ -1,0 +1,160 @@
+{
+  "id": "essen-philharmonie",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "concert-hall",
+    "music",
+    "limestone",
+    "copper-roof"
+  ],
+  "description": "Concert hall rebuilt from 1949 after wartime bombing and reopened in 2004, with a limestone front, a red portico and a copper mansard roof.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-philharmonie.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 25716223",
+      "url": "https://www.openstreetmap.org/way/25716223",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 1214067107",
+      "url": "https://www.openstreetmap.org/way/1214067107",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 165491033",
+      "url": "https://www.openstreetmap.org/way/165491033",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 165491034",
+      "url": "https://www.openstreetmap.org/way/165491034",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-01.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-02.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-03.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-04",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-04.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-05",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-05.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-06",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-06.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-07",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-07.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-08",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-08.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-09",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-09.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Saalbau, 2017-04 CN-10",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Saalbau,_2017-04_CN-10.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Saalbau, Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Saalbau,_Essen.JPG",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadtgarten Essen von oben",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtgarten_Essen_von_oben.JPG",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Saalbau Essen 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Saalbau_Essen_01.jpg",
+      "author": "Thomas Robbin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Saalbau Essen 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Saalbau_Essen_02.jpg",
+      "author": "Thomas Robbin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "20181007 essen016",
+      "url": "https://commons.wikimedia.org/wiki/File:20181007_essen016.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Essen, Sudviertel - Philharmonie",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen,_Sudviertel_-_Philharmonie.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-philharmonie.glb",
+  "source": "generators/essen-philharmonie.ts"
+}

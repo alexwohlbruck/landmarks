@@ -232,6 +232,8 @@ export function build() {
     for (let k = 0; k < 7; k++) bayDome(-CXi + ((2 * CXi) * (k + 0.5)) / 7, y)
     for (const s of [-1, 1]) bayDome(s * (CXi + CXo) / 2, y)
   }
+  /** 6 cm out along n: the lattice panels stand proud of their red rings. */
+  const proud = (p: XY, n: XY): XY => [p[0] + n[0] * 0.06, p[1] + n[1] * 0.06]
   // Outer faces: lower storey windows and the red-and-white arches above.
   const outer: Array<{ a: XY; b: XY; n: XY; count: number }> = [
     { a: [CXo, HY1 + 2], b: [CXo, CY1 - 2], n: [1, 0], count: 7 },
@@ -239,13 +241,13 @@ export function build() {
   ]
   for (const { a, b, n, count } of outer) {
     windowRow(red, a, b, count, 7.6, L + 6.4, CT - 1.2, n, true)
-    windowRow(win, a, b, count, 6.2, L + 7.0, CT - 1.9, n, true)
+    windowRow(win, proud(a, n), proud(b, n), count, 6.2, L + 7.0, CT - 1.9, n, true)
   }
   // Gate front (north-west end): two bays of arches each side of the portal.
   for (const s of [-1, 1]) {
     const a: XY = [s * 9.5, CY1], b: XY = [s * (CXo - 1.5), CY1]
     windowRow(red, a, b, 3, 7.4, L + 6.4, CT - 1.2, [0, 1], true)
-    windowRow(win, a, b, 3, 6.0, L + 7.0, CT - 1.9, [0, 1], true)
+    windowRow(win, proud(a, [0, 1]), proud(b, [0, 1]), 3, 6.0, L + 7.0, CT - 1.9, [0, 1], true)
   }
   // The raised gate block with its deep arch.
   prism(stone, rect(-8.5, 8.5, CY1 - 2, CY1 + 2.5, 0.4), 0, L + 17.5, true)

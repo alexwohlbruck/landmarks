@@ -11,7 +11,7 @@
  * Exits non-zero, listing every problem, if the catalog or a model is wrong,
  * so a bad edit never publishes.
  */
-import { copyFileSync, readFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, readFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { basename, dirname, join, resolve } from 'node:path'
 import { buildRelease, CatalogError } from './release'
@@ -19,6 +19,8 @@ import { readCatalog, storageProblems } from './catalog-files'
 import { buildHistory } from './history'
 import { validateCatalog } from './catalog'
 import { changedScope, scopeCatalog } from './scope'
+import { genericPage } from './generic-page'
+import { resselBuild, resselDefine } from '../tools/ressel'
 
 const args = process.argv.slice(2)
 const check = args.includes('--check')
@@ -81,6 +83,8 @@ if (check) process.exit(0)
 const history = buildHistory(root, release)
 console.log(`history: ${history.versions} versions from ${history.commits} commits; ${history.unavailable} unavailable snapshots${history.complete ? '' : ' (partial checkout)'}`)
 
+// Before the old build goes: without the engine there is no site.
+const ressel = await resselBuild()
 rmSync(out, { recursive: true, force: true })
 for (const [path, bytes] of release.files) {
   const file = join(out, path)
@@ -99,8 +103,11 @@ writeFileSync(join(out, 'third-party-licenses.txt'), licenseFiles.map(file =>
 ).join('\n\n'))
 for (const file of ['index.html', 'viewer.html', 'style.css', 'favicon.svg', 'claude.ico', 'og-image.jpg', 'open-landmarks.json'])
   copyFileSync(join(root, 'web', file), join(out, file))
-for (const file of ['maplibre-gl.css', 'maplibre-gl-worker.mjs'])
-  copyFileSync(join(root, 'node_modules/maplibre-gl/dist', file), join(out, file))
+for (const [path, bytes] of genericPage(readCatalog(root), readFileSync(join(root, 'web/generic.html'), 'utf8'), file => new Uint8Array(readFileSync(join(root, file))))) {
+  mkdirSync(dirname(join(out, path)), { recursive: true })
+  writeFileSync(join(out, path), bytes)
+}
+cpSync(ressel.dir, join(out, 'ressel', ressel.build), { recursive: true })
 mkdirSync(join(out, 'fonts'), { recursive: true })
 for (const [family, weights] of [['geist-sans', [400, 500, 600]], ['geist-mono', [400]]] as const)
   for (const weight of weights) {
@@ -108,12 +115,12 @@ for (const [family, weights] of [['geist-sans', [400, 500, 600]], ['geist-mono',
     copyFileSync(join(root, `node_modules/@fontsource/${family}/files`, file), join(out, 'fonts', file))
   }
 const browser = await Bun.build({
-  entrypoints: [join(root, 'web/app.ts'), join(root, 'web/viewer.ts')],
+  entrypoints: [join(root, 'web/app.ts'), join(root, 'web/viewer.ts'), join(root, 'web/generic.ts')],
   outdir: out,
   target: 'browser',
   minify: true,
   naming: '[name]-[hash].js',
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+  define: { 'process.env.NODE_ENV': JSON.stringify('production'), ...resselDefine(ressel.build) },
 })
 if (!browser.success) {
   console.error(browser.logs)
@@ -125,7 +132,7 @@ const script = (name: string) => basename(browser.outputs.find(output => output.
 const css = readFileSync(join(out, 'style.css'))
 const stylesheet = `style-${createHash('sha256').update(css).digest('hex').slice(0, 12)}.css`
 writeFileSync(join(out, stylesheet), css)
-for (const [page, name] of [['index.html', 'app'], ['viewer.html', 'viewer']]) {
+for (const [page, name] of [['index.html', 'app'], ['viewer.html', 'viewer'], ['generic.html', 'generic']]) {
   const html = readFileSync(join(out, page), 'utf8')
     .replace(`./${name}.js`, `./${script(name)}`)
     .replace('./style.css', `./${stylesheet}`)

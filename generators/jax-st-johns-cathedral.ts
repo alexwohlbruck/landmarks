@@ -82,11 +82,12 @@ function build() {
   const gableY = (y0: number, y1: number, ze: number, zr: number) => { const c = (y0 + y1) / 2; return [[y0, 0], [y1, 0], [y1, ze], [c, zr], [y0, ze]] as [number, number][] }
   const gableX = (x0: number, x1: number, ze: number, zr: number) => { const c = (x0 + x1) / 2; return [[x0, 0], [x1, 0], [x1, ze], [c, zr], [x0, ze]] as [number, number][] }
   prismX(stone, NX0, NX1, gableY(NY0, NY1, NE, NR))
-  roofX(slate, NX0 + 0.6, NX1, NYC, NHW, NE, NR + 0.05, 0.4, 0.3)
+  // roofs sit 8 cm over the stone gables, and their ends 6 cm off the walls' ends
+  roofX(slate, NX0 + 0.6, NX1 + 0.06, NYC, NHW, NE + 0.08, NR + 0.08, 0.4, 0.3)
   prismY(stone, TY0, TY1, gableX(TX0, TX1, LE, LR))
-  roofY(slate, TY0 + 0.6, TY1 - 0.6, TXC, THW, LE, LR + 0.05, 0.4, 0.3)
+  roofY(slate, TY0 + 0.6, TY1 - 0.6, TXC, THW, LE + 0.08, LR + 0.08, 0.4, 0.3)
   prismX(stone, TX1, CX1, gableY(CY0, CY1, LE, LR))
-  roofX(slate, TX1, CX1 - 0.6, CYC, CHW, LE, LR + 0.05, 0.4, 0.3)
+  roofX(slate, TX1 - 0.06, CX1 - 0.6, CYC, CHW, LE + 0.08, LR + 0.08, 0.4, 0.3)
   // gable parapets with copings: west front, transept ends, east end
   const lift = (sec: [number, number][], ze: number, zr: number, a: number, b: number) => [[a, ze - 0.4], [b, ze - 0.4], [b, ze + 0.6], [(a + b) / 2, zr + 0.8], [a, ze + 0.6]] as [number, number][]
   prismX(stone, NX0, NX0 + 0.6, lift([], NE, NR, NY0, NY1))
@@ -180,7 +181,7 @@ function build() {
   // ============================================================ the parish hall (p2) and the flat-roofed offices
   const HX0 = -27.3, HX1 = 5.5, HY0 = 11.5, HY1 = 24.2, HYC = (HY0 + HY1) / 2, HHW = (HY1 - HY0) / 2
   prismX(stone, HX0, HX1, gableY(HY0, HY1, 9.8, 13.7))
-  roofX(slate, HX0 + 0.6, HX1, HYC, HHW, 9.8, 13.75, 0.35, 0.3)
+  roofX(slate, HX0 + 0.6, HX1, HYC, HHW, 9.88, 13.78, 0.35, 0.3)
   prismX(stone, HX0, HX0 + 0.6, lift([], 9.8, 13.7, HY0, HY1))
   cross(stone, HX0 + 0.3, HYC, 14.5, 1.6, 1.0, 0.3)
   const hf: Face = { o: [HX0, HYC, 0], n: [-1, 0] }

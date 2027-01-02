@@ -1,0 +1,105 @@
+{
+  "id": "kiel-schwedenkai",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "ferry-terminal",
+    "port",
+    "office-tower",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "KSP Engel",
+      "kind": "organization",
+      "role": "architects of the terminal",
+      "url": "https://de.wikipedia.org/wiki/KSP_J%C3%BCrgen_Engel_Architekten"
+    }
+  ],
+  "detail": "models/kiel-schwedenkai.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Terminal- und Bürogebäude Schwedenkai, Kiel-Vorstadt",
+      "url": "https://commons.wikimedia.org/wiki/File:Terminal-_und_Bürogebäude_Schwedenkai,_Kiel-Vorstadt.jpg",
+      "author": "DYVER",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel, Stena Line - 20250815 - 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,_Stena_Line_-_20250815_-_01.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel, Stena Line - 20250815 - 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,_Stena_Line_-_20250815_-_09.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel, Stena Germanica - 20250815 - 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,_Stena_Germanica_-_20250815_-_07.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel, Stena Germanica - 20250815 - 12",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel,_Stena_Germanica_-_20250815_-_12.jpg",
+      "author": "AleWi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Matthias Suessen Kiel-6579",
+      "url": "https://commons.wikimedia.org/wiki/File:Matthias_Suessen_Kiel-6579.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "2020-12-09-Hörnblick bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:2020-12-09-Hörnblick_bei_Nacht.jpg",
+      "author": "Fabian Horst",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Schwedenkai (1) (30102801043)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwedenkai_(1)_(30102801043).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Schwedenkai, Kiel (25977153936)",
+      "url": "https://commons.wikimedia.org/wiki/File:Schwedenkai,_Kiel_(25977153936).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Schwedenkai",
+      "url": "https://de.wikipedia.org/wiki/Schwedenkai",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-schwedenkai.glb",
+  "source": "generators/kiel-schwedenkai.ts"
+}

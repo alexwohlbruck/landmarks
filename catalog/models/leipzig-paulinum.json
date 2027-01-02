@@ -1,0 +1,147 @@
+{
+  "id": "leipzig-paulinum",
+  "detail": "models/leipzig-paulinum.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "university",
+    "church",
+    "contemporary",
+    "glass"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Erick van Egeraat",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Erick_van_Egeraat"
+    },
+    {
+      "name": "Karl Friedrich Schinkel",
+      "kind": "person",
+      "role": "architect of the Schinkeltor, the old portal in the west front",
+      "url": "https://de.wikipedia.org/wiki/Karl_Friedrich_Schinkel"
+    }
+  ],
+  "references": [
+    {
+      "title": "Leipzig - Augustusplatz + Neues Augusteum + Paulinum 04 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Augustusplatz_%2B_Neues_Augusteum_%2B_Paulinum_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Paulinum - Leipzig (DED5) - 2025-11-24 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulinum_-_Leipzig_%28DED5%29_-_2025-11-24_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Neues Augusteum & Paulinum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Neues_Augusteum_%26_Paulinum.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Leipzig, Universität, das Paulinum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig%2C_Universit%C3%A4t%2C_das_Paulinum.jpg",
+      "author": "Dguendel",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Exterior of Paulinum-Leipzig University.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Paulinum-Leipzig_University.jpg",
+      "author": "Yair Haklai",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Paulinum Rückseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulinum_R%C3%BCckseite.jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC0"
+    },
+    {
+      "title": "Paulinumbackside.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Paulinumbackside.JPG",
+      "author": "Concord",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Exterior of Paulinum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_Paulinum.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig - Universitätsstraße - Uni + Paulinum + Neues Augusteum - Schinkeltor 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Universit%C3%A4tsstra%C3%9Fe_-_Uni_%2B_Paulinum_%2B_Neues_Augusteum_-_Schinkeltor_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Universitätsstraße - Uni + Paulinum + Neues Augusteum - Schinkeltor 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Universit%C3%A4tsstra%C3%9Fe_-_Uni_%2B_Paulinum_%2B_Neues_Augusteum_-_Schinkeltor_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Paulinum (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Paulinum_%283%29.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Leipzig (Rathausturm, Neues Rathaus) 39 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_%28Rathausturm%2C_Neues_Rathaus%29_39_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Blick vom Hauptpostamt Leipzig auf den Augustusplatz 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Hauptpostamt_Leipzig_auf_den_Augustusplatz_02.jpg",
+      "author": "Derbrauni",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Leipzig - BlickVonHauptpostAufGewandhausPaulinumAbends002.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_BlickVonHauptpostAufGewandhausPaulinumAbends002.jpg",
+      "author": "Sipalius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Paulinum (Universität Leipzig), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Paulinum_(Universit%C3%A4t_Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Schinkeltor, Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Schinkeltor",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "file": "models/leipzig-paulinum.glb",
+  "source": "generators/leipzig-paulinum.ts"
+}

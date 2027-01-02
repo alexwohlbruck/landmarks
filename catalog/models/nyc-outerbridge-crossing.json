@@ -1,0 +1,97 @@
+{
+  "id": "nyc-outerbridge-crossing",
+  "file": "models/nyc-outerbridge-crossing.glb",
+  "detail": "models/nyc-outerbridge-crossing.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-outerbridge-crossing.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "tags": [
+    "cantilever",
+    "truss",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "John Alexander Low Waddell",
+      "kind": "person",
+      "role": "engineer of the bridge",
+      "url": "https://en.wikipedia.org/wiki/John_Alexander_Low_Waddell"
+    }
+  ],
+  "references": [
+    {
+      "title": "Outerbridge Crossing",
+      "url": "https://en.wikipedia.org/wiki/Outerbridge_Crossing",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Outerbridge Crossing: facts and info",
+      "url": "https://www.panynj.gov/bridges-tunnels/en/Outerbridge-crossing/facts-info.html",
+      "author": "Port Authority of New York and New Jersey"
+    },
+    {
+      "title": "Outerbridge Crossing (photo)",
+      "url": "https://commons.wikimedia.org/wiki/File:Outerbridge_Crossing.jpg",
+      "author": "Jason Eppink",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Outerbridge Crossing 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Outerbridge_Crossing_4.jpg",
+      "author": "Jason Eppink",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Outerbridge Crossing between New Jersey and New York",
+      "url": "https://commons.wikimedia.org/wiki/File:Outerbridge_Crossing_between_New_Jersey_and_New_York.jpg",
+      "author": "Bogdan Migulski",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Outerbridge Crossing td (2024-06-16) 014c",
+      "url": "https://commons.wikimedia.org/wiki/File:Outerbridge_Crossing_td_(2024-06-16)_014c.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Outerbridge Crossing td (2024-06-16) 027",
+      "url": "https://commons.wikimedia.org/wiki/File:Outerbridge_Crossing_td_(2024-06-16)_027.jpg",
+      "author": "Tdorante10",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Southwest view of Outerbridge Crossing",
+      "url": "https://commons.wikimedia.org/wiki/File:Southwest_view_of_Outerbridge_Crossing.tif",
+      "author": "Jet Lowe, HAER",
+      "license": "Public domain"
+    },
+    {
+      "title": "Cantilever span of Outerbridge Crossing in elevation, HAER NY,43-,3-2",
+      "url": "https://commons.wikimedia.org/wiki/File:CANTILEVER_SPAN_OF_OUTERBRIDGE_CROSSING_BRIDGE_IN_ELEVATION_-_Outerbridge_Crossing_Bridge,_Spanning_Arthur_Kill_from_New_Jersey_to_Staten_Island,_Staten_Island_(subdivision),_HAER_NY,43-_,3-2.tif",
+      "author": "Jet Lowe, HAER",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Outerbridge Crossing, at night",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Outerbridge_Crossing,_at_night.jpg",
+      "author": "Xx surfer1dude xx",
+      "license": "Public domain"
+    }
+  ]
+}

@@ -213,21 +213,21 @@ function build() {
   // ---- the masses (lidar heights above the street) -------------------------
   const X0 = -21.15, YF = 19.05 // the Decatur front, the Jackson Square front
   // main block
-  box(P.wall, X0, -14.0, 16.0, YF, 0, H, false)
+  box(P.wall, X0, -14.0, 16.0, YF, 0, H - 0.8, false) // each wall stops where its parapet starts
   box(P.roof, X0 + 0.3, -14.0, 16.0 - 0.3, YF - 0.3, H - 0.8, H - 0.79)
   parapet(P.trim, X0, -14.0, 16.0, YF, H - 0.8, H)
   // upriver block (25 on Decatur, 15 toward the river)
-  box(P.wall, X0, -23.3, -4.0, -14.0, 0, 25.0, false)
+  box(P.wall, X0, -23.3, -4.0, -14.0, 0, 24.2, false)
   box(P.roof, X0, -23.3, -4.0, -14.0, 24.2, 24.21)
   parapet(P.trim, X0, -23.3, -4.0, -14.0, 24.2, 25.0)
-  box(P.wall, -4.0, -23.3, 16.9, -14.0, 0, 15.0, false)
+  box(P.wall, -4.0, -23.3, 16.9, -14.0, 0, 14.2, false)
   box(P.roof, -4.0, -23.3, 16.9, -14.0, 14.2, 14.21)
   parapet(P.trim, -4.0, -23.3, 16.9, -14.0, 14.2, 15.0)
   // river annexes (11.5 and 13.5)
   box(P.wall, 16.9, -19.8, 24.06, -8.3, 0, 11.5)
   box(P.wall, 16.0, -8.3, 19.13, 10.0, 0, 13.5)
   // the lower downriver-river corner (19) and its low front (11.5)
-  box(P.wall, 8.0, 10.0, 19.13, YF, 0, 19.0, false)
+  box(P.wall, 8.0, 10.0, 19.13, YF, 0, 18.3, false)
   box(P.roof, 8.0, 10.0, 19.13, YF, 18.3, 18.31)
   parapet(P.trim, 8.0, 10.0, 19.13, YF, 18.3, 19.0)
   box(P.wall, 6.0, YF, 19.13, 24.94, 0, 11.5)

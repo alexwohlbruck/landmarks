@@ -1,0 +1,142 @@
+{
+  "id": "dortmund-dasa",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "exhibition",
+    "glass",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Exhibition halls of the DASA Arbeitswelt Ausstellung, red brick wings with rows of rooflights joined by glazed walks behind a round glass entrance hall.",
+  "detail": "models/dortmund-dasa.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "2026-08-05 DASA Dortmund 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-08-05_DASA_Dortmund_01.jpg",
+      "author": "Ziko van Dijk",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dasa 18.02.2012 13-36-44.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dasa_18.02.2012_13-36-44.JPG",
+      "author": "Rudko",
+      "license": "CC0"
+    },
+    {
+      "title": "Dasa 18.02.2012 16-00-53.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dasa_18.02.2012_16-00-53.JPG",
+      "author": "Rudko",
+      "license": "CC0"
+    },
+    {
+      "title": "DASA Dortmund Eingang 02028.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DASA_Dortmund_Eingang_02028.jpg",
+      "author": "Pelz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DASA Dortmund Eingang 02029.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DASA_Dortmund_Eingang_02029.jpg",
+      "author": "Pelz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "DASA entrance.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DASA_entrance.jpg",
+      "author": "Marcin Wichary",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DASA – Arbeitswelt Ausstellung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DASA_%E2%80%93_Arbeitswelt_Ausstellung.jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dasa4-2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dasa4-2.jpg",
+      "author": "Dasa4.jpg: Ckde; derivative work: Regi51 (talk)",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Dasa4-3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dasa4-3.jpg",
+      "author": "Dasa4.jpg: Ckde; derivative work: Hic et nunc (talk)",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Dasa4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dasa4.jpg",
+      "author": "Ckde",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Dortmund Dasa 7768.jpeg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Dasa_7768.jpeg",
+      "author": "Pelz",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Dortmund DASA1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_DASA1.jpg",
+      "author": "Stahlkocher",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund DASA2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_DASA2.jpg",
+      "author": "Stahlkocher",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund, DASA, Eingangsbereich.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund,_DASA,_Eingangsbereich.JPG",
+      "author": "Malchen53",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Mensch Arbeit Technik.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Mensch_Arbeit_Technik.jpg",
+      "author": "Marcin Wichary",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Outside DASA – Arbeitswelt Ausstellung.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Outside_DASA_%E2%80%93_Arbeitswelt_Ausstellung.jpg",
+      "author": "Marcin Wichary",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap: relation/1574888",
+      "url": "https://www.openstreetmap.org/relation/1574888",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/dortmund-dasa.glb",
+  "source": "generators/dortmund-dasa.ts"
+}

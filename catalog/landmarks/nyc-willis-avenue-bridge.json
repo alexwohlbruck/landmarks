@@ -1,0 +1,15 @@
+{
+  "id": "nyc-willis-avenue-bridge",
+  "name": "Willis Avenue Bridge",
+  "model": "nyc-willis-avenue-bridge",
+  "lng": -73.9290108,
+  "lat": 40.8034492,
+  "bearing": 56.16,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2581529",
+  "replaces": [
+    "way/576005107"
+  ],
+  "place": "new-york-area"
+}

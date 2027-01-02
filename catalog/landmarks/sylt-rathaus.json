@@ -1,0 +1,15 @@
+{
+  "id": "sylt-rathaus",
+  "name": "Rathaus & Alter Kursaal",
+  "model": "sylt-rathaus",
+  "place": "sylt",
+  "lng": 8.30645643666581,
+  "lat": 54.909337388075066,
+  "bearing": 342.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/128439313"
+  ],
+  "wikidata": "Q58400707"
+}

@@ -1,0 +1,147 @@
+{
+  "id": "mallorca-ajuntament",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "town-hall"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-ajuntament.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Pere Bauçà",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Miquel Oliver",
+      "kind": "person",
+      "role": "architect of the building"
+    },
+    {
+      "name": "Bartomeu Calafat",
+      "kind": "person",
+      "role": "architect of the building"
+    }
+  ],
+  "references": [
+    {
+      "title": "369 Ajuntament de Palma, plaça de Cort",
+      "url": "https://commons.wikimedia.org/wiki/File:369_Ajuntament_de_Palma,_pla%C3%A7a_de_Cort.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "370 Ajuntament de Palma, amb el Consell de Mallorca i el c. Palau Reial a la dreta",
+      "url": "https://commons.wikimedia.org/wiki/File:370_Ajuntament_de_Palma,_amb_el_Consell_de_Mallorca_i_el_c._Palau_Reial_a_la_dreta.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "089 Ajuntament de Palma, façana de la plaça de Santa Eulàlia",
+      "url": "https://commons.wikimedia.org/wiki/File:089_Ajuntament_de_Palma,_fa%C3%A7ana_de_la_pla%C3%A7a_de_Santa_Eul%C3%A0lia.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rathaus Palma de Mallorca abends (Zuschnitt)",
+      "url": "https://commons.wikimedia.org/wiki/File:Rathaus_Palma_de_Mallorca_abends_(Zuschnitt).jpg",
+      "author": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Fachada del ayuntamiento de Palma de Mallorca",
+      "url": "https://commons.wikimedia.org/wiki/File:Fachada_del_ayuntamiento_de_Palma_de_Mallorca.jpg",
+      "author": "Uranzu",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma de Mallorca-Alero del Cort (Ayuntamiento)",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma_de_Mallorca-Alero_del_Cort_(Ayuntamiento).jpg",
+      "author": "Javi Guerra Hernando",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma, Mallorca 43",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma,_Mallorca_43.jpg",
+      "author": "Álvaro de la Paz Franco",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Palma, Mallorca 46",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma,_Mallorca_46.jpg",
+      "author": "Álvaro de la Paz Franco",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "En Figuera",
+      "url": "https://commons.wikimedia.org/wiki/File:En_Figuera.JPG",
+      "author": "Chixoy",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ayuntamiento de Palma de Mallorca. Fachada",
+      "url": "https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Palma_de_Mallorca._Fachada.jpg",
+      "author": "José Luis Filpo Cabana",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Ajuntament de Palma 2019-10-30 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Ajuntament_de_Palma_2019-10-30_3.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ajuntament de Palma 2019-10-30 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Ajuntament_de_Palma_2019-10-30_4.jpg",
+      "author": "Z thomas",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ajuntament de Palma, Viquipèdia",
+      "url": "https://ca.wikipedia.org/wiki/Ajuntament_de_Palma",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Ayuntamiento de Palma de Mallorca, Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Ayuntamiento_de_Palma_de_Mallorca",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Cadastre, INSPIRE building parts",
+      "url": "http://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx",
+      "author": "Dirección General del Catastro"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/mallorca-ajuntament.glb",
+  "source": "generators/mallorca-ajuntament.ts"
+}

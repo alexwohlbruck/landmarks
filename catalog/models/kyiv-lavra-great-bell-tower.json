@@ -1,0 +1,90 @@
+{
+  "id": "kyiv-lavra-great-bell-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "bell-tower",
+    "tower",
+    "baroque",
+    "monastery",
+    "world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Johann Gottfried Schädel",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%99%D0%BE%D0%B3%D0%B0%D0%BD-%D2%90%D0%BE%D1%82%D1%82%D1%84%D1%80%D1%96%D0%B4_%D0%A8%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C"
+    }
+  ],
+  "wikidata": "Q897712",
+  "description": "The free-standing bell tower of the Kyiv Pechersk Lavra: a rusticated foot and three tiers of Doric, Ionic and Corinthian columns under a gilded dome, 96.5 metres tall.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 81247740",
+      "url": "https://www.openstreetmap.org/way/81247740",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Комплекс Києво-Печерської лаври DSC6433",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9A%D0%B8%D1%94%D0%B2%D0%BE-%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BB%D0%B0%D0%B2%D1%80%D0%B8_DSC6433.jpg",
+      "author": "Konstantin Brizhnichenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Комплекс Києво-Печерська лавра (5)",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9A%D0%B8%D1%94%D0%B2%D0%BE-%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%BB%D0%B0%D0%B2%D1%80%D0%B0_(5).jpg",
+      "author": "Серафим Громов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Лавра вид с Родины Матери",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%B2%D1%80%D0%B0_%D0%B2%D0%B8%D0%B4_%D1%81_%D0%A0%D0%BE%D0%B4%D0%B8%D0%BD%D1%8B_%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8.jpg",
+      "author": "Худояров Сергей",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Небесна Дзвіниця",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%B1%D0%B5%D1%81%D0%BD%D0%B0_%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Колокольня Лавры-5",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8F_%D0%9B%D0%B0%D0%B2%D1%80%D1%8B-5.JPG",
+      "author": "Igor Chudo",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Лаврська дзвінниця",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%B2%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%B4%D0%B7%D0%B2%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F.jpg",
+      "author": "Linadvirko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Велика лаврська дзвіниця DSC 0305",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0_%D0%BB%D0%B0%D0%B2%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%B4%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_DSC_0305.jpg",
+      "author": "SergKh78",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-lavra-great-bell-tower.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-lavra-great-bell-tower.glb",
+  "source": "generators/kyiv-lavra-great-bell-tower.ts"
+}

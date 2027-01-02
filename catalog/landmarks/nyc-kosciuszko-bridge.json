@@ -1,0 +1,17 @@
+{
+  "id": "nyc-kosciuszko-bridge",
+  "name": "Kosciuszko Bridge",
+  "model": "nyc-kosciuszko-bridge",
+  "lng": -73.9293196,
+  "lat": 40.7271522,
+  "bearing": 41.575,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q6433023",
+  "replaces": [
+    "relation/14974754",
+    "way/1119677951",
+    "way/1119677952"
+  ],
+  "place": "new-york-area"
+}

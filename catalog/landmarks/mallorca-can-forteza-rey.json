@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-can-forteza-rey",
+  "name": "Can Forteza Rey",
+  "model": "mallorca-can-forteza-rey",
+  "place": "palma",
+  "lng": 2.6512437,
+  "lat": 39.5708714,
+  "bearing": -57.68,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/933229099"
+  ],
+  "wikidata": "Q43128888"
+}

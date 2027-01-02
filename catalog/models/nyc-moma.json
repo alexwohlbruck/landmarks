@@ -1,0 +1,144 @@
+{
+  "id": "nyc-moma",
+  "file": "models/nyc-moma.glb",
+  "detail": "models/nyc-moma.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-moma.ts",
+  "type": "building",
+  "collection": "landmarks",
+  "description": "The Museum of Modern Art's Midtown buildings round the sculpture garden: the 1939 marble and glass front by Goodwin and Stone, Philip Johnson's black steel east wing, and Yoshio Taniguchi's 2004 gallery and education buildings.",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Philip L. Goodwin",
+      "kind": "person",
+      "role": "architect of the 1939 building",
+      "url": "https://en.wikipedia.org/wiki/Philip_L._Goodwin"
+    },
+    {
+      "name": "Edward Durell Stone",
+      "kind": "person",
+      "role": "architect of the 1939 building",
+      "url": "https://en.wikipedia.org/wiki/Edward_Durell_Stone"
+    },
+    {
+      "name": "Philip Johnson",
+      "kind": "person",
+      "role": "architect of the east wing (1964) and the sculpture garden (1953)",
+      "url": "https://en.wikipedia.org/wiki/Philip_Johnson"
+    },
+    {
+      "name": "Yoshio Taniguchi",
+      "kind": "person",
+      "role": "architect of the 2004 expansion",
+      "url": "https://en.wikipedia.org/wiki/Yoshio_Taniguchi"
+    },
+    {
+      "name": "Diller Scofidio + Renfro",
+      "kind": "organization",
+      "role": "architect of the 2019 renovation, with its entrance canopy",
+      "url": "https://en.wikipedia.org/wiki/Diller_Scofidio_%2B_Renfro"
+    },
+    {
+      "name": "Ken Smith",
+      "kind": "person",
+      "role": "landscape architect of the roof garden (2005)",
+      "url": "https://en.wikipedia.org/wiki/Ken_Smith_(architect)"
+    }
+  ],
+  "tags": [
+    "museum",
+    "art-museum",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "references": [
+    {
+      "title": "Museum of Modern Art (MoMA) (51395759113).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Modern_Art_(MoMA)_(51395759113).jpg",
+      "author": "ajay_suresh",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "MOMAyard.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MOMAyard.jpg",
+      "license": "CC BY 2.5"
+    },
+    {
+      "title": "Aerial views of 53w53 building (MoMA Expansion Tower), Billionaires Row, Manhattan, New York City, USA.webm",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_views_of_53w53_building_(MoMA_Expansion_Tower),_Billionaires_Row,_Manhattan,_New_York_City,_USA.webm",
+      "author": "the Dronalist",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "WLA filmlinc MOMA 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WLA_filmlinc_MOMA_4.jpg",
+      "author": "Wikipedia Loves Art participant",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "WLA filmlinc MOMA 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WLA_filmlinc_MOMA_2.jpg",
+      "author": "Wikipedia Loves Art participant",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Museum of Modern Art, New York City - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Modern_Art,_New_York_City_-_panoramio.jpg",
+      "author": "Colin W",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Museum of Modern Art 01.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Modern_Art_01.JPG",
+      "author": "Elisa.rolle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum of Modern Art 05.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Modern_Art_05.JPG",
+      "author": "Elisa.rolle",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Museum of Modern Art New York 2005-04-28.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Modern_Art_New_York_2005-04-28.jpg",
+      "license": "Public domain"
+    },
+    {
+      "title": "The Modern (restaurant) 2025 jeh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Modern_(restaurant)_2025_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "MoMA Museum shop (2) 2021 jeh.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MoMA_Museum_shop_(2)_2021_jeh.jpg",
+      "author": "Jim.henderson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "MoMA exterior (1629399048).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:MoMA_exterior_(1629399048).jpg",
+      "author": "Casper Moller",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Museum of Modern Art, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Museum_of_Modern_Art",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

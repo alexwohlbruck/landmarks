@@ -1,0 +1,15 @@
+{
+  "id": "leipzig-mendebrunnen",
+  "name": "Mendebrunnen",
+  "model": "leipzig-mendebrunnen",
+  "place": "leipzig",
+  "lng": 12.380772,
+  "lat": 51.338476,
+  "bearing": 11.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q48200262",
+  "replaces": [
+    "way/35462509"
+  ]
+}

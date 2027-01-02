@@ -84,7 +84,7 @@ function build() {
   // penthouse and the higher rear block
   prism(cream, rect(2, -2, 12, 8), ROOF, 43.8, roof, 0.15)
   prism(cream, rect(-19, -17.2, -8, -3), ROOF, 45.5, roof, 0.15)
-  block(cream, -19.3, -7.7, -17.5, -2.7, 44.9, 45.5)
+  block(cream, -19.3, -7.7, -17.5, -2.7, 44.9, 45.44) // under the roof's top
 
   // cream top storeys: a band at the top of the shaft and an ornament frieze under the cornice
   const faces: [Side, number, number, number][] = [['N', Y1, X0, X1], ['W', X0, Y0, Y1], ['E', X1, Y0, Y1], ['S', Y0, X0, CX0], ['S', Y0, CX1, X1]]

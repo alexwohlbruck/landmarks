@@ -1,0 +1,19 @@
+{
+  "id": "leipzig-quarterback-arena",
+  "name": "Quarterback Immobilien Arena",
+  "model": "leipzig-quarterback-arena",
+  "place": "leipzig",
+  "lng": 12.35477,
+  "lat": 51.342773,
+  "bearing": 340.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q316575",
+  "replaces": [
+    "way/18942836",
+    "way/215507253",
+    "way/247245419",
+    "way/247245420",
+    "relation/20665603"
+  ]
+}

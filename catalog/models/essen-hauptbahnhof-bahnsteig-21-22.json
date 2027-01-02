@@ -1,0 +1,58 @@
+{
+  "id": "essen-hauptbahnhof-bahnsteig-21-22",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "platform",
+    "railway",
+    "roof",
+    "station"
+  ],
+  "description": "Flat steel roof over tracks 21 and 22 of Essen's main railway station, carried on two rows of columns.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-hauptbahnhof-bahnsteig-21-22.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DOP Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 259200339",
+      "url": "https://www.openstreetmap.org/way/259200339",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap relation 3488782",
+      "url": "https://www.openstreetmap.org/relation/3488782",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Clp 20140730 2034 94 80 0425 529-5 D-DB Essen Hbf",
+      "url": "https://commons.wikimedia.org/wiki/File:Clp_20140730_2034_94_80_0425_529-5_D-DB_Essen_Hbf.jpg",
+      "author": "Christian Liebscher (Platte)",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "source": "generators/essen-hauptbahnhof-bahnsteige.ts",
+  "file": "models/essen-hauptbahnhof-bahnsteig-21-22.glb"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "kiel-schifffahrtsmuseum",
+  "name": "Schifffahrtsmuseum Fischhalle",
+  "model": "kiel-schifffahrtsmuseum",
+  "place": "kiel",
+  "lng": 10.14367,
+  "lat": 54.32275,
+  "bearing": 294.7,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q15127390",
+  "replaces": [
+    "way/150282536"
+  ]
+}

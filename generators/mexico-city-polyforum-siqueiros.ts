@@ -194,11 +194,11 @@ for (let k = 0; k < N; k++) {
     if (sn[0] * out[0] + sn[1] * out[1] < 0) sn = scl(sn, -1)
     const qq = si === 0 ? s : s
     plate(black, qq, sn, TH)
-    onQuad(grey, qq, sn, [[0.06, 0.03], [0.94, 0.03], [0.94, 0.97], [0.06, 0.97]], 0.04)
+    onQuad(grey, qq, sn, [[0.06, 0.03], [0.94, 0.03], [0.94, 0.97], [0.06, 0.97]], 0.12) // the pleats twist: well clear of their frame
     // a rust stripe and a broad black stripe on each pleat panel, mirrored
     const st = (k + si) % 2 === 0
-    onQuad(rust, qq, sn, st ? [[0.15, 0.03], [0.5, 0.03], [0.62, 0.97], [0.3, 0.97]] : [[0.45, 0.03], [0.85, 0.03], [0.75, 0.97], [0.4, 0.97]], 0.08)
-    onQuad(black, qq, sn, st ? [[0.62, 0.03], [0.94, 0.03], [0.94, 0.97], [0.66, 0.97]] : [[0.06, 0.03], [0.4, 0.03], [0.36, 0.97], [0.06, 0.97]], 0.08)
+    onQuad(rust, qq, sn, st ? [[0.15, 0.03], [0.5, 0.03], [0.62, 0.97], [0.3, 0.97]] : [[0.45, 0.03], [0.85, 0.03], [0.75, 0.97], [0.4, 0.97]], 0.2)
+    onQuad(black, qq, sn, st ? [[0.62, 0.03], [0.94, 0.03], [0.94, 0.97], [0.66, 0.97]] : [[0.06, 0.03], [0.4, 0.03], [0.36, 0.97], [0.06, 0.97]], 0.2)
   }
   // the black steel column in the notch
   const cw = 0.45

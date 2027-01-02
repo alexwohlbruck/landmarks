@@ -1,0 +1,17 @@
+{
+  "id": "leipzig-russische-kirche",
+  "name": "Russische Gedächtniskirche",
+  "model": "leipzig-russische-kirche",
+  "place": "leipzig",
+  "lng": 12.396982,
+  "lat": 51.324125,
+  "bearing": 332.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/23566049",
+    "way/189241206",
+    "way/189241207"
+  ],
+  "wikidata": "Q455058"
+}

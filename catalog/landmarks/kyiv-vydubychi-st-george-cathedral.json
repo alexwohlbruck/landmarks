@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-vydubychi-st-george-cathedral",
+  "name": "St George's Cathedral, Vydubychi Monastery",
+  "model": "kyiv-vydubychi-st-george-cathedral",
+  "place": "kyiv",
+  "lng": 30.567561,
+  "lat": 50.416742,
+  "bearing": 15,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q12094944",
+  "replaces": [
+    "way/220770815"
+  ]
+}

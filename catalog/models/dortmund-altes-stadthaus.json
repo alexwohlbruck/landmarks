@@ -1,0 +1,142 @@
+{
+  "id": "dortmund-altes-stadthaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "historic",
+    "renaissance-revival",
+    "sandstone"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Former city hall opened in 1899, with a red sandstone front carrying a clock and an imperial eagle on its gable, two corner oriels and rendered side fronts with scrolled gables.",
+  "detail": "models/dortmund-altes-stadthaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Dortmund - Altes Stadthaus.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Altes_Stadthaus.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund - Altes Stadthaus (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Altes_Stadthaus_(1).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund - Altes Stadthaus (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Altes_Stadthaus_(2).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Dortmund - Altes Stadthaus (3).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Altes_Stadthaus_(3).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "AltesStadthaus Dortmund 072017 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:AltesStadthaus_Dortmund_072017_01.jpg",
+      "author": "Eurext",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadthaus Friedensplatz.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_Friedensplatz.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadthaus Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "IMG 2104-Altes-Rathaus-Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_2104-Altes-Rathaus-Dortmund.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "IMG 2111-Altes-Rathaus-Giebel.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:IMG_2111-Altes-Rathaus-Giebel.jpg",
+      "author": "Mathias Bigge",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Altes-Rathaus-IMG 1223 Kopie.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes-Rathaus-IMG_1223_Kopie.jpg",
+      "author": "M. Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund, Friedensplatz - Altes Stadthaus 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Friedensplatz_-_Altes_Stadthaus_01.jpg",
+      "author": "Александр Островский",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund, Friedensplatz - Altes Stadthaus 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Friedensplatz_-_Altes_Stadthaus_02.jpg",
+      "author": "Александр Островский",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Dortmund, Friedensplatz - Altes Stadthaus 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Dortmund,_Friedensplatz_-_Altes_Stadthaus_03.jpg",
+      "author": "Александр Островский",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Einwohnermeldeamt Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Einwohnermeldeamt_Dortmund.jpg",
+      "author": "Joehawkins",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Berswordthall-IMG 1270.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Berswordthall-IMG_1270.jpg",
+      "author": "M. Bigge",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Altes Stadthaus Dortmund Nacht.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_Stadthaus_Dortmund_Nacht.jpg",
+      "author": "Pedelecs",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund 003.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_003.jpg",
+      "author": "Kore Nordmann (Kore)",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    }
+  ],
+  "file": "models/dortmund-altes-stadthaus.glb",
+  "source": "generators/dortmund-altes-stadthaus.ts"
+}

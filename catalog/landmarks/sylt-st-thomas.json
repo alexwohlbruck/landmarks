@@ -1,0 +1,15 @@
+{
+  "id": "sylt-st-thomas",
+  "name": "St. Thomas",
+  "model": "sylt-st-thomas",
+  "place": "sylt",
+  "lng": 8.2908,
+  "lat": 54.7589,
+  "bearing": 28.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/128323302"
+  ],
+  "wikidata": "Q1471420"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "sylt-hotel-miramar",
+  "file": "models/sylt-hotel-miramar.glb",
+  "source": "generators/sylt-hotel-miramar.ts",
+  "detail": "models/sylt-hotel-miramar.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "art-nouveau",
+    "historic",
+    "seaside"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Hotel Miramar, 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:20231014_xl_1801-Hotel_Miramar.jpg",
+      "author": "Molgreen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Westerland Miramar",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerland_Miramar.jpg",
+      "author": "Uwe Barghaan",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "Near Westerland",
+      "url": "https://commons.wikimedia.org/wiki/File:Near_Westerland.JPG",
+      "author": "FerencHsu802",
+      "license": "Public domain"
+    },
+    {
+      "title": "Westerländer Seepromenade im April 2012 – 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Westerländer_Seepromenade_im_April_2012_–_2.jpg",
+      "author": "Sebastian Martin Dicke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Aerial photograph 8135",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_8135_DxO.jpg",
+      "author": "Walter Rademacher",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Luftaufnahmen Nordseeküste 2012-05, 162",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftaufnahmen_Nordseekueste_2012-05-by-RaBoe-162.jpg",
+      "author": "Ra Boe / Wikipedia",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ]
+}

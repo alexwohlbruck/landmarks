@@ -1,0 +1,14 @@
+{
+  "id": "leipzig-doppel-m",
+  "name": "Doppel-M",
+  "model": "leipzig-doppel-m",
+  "place": "leipzig",
+  "lng": 12.4052643,
+  "lat": 51.3198289,
+  "bearing": 40.3,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/245159893"
+  ]
+}

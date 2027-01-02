@@ -1,0 +1,141 @@
+{
+  "id": "kiel-ansgarkirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "historic",
+    "gothic-revival",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Jürgen Kröger",
+      "kind": "person",
+      "role": "architect of the church (1903)",
+      "url": "https://de.wikipedia.org/wiki/J%C3%BCrgen_Kr%C3%B6ger"
+    }
+  ],
+  "detail": "models/kiel-ansgarkirche.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 19052873 and building parts",
+      "url": "https://www.openstreetmap.org/way/19052873",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Ansgarkirche 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Ansgarkirche_2023.jpg",
+      "author": "Michael Brandtner",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Ansgarkirche msu-2018-1987",
+      "url": "https://commons.wikimedia.org/wiki/File:Ansgarkirche_msu-2018-1987.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 13 (19665518521)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_13_%2819665518521%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 26 (41300016661)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_26_%2841300016661%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 21 (34163182475)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_21_%2834163182475%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 20 (34171412005)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_20_%2834171412005%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 25 (39490549660)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_25_%2839490549660%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 18 (32983688533)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_18_%2832983688533%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 09 (19585154981)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_09_%2819585154981%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 02 (17302386401)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_02_%2817302386401%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "St. Ansgarkirche Kiel 15 (26344150620)",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ansgarkirche_Kiel_15_%2826344150620%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Ansgarkirche Kiel (27) (48847771476)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ansgarkirche_Kiel_%2827%29_%2848847771476%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Ansgarkirchturm (28417739591)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ansgarkirchturm_%2828417739591%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Nebeneingang (28417721351)",
+      "url": "https://commons.wikimedia.org/wiki/File:Nebeneingang_%2828417721351%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Ansgarkirche (Kiel)",
+      "url": "https://de.wikipedia.org/wiki/Ansgarkirche_(Kiel)",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-ansgarkirche.glb",
+  "source": "generators/kiel-ansgarkirche.ts"
+}

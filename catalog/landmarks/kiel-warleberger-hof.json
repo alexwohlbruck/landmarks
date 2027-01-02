@@ -1,0 +1,15 @@
+{
+  "id": "kiel-warleberger-hof",
+  "name": "Warleberger Hof",
+  "model": "kiel-warleberger-hof",
+  "place": "kiel",
+  "lng": 10.14109,
+  "lat": 54.32439,
+  "bearing": 329.5,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/217359980"
+  ],
+  "wikidata": "Q1566920"
+}

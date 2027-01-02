@@ -1,0 +1,102 @@
+{
+  "id": "kyiv-verkhovna-rada",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "parliament",
+    "neoclassical",
+    "government",
+    "dome",
+    "landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Volodymyr Zabolotny",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%97%D0%B0%D0%B1%D0%BE%D0%BB%D0%BE%D1%82%D0%BD%D0%B8%D0%B9_%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80_%D0%93%D0%BD%D0%B0%D1%82%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Valentyn Znoba",
+      "kind": "person",
+      "role": "sculptor of the groups at the front",
+      "url": "https://uk.wikipedia.org/wiki/%D0%97%D0%BD%D0%BE%D0%B1%D0%B0_%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q176296",
+  "description": "The Verkhovna Rada building in Kyiv, the seat of Ukraine's parliament: a neoclassical block of light granite by Volodymyr Zabolotny, built 1936-39, with six columns to the square, a glass dome over the chamber and a half-round rear.",
+  "references": [
+    {
+      "title": "OpenStreetMap relation 2530104",
+      "url": "https://www.openstreetmap.org/relation/2530104",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "View from Hotel to football field - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Hotel_to_football_field_-_panoramio.jpg",
+      "author": "Jyri Moisio",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "1 Купол ВРУ",
+      "url": "https://commons.wikimedia.org/wiki/File:1_%D0%9A%D1%83%D0%BF%D0%BE%D0%BB_%D0%92%D0%A0%D0%A3.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 444",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_444.JPG",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Будівдя Верховної Ради України",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D1%96%D0%B2%D0%B4%D1%8F_%D0%92%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BD%D0%BE%D1%97_%D0%A0%D0%B0%D0%B4%D0%B8_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Будівля Верховної Ради України",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%B4%D1%96%D0%B2%D0%BB%D1%8F_%D0%92%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BD%D0%BE%D1%97_%D0%A0%D0%B0%D0%B4%D0%B8_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Вход в Верховную раду",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%85%D0%BE%D0%B4_%D0%B2_%D0%92%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BD%D1%83%D1%8E_%D1%80%D0%B0%D0%B4%D1%83.jpg",
+      "author": "Стоялов Максим",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Constitution square Kiev night1",
+      "url": "https://commons.wikimedia.org/wiki/File:Constitution_square_Kiev_night1.jpg",
+      "author": "Аимаина хикари",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Кут палацу",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D1%82_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86%D1%83.jpg",
+      "author": "Ksu Shmalko",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-mariinskyi-palace.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-verkhovna-rada.glb",
+  "source": "generators/kyiv-verkhovna-rada.ts"
+}

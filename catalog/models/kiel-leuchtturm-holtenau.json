@@ -1,0 +1,106 @@
+{
+  "id": "kiel-leuchtturm-holtenau",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "tower",
+    "maritime",
+    "historic",
+    "canal"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "detail": "models/kiel-leuchtturm-holtenau.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "Holtenau-Leuchtturm-2019-msu-8832",
+      "url": "https://commons.wikimedia.org/wiki/File:Holtenau-Leuchtturm-2019-msu-8832.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm Holtenau msu2017-9733",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Holtenau_msu2017-9733.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm Holtenau-Kiel1-msu-2021-4-",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Holtenau-Kiel1-msu-2021-4-.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Lighthouse Kiel Holtenau",
+      "url": "https://commons.wikimedia.org/wiki/File:Lighthouse_Kiel_Holtenau.jpg",
+      "author": "HenSti",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Kiel Holtenau Leuchtturm Luftbildaufnahme Schleuse",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_Holtenau_Leuchtturm_Luftbildaufnahme_Schleuse.jpg",
+      "author": "Ichwarsnur",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm Kiel-Holtenau 1895 Haupteingang Osten Relief Meerjungfrauen Ostsee Nordsee Foto Wolfgang Pehlemann P1290395",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Kiel-Holtenau_1895_Haupteingang_Osten_Relief_Meerjungfrauen_Ostsee_Nordsee_Foto_Wolfgang_Pehlemann_P1290395.jpg",
+      "author": "Wolfgang Pehlemann",
+      "license": "CC-BY-SA-3.0-DE"
+    },
+    {
+      "title": "Kiel - Leuchtturm Kiel-Holtenau (3661)",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiel_-_Leuchtturm_Kiel-Holtenau_(3661).jpg",
+      "author": "T meltzer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Leuchtturm Holtenau 2014a",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Holtenau_2014a.jpg",
+      "author": "Holger.Ellgaard",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Leuchtturm Holtenau 2014c",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Holtenau_2014c.jpg",
+      "author": "Holger.Ellgaard",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Leuchtturm Holtenau (1) (18451642796)",
+      "url": "https://commons.wikimedia.org/wiki/File:Leuchtturm_Holtenau_(1)_(18451642796).jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Leuchtturm Holtenau",
+      "url": "https://de.wikipedia.org/wiki/Leuchtturm_Holtenau",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "file": "models/kiel-leuchtturm-holtenau.glb",
+  "source": "generators/kiel-leuchtturm-holtenau.ts"
+}

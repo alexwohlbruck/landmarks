@@ -226,7 +226,7 @@ function build(D: boolean): Parts {
     box(render, r, 0, Z, { top: false })
     if (D) ledge(trim, r, 0.6, 0.25, 0.5) // plinth
     ledge(trim, r, Z - 1.4, 0.7, 1.0)
-    ledge(trim, r, Z - 0.4, 0.4, 0.4, true)
+    ledge(trim, r, Z - 0.4, 0.4, 0.4) // a rim only: the roof cap is the top
     const F = faces(r)
     const outer = [x0 < 0 ? F.w : F.e, y0 > 0 ? F.n : F.s]
     for (const f of outer) {

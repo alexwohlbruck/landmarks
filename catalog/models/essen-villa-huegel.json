@@ -1,0 +1,166 @@
+{
+  "id": "essen-villa-huegel",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "villa",
+    "neoclassical",
+    "museum",
+    "krupp"
+  ],
+  "description": "Villa of the Krupp family above Lake Baldeney in Essen, completed in 1873: a flat-roofed stone main house with a glazed belvedere, joined by a lower ballroom wing to the Kleines Haus.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-villa-huegel.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 31653712",
+      "url": "https://www.openstreetmap.org/way/31653712",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Villa huegel aerial northside 1569",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_huegel_aerial_northside_1569.jpg",
+      "author": "Walter Koch",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Villa-Hügel-Südseite-Herbst-2025",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa-H%C3%BCgel-S%C3%BCdseite-Herbst-2025.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Villa Hügel 2024",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_H%C3%BCgel_2024.jpg",
+      "author": "C1scho",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Villa Hugel Essen 2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_Hugel_Essen_2021.jpg",
+      "author": "Jonas Windmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Villa Hügel, 2023",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_H%C3%BCgel,_2023.jpg",
+      "author": "Burkhard Mücke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "A.K. Villa Hügel (NRW, Essen) a",
+      "url": "https://commons.wikimedia.org/wiki/File:A.K._Villa_H%C3%BCgel_(NRW,_Essen)_a.jpg",
+      "author": "Colling-architektur",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "A.K. Villa Hügel (NRW, Essen) b",
+      "url": "https://commons.wikimedia.org/wiki/File:A.K._Villa_H%C3%BCgel_(NRW,_Essen)_b.jpg",
+      "author": "Colling-architektur",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "A.K. Villa Hügel (NRW, Essen) c",
+      "url": "https://commons.wikimedia.org/wiki/File:A.K._Villa_H%C3%BCgel_(NRW,_Essen)_c.jpg",
+      "author": "Colling-architektur",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "A.K. Villa Hügel (NRW, Essen) d",
+      "url": "https://commons.wikimedia.org/wiki/File:A.K._Villa_H%C3%BCgel_(NRW,_Essen)_d.jpg",
+      "author": "Colling-architektur",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "2023-06-08 Münchner Lukaschor in der Villa Hügel 14",
+      "url": "https://commons.wikimedia.org/wiki/File:2023-06-08_M%C3%BCnchner_Lukaschor_in_der_Villa_H%C3%BCgel_14.jpg",
+      "author": "Burkhard Mücke",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Villa Hügel 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Villa_H%C3%BCgel_2.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aussenansicht Villa Hügel Essen Nr 3 vom 24 08 2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Aussenansicht_Villa_H%C3%BCgel_Essen_Nr_3_vom_24_08_2012.JPG",
+      "author": "Thomas Lang",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "VHELB 00028147",
+      "url": "https://commons.wikimedia.org/wiki/File:VHELB_00028147.JPG",
+      "author": "euroluftbild.de/Grahn",
+      "license": "CC BY-SA 3.0 de"
+    },
+    {
+      "title": "Villa Hügel Terrassenseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_H%C3%BCgel_Terrassenseite.jpg",
+      "author": "Suedwester93",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen, Villa Hügel, Westfassade",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Villa_H%C3%BCgel,_Westfassade.jpg",
+      "author": "Palickap",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Essen - Villa Hugel 11",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen_-_Villa_Hugel_11.jpg",
+      "author": "Островский Александр",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Villa Huegel Essen 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_Huegel_Essen_1.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen, Villa Hügel, Armleuchter und Portikus",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Villa_H%C3%BCgel,_Armleuchter_und_Portikus.jpg",
+      "author": "Palickap",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Eingangsportal der Villa Hügel",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingangsportal_der_Villa_H%C3%BCgel.jpg",
+      "author": "Templermeister",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Villa Huegel Abenddaemmerung Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_Huegel_Abenddaemmerung_Essen.jpg",
+      "author": "Baikonur",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-villa-huegel.glb",
+  "source": "generators/essen-villa-huegel.ts"
+}

@@ -1,0 +1,130 @@
+{
+  "id": "essen-handelshof",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "hotel",
+    "neoclassical",
+    "sign",
+    "listed"
+  ],
+  "description": "Hotel and commercial building of 1911 to 1912 by Carl Moritz and Werner Stahl opposite Essen Hauptbahnhof, with two square turrets and the ESSEN sign on its roof, listed since 1985.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-handelshof.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap relation 2181079",
+      "url": "https://www.openstreetmap.org/relation/2181079",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Hotel Handelshof",
+      "url": "https://de.wikipedia.org/wiki/Hotel_Handelshof",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen - Hotel Handelshof",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Hotel_Handelshof.jpg",
+      "author": "Jorge Franganillo",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen-Hotel Handelshof-4091352",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Hotel_Handelshof-4091352.jpg",
+      "author": "Ermell",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Einkaufsstadt Hotel Handelshof 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Einkaufsstadt_Hotel_Handelshof_2014.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Hotel Handelshof (49393954138)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Hotel_Handelshof_(49393954138).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Hotel Handelshof (49393954188)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Hotel_Handelshof_(49393954188).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Hotel Handelshof (49394428051)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Hotel_Handelshof_(49394428051).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Hotel Handelshof (49394428141)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Hotel_Handelshof_(49394428141).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Hotel Handelshof (49394629802)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Hotel_Handelshof_(49394629802).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Hotel Handelshof (49394630282)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Hotel_Handelshof_(49394630282).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Hotel Handelshof, Westflügel",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Handelshof,_Westfl%C3%BCgel.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen 2011 76",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_76.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen 2011 77",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_77.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Hotel Handelshof Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Hotel_Handelshof_Essen.jpg",
+      "author": "Baikonur",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-handelshof.glb",
+  "source": "generators/essen-handelshof.ts"
+}

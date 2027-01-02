@@ -137,7 +137,7 @@ function build(detail: boolean): Layer[] {
         // tall panels per group of storeys (spandrels between)
         for (let z = Z_BASE + 1.2; z + ph - 1.0 <= Z_WING - 3; z += ph) {
           const zt = z + ph - 1.1
-          const P = (u: number, zz: number): V3 => [o(u, 0.04)[0], o(u, 0.04)[1], zz]
+          const P = (u: number, zz: number): V3 => [o(u, 0.16)[0], o(u, 0.16)[1], zz] // the wing walls reach 10 cm past H
           s.win.quad(P(a, z), P(c, z), P(c, zt), P(a, zt))
         }
       }

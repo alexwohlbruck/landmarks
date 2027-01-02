@@ -1,0 +1,20 @@
+{
+  "id": "kyiv-parus",
+  "name": "Parus Business Centre",
+  "model": "kyiv-parus",
+  "place": "kyiv",
+  "lng": 30.52739,
+  "lat": 50.43755,
+  "bearing": 28,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2083408",
+  "replaces": [
+    "way/23648473",
+    "way/691393298",
+    "way/300328720",
+    "way/300328721",
+    "way/300328722",
+    "way/300328723"
+  ]
+}

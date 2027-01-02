@@ -1,0 +1,176 @@
+{
+  "id": "essen-st-ludgerus-werden",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "tower"
+  ],
+  "description": "Late Romanesque abbey church consecrated in 1275 in quarry stone and tuff, with a square west tower, an eight-sided crossing tower under a folded copper spire and the crypt of St. Ludger east of the choir.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-st-ludgerus-werden.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 26498173",
+      "url": "https://www.openstreetmap.org/way/26498173",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "St-Ludgerus-Essen-Werden-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:St-Ludgerus-Essen-Werden-2026.jpg",
+      "author": "Mituxy",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen-Werden, Brückstr. 52, Basilika St. Ludgerus, von NW",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Werden,_Brückstr._52,_Basilika_St._Ludgerus,_von_NW.jpg",
+      "author": "Im Fokus",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essen StLudger von NW1",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_StLudger_von_NW1.jpg",
+      "author": "Beckstet",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen StLudger von O1",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_StLudger_von_O1.jpg",
+      "author": "Beckstet",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Basilika St. Ludgerus Chor",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Basilika_St._Ludgerus_Chor.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Werden - Basilika ex 01 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Werden_-_Basilika_ex_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Werden - Basilika ex 02 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Werden_-_Basilika_ex_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Werden - Basilika ex 04 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Werden_-_Basilika_ex_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Werden - Basilika ex 05 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Werden_-_Basilika_ex_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Werden - Basilika ex 08 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Werden_-_Basilika_ex_08_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Basilika St. Luidger 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Basilika_St._Luidger_2.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Basilika St. Luidger 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Basilika_St._Luidger_3.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Basilika St. Luidger 4",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Basilika_St._Luidger_4.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Basilika St. Luidger Front",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Basilika_St._Luidger_Front.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Kloster Werden Dom Totale 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Kloster_Werden_Dom_Totale_1.jpg",
+      "author": "Stahlkocher",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "P5240002",
+      "url": "https://commons.wikimedia.org/wiki/File:P5240002.JPG",
+      "author": "Christian Demski",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "NRW, Essen, Werden - Abteikirche Sankt Ludgerus",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen,_Werden_-_Abteikirche_Sankt_Ludgerus.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Abtei-Werden-Essen-Ehrenhof-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Abtei-Werden-Essen-Ehrenhof-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ludgerus-Dom3",
+      "url": "https://commons.wikimedia.org/wiki/File:Ludgerus-Dom3.jpg",
+      "author": "Juergen goevert",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ludgerus-Dom5",
+      "url": "https://commons.wikimedia.org/wiki/File:Ludgerus-Dom5.jpg",
+      "author": "Juergen goevert",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Ludgerus-dom-1",
+      "url": "https://commons.wikimedia.org/wiki/File:Ludgerus-dom-1.jpg",
+      "author": "Juergen goevert",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "St. Ludgerus Kirche in Essen Werden bei Nacht",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Ludgerus_Kirche_in_Essen_Werden_bei_Nacht.jpg",
+      "author": "PlaneHead",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-st-ludgerus-werden.glb",
+  "source": "generators/essen-st-ludgerus-werden.ts"
+}

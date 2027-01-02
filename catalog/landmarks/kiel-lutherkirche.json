@@ -1,0 +1,17 @@
+{
+  "id": "kiel-lutherkirche",
+  "name": "Lutherkirche",
+  "model": "kiel-lutherkirche",
+  "place": "kiel",
+  "lng": 10.12375,
+  "lat": 54.33046,
+  "bearing": 25.55,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/90393644",
+    "way/740645541",
+    "way/984489872"
+  ],
+  "wikidata": "Q1877947"
+}

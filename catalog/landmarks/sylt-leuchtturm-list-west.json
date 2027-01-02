@@ -1,0 +1,15 @@
+{
+  "id": "sylt-leuchtturm-list-west",
+  "name": "Leuchtturm List West",
+  "model": "sylt-leuchtturm-list-west",
+  "place": "sylt",
+  "lng": 8.4014343,
+  "lat": 55.0529303,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/1088240910"
+  ],
+  "wikidata": "Q979088"
+}

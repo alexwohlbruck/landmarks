@@ -1,0 +1,111 @@
+{
+  "id": "essen-marktkirche",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "gothic",
+    "glass"
+  ],
+  "description": "Old town church, rebuilt after the Second World War from its two eastern bays under twin hipped roofs, with a west choir of blue glass added in 2006.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-marktkirche.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap relation 22787345",
+      "url": "https://www.openstreetmap.org/relation/22787345",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Altstadt Essen Marktkirche Gertrudiskirche",
+      "url": "https://commons.wikimedia.org/wiki/File:Altstadt_Essen_Marktkirche_Gertrudiskirche.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Marktkirche-Essen-2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Marktkirche-Essen-2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marktkirche Essen-Stadtkern",
+      "url": "https://commons.wikimedia.org/wiki/File:Marktkirche_Essen-Stadtkern.jpg",
+      "author": "USt",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen 2011 10",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_10.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Marktkirche Essen - Blauer Kubus",
+      "url": "https://commons.wikimedia.org/wiki/File:Marktkirche_Essen_-_Blauer_Kubus.jpg",
+      "author": "Johann H. Addicks",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Marktkirche nach Umbau",
+      "url": "https://commons.wikimedia.org/wiki/File:Marktkirche_nach_Umbau.jpg",
+      "author": "SerapioN",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Marktkirche Essen 2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Marktkirche_Essen_2013.JPG",
+      "author": "Palnatoke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen-Weihnachtsmarkt2024-6-Asio",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Weihnachtsmarkt2024-6-Asio.jpg",
+      "author": "Asio otus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen 2011 15",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_15.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen 2011 17",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_17.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen 2011 18 stitched-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_18_stitched-2.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    }
+  ],
+  "file": "models/essen-marktkirche.glb",
+  "source": "generators/essen-marktkirche.ts"
+}

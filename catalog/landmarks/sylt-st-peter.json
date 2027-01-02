@@ -1,0 +1,15 @@
+{
+  "id": "sylt-st-peter",
+  "name": "St. Peter",
+  "model": "sylt-st-peter",
+  "place": "sylt",
+  "lng": 8.2912,
+  "lat": 54.8472,
+  "bearing": 1,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/40644246"
+  ],
+  "wikidata": "Q65595733"
+}

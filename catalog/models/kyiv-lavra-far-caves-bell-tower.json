@@ -1,0 +1,114 @@
+{
+  "id": "kyiv-lavra-far-caves-bell-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "bell-tower",
+    "tower",
+    "baroque",
+    "monastery",
+    "world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Petro Neielov",
+      "kind": "person",
+      "role": "architect (design)",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D0%BE%D0%BB%D0%BE%D0%B2_%D0%9F%D0%B5%D1%82%D1%80%D0%BE_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Stepan Kovnir",
+      "kind": "person",
+      "role": "master builder",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%BE%D0%B2%D0%BD%D1%96%D1%80_%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD_%D0%94%D0%B5%D0%BC%27%D1%8F%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q12100911",
+  "description": "The white baroque bell tower over the Far Caves of the Kyiv Pechersk Lavra, built 1752 to 1761: a rusticated foot, an open bell stage with Corinthian columns and a three-stepped gold dome between four gold spires, 41 metres tall.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 81247824",
+      "url": "https://www.openstreetmap.org/way/81247824",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Київ, Дзвіниця на Дальніх печерах, Лаврська вул. 9",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%2C_%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D0%BD%D0%B0_%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%D1%85_%D0%BF%D0%B5%D1%87%D0%B5%D1%80%D0%B0%D1%85%2C_%D0%9B%D0%B0%D0%B2%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%B2%D1%83%D0%BB._9.jpg",
+      "author": "Prymasal",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Дзвіниця на Дальніх печерах - 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D0%BD%D0%B0_%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%D1%85_%D0%BF%D0%B5%D1%87%D0%B5%D1%80%D0%B0%D1%85_-_1.jpg",
+      "author": "Бондар Володимир",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Дзвіниця на Дальніх печерах DSC 0378",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D0%BD%D0%B0_%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%D1%85_%D0%BF%D0%B5%D1%87%D0%B5%D1%80%D0%B0%D1%85_DSC_0378.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "ДзвіницяДальніхПечерКПЛ1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%D1%85%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D0%9A%D0%9F%D0%9B1.jpg",
+      "author": "Akva 1984",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "ДзвіницяДальніхПечерКПЛ",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%D1%85%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D0%9A%D0%9F%D0%9B.jpg",
+      "author": "Akva 1984",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Дальні Печери",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D0%B8.jpg",
+      "author": "Oleh Martsun",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Лавра, Дальні печери, дзвінниця",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%B2%D1%80%D0%B0%2C_%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96_%D0%BF%D0%B5%D1%87%D0%B5%D1%80%D0%B8%2C_%D0%B4%D0%B7%D0%B2%D1%96%D0%BD%D0%BD%D0%B8%D1%86%D1%8F.jpg",
+      "author": "Бабенко Наталія",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Дзвіниця на Дальніх печерах - бічний вид 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D0%BD%D0%B0_%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%D1%85_%D0%BF%D0%B5%D1%87%D0%B5%D1%80%D0%B0%D1%85_-_%D0%B1%D1%96%D1%87%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_1.JPG",
+      "author": "Сергій Кононков",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Дзвіниця на Дальніх печерах - бічний вид 2",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D0%BD%D0%B0_%D0%94%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%D1%85_%D0%BF%D0%B5%D1%87%D0%B5%D1%80%D0%B0%D1%85_-_%D0%B1%D1%96%D1%87%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_2.jpg",
+      "author": "Сергій Кононков",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Вид на звонницу и левый берег - зимние сумерки",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B7%D0%B2%D0%BE%D0%BD%D0%BD%D0%B8%D1%86%D1%83_%D0%B8_%D0%BB%D0%B5%D0%B2%D1%8B%D0%B9_%D0%B1%D0%B5%D1%80%D0%B5%D0%B3_-_%D0%B7%D0%B8%D0%BC%D0%BD%D0%B8%D0%B5_%D1%81%D1%83%D0%BC%D0%B5%D1%80%D0%BA%D0%B8.jpg",
+      "author": "SergKh78",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-lavra-far-caves-bell-tower.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-lavra-far-caves-bell-tower.glb",
+  "source": "generators/kyiv-lavra-far-caves-bell-tower.ts"
+}

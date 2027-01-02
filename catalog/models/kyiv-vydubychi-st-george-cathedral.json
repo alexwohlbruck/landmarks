@@ -1,0 +1,108 @@
+{
+  "id": "kyiv-vydubychi-st-george-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "baroque",
+    "monastery",
+    "orthodox"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "wikidata": "Q12094944",
+  "description": "The main church of the Vydubychi Monastery in Kyiv, built in 1696 to 1701 at the expense of Colonel Mykhailo Myklashevsky: white Ukrainian Baroque walls on a cross plan under five green domes with gilded lanterns.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 220770815",
+      "url": "https://www.openstreetmap.org/way/220770815",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Георгіївський собор (Видубицький монастир) 20.06.26",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%92%D0%B8%D0%B4%D1%83%D0%B1%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80)_20.06.26.jpg",
+      "author": "Liliia2022",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Собор Георгіївський 2021-1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_2021-1.jpg",
+      "author": "Сергій Венцеславський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Собор Георгіївський 2021-2",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_2021-2.jpg",
+      "author": "Сергій Венцеславський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Vydubychi Monastery (Kyiv, Ukraine) Видубицький монастир (Київ, Україна) (50916236272)",
+      "url": "https://commons.wikimedia.org/wiki/File:Vydubychi_Monastery_(Kyiv,_Ukraine)_%D0%92%D0%B8%D0%B4%D1%83%D0%B1%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80_(%D0%9A%D0%B8%D1%97%D0%B2,_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0)_(50916236272).jpg",
+      "author": "Sasha India",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Георгіївський собор DSC 0318",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_DSC_0318.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Георгіївський собор (Видубицький монастир) 04",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%92%D0%B8%D0%B4%D1%83%D0%B1%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80)_04.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Комплекс споруд Видубицького монастиря, Георгіївський собор",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D1%81%D0%BF%D0%BE%D1%80%D1%83%D0%B4_%D0%92%D0%B8%D0%B4%D1%83%D0%B1%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%8F,_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+      "author": "R naumov",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Комплекс споруд Видубицького монастиря, Георгіївський собор, вечірня підсвітка",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D1%81%D0%BF%D0%BE%D1%80%D1%83%D0%B4_%D0%92%D0%B8%D0%B4%D1%83%D0%B1%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%8F,_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80,_%D0%B2%D0%B5%D1%87%D1%96%D1%80%D0%BD%D1%8F_%D0%BF%D1%96%D0%B4%D1%81%D0%B2%D1%96%D1%82%D0%BA%D0%B0.jpg",
+      "author": "R naumov",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Saint georg cathedral detail",
+      "url": "https://commons.wikimedia.org/wiki/File:Saint_georg_cathedral_detail.jpg",
+      "author": "Laila nav",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Комплекс споруд Видубицького монастиря, дзвіниця та Георгіївський собор - вид з ботанічного саду",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D1%81%D0%BF%D0%BE%D1%80%D1%83%D0%B4_%D0%92%D0%B8%D0%B4%D1%83%D0%B1%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%8F%2C_%D0%B4%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_%D1%82%D0%B0_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_-_%D0%B2%D0%B8%D0%B4_%D0%B7_%D0%B1%D0%BE%D1%82%D0%B0%D0%BD%D1%96%D1%87%D0%BD%D0%BE%D0%B3%D0%BE_%D1%81%D0%B0%D0%B4%D1%83.jpg",
+      "author": "R naumov",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Выдубицкий монастырь вид с ботсада",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%8B%D0%B4%D1%83%D0%B1%D0%B8%D1%86%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C_%D0%B2%D0%B8%D0%B4_%D1%81_%D0%B1%D0%BE%D1%82%D1%81%D0%B0%D0%B4%D0%B0.JPG",
+      "author": "Igor Chudo",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-vydubychi-st-george-cathedral.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-vydubychi-st-george-cathedral.glb",
+  "source": "generators/kyiv-vydubychi-st-george-cathedral.ts"
+}

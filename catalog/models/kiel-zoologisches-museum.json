@@ -1,0 +1,122 @@
+{
+  "id": "kiel-zoologisches-museum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "historic",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "Martin Gropius",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://de.wikipedia.org/wiki/Martin_Gropius"
+    }
+  ],
+  "detail": "models/kiel-zoologisches-museum.detail.glb",
+  "detailZoom": 16,
+  "references": [
+    {
+      "title": "LoD2, DGM1 and DOP20",
+      "url": "https://www.schleswig-holstein.de/LVERMGEOSH/",
+      "author": "GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "OpenStreetMap way 90219178",
+      "url": "https://www.openstreetmap.org/way/90219178",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Zoologisch-Voelkerkundl Museum Kiel",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoologisch-Voelkerkundl_Museum_Kiel.jpg",
+      "author": "VollwertBIT",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "Zoologisch-Voelkerkundl Museum Kiel 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoologisch-Voelkerkundl_Museum_Kiel_1.jpg",
+      "author": "VollwertBIT",
+      "license": "CC-BY-SA-2.5"
+    },
+    {
+      "title": "Zoologisches Museum Kiel msu2017-9062",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoologisches_Museum_Kiel_msu2017-9062.jpg",
+      "author": "Matthias Süßen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Hegewischstrasse 3 Kiel",
+      "url": "https://commons.wikimedia.org/wiki/File:Hegewischstrasse_3_Kiel.jpg",
+      "author": "Siegbert Brey",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Zoologisches Museum (01) (25317230497)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoologisches_Museum_%2801%29_%2825317230497%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Zoologisches Museum (02) (26316013418)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoologisches_Museum_%2802%29_%2826316013418%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Zoologisches Museum (03) (25317230217)",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoologisches_Museum_%2803%29_%2825317230217%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Gropius-Bauten (01) (39239282755)",
+      "url": "https://commons.wikimedia.org/wiki/File:Gropius-Bauten_%2801%29_%2839239282755%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Gropius-Bauten (02) (39426408374)",
+      "url": "https://commons.wikimedia.org/wiki/File:Gropius-Bauten_%2802%29_%2839426408374%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Gropius-Bauten (03) (39273662945)",
+      "url": "https://commons.wikimedia.org/wiki/File:Gropius-Bauten_%2803%29_%2839273662945%29.jpg",
+      "author": "Rüdiger Stehn",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Zoologisches Museum Kiel - Martin Gropius - Kiel - 201208",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoologisches_Museum_Kiel_-_Martin_Gropius_-_Kiel_-_201208.JPG",
+      "author": "Mag4music",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Martin Gropius",
+      "url": "https://de.wikipedia.org/wiki/Martin_Gropius",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/kiel-zoologisches-museum.glb",
+  "source": "generators/kiel-zoologisches-museum.ts"
+}

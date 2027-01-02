@@ -20,13 +20,16 @@ every tool in `tools/`, see [`workflow.md`](workflow.md).
 | `src/metal-sky.ts`, `web/metal.ts` | The sky and ground that bare metal reflects, in every renderer |
 | `test/` | Tests for the build and the catalog |
 | `web/app.ts`, `index.html`, `style.css` | Collection browser and model inspector |
-| `web/landmark-map.ts` | The map setup the website and the standalone viewer share |
+| `web/landmark-map.ts`, `map-pick.ts` | The map the website and the standalone viewer share, and taps on its models |
+| `web/landmark-tiles.ts` | This site's landmarks as the map engine asks for them |
+| `web/ressel.ts`, `tools/ressel.ts` | The map engine: what the site uses of it, and how the build fetches it |
 | `web/viewer.html`, `viewer.ts`, `viewer-source.ts` | Standalone viewer for one model, alone or on the map, from files or a link |
 | `tools/viewer.ts`, `viewer-links.ts`, `src/viewer-link.ts` | Open that viewer locally, and link to it from a pull request |
 | `web/credits.ts` | Contributor profiles, GitHub avatars, and initials |
 | `web/model-details.ts`, `src/model-info.ts` | Metadata presentation and GLB statistics |
-| `web/theme.ts`, `night-model.ts` | Interface/map themes and transient night rendering |
+| `web/night-model.ts` | Transient night rendering of the previews |
 | `web/open-landmarks.json`, `upstream-places.json` | Pinned upstream metadata and explicit place associations |
+| `src/generic-page.ts` | The page of generic models and their artwork credits |
 | `src/history.ts` | Static model history generated from Git |
 | `tools/sync-sources.ts` | Explicit upstream metadata refresh |
 
@@ -93,6 +96,23 @@ Models accept the following fields in addition to geometry paths:
 - `description`, `references` (`title`, HTTP(S) `url`, optional `author` and
   `license`), and `reviewStatus` (`unreviewed`, `draft`, `reviewed`). Structural
   validation does not automatically mark a model as visually or legally reviewed.
+
+- `artwork`: pictures by others that the model shows or is drawn with, each with
+  `title`, `author`, `license` with its version, `licenseUrl`, the original's
+  `url`, and `changes`, which Creative Commons licences ask to be said. The
+  model's `license` is its own and does not cover them.
+
+### Generic models
+
+`"generic": true` with a `name` marks a model of a kind of thing, such as a
+flagpole, that maps place from their own data. It has no entry in
+`catalog/landmarks/`, and may not have one. It is in no release, so clients such as
+Barrelman never import it, and it is not on the website's map. The website lists
+it, with its makers and its `artwork`, at
+[`generic.html`](https://landmarks.barrelman.dev/generic.html).
+
+The flagpole's artwork is written by `bun tools/flag-artwork.ts` from the index of
+Barrelman's flag pictures. Run it again when they change.
 
 A complete minimal catalog example (the file paths must exist before building):
 
@@ -240,6 +260,17 @@ stands on. On a slope the uphill side of the base runs into the hill; read
 the ground with `bun tools/terrain.ts grid` and build terraces, steps,
 abutments and the ends of a bridge to the ground's real height there.
 
+### Fill holes
+
+The map takes bumps out of the terrain under a flat model but leaves holes,
+since most are real: a sunk field, a moat, a dock. Where the lidar caught a
+site still dug out and it has since been built over, the model would drop to
+the bottom of that hole. `"fillHoles": true` has the map fill it from the
+ground just outside. The Oculus has it: the 2014 survey shows the half-built
+hall as a pit up to 14 m deep. Set it only where photos show the ground is
+closed today. It does nothing with a positive `elevation`, or under a model
+built over the terrain.
+
 ### The frame contract
 
 Every model uses the same frame, so a client can place it from a position, a
@@ -314,9 +345,9 @@ draws it matte in its base colour.
 
 `src/metal-sky.ts` is what this repository's renderers reflect: a sky over
 pale ground by day, and by night a dark sky with the city's lights along the
-horizon. The previews and contact sheets, the 3D viewer and the website's map
-all use it. Floodlit metal (`_FLOODLIGHT`) keeps its flat night colour in the
-3D viewer and on the website's map.
+horizon. The previews, the contact sheets and the 3D viewer all use it; the
+website's map is Ressel's, which has a sky of its own. Floodlit metal
+(`_FLOODLIGHT`) keeps its flat night colour in the 3D viewer.
 
 Validation refuses a metallic or roughness factor outside 0 to 1, and
 `bun tools/glb-stats.ts` prints both for each metal material. See "Bare
@@ -389,10 +420,10 @@ solid trusses, terrain-footed walls. `nyc-brooklyn-bridge.ts` and
 
 ### What `replaces` must list
 
-The demo additionally uses stored OSM footprint geometry to split merged
-OpenFreeMap building features before drawing them. Refresh its derived
-outlines with `bun tools/replacement-footprints.ts` after changing these
-references; it fetches only landmarks whose refs changed. Other clients still rely on the complete OSM ID list below.
+Every map relies on the complete OSM ID list below. The build also checks the
+stored outlines of these buildings: refresh them with
+`bun tools/replacement-footprints.ts` after changing these references; it
+fetches only landmarks whose refs changed.
 
 The client hides buildings by OSM id. List the outline and every
 `building:part` inside it. Detailed buildings are mapped twice in OSM, an
@@ -497,7 +528,8 @@ has its vertices turned and scaled, and moving parts have the same transform
 folded into their node and keyframes, so they still move. A placement with
 nothing to bake keeps the model's bytes exactly, and identical bytes are
 stored once. `replaces` becomes `osm` (the first ref) and `additionalOsm`
-(the rest). Additive fields include `wikidata`, non-zero `elevation`, `model` and
+(the rest). Additive fields include `wikidata`, non-zero `elevation`,
+`fillHoles` where set, `model` and
 `placement` (what was baked), structured `credits`, `collection`, `place` and
 `placeParents`, `type`, `tags`, `reviewStatus`, and `height`. Optional model
 fields such as `description`, `references`, `licenseUrl`, and `sourcePage` are
@@ -537,6 +569,9 @@ for domain and DNS configuration.
 - **Placements are ODbL-1.0.** Anchors and `replaces` are derived from
   OpenStreetMap, © OpenStreetMap contributors.
 - The code in `src/`, `tools/` and `generators/` is CC0-1.0 as well.
+
+Pictures in a model's `artwork` keep the licence stated there; the repository's
+CC0 dedication does not cover them.
 
 Reference photos used while modelling keep their own licences and are not
 part of this repo. Upstream OpenLandmarks assets retain their original licenses.

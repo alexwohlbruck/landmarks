@@ -192,7 +192,7 @@ function towers(k: Kit) {
     // the counterweight housing: a box with dark openings on its across faces and a pale band under them
     const hx = TX + 0.9
     box(k.pale, -hx, hx, yc - T_HALF, yc + T_HALF, HOUSE, TOP, 0.3)
-    box(k.blue, -hx - 0.3, hx + 0.3, yc - T_HALF - 0.3, yc + T_HALF + 0.3, TOP - 0.6, TOP)
+    box(k.blue, -hx - 0.3, hx + 0.3, yc - T_HALF - 0.3, yc + T_HALF + 0.3, TOP - 0.6, TOP + 0.06)
     // corner posts of the housing frame, in the bridge's blue
     for (const sx of [-1, 1]) for (const sy of [-1, 1])
       box(k.blue, sx * hx - 0.45, sx * hx + 0.45, yc + sy * T_HALF - 0.45, yc + sy * T_HALF + 0.45, HOUSE - 0.5, TOP - 0.6)

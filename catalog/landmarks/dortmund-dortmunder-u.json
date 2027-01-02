@@ -1,0 +1,21 @@
+{
+  "id": "dortmund-dortmunder-u",
+  "name": "Dortmunder U",
+  "model": "dortmund-dortmunder-u",
+  "place": "dortmund",
+  "lng": 7.453134,
+  "lat": 51.515044,
+  "bearing": 1,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q762922",
+  "replaces": [
+    "way/415553662",
+    "way/698343161",
+    "way/698343162",
+    "way/698343163",
+    "way/698343164",
+    "way/698343165",
+    "way/415553661"
+  ]
+}

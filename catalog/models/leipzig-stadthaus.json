@@ -1,0 +1,140 @@
+{
+  "id": "leipzig-stadthaus",
+  "file": "models/leipzig-stadthaus.glb",
+  "source": "generators/leipzig-stadthaus.ts",
+  "detail": "models/leipzig-stadthaus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "town-hall",
+    "historicism",
+    "bridge"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Hugo Licht",
+      "kind": "person",
+      "role": "architect of the building (1908-1912)",
+      "url": "https://de.wikipedia.org/wiki/Hugo_Licht"
+    }
+  ],
+  "references": [
+    {
+      "title": "Stadthaus - Leipzig (DED5) - 2025-11-25 - 1.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_-_Leipzig_(DED5)_-_2025-11-25_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadthaus - Leipzig (DED5) - 2025-11-25 - 2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_-_Leipzig_(DED5)_-_2025-11-25_-_2.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadthaus - Leipzig (DED5) - 2025-11-25 - 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_-_Leipzig_(DED5)_-_2025-11-25_-_4.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadthaus - Leipzig (DED5) - 2025-11-25 - 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_-_Leipzig_(DED5)_-_2025-11-25_-_6.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadthaus - Leipzig (DED5) - 2025-11-25 - 7.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_-_Leipzig_(DED5)_-_2025-11-25_-_7.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadthaus - Leipzig (DED5) - 2025-11-25 - 8.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_-_Leipzig_(DED5)_-_2025-11-25_-_8.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bâtiment Connexion Neues Rathaus Stadthaus - Leipzig (DED5) - 2025-11-25 - 4.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:B%C3%A2timent_Connexion_Neues_Rathaus_Stadthaus_-_Leipzig_(DED5)_-_2025-11-25_-_4.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Brücke Neues Rathaus Stadthaus Leipzig 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Br%C3%BCcke_Neues_Rathaus_Stadthaus_Leipzig_2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Neues Rathaus Leipzig von Panorama Tower 2013.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Leipzig_von_Panorama_Tower_2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Stadthaus in Leipzig (2).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_in_Leipzig_(2).jpg",
+      "author": "Krzysztof Golik",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Stadthaus mit Trias-Gebäude (links).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadthaus_mit_Trias-Geb%C3%A4ude_(links).jpg",
+      "author": "Andreas Wolf 01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Leipzig - Burgplatz - Stadthaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Burgplatz_-_Stadthaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Markgrafenstraße + Stadthaus 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Markgrafenstra%C3%9Fe_%2B_Stadthaus_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig - Lotterstraße + Neues Rathaus + Stadthaus 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig_-_Lotterstra%C3%9Fe_%2B_Neues_Rathaus_%2B_Stadthaus_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Leipzig-Burgplatz-und-Neues-Rathaus-BlaueStunde-IMG 2954-8x5B-360x180G-PanoS-08-11-2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Leipzig-Burgplatz-und-Neues-Rathaus-BlaueStunde-IMG_2954-8x5B-360x180G-PanoS-08-11-2024.jpg",
+      "author": "Joachim Köhler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM1, DGM1, LoD2 and DOP20",
+      "url": "https://www.geodaten.sachsen.de/",
+      "author": "GeoSN",
+      "license": "DL-DE-BY-2.0"
+    },
+    {
+      "title": "Stadthaus (Leipzig), Wikipedia",
+      "url": "https://de.wikipedia.org/wiki/Stadthaus_(Leipzig)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

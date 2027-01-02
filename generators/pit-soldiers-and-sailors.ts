@@ -211,10 +211,10 @@ function build() {
   band(stone, rect(-A, -A, A, A), grow([-A, -A, A, A], 0.35), Z.attic - 0.5, Z.attic, 0.2)
   {
     const o = grow([-A, -A, A, A], 0.35), i = rect(-C, -C, C, C)
-    for (let k = 0; k < 4; k++) { const j = (k + 1) % 4; lawn.quad([i[k][0], i[k][1], Z.attic], [o[k][0], o[k][1], Z.attic], [o[j][0], o[j][1], Z.attic], [i[j][0], i[j][1], Z.attic]) }
+    for (let k = 0; k < 4; k++) { const j = (k + 1) % 4; const z = Z.attic + 0.06; lawn.quad([i[k][0], i[k][1], z], [o[k][0], o[k][1], z], [o[j][0], o[j][1], z], [i[j][0], i[j][1], z]) }
     // and over the cornice ledge round the attic
     const m = grow([-M, -M, M, M], 0.9), ai = rect(-A, -A, A, A)
-    for (let k = 0; k < 4; k++) { const j = (k + 1) % 4; lawn.quad([ai[k][0], ai[k][1], Z.cornice], [m[k][0], m[k][1], Z.cornice], [m[j][0], m[j][1], Z.cornice], [ai[j][0], ai[j][1], Z.cornice]) }
+    for (let k = 0; k < 4; k++) { const j = (k + 1) % 4; const z = Z.cornice + 0.06; lawn.quad([ai[k][0], ai[k][1], z], [m[k][0], m[k][1], z], [m[j][0], m[j][1], z], [ai[j][0], ai[j][1], z]) }
   }
   for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
     const x0 = sx > 0 ? C + 0.6 : -A + 0.4, x1 = sx > 0 ? A - 0.4 : -C - 0.6

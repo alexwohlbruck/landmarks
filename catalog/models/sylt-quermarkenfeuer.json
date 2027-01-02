@@ -1,0 +1,99 @@
+{
+  "id": "sylt-quermarkenfeuer",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "lighthouse",
+    "historic",
+    "brick",
+    "octagonal"
+  ],
+  "reviewStatus": "unreviewed",
+  "file": "models/sylt-quermarkenfeuer.glb",
+  "source": "generators/sylt-quermarkenfeuer.ts",
+  "detail": "models/sylt-quermarkenfeuer.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Quermarkenfeuer Rotes Kliff Sylt 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Quermarkenfeuer_Rotes_Kliff_Sylt_01.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Quermarkenfeuer Rotes Kliff Sylt 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Quermarkenfeuer_Rotes_Kliff_Sylt_02.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Quermarkenfeuer Rotes Kliff Sylt 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Quermarkenfeuer_Rotes_Kliff_Sylt_03.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Quermarkenfeuer Rotes Kliff Sylt 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Quermarkenfeuer_Rotes_Kliff_Sylt_04.jpg",
+      "author": "Unukorno",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Quermarkenfeuer Rotes Kliff.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Quermarkenfeuer_Rotes_Kliff.jpg",
+      "author": "Jörg Braukmann",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Sylt Leuchtturm Rotes Kliff.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Sylt_Leuchtturm_Rotes_Kliff.jpg",
+      "author": "Oberlausitzerin64",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Quermarkenfeuer Sylt.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Quermarkenfeuer_Sylt.jpg",
+      "author": "Johannes Reimer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Quermarkenfeuer Rotes Kliff Blaue Stunde.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Quermarkenfeuer_Rotes_Kliff_Blaue_Stunde.jpg",
+      "author": "Redeemer",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Quermarkenfeuer Rotes Kliff nachmittags.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Quermarkenfeuer_Rotes_Kliff_nachmittags.jpg",
+      "author": "Sebastian Martin Dicke",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rotes Kliff (Quermarkenfeuer).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Rotes_Kliff_(Quermarkenfeuer).jpg",
+      "author": "Thomas Dahlstrøm Nielsen",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Digital surface and terrain model, orthophoto and LoD2 buildings of Schleswig-Holstein",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "(c) GeoBasis-DE/LVermGeo SH",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

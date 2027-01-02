@@ -1,0 +1,89 @@
+{
+  "id": "nyc-park-avenue-lift-bridge",
+  "file": "models/nyc-park-avenue-lift-bridge.glb",
+  "detail": "models/nyc-park-avenue-lift-bridge.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "source": "generators/nyc-park-avenue-lift-bridge.ts",
+  "type": "bridge",
+  "collection": "landmarks",
+  "credits": [
+    {
+      "name": "Alex Wohlbruck",
+      "kind": "person",
+      "role": "creator",
+      "github": "alexwohlbruck"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6",
+      "url": "https://claude.ai/"
+    }
+  ],
+  "tags": [
+    "lift-bridge",
+    "truss",
+    "railway"
+  ],
+  "references": [
+    {
+      "title": "Harlem River Lift Bridge, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harlem_River_Lift_Bridge"
+    },
+    {
+      "title": "USGS 3DEP lidar, NY_NewYorkCity (flown March-April 2014)",
+      "url": "https://registry.opendata.aws/usgs-lidar/",
+      "license": "Public domain"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Park Avenue Bridge NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Park_Avenue_Bridge_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "M8s on Park Avenue lift bridge, July 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:M8s_on_Park_Avenue_lift_bridge,_July_2014.JPG",
+      "author": "Pi.1415926535",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Park Avenue Bridge tower NY1",
+      "url": "https://commons.wikimedia.org/wiki/File:Park_Avenue_Bridge_tower_NY1.jpg",
+      "author": "Acroterion",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Harlem River Lift bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:Harlem_River_Lift_bridge.jpg",
+      "author": "Sashimi-b",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Park Avenue Bridge 20160917-jag9889",
+      "url": "https://commons.wikimedia.org/wiki/File:Park_Avenue_Bridge_20160917-jag9889.jpg",
+      "author": "Jag9889",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NYC Park Avenue Railroad Bridge",
+      "url": "https://commons.wikimedia.org/wiki/File:NYC_Park_Avenue_Railroad_Bridge.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Interior of the Harlem River Lift Bridge, July 2019",
+      "url": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Harlem_River_Lift_Bridge,_July_2019.JPG",
+      "author": "Pi.1415926535",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "reviewStatus": "unreviewed"
+}

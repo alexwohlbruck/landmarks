@@ -1,0 +1,15 @@
+{
+  "id": "nyc-triborough-bridge-randalls-island",
+  "name": "Triborough Bridge, Randalls Island junction",
+  "model": "nyc-triborough-bridge-randalls-island",
+  "lng": -73.9216305,
+  "lat": 40.7954843,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "relation/5891266",
+    "way/284865882"
+  ],
+  "place": "new-york-area"
+}

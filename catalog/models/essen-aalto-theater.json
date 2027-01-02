@@ -1,0 +1,190 @@
+{
+  "id": "essen-aalto-theater",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theater",
+    "opera",
+    "modern",
+    "granite"
+  ],
+  "description": "Opera house designed by Alvar Aalto and opened in 1988, with folded, curving granite walls under two sloping copper roofs.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-aalto-theater.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 25716195",
+      "url": "https://www.openstreetmap.org/way/25716195",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 1037505172",
+      "url": "https://www.openstreetmap.org/way/1037505172",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Aalto Theater 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto_Theater_2014.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto Theater 02 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto_Theater_02_2014.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto Theater mit RWE Tower 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto_Theater_mit_RWE_Tower_2014.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Park Aalto-Theater Rundumsicht",
+      "url": "https://commons.wikimedia.org/wiki/File:Park_Aalto-Theater_Rundumsicht.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto-Theater-Abends-2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto-Theater-Abends-2014.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto-Theater-Abends-02-2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto-Theater-Abends-02-2014.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto-Theater, Essen 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto-Theater,_Essen_01.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto-Theater, Essen 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto-Theater,_Essen_02.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto-Theater, Essen 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto-Theater,_Essen_03.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen, Aalto-Theater, 2017-04 CN-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Aalto-Theater,_2017-04_CN-01.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Aalto-Theater, 2017-04 CN-02",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Aalto-Theater,_2017-04_CN-02.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Aalto-Theater, 2017-04 CN-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Aalto-Theater,_2017-04_CN-03.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Aalto-Theater 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto-Theater_01.jpg",
+      "author": "Thomas Robbin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aalto-Theater 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Aalto-Theater_02.jpg",
+      "author": "Thomas Robbin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Aalto Musiktheater Essen (49419080158)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Aalto_Musiktheater_Essen_(49419080158).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Aalto Musiktheater Essen (49419544631)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Aalto_Musiktheater_Essen_(49419544631).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Aalto Musiktheater Essen (49419769982)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Aalto_Musiktheater_Essen_(49419769982).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "20181007 essen001",
+      "url": "https://commons.wikimedia.org/wiki/File:20181007_essen001.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20181007 essen010",
+      "url": "https://commons.wikimedia.org/wiki/File:20181007_essen010.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20181007 essen011",
+      "url": "https://commons.wikimedia.org/wiki/File:20181007_essen011.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20181007 essen015",
+      "url": "https://commons.wikimedia.org/wiki/File:20181007_essen015.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen - Aalto Theater (exterior)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Aalto_Theater_(exterior).jpg",
+      "author": "Jaimrsilva",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Essen, Sudviertel - Aalto Musiktheater",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen,_Sudviertel_-_Aalto_Musiktheater.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-aalto-theater.glb",
+  "source": "generators/essen-aalto-theater.ts"
+}

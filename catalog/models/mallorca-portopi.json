@@ -1,0 +1,106 @@
+{
+  "id": "mallorca-portopi",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "historic",
+    "lighthouse",
+    "tower",
+    "medieval",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-portopi.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Torre de Senyales - Porto Pi - Palma de Mallorca",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_de_Senyales_-_Porto_Pi_-_Palma_de_Mallorca.jpg",
+      "author": "Javier Perez Montes",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "El faro (34120556466)",
+      "url": "https://commons.wikimedia.org/wiki/File:El_faro_%2834120556466%29.jpg",
+      "author": "candi",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Faro de Porto Pi",
+      "url": "https://commons.wikimedia.org/wiki/File:Faro_de_Porto_Pi.jpg",
+      "author": "Aureliano",
+      "license": "CC-BY-SA-2.0"
+    },
+    {
+      "title": "Torre de Porto Pi 2018",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_de_Porto_Pi_2018.jpg",
+      "author": "Olaf Meister",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Torre de Senyals de Porto Pi - RI-5I-0004926",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_de_Senyals_de_Porto_Pi_-_RI-5I-0004926_-.JPG",
+      "author": "Beaudroit",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Torre de Paraires i torre de Portopí",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_de_Paraires_i_torre_de_Portop%C3%AD.JPG",
+      "author": "Chixoy",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Torre de Senyals de Porto Pi (1)",
+      "url": "https://commons.wikimedia.org/wiki/File:Torre_de_Senyals_de_Porto_Pi_%281%29.JPG",
+      "author": "FlipperKing",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Faro de Porto Pi Palma de Mallorca",
+      "url": "https://commons.wikimedia.org/wiki/File:Faro_de_Porto_Pi_Palma_de_Mallorca.jpg",
+      "author": "Michele Kerstholt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Cadastre, INSPIRE building parts",
+      "url": "http://www.catastro.hacienda.gob.es/webinspire/index.html",
+      "author": "Dirección General del Catastro",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Faro de Portopí",
+      "url": "https://farsdebalears.com/es/faro/faro-de-portopi",
+      "author": "Autoritat Portuària de Balears",
+      "license": "Facts only"
+    }
+  ],
+  "file": "models/mallorca-portopi.glb",
+  "source": "generators/mallorca-portopi.ts"
+}

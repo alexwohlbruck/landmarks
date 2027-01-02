@@ -54,6 +54,13 @@ describe('validateCatalog', () => {
     expect(validateCatalog({ ...ok, landmarks: [{ ...ok.landmarks[0], replaces: ['5013364'] }] })[0]).toContain('not an OSM ref')
   })
 
+  test('takes fillHoles as true or not at all, and not on a raised landmark', () => {
+    const at = (extra: object) => validateCatalog({ ...ok, landmarks: [{ ...ok.landmarks[0], ...extra }] })
+    expect(at({ fillHoles: true })).toEqual([])
+    expect(at({ fillHoles: false })).toEqual(['landmark "the-tower": fillHoles is true or left out'])
+    expect(at({ fillHoles: true, elevation: 5 })).toEqual(['landmark "the-tower": fillHoles does nothing under a raised landmark'])
+  })
+
   test('takes an elevation within ±200 m either way, and nothing past it', () => {
     const at = (elevation: number) => validateCatalog({ ...ok, landmarks: [{ ...ok.landmarks[0], elevation }] })
     expect(at(10)).toEqual([])

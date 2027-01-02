@@ -225,7 +225,7 @@ for (const s of [1, -1]) for (let z = 48; z < 172; z += 48) {
 const ZIG: [number, number, number][] = [[15.6, 26.5, 199.6], [14.5, 25.5, 201.6], [13.5, 24.5, 203.6], [12.5, 23.0, 205.6], [11.0, 21.5, 207.6]]
 for (const [hx, hy, z] of ZIG) bbox(granite, glass, -hx, hx, -hy, hy, z - 2.6, z, 0.25)
 // Face stair: granite, full width, flush with the facade, narrowing to the temple.
-const STAIR: [number, number, number][] = [[HX, 16.5, 201.6], [HX - 0.35, 12.5, 203.6], [HX - 0.7, 11.5, 205.6], [HX - 1.05, 9.5, 207.6], [HX - 1.4, 8.5, 210.0]]
+const STAIR: [number, number, number][] = [[HX, 16.5, 201.66], [HX - 0.35, 12.5, 203.66], [HX - 0.7, 11.5, 205.66], [HX - 1.05, 9.5, 207.66], [HX - 1.4, 8.5, 210.06]] // treads 6 cm over the terraces' glass
 for (const [hx, hy, z] of STAIR) bbox(granite, granite, -hx, hx, -hy, hy, z - 2.6, z, 0.25)
 // The temple's court floor.
 box(granite, glass, -11.5, 11.5, -12.5, 12.5, 205, 210.0)

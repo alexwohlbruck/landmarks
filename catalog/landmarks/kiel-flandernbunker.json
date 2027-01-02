@@ -1,0 +1,30 @@
+{
+  "id": "kiel-flandernbunker",
+  "name": "Flandernbunker",
+  "model": "kiel-flandernbunker",
+  "place": "kiel",
+  "lng": 10.1388,
+  "lat": 54.35465,
+  "bearing": 117.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q54879296",
+  "replaces": [
+    "way/135782286",
+    "relation/13747500",
+    "way/1026719137",
+    "way/1026719138",
+    "way/1026719139",
+    "way/1026719140",
+    "way/1026719141",
+    "way/1026719142",
+    "way/1026719143",
+    "way/1026719144",
+    "way/1026719145",
+    "way/1026719146",
+    "way/1026719147",
+    "way/1026719148",
+    "way/1026719149",
+    "way/1026719150"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "mallorca-llotja",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "historic",
+    "gothic",
+    "exchange",
+    "museum"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/mallorca-llotja.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Guillem Sagrera",
+      "kind": "person",
+      "role": "architect of the building",
+      "url": "https://ca.wikipedia.org/wiki/Guillem_Sagrera"
+    },
+    {
+      "name": "Guillem Vilasclar",
+      "kind": "person",
+      "role": "completed the building"
+    }
+  ],
+  "references": [
+    {
+      "title": "040 Llotja de Palma, angle nord-est",
+      "url": "https://commons.wikimedia.org/wiki/File:040_Llotja_de_Palma%2C_angle_nord-est.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "057 Llotja de Palma, façana est",
+      "url": "https://commons.wikimedia.org/wiki/File:057_Llotja_de_Palma%2C_fa%C3%A7ana_est.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "062 Llotja de Palma, façana sud",
+      "url": "https://commons.wikimedia.org/wiki/File:062_Llotja_de_Palma%2C_fa%C3%A7ana_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "063 Llotja de Palma, coronament, torreta i gàrgola de la façana sud",
+      "url": "https://commons.wikimedia.org/wiki/File:063_Llotja_de_Palma%2C_coronament%2C_torreta_i_g%C3%A0rgola_de_la_fa%C3%A7ana_sud.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "042 Llotja de Palma, gàrgola i torretes de la façana nord",
+      "url": "https://commons.wikimedia.org/wiki/File:042_Llotja_de_Palma%2C_g%C3%A0rgola_i_torretes_de_la_fa%C3%A7ana_nord.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "043 Llotja de Palma, portal de la façana nord",
+      "url": "https://commons.wikimedia.org/wiki/File:043_Llotja_de_Palma%2C_portal_de_la_fa%C3%A7ana_nord.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "065 Porta del Moll i Llotja, angle sud-oest, pg. de Sagrera (Palma)",
+      "url": "https://commons.wikimedia.org/wiki/File:065_Porta_del_Moll_i_Llotja%2C_angle_sud-oest%2C_pg._de_Sagrera_%28Palma%29.jpg",
+      "author": "Enric",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Palma. Llotja. Façana oest",
+      "url": "https://commons.wikimedia.org/wiki/File:Palma._Llotja._Fa%C3%A7ana_oest.jpg",
+      "author": "Joan Gené",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Lonja de Palma de Mallorca, fachada principal",
+      "url": "https://commons.wikimedia.org/wiki/File:Lonja_de_Palma_de_Mallorca%2C_fachada_principal.jpg",
+      "author": "Malopez 21",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Plaça de la Llotja - Palma de Mallorca",
+      "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_de_la_Llotja_-_Palma_de_Mallorca.jpg",
+      "author": "Amada44",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "ES Palma de Mallorca Llotja de Palma 16 portal",
+      "url": "https://commons.wikimedia.org/wiki/File:ES_Palma_de_Mallorca_Llotja_de_Palma_16_portal.jpg",
+      "author": "Singdrossel",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Lonja, Palma de Mallorca, España, 2022-10-06, DD 22-24 HDR",
+      "url": "https://commons.wikimedia.org/wiki/File:Lonja%2C_Palma_de_Mallorca%2C_Espa%C3%B1a%2C_2022-10-06%2C_DD_22-24_HDR.jpg",
+      "author": "Diego Delso",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Llotja palma seccio",
+      "url": "https://commons.wikimedia.org/wiki/File:Llotja_palma_seccio.jpg",
+      "author": "Archduke Ludwig Salvator of Austria",
+      "license": "Public domain"
+    },
+    {
+      "title": "La Llotja (Handelsbörse) vom Passeig Maritim - panoramio",
+      "url": "https://commons.wikimedia.org/wiki/File:La_Llotja_(Handelsb%C3%B6rse)_vom_Passeig_Maritim_-_panoramio.jpg",
+      "author": "Martin Furtschegger",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "title": "SITIBSA topographic map 1:5000 of Mallorca (2010)",
+      "url": "https://ideib.caib.es/geoserveis/rest/services/public/GOIB_MTIB5m2010_Ma/MapServer",
+      "author": "SITIBSA",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "PNOA aerial photo",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma",
+      "author": "scne.es",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Llotja de Palma, Viquipèdia (architects)",
+      "url": "https://ca.wikipedia.org/wiki/Llotja_de_Palma",
+      "author": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "file": "models/mallorca-llotja.glb",
+  "source": "generators/mallorca-llotja.ts"
+}

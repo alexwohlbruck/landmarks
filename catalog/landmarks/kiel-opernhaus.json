@@ -1,0 +1,26 @@
+{
+  "id": "kiel-opernhaus",
+  "name": "Opernhaus Kiel",
+  "model": "kiel-opernhaus",
+  "place": "kiel",
+  "lng": 10.133118,
+  "lat": 54.323115,
+  "bearing": 227.2,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q737243",
+  "replaces": [
+    "way/18921257",
+    "way/731601344",
+    "way/731601345",
+    "way/731601346",
+    "way/731601347",
+    "way/731601348",
+    "way/731601349",
+    "way/731601350",
+    "way/731601351",
+    "way/732165123",
+    "way/732165124",
+    "way/732165125"
+  ]
+}

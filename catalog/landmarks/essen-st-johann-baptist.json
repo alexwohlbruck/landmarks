@@ -1,0 +1,21 @@
+{
+  "id": "essen-st-johann-baptist",
+  "name": "St. Johann Baptist",
+  "model": "essen-st-johann-baptist",
+  "place": "essen",
+  "lng": 7.01314,
+  "lat": 51.45588,
+  "bearing": 351.25,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1485966",
+  "replaces": [
+    "way/53211715",
+    "way/404407214",
+    "way/404407215",
+    "way/404407216",
+    "way/404407217",
+    "way/404407222",
+    "way/243722988"
+  ]
+}

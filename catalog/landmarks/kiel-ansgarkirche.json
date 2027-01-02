@@ -1,0 +1,23 @@
+{
+  "id": "kiel-ansgarkirche",
+  "name": "Ansgarkirche",
+  "model": "kiel-ansgarkirche",
+  "place": "kiel",
+  "lng": 10.13287,
+  "lat": 54.33557,
+  "bearing": 16.4,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/19052873",
+    "way/738869923",
+    "way/738869924",
+    "way/738869925",
+    "way/738869926",
+    "way/738869927",
+    "way/738869928",
+    "way/738869929",
+    "way/738869930"
+  ],
+  "wikidata": "Q18616346"
+}

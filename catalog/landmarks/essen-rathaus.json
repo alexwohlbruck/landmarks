@@ -1,0 +1,21 @@
+{
+  "id": "essen-rathaus",
+  "name": "Rathaus Essen",
+  "model": "essen-rathaus",
+  "place": "essen",
+  "lng": 7.01609,
+  "lat": 51.45832,
+  "bearing": 345.7,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/51255253",
+    "way/55418567",
+    "way/238339551",
+    "way/55418621",
+    "way/238339554",
+    "way/125392974",
+    "way/238339558"
+  ],
+  "wikidata": "Q135672"
+}

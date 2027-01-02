@@ -1,0 +1,86 @@
+{
+  "id": "sylt-altfriesisches-haus",
+  "file": "models/sylt-altfriesisches-haus.glb",
+  "source": "generators/sylt-altfriesisches-haus.ts",
+  "detail": "models/sylt-altfriesisches-haus.detail.glb",
+  "detailZoom": 16,
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "thatched",
+    "brick"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "Digital surface and terrain model, aerial photo, LoD2 (c) GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url": "https://geodaten.schleswig-holstein.de",
+      "author": "LVermGeo SH",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "title": "Altes ostfriesisches Haus Sylt (39067483092)",
+      "url": "https://commons.wikimedia.org/wiki/File:Altes_ostfriesisches_Haus_Sylt_(39067483092).jpg",
+      "author": "dronepicr",
+      "license": "CC-BY-2.0"
+    },
+    {
+      "title": "Altfriesisches Haus Keitum, Sylt@20171229 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Altfriesisches_Haus_Keitum,_Sylt@20171229_01.jpg",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Altfriesisches Haus Keitum, Sylt@20171229 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Altfriesisches_Haus_Keitum,_Sylt@20171229_02.jpg",
+      "author": "Hajotthu",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Am Kliff 13",
+      "url": "https://commons.wikimedia.org/wiki/File:Am_Kliff_13.JPG",
+      "author": "BBKurt",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Gammelfrisisk Hus Kejtum 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Gammelfrisisk_Hus_Kejtum_1.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Gammelfrisisk Hus Kejtum 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Gammelfrisisk_Hus_Kejtum_2.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Gammelfrisisk Hus Kejtum 3",
+      "url": "https://commons.wikimedia.org/wiki/File:Gammelfrisisk_Hus_Kejtum_3.jpg",
+      "author": "Sildi85",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Lornsengedenktafel Altfriesisches Haus",
+      "url": "https://commons.wikimedia.org/wiki/File:Lornsengedenktafel_Altfriesisches_Haus.JPG",
+      "author": "Hermann Junghans",
+      "license": "CC-BY-SA-3.0-DE"
+    }
+  ]
+}

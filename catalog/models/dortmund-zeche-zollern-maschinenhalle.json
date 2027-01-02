@@ -1,0 +1,263 @@
+{
+  "id": "dortmund-zeche-zollern-maschinenhalle",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "industrial-heritage",
+    "art-nouveau",
+    "colliery",
+    "historic"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "Machine hall of the Zollern II/IV colliery, built in 1902–03 as a green steel frame filled with brick, with Bruno Möhring's Art Nouveau horseshoe portal under a great arched window.",
+  "detail": "models/dortmund-zeche-zollern-maschinenhalle.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "DO Zollern Maschinenhalle Portal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO_Zollern_Maschinenhalle_Portal.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DO Zollern Maschinenhalle.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO_Zollern_Maschinenhalle.jpg",
+      "author": "ZornigeAmeise2017",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DO-Zeche Zollern-Maschinenhalle 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DO-Zeche_Zollern-Maschinenhalle_01.jpg",
+      "author": "Dat doris",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Kühlturmgelände+Maschinenhalle+Toilettengebäude+Schacht4+Grubenlüfter 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_K%C3%BChlturmgel%C3%A4nde+Maschinenhalle+Toilettengeb%C3%A4ude+Schacht4+Grubenl%C3%BCfter_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle (Zollern Schacht2) 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_(Zollern_Schacht2)_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle (Zollern Schacht2) 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_(Zollern_Schacht2)_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 02 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_02_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 03 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_03_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 04 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_04_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 05 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_05_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 06 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_06_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 07 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_07_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 09 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_09_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 10 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_10_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 11 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_11_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 12 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_12_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle 13 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle_13_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle+Zentralplatz (Zollern Schacht2) 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle+Zentralplatz_(Zollern_Schacht2)_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Maschinenhalle+Zentralplatz+Kesselhaus1 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Maschinenhalle+Zentralplatz+Kesselhaus1_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Zentralplatz+Maschinenhalle 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Zentralplatz+Maschinenhalle_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund - Zeche Zollern24 - Zentralplatz+Schacht2+Maschinenhalle 01 ies.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_-_Zeche_Zollern24_-_Zentralplatz+Schacht2+Maschinenhalle_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Dortmund-Lütgendortmund-Zeche Zollern DSC1521.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund-L%C3%BCtgendortmund-Zeche_Zollern_DSC1521.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Eingangsportal Machinenhalle Zeche Zollern Dortmund.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingangsportal_Machinenhalle_Zeche_Zollern_Dortmund.JPG",
+      "author": "User:Itti",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Eingangstor zur Maschinenhalle der Zeche Zollern.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eingangstor_zur_Maschinenhalle_der_Zeche_Zollern.jpg",
+      "author": "GZagatta",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Nordrhein-Westfalen, Dortmund, Zeche Zollern NIK 6418.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Nordrhein-Westfalen,_Dortmund,_Zeche_Zollern_NIK_6418.jpg",
+      "author": "Nightflyer",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "WLM-DE-NW-2018-Dortmund-Bövinghausen-Zeche Zollern-9880.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:WLM-DE-NW-2018-Dortmund-B%C3%B6vinghausen-Zeche_Zollern-9880.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern - Maschinenhalle (01).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_-_Maschinenhalle_(01).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern - Maschinenhalle (02).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_-_Maschinenhalle_(02).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern - Maschinenhalle (03).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_-_Maschinenhalle_(03).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern - Maschinenhalle (04).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_-_Maschinenhalle_(04).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern - Maschinenhalle (05).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_-_Maschinenhalle_(05).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern - Maschinenhalle (06).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_-_Maschinenhalle_(06).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern - Maschinenhalle (07).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_-_Maschinenhalle_(07).jpg",
+      "author": "© 1971markus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern Maschinenhalle Eingang NW.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_Maschinenhalle_Eingang_NW.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollern Maschinenhalle Eingang SW.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollern_Maschinenhalle_Eingang_SW.jpg",
+      "author": "Arnoldius",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap: way/53555622",
+      "url": "https://www.openstreetmap.org/way/53555622",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    }
+  ],
+  "file": "models/dortmund-zeche-zollern-maschinenhalle.glb",
+  "source": "generators/dortmund-zeche-zollern-maschinenhalle.ts"
+}

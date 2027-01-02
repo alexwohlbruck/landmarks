@@ -1,0 +1,20 @@
+{
+  "id": "kyiv-lavra-great-bell-tower",
+  "name": "Great Lavra Bell Tower",
+  "model": "kyiv-lavra-great-bell-tower",
+  "place": "kyiv",
+  "lng": 30.5564711,
+  "lat": 50.434781,
+  "bearing": 29,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q897712",
+  "replaces": [
+    "way/81247740",
+    "way/673845909",
+    "way/673845910",
+    "way/673845911",
+    "way/673845912",
+    "way/673845913"
+  ]
+}

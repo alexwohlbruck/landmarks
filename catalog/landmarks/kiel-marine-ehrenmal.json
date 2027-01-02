@@ -1,0 +1,20 @@
+{
+  "id": "kiel-marine-ehrenmal",
+  "name": "Marine-Ehrenmal Laboe",
+  "model": "kiel-marine-ehrenmal",
+  "place": "laboe",
+  "lng": 10.230788,
+  "lat": 54.412151,
+  "bearing": 325.1,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q538382",
+  "replaces": [
+    "way/23039799",
+    "way/206859872",
+    "way/206859873",
+    "way/264580841",
+    "way/264580843",
+    "way/264580844"
+  ]
+}

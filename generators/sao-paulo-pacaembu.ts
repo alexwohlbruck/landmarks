@@ -238,7 +238,7 @@ export function build(L: Lod) {
   for (let i = 0; i < fm; i++) {
     const zt = zTop((front[i][0] + front[i + 1][0]) / 2), por = portico((front[i][0] + front[i + 1][0]) / 2)
     // the roof between the stand's back and the facade (flat at 17 m; the portico's own roof at 22.5 m, its back wall over the rim)
-    face(concrete, [v3(back[i], zt), v3(back[i + 1], zt), v3(front[i + 1], zt), v3(front[i], zt)], [0, 0, 1])
+    face(concrete, [v3(back[i], zt + 0.06), v3(back[i + 1], zt + 0.06), v3(front[i + 1], zt + 0.06), v3(front[i], zt + 0.06)], [0, 0, 1])
     if (por) face(render, [v3(back[i + 1], 17), v3(back[i], 17), v3(back[i], zt), v3(back[i + 1], zt)], [back[i][1] - back[i + 1][1], back[i + 1][0] - back[i][0], 0].map((v) => -v) as V3)
     const fa = front[i], fb = front[i + 1]
     const nrm: V3 = [fb[1] - fa[1], -(fb[0] - fa[0]), 0]
@@ -293,7 +293,7 @@ export function build(L: Lod) {
     beam(render, [p, [p[0], p[1], 21]], 0.8, 0.8, Hn(s))
   }
   beam(render, gs.map((s) => H(s, rimF, 21.4)), 1.4, 0.9, [0, 0, 1])
-  strip(concrete, gs.map((s) => H(s, rimF - 0.01, 21.85)), gs.map((s) => H(s, 1.16, 21.85)), () => [0, 0, 1], false, true)
+  strip(concrete, gs.map((s) => H(s, rimF - 0.01, 21.91)), gs.map((s) => H(s, 1.16, 21.91)), () => [0, 0, 1], false, true)
   // detail: the gallery's parapet between the piers, and a rail on posts along the pitch wall's top (soldon3, soldon5)
   if (D) {
     beam(render, gs.map((s) => H(s, rimF, 17.6)), 0.5, 1.1, [0, 0, 1])

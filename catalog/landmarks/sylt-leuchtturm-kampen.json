@@ -1,0 +1,15 @@
+{
+  "id": "sylt-leuchtturm-kampen",
+  "name": "Leuchtturm Kampen",
+  "model": "sylt-leuchtturm-kampen",
+  "place": "sylt",
+  "lng": 8.340688,
+  "lat": 54.946225,
+  "bearing": 0,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/49962730"
+  ],
+  "wikidata": "Q896813"
+}

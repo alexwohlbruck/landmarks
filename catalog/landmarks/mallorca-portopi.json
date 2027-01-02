@@ -1,0 +1,16 @@
+{
+  "id": "mallorca-portopi",
+  "name": "Far de Portopí",
+  "model": "mallorca-portopi",
+  "place": "palma",
+  "lng": 2.6235732,
+  "lat": 39.5486045,
+  "bearing": 30,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/218840678",
+    "way/218840680"
+  ],
+  "wikidata": "Q5856454"
+}

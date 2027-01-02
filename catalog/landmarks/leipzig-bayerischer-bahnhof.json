@@ -1,0 +1,33 @@
+{
+  "id": "leipzig-bayerischer-bahnhof",
+  "name": "Bayerischer Bahnhof",
+  "model": "leipzig-bayerischer-bahnhof",
+  "place": "leipzig",
+  "lng": 12.3813622,
+  "lat": 51.329135,
+  "bearing": 162.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q1815463",
+  "replaces": [
+    "way/41311573",
+    "way/41311576",
+    "way/264564259",
+    "way/264564260",
+    "way/264564261",
+    "way/264564262",
+    "way/264564263",
+    "way/264564264",
+    "way/264564265",
+    "way/264564266",
+    "way/264564267",
+    "way/264564268",
+    "way/264564269",
+    "way/264564270",
+    "way/264564271",
+    "way/264564272",
+    "way/264564273",
+    "way/264564274",
+    "way/434336339"
+  ]
+}

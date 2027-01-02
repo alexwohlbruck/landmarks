@@ -1,0 +1,16 @@
+{
+  "id": "essen-aalto-theater",
+  "name": "Aalto-Theater",
+  "model": "essen-aalto-theater",
+  "place": "essen",
+  "lng": 7.0126663,
+  "lat": 51.4468371,
+  "bearing": 358.44,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/25716195",
+    "way/1037505172"
+  ],
+  "wikidata": "Q300975"
+}

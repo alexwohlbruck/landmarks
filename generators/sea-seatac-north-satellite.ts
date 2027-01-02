@@ -96,7 +96,7 @@ export function build(detail: boolean) {
   cap(P.roof, hall, 22.8)
   for (let i = 0; i < hall.length; i++) {
     const a = hall[i], b = hall[(i + 1) % hall.length]
-    if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 12) band(P.glass, a, b, 4.0, 21.2, { bay: detail ? 9 : 80, gap: detail ? 0.5 : 0 })
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 12) band(P.glass, a, b, 4.0, 21.2, { bay: detail ? 9 : 80, gap: detail ? 0.5 : 0, out: 0.12 }) // over the wings' bands
   }
   // the arch: a circular segment across x, 72 m span, rising 7.5 m, 18 m deep
   const n = detail ? 16 : 8, X = 36, H = 7.5, R = (X * X + H * H) / (2 * H), Y0 = -9, Y1 = 9, z0 = 22.8

@@ -50,47 +50,25 @@ for (const theme of themes) for (const name of scenes) {
   const hosts = {}
   page.on('requestfinished', r => { const h = new URL(r.url()).host; hosts[h] = (hosts[h] ?? 0) + 1 })
   await page.goto(`${APP}#${scene.id}`, { waitUntil: 'load', timeout: 120000 })
-  await page.waitForFunction(() => window.__landmarksMap?.loaded(), null, { timeout: 120000 })
-  await page.waitForTimeout(1500)
-  // An older build may cap the pitch lower; lift the cap so before and after share the camera.
-  await page.evaluate(s => { const map = window.__landmarksMap; if (map.getMaxPitch() < s.pitch) map.setMaxPitch(s.pitch) }, scene)
-  await page.evaluate(s => window.__landmarksMap.jumpTo({ center: s.center, zoom: s.zoom, pitch: s.pitch, bearing: s.bearing }), scene)
-  // Settled: every source's tiles loaded and the frame idle, or give up after a minute.
-  await page.evaluate(() => new Promise(resolve => {
-    const map = window.__landmarksMap
-    const done = setTimeout(resolve, 60000)
-    const check = () => { if (map.areTilesLoaded()) { clearTimeout(done); resolve() } else map.once('idle', check) }
-    map.once('idle', check)
-    map.triggerRepaint()
-  }))
-  // The bridge decks build after the camera settles (none in an older build): wait for a build that has stopped changing.
-  await page.evaluate(() => new Promise(resolve => {
-    const canvas = window.__landmarksMap.getCanvas()
-    let last = '', still = 0
-    const started = performance.now()
-    const tick = setInterval(() => {
-      const now = `${canvas.dataset.deckMs}/${canvas.dataset.deckBridges}`
-      still = now === last && canvas.dataset.deckMs ? still + 1 : 0
-      last = now
-      if (still >= 4 || performance.now() - started > (canvas.dataset.deckMs ? 60000 : 15000)) { clearInterval(tick); resolve() }
-    }, 500)
-  }))
-  await page.waitForTimeout(2500)
-  const decks = await page.evaluate(() => { const d = window.__landmarksMap.getCanvas().dataset; return d.deckMs ? { bridges: +d.deckBridges, triangles: +d.deckTriangles, ms: +d.deckMs, tiles: +d.deckTiles } : null })
+  await page.waitForFunction(() => window.__landmarksMap?.settled, null, { timeout: 120000 })
+  await page.evaluate(s => window.__landmarksMap.camera.jump({ center: { lon: s.center[0], lat: s.center[1] }, zoom: s.zoom, pitch: s.pitch, bearing: s.bearing }), scene)
+  // Everything in view loaded and drawn, or give up after a minute.
+  await page.waitForTimeout(500)
+  await page.waitForFunction(() => window.__landmarksMap.settled, null, { timeout: 60000 }).catch(() => console.log(`${name}: still loading after a minute`))
   const file = path.join(OUT, `${TAG}-${name}-${theme}.png`)
   await page.screenshot({ path: file })
   const tiles = { ...hosts }
   // Frames drawn while the camera turns 40° over three seconds.
-  const fps = await page.evaluate(() => new Promise(resolve => {
+  const fps = await page.evaluate(async () => {
     const map = window.__landmarksMap
     let frames = 0
-    const count = () => { frames++ }
-    map.on('render', count)
+    const off = map.on('frame', () => { frames++ })
     const start = performance.now()
-    map.easeTo({ bearing: map.getBearing() + 40, duration: 3000, easing: t => t })
-    setTimeout(() => { map.off('render', count); resolve(frames / ((performance.now() - start) / 1000)) }, 3000)
-  }))
-  console.log(JSON.stringify({ shot: path.basename(file), tiles, decks, fps: Math.round(fps * 10) / 10 }))
+    await map.camera.ease({ bearing: map.camera.state.bearing + 40 }, { seconds: 3, pace: 'even' })
+    off()
+    return frames / ((performance.now() - start) / 1000)
+  })
+  console.log(JSON.stringify({ shot: path.basename(file), tiles, fps: Math.round(fps * 10) / 10 }))
   await ctx.close()
 }
 await browser.close()

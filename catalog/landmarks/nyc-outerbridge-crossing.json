@@ -1,0 +1,21 @@
+{
+  "id": "nyc-outerbridge-crossing",
+  "name": "Outerbridge Crossing",
+  "model": "nyc-outerbridge-crossing",
+  "lng": -74.248086,
+  "lat": 40.5247285,
+  "bearing": 85.856,
+  "elevation": 0,
+  "minzoom": 13,
+  "wikidata": "Q2041955",
+  "replaces": [
+    "way/393391585",
+    "way/1016687789",
+    "way/1016687790",
+    "way/1016687791",
+    "way/1016687792",
+    "way/1016687793",
+    "way/1016687794"
+  ],
+  "place": "new-york-area"
+}

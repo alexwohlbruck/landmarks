@@ -1,0 +1,156 @@
+{
+  "id": "kyiv-mariinskyi-palace",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "palace",
+    "baroque",
+    "government",
+    "residence",
+    "landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Francesco Bartolomeo Rastrelli",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://en.wikipedia.org/wiki/Francesco_Bartolomeo_Rastrelli"
+    },
+    {
+      "name": "Ivan Michurin",
+      "kind": "person",
+      "role": "architect who directed the construction",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9C%D1%96%D1%87%D1%83%D1%80%D1%96%D0%BD_%D0%86%D0%B2%D0%B0%D0%BD_%D0%A4%D0%B5%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q732489",
+  "description": "The Mariinskyi Palace in Kyiv, the ceremonial residence of Ukraine's president: a turquoise and cream Baroque palace of the 1750s after a design by Rastrelli, rebuilt in 1870, with low wings round a court and a terrace stair to the park.",
+  "references": [
+    {
+      "title": "OpenStreetMap relation 15053407",
+      "url": "https://www.openstreetmap.org/relation/15053407",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Маріїнський палац. Північний фасад",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86._%D0%9F%D1%96%D0%B2%D0%BD%D1%96%D1%87%D0%BD%D0%B8%D0%B9_%D1%84%D0%B0%D1%81%D0%B0%D0%B4.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац. Північний фасад 3",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86._%D0%9F%D1%96%D0%B2%D0%BD%D1%96%D1%87%D0%BD%D0%B8%D0%B9_%D1%84%D0%B0%D1%81%D0%B0%D0%B4_3.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац. Північний фасад 5",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86._%D0%9F%D1%96%D0%B2%D0%BD%D1%96%D1%87%D0%BD%D0%B8%D0%B9_%D1%84%D0%B0%D1%81%D0%B0%D0%B4_5.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Вид з саду. Північний фасад",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%B7_%D1%81%D0%B0%D0%B4%D1%83._%D0%9F%D1%96%D0%B2%D0%BD%D1%96%D1%87%D0%BD%D0%B8%D0%B9_%D1%84%D0%B0%D1%81%D0%B0%D0%B4.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський Палац 01",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%9F%D0%B0%D0%BB%D0%B0%D1%86_01.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський Палац",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%9F%D0%B0%D0%BB%D0%B0%D1%86.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський Палац 02",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%9F%D0%B0%D0%BB%D0%B0%D1%86_02.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Фронтальний ганок",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A4%D1%80%D0%BE%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%B3%D0%B0%D0%BD%D0%BE%D0%BA.jpg",
+      "author": "Волтарс",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац (Київ) 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_(%D0%9A%D0%B8%D1%97%D0%B2)_1.jpg",
+      "author": "Oleksandr Malyon",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_2022.jpg",
+      "author": "Сергій Венцеславський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац 2022 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_2022_1.jpg",
+      "author": "Сергій Венцеславський",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац IMG 2839 stitch",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_IMG_2839_stitch.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац IMG 5444",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_IMG_5444.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац IMG 5452",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_IMG_5452.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Грушевського Михайла вул. 5-а 02",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%93%D1%80%D1%83%D1%88%D0%B5%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%B0_%D0%B2%D1%83%D0%BB._5-%D0%B0_02.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кут палацу",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D1%82_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86%D1%83.jpg",
+      "author": "Ksu Shmalko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Маріїнський палац увечері 1",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D1%96%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%86_%D1%83%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D1%96_1.jpg",
+      "author": "Alexey laa",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-mariinskyi-palace.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-mariinskyi-palace.glb",
+  "source": "generators/kyiv-mariinskyi-palace.ts"
+}

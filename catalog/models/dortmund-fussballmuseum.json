@@ -1,0 +1,105 @@
+{
+  "id": "dortmund-fussballmuseum",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "museum",
+    "football",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "description": "National football museum opened in 2015: a long box of perforated white aluminium on a glazed ground floor, with an east front that leans out over the square.",
+  "detail": "models/dortmund-fussballmuseum.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    }
+  ],
+  "references": [
+    {
+      "title": "FussballmuseumOstDortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:FussballmuseumOstDortmund.jpg",
+      "author": "Kassandro",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DFB Museum Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:DFB_Museum_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Deutsches Fußballmuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsches_Fu%C3%9Fballmuseum.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Bauarbeiten DFB Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bauarbeiten_DFB_Museum.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Architektur DFB Museum Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Architektur_DFB_Museum_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fassade DFB Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fassade_DFB_Museum.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund. German Football Museum Deutsches Fußballmuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund._German_Football_Museum_Deutsches_Fu%C3%9Fballmuseum.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "German Football Museum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:German_Football_Museum.jpg",
+      "author": "Rasulnrasul",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dortmund Fußballmuseum.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Dortmund_Fu%C3%9Fballmuseum.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Deutsches Fußballmuseum Dortmund.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Deutsches_Fu%C3%9Fballmuseum_Dortmund.jpg",
+      "author": "Lucas Kaufmann",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/320198903",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL"
+    }
+  ],
+  "file": "models/dortmund-fussballmuseum.glb",
+  "source": "generators/dortmund-fussballmuseum.ts"
+}

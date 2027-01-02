@@ -1,0 +1,15 @@
+{
+  "id": "mallorca-can-casasayas",
+  "name": "Can Casasayas",
+  "model": "mallorca-can-casasayas",
+  "place": "palma",
+  "lng": 2.6492634,
+  "lat": 39.5711837,
+  "bearing": 164.6,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/440915607"
+  ],
+  "wikidata": "Q106317756"
+}
