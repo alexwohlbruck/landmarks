@@ -221,19 +221,22 @@ body.inspector-closed .inspector { transform: translateX(calc(100% + var(--gutte
 }
 body.inspector-closed .map-status { right: var(--gutter) }
 .map-status:empty { display: none }
-.maplibregl-ctrl-top-right { top: var(--gutter); right: calc(var(--gutter) * 2 + var(--inspector-width)); transition: right .26s var(--ease) }
-.maplibregl-ctrl-bottom-right { right: calc(var(--gutter) * 2 + var(--inspector-width)); transition: right .26s var(--ease) }
-body.inspector-closed .maplibregl-ctrl-bottom-right { right: var(--gutter) }
-body.inspector-closed .maplibregl-ctrl-top-right { top: 60px; right: var(--gutter) }
-.maplibregl-ctrl-top-right .maplibregl-ctrl, .maplibregl-ctrl-bottom-right .maplibregl-ctrl { margin: 0 0 8px }
-.maplibregl-ctrl-group { border-radius: var(--radius) !important; box-shadow: var(--shadow-panel) !important; border: 1px solid var(--border); background: var(--card) !important; overflow: hidden }
-.maplibregl-ctrl-group button { width: 34px !important; height: 34px !important }
-.maplibregl-ctrl-group button + button { border-top-color: var(--border) !important }
-.maplibregl-ctrl-attrib { font-size: 10.5px !important; background: var(--panel) !important; color: var(--muted-foreground) !important }
-.maplibregl-ctrl-attrib a { color: inherit !important }
-.maplibregl-ctrl-attrib[open] { max-height: 160px; overflow: auto }
-:root[data-theme=dark] .maplibregl-ctrl-icon { filter: invert(1) }
-:root[data-theme=dark] .maplibregl-ctrl-attrib-button { filter: invert(1) }
+.map-controls {
+  position: absolute; z-index: 2; top: var(--gutter); right: calc(var(--gutter) * 2 + var(--inspector-width)); transition: right .26s var(--ease);
+  border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow-panel); overflow: hidden;
+}
+.map-controls button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; background: none; color: inherit; cursor: pointer }
+.map-controls button:hover { background: var(--muted) }
+.map-controls button + button { border-top: 1px solid var(--border) }
+.map-credits {
+  position: absolute; z-index: 2; bottom: 8px; right: calc(var(--gutter) * 2 + var(--inspector-width)); transition: right .26s var(--ease);
+  max-width: min(420px, 60%); max-height: 160px; overflow: auto; padding: 2px 8px; border-radius: var(--radius); background: var(--panel); color: var(--muted-foreground); font-size: 10.5px;
+}
+.map-credits summary { cursor: pointer; text-align: right }
+.map-credits p { margin: 4px 0 }
+.map-credits a { color: inherit }
+body.inspector-closed .map-credits { right: var(--gutter) }
+body.inspector-closed .map-controls { top: 60px; right: var(--gutter) }
 
 /* Inspector */
 .viewer-wrap {
@@ -379,7 +382,7 @@ model-viewer { width: 100%; height: 100%; --progress-bar-color: var(--primary); 
 .fatal { position: fixed; z-index: 10; inset: 20%; padding: 30px; background: var(--card); border-radius: 14px; box-shadow: var(--shadow-panel) }
 
 @media (prefers-reduced-motion: reduce) {
-  .inspector, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-right { transition: none }
+  .inspector, .map-controls, .map-credits { transition: none }
 }
 
 /* Narrower desktops: slimmer panels. */
@@ -410,8 +413,8 @@ model-viewer { width: 100%; height: 100%; --progress-bar-color: var(--primary); 
   position: absolute; left: 10px; top: 52px; max-width: calc(100% - 70px); padding: 6px 10px; border-radius: var(--radius);
   background: var(--card); border: 1px solid var(--border); font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none;
 }
-.model-page .maplibregl-ctrl-top-right { top: 10px; right: 10px }
-.model-page .maplibregl-ctrl-bottom-right { right: 0; bottom: 0 }
+.model-page .map-controls { top: 10px; right: 10px }
+.model-page .map-credits { right: 8px }
 body.dropping .model-page .viewer-wrap { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft) }
 
 /* Phones and small tablets: a full-screen map under one draggable bottom sheet,
@@ -468,11 +471,13 @@ body.dropping .model-page .viewer-wrap { border-color: var(--primary); box-shado
   .viewer-close, .reopen { display: none !important }
 
   .map-status { top: calc(var(--top-bar) + 4px); bottom: auto; left: 12px; right: 12px }
-  .maplibregl-ctrl-top-right, body.inspector-closed .maplibregl-ctrl-top-right { top: var(--top-bar); right: var(--gutter) }
-  .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left, body.inspector-closed .maplibregl-ctrl-bottom-right {
-    right: 0; bottom: var(--sheet-visible); transition: bottom .34s var(--ease);
+  .map-controls, body.inspector-closed .map-controls { top: var(--top-bar); right: var(--gutter) }
+  .map-credits, body.inspector-closed .map-credits {
+    right: 8px; bottom: calc(var(--sheet-visible) + 8px); transition: bottom .34s var(--ease);
   }
-  .maplibregl-ctrl-top-right .maplibregl-ctrl-group button:not(.maplibregl-ctrl-compass) { display: none }
+  /* Two fingers zoom; the compass has no gesture of its own. */
+  .map-controls button:not(:last-child) { display: none }
+  .map-controls button:last-child { border-top: 0 }
 }
 
 /* The page of generic models */

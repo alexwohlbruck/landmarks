@@ -171,8 +171,8 @@ function readPrimitives(glb: Uint8Array): Primitive[] {
   return out
 }
 
-/** The ground round a model and the one rise that stands the model on it, both over the lowest ground under it. */
-export type TerrainPatch = { shift: number; position: Float32Array; normal: Float32Array; index: Uint32Array }
+/** The ground round a model and the one rise that stands the model on it, both over the lowest ground under it; and where its y = 0 then is, in metres above sea level. */
+export type TerrainPatch = { floor: number; shift: number; position: Float32Array; normal: Float32Array; index: Uint32Array }
 
 /** Stand a model on the terrain as the map does (`placeOnTerrain` in tools/terrain.ts) and read the ground round it. */
 export async function terrainPatch(glb: Uint8Array, anchor: Anchor, source: TileSource = fetchTile): Promise<TerrainPatch> {
@@ -229,7 +229,8 @@ export async function terrainPatch(glb: Uint8Array, anchor: Anchor, source: Tile
     const a = j * row + i, b = a + 1, c = a + row, d = c + 1
     index.set([a, c, b, b, c, d], t); t += 6
   }
-  return { shift: offset - sink + (anchor.elevation ?? 0), position, normal, index }
+  const shift = offset - sink + (anchor.elevation ?? 0)
+  return { floor: lowest + shift, shift, position, normal, index }
 }
 
 /** The model with the ground added: the model raised by the patch's shift, the ground under it as one more mesh. */

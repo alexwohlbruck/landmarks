@@ -8,7 +8,7 @@
  * clouds drifting over the panes, and all of it moving as the camera does.
  *
  * Every renderer here uses this one: the offline preview through
- * `glassColor`, the 3D viewer and the website's map through `GLASS_GLSL`, the
+ * `glassColor`, the 3D viewer through `GLASS_GLSL`, the
  * same function for a shader. Change both together; test/glass-reflection
  * keeps their constants in step. Positions are metres in the model's own
  * frame and directions glTF axes (+Y up); colours are linear light.

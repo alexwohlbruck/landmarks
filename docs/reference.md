@@ -20,12 +20,14 @@ every tool in `tools/`, see [`workflow.md`](workflow.md).
 | `src/metal-sky.ts`, `web/metal.ts` | The sky and ground that bare metal reflects, in every renderer |
 | `test/` | Tests for the build and the catalog |
 | `web/app.ts`, `index.html`, `style.css` | Collection browser and model inspector |
-| `web/landmark-map.ts` | The map setup the website and the standalone viewer share |
+| `web/landmark-map.ts`, `map-pick.ts` | The map the website and the standalone viewer share, and taps on its models |
+| `web/landmark-tiles.ts` | This site's landmarks as the map engine asks for them |
+| `web/ressel.ts`, `tools/ressel.ts` | The map engine: what the site uses of it, and how the build fetches it |
 | `web/viewer.html`, `viewer.ts`, `viewer-source.ts` | Standalone viewer for one model, alone or on the map, from files or a link |
 | `tools/viewer.ts`, `viewer-links.ts`, `src/viewer-link.ts` | Open that viewer locally, and link to it from a pull request |
 | `web/credits.ts` | Contributor profiles, GitHub avatars, and initials |
 | `web/model-details.ts`, `src/model-info.ts` | Metadata presentation and GLB statistics |
-| `web/theme.ts`, `night-model.ts` | Interface/map themes and transient night rendering |
+| `web/night-model.ts` | Transient night rendering of the previews |
 | `web/open-landmarks.json`, `upstream-places.json` | Pinned upstream metadata and explicit place associations |
 | `src/generic-page.ts` | The page of generic models and their artwork credits |
 | `src/history.ts` | Static model history generated from Git |
@@ -343,9 +345,9 @@ draws it matte in its base colour.
 
 `src/metal-sky.ts` is what this repository's renderers reflect: a sky over
 pale ground by day, and by night a dark sky with the city's lights along the
-horizon. The previews and contact sheets, the 3D viewer and the website's map
-all use it. Floodlit metal (`_FLOODLIGHT`) keeps its flat night colour in the
-3D viewer and on the website's map.
+horizon. The previews, the contact sheets and the 3D viewer all use it; the
+website's map is Ressel's, which has a sky of its own. Floodlit metal
+(`_FLOODLIGHT`) keeps its flat night colour in the 3D viewer.
 
 Validation refuses a metallic or roughness factor outside 0 to 1, and
 `bun tools/glb-stats.ts` prints both for each metal material. See "Bare
@@ -418,10 +420,10 @@ solid trusses, terrain-footed walls. `nyc-brooklyn-bridge.ts` and
 
 ### What `replaces` must list
 
-The demo additionally uses stored OSM footprint geometry to split merged
-OpenFreeMap building features before drawing them. Refresh its derived
-outlines with `bun tools/replacement-footprints.ts` after changing these
-references; it fetches only landmarks whose refs changed. Other clients still rely on the complete OSM ID list below.
+Every map relies on the complete OSM ID list below. The build also checks the
+stored outlines of these buildings: refresh them with
+`bun tools/replacement-footprints.ts` after changing these references; it
+fetches only landmarks whose refs changed.
 
 The client hides buildings by OSM id. List the outline and every
 `building:part` inside it. Detailed buildings are mapped twice in OSM, an

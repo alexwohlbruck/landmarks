@@ -8,7 +8,7 @@ export type ModelLink = {
   /** Which of the two the link named. The other is a guess from its name and may not exist. */
   named: 'low' | 'detail'
   /** Its catalog entry, where the link is to a model in a copy of this repository. Only one asked for by name must exist. */
-  placement?: { url: string; footprints: string; required: boolean }
+  placement?: { url: string; required: boolean }
 }
 
 const DETAIL = /\.detail\.glb$/i
@@ -28,9 +28,8 @@ export const modelName = (path: string) => path.split('/').pop()!.replace(DETAIL
 
 /**
  * Read `?model=<url>&landmark=<id>`; undefined when no model is given. `page`
- * is the viewer's own URL, so a relative model works too. The placement and
- * the footprints are read from beside `models/`, so they are from the same
- * commit. Without `landmark`, the one named after the model is tried.
+ * is the viewer's own URL, so a relative model works too. The placement
+ * is read from beside `models/`, so it is from the same commit. Without `landmark`, the one named after the model is tried.
  */
 export function readModelLink(page: string): ModelLink | undefined {
   const params = new URL(page).searchParams
@@ -52,7 +51,7 @@ export function readModelLink(page: string): ModelLink | undefined {
   const id = landmark ?? modelName(url.pathname)
   const beside = (path: string) => Object.assign(new URL(url), { pathname: root + path }).href
   const placement = root !== undefined && SLUG.test(id)
-    ? { url: beside(`catalog/landmarks/${id}.json`), footprints: beside('web/replacement-footprints.json'), required: landmark !== null }
+    ? { url: beside(`catalog/landmarks/${id}.json`), required: landmark !== null }
     : undefined
   return { low: low.href, detail: detail.href, named, ...(placement ? { placement } : {}) }
 }

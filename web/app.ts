@@ -1,12 +1,11 @@
-import * as maplibregl from 'maplibre-gl'
-import type { GeoJSONSource } from 'maplibre-gl'
 import '@google/model-viewer'
 import type { ModelViewerElement } from '@google/model-viewer'
 import type { Asset } from '../src/release'
 import { reflectSky } from './metal'
 import { lightPreview, nightGlb } from './night-model'
 import { terrainPatch, withTerrain } from './terrain-patch'
-import { addLandmarkLayers, MAP_OPTIONS, setMapNight, setMapWorker, watchMap } from './landmark-map'
+import { LandmarkMap } from './landmark-map'
+import { mapLandmark } from './landmark-tiles'
 import { matchesAsset, mapAssets } from './collection'
 import { renderCredit } from './credits'
 import type { Credit } from '../src/catalog'
@@ -32,7 +31,6 @@ const mobile = matchMedia('(max-width: 820px)')
 const base = new URL('./', window.location.href)
 // Release paths are rooted at the dataset, which may be hosted in a subdirectory.
 const assetUrl = (path: string) => new URL(path.replace(/^\//, ''), base).href
-setMapWorker(assetUrl)
 const stored = (key: string) => { try { return localStorage.getItem(key) } catch { return null } }
 const saveSetting = (key: string, value: string) => { try { localStorage.setItem(key, value) } catch {} }
 let dark = (stored('landmarks-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'
@@ -47,9 +45,7 @@ viewer.autoRotate = !reducedMotion
 let assets: Asset[] = []
 let filtered: Asset[] = []
 let selected: Asset | undefined
-let ready = false
-let map: maplibregl.Map | undefined
-let layers: ReturnType<typeof addLandmarkLayers> | undefined
+let map: LandmarkMap | undefined
 let displayed: Asset | undefined
 let versions: AssetHistory['versions'] = []
 let selectionRequest = 0
@@ -58,7 +54,10 @@ const inspectionCache = new Map<string, ModelInfo>()
 const historyCache = new Map<string, AssetHistory>()
 const sourceName = (a: Asset) => a.collection?.name ?? 'Landmarks'
 const placeName = (a: Asset) => a.place?.name ?? 'Place unspecified'
-const mapCollection = () => mapAssets(filtered, selected?.id)
+/** What the map draws: every landmark, and of two models of one building the selected or else our own. */
+const mapCollection = () => mapAssets(assets, selected?.id).map(a => mapLandmark(a, assetUrl))
+/** Filters thin out the points on the map, never the models. */
+const updatePoints = () => map?.setShown(filtered.length === assets.length ? undefined : new Set(filtered.map(a => a.id)))
 const link = (label: string, href: string) => {
   const a = document.createElement('a')
   a.textContent = label
@@ -133,17 +132,8 @@ function clearFilters() {
   applyFilters()
 }
 
-function features() {
-  return { type: 'FeatureCollection' as const, features: mapCollection().map(a => ({
-    type: 'Feature' as const, geometry: { type: 'Point' as const, coordinates: a.anchor },
-    properties: { id: a.id, name: a.name },
-  })) }
-}
 function fitAll() {
-  if (!map || !filtered.length) return
-  const bounds = new maplibregl.LngLatBounds()
-  filtered.forEach(a => bounds.extend(a.anchor))
-  map.fitBounds(bounds, { elevation: 0, pitch: filtered.length === 1 ? 60 : 0, padding: { top: 65, bottom: 45, left: 45, right: 45 }, maxZoom: 15, duration: reducedMotion ? 0 : 900 })
+  map?.fit(filtered.map(({ anchor: [lng, lat] }) => [lng, lat, lng, lat]), { pitch: filtered.length === 1 ? 60 : 0 })
 }
 function renderResults() {
   filtered = assets.filter(a => matchesAsset(a, { term: search.value, place: placeSelect.value, type: typeSelect.value, tag: tagSelect.value, source: sourceSelect.value }))
@@ -187,10 +177,7 @@ function renderResults() {
     fragment.append(empty)
   }
   $('results').replaceChildren(fragment)
-  if (ready) {
-    (map!.getSource('landmarks') as GeoJSONSource).setData(features())
-    layers?.models.setAssets(mapCollection(), selected?.id)
-  }
+  updatePoints()
 }
 function renderFileInfo(a: Asset, lod: Asset['lods']['low'], info?: ModelInfo) {
   renderRows($('geometry-details'), geometryRows(lod, info))
@@ -240,8 +227,7 @@ function updateAppearance() {
   $('theme-toggle').title = dark ? 'Night: switch to day mode' : 'Day: switch to night mode'
   $('theme-label').textContent = dark ? 'Night' : 'Day'
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#110f0c' : '#f9f8f6')
-  if (ready) styleMarkers()
-  if (map && layers && ready) setMapNight(map, layers, dark)
+  map?.setNight(dark)
   if (displayed) showModel()
 }
 $('theme-toggle').addEventListener('click', () => { dark = !dark; saveSetting('landmarks-theme', dark ? 'dark' : 'light'); updateAppearance() })
@@ -415,11 +401,8 @@ function selectAsset(a: Asset, fly = false, revision?: string) {
   if (!revision) setUrl()
   void loadHistory(a, revision)
   document.querySelectorAll<HTMLButtonElement>('.result').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === a.id)))
-  if (map) {
-    if (ready) (map.getSource('landmarks') as GeoJSONSource).setData(features())
-    layers?.models.setAssets(mapCollection(), a.id)
-    if (fly) layers?.models.focus(a)
-  }
+  map?.setLandmarks(mapCollection())
+  if (fly) map?.focus(a.id)
 }
 versionSelect.addEventListener('change', () => {
   const past = versions.find(v => v.asset.revision === versionSelect.value)
@@ -476,11 +459,11 @@ tabs.forEach((tab, i) => {
 /** Keep the map's centre in the space the floating panels leave uncovered. */
 function updateMapPadding() {
   if (!map) return
-  if (mobile.matches) { map.setPadding({ top: 56, bottom: Math.min(sheetVisible(), innerHeight * 0.6), left: 0, right: 0 }); return }
+  if (mobile.matches) { map.setCovered({ top: 56, bottom: Math.min(sheetVisible(), innerHeight * 0.6), left: 0, right: 0 }); return }
   const gutter = 12
   const browse = document.querySelector<HTMLElement>('.browse')!.offsetWidth
   const inspector = document.body.classList.contains('inspector-closed') ? 0 : $('inspector').offsetWidth
-  map.setPadding({ top: 0, bottom: 0, left: browse + gutter, right: inspector ? inspector + gutter : 0 })
+  map.setCovered({ top: 0, bottom: 0, left: browse + gutter, right: inspector ? inspector + gutter : 0 })
 }
 function setInspectorOpen(open: boolean) {
   if (mobile.matches) { if (open) showSheet(inspector, inspector.dataset.snap === 'full' ? 'full' : 'half'); return }
@@ -619,16 +602,6 @@ window.addEventListener('hashchange', () => {
   }
   selectAsset(asset, true, urlSelection().revision)
 })
-/** Markers use the interface's primary colour: brown-gold by day, brighter gold at night. */
-function styleMarkers() {
-  const [fill, ink, line] = dark ? ['#c69853', '#1a140c', '#110f0c'] : ['#896734', '#fdfaf4', '#fdfcfa']
-  map!.setPaintProperty('clusters-halo', 'circle-color', fill)
-  map!.setPaintProperty('clusters', 'circle-color', fill)
-  map!.setPaintProperty('clusters', 'circle-stroke-color', line)
-  map!.setPaintProperty('cluster-count', 'text-color', ink)
-  map!.setPaintProperty('landmark-points', 'circle-color', fill)
-  map!.setPaintProperty('landmark-points', 'circle-stroke-color', line)
-}
 async function getJSON(url: string) {
   const response = await fetch(url)
   if (!response.ok) throw new Error(`Dataset request failed (${response.status})`)
@@ -650,73 +623,22 @@ async function init() {
   layout()
   selectAsset(assetFromUrl(), false, urlSelection().revision)
   if (mobile.matches && !linked) showSheet(browse, 'peek')
-  const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
-  let creditControl = new maplibregl.AttributionControl({ compact: true })
-  const updateMapCredits = (visible: Asset[]) => {
-    if (!map) return
-    const attributions = [...new Set(visible.filter(a => a.artisticLicense !== 'CC0-1.0').map(a => `${a.attribution ?? a.authors.join(', ')} · ${a.artisticLicense}`))].map(escape)
-    map.removeControl(creditControl)
-    creditControl = new maplibregl.AttributionControl({ compact: true, customAttribution: attributions })
-    map.addControl(creditControl)
-  }
-  try {
-    map = new maplibregl.Map({ ...MAP_OPTIONS, container: 'map', center: selected!.anchor })
-    map.addControl(creditControl)
-    // For tools/demo-shot.mjs, which drives the camera of a local build.
-    if (['localhost', '127.0.0.1'].includes(location.hostname)) (window as { __landmarksMap?: maplibregl.Map }).__landmarksMap = map
-    updateMapPadding()
-    map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right')
-    const watch = watchMap(map, (text, error) => {
+  map = new LandmarkMap($('map'), {
+    landmarks: mapCollection(), center: selected!.anchor, dark, points: true,
+    onSelect: id => {
+      const a = assets.find(a => a.id === id)
+      if (!a) return
+      selectAsset(a)
+      document.querySelector<HTMLButtonElement>(`.result[data-id="${a.id}"]`)?.scrollIntoView({ block: 'nearest' })
+    },
+    onStatus: (text, error) => {
       if (error) $('map-status').title = error.message
       $('map-status').textContent = text
-    })
-    map.on('load', () => {
-      layers = addLandmarkLayers(map!, {
-        assetUrl, onSelect: a => selectAsset(a), onError: message => { $('map-status').textContent = message },
-        onDecks: watch.onDecks, onVisible: updateMapCredits,
-      })
-      layers.models.setAssets(mapCollection(), selected!.id)
-      map!.addSource('landmarks', { type: 'geojson', data: features(), cluster: true, clusterMaxZoom: 13, clusterRadius: 48 })
-      map!.addLayer({ id: 'clusters-halo', maxzoom: 14, type: 'circle', source: 'landmarks', filter: ['has', 'point_count'], paint: {
-        'circle-opacity': 0.22, 'circle-radius': ['step', ['get', 'point_count'], 25, 20, 31, 70, 38],
-      } })
-      map!.addLayer({ id: 'clusters', maxzoom: 14, type: 'circle', source: 'landmarks', filter: ['has', 'point_count'], paint: {
-        'circle-stroke-width': 2, 'circle-radius': ['step', ['get', 'point_count'], 18, 20, 24, 70, 31],
-      } })
-      map!.addLayer({ id: 'cluster-count', maxzoom: 14, type: 'symbol', source: 'landmarks', filter: ['has', 'point_count'], layout: {
-        'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Regular'], 'text-size': 12, 'text-allow-overlap': true,
-      } })
-      map!.addLayer({ id: 'landmark-points', type: 'circle', source: 'landmarks', filter: ['!', ['has', 'point_count']], paint: {
-        'circle-radius': ['step', ['zoom'], 7, 14, 4], 'circle-stroke-width': 2,
-      } })
-      map!.on('click', 'clusters', async e => {
-        const feature = e.features?.[0]
-        if (!feature || feature.geometry.type !== 'Point') return
-        try {
-          const zoom = await (map!.getSource('landmarks') as GeoJSONSource).getClusterExpansionZoom(feature.properties.cluster_id)
-          map!.easeTo({ center: feature.geometry.coordinates as [number, number], zoom, pitch: zoom >= 14 ? 60 : 0, duration: reducedMotion ? 0 : 650 })
-        } catch { $('map-status').textContent = 'The map is updating. Click the circle again to explore.' }
-      })
-      map!.on('click', 'landmark-points', e => {
-        const a = assets.find(a => a.id === e.features?.[0].properties.id)
-        if (a) {
-          selectAsset(a)
-          document.querySelector<HTMLButtonElement>(`.result[data-id="${a.id}"]`)?.scrollIntoView({ block: 'nearest' })
-        }
-      })
-      for (const layer of ['clusters', 'landmark-points']) {
-        map!.on('mouseenter', layer, () => { map!.getCanvas().style.cursor = 'pointer' })
-        map!.on('mouseleave', layer, () => { map!.getCanvas().style.cursor = '' })
-      }
-      layers.models.focus(selected!)
-      ready = true
-      styleMarkers()
-      setMapNight(map!, layers, dark)
-      $('map-status').textContent = watch.status()
-    })
-  } catch {
-    $('map-status').textContent = 'The map needs WebGL support. You can still search the collection and download models.'
-  }
+    },
+  })
+  updateMapPadding()
+  updatePoints()
+  map.focus(selected!.id)
 }
 init().catch(error => {
   console.error(error)
