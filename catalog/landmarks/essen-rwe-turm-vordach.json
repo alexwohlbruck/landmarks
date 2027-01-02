@@ -1,0 +1,12 @@
+{
+  "id": "essen-rwe-turm-vordach",
+  "name": "Vordach am Opernplatz",
+  "model": "essen-rwe-turm-vordach",
+  "place": "essen",
+  "lng": 7.0139586,
+  "lat": 51.4475779,
+  "bearing": 31,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": []
+}

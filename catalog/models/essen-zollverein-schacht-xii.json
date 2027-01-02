@@ -1,0 +1,137 @@
+{
+  "id": "essen-zollverein-schacht-xii",
+  "description": "The red double-trestle headframe of Zeche Zollverein's Shaft XII, 55 m high, stands over the brick and steel shaft hall that Fritz Schupp and Martin Kremmer built in 1930-32.",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "mine",
+    "headframe",
+    "unesco",
+    "industrial-heritage",
+    "modernist"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-zollverein-schacht-xii.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_01.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_02.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 03",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_03.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 06",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_06.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 07",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_07.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 08",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_08.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 09",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_09.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 11",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_11.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Zeche Zollverein Fördergerüst 13",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Zeche_Zollverein_F%C3%B6rderger%C3%BCst_13.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Fördergerüst der Zeche Zollverein",
+      "url": "https://commons.wikimedia.org/wiki/File:F%C3%B6rderger%C3%BCst_der_Zeche_Zollverein.jpg",
+      "author": "Manfred Kopka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen (DE), Zeche Zollverein, Schacht XII -- 2022 -- 0001",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_(DE),_Zeche_Zollverein,_Schacht_XII_--_2022_--_0001.jpg",
+      "author": "Anil Öztas",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Zeche Zollverein - Fördergerüst Schacht XII",
+      "url": "https://commons.wikimedia.org/wiki/File:Zeche_Zollverein_-_F%C3%B6rderger%C3%BCst_Schacht_XII.jpg",
+      "author": "SimpleMinder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "20101218_220024_11602_eos_hdr_02",
+      "url": "https://www.flickr.com/photos/49235015@N00/5277822555",
+      "author": "mwin",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Förderturm auf Zollverein",
+      "url": "https://www.flickr.com/photos/43091920@N03/4266097626",
+      "author": "orangegelb345",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "2017-11-23 11-27 Ruhrgebiet 128 Essen, Zeche Zollverein",
+      "url": "https://www.flickr.com/photos/28577026@N02/38248716714",
+      "author": "Allie_Caulfield",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "the headframe of Zollverein",
+      "url": "https://www.flickr.com/photos/88654826@N00/5263563270",
+      "author": "Martin Lopatka",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "file": "models/essen-zollverein-schacht-xii.glb",
+  "source": "generators/essen-zollverein-schacht-xii.ts"
+}

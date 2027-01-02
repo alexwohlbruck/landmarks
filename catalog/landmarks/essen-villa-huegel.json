@@ -1,0 +1,16 @@
+{
+  "id": "essen-villa-huegel",
+  "name": "Villa Hügel",
+  "model": "essen-villa-huegel",
+  "place": "essen",
+  "lng": 7.008701,
+  "lat": 51.406911,
+  "bearing": 339.3,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/31653712",
+    "way/1044751244"
+  ],
+  "wikidata": "Q674670"
+}

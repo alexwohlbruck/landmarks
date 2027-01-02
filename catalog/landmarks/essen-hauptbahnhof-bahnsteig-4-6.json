@@ -1,0 +1,14 @@
+{
+  "id": "essen-hauptbahnhof-bahnsteig-4-6",
+  "name": "Essen Hauptbahnhof, Bahnsteigdach Gleis 4–6",
+  "model": "essen-hauptbahnhof-bahnsteig-4-6",
+  "place": "essen",
+  "lng": 7.014892,
+  "lat": 51.451513,
+  "bearing": 352.2,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/259200330"
+  ]
+}

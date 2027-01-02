@@ -1,0 +1,93 @@
+{
+  "id": "essen-postbank-hochhaus",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "modern",
+    "office",
+    "tower"
+  ],
+  "description": "Former postal giro office of 1963 to 1968 in Essen: a 92 m curtain-walled slab of 17 floors above a wide two-storey block, listed since 2010.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-postbank-hochhaus.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DOP Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap relation 7703509",
+      "url": "https://www.openstreetmap.org/relation/7703509",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 537748115",
+      "url": "https://www.openstreetmap.org/way/537748115",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Postbank-Hochhaus (Essen)",
+      "url": "https://de.wikipedia.org/wiki/Postbank-Hochhaus_(Essen)",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Südviertel-Essen-Rheinstahl-Hochhaus-Postbank-Hochhaus-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:S%C3%BCdviertel-Essen-Rheinstahl-Hochhaus-Postbank-Hochhaus-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Panoramax picture, platform 11/12 of Essen Hauptbahnhof, 2026-11-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=8a65eeb0-7d14-4c21-91d3-19dc6918006f",
+      "author": "VeeBack02",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Postbank-Hochhaus Essen1",
+      "url": "https://commons.wikimedia.org/wiki/File:Postbank-Hochhaus_Essen1.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Postbank-Hochhaus-Essen-Abend-2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Postbank-Hochhaus-Essen-Abend-2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Postbank Hochhaus vom Essener Hbf aus",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Postbank_Hochhaus_vom_Essener_Hbf_aus.jpg",
+      "author": "PainWithChocolate",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Essen, Sudviertel - Rellinghauserstrasse, Postbank Hochhaus",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen,_Sudviertel_-_Rellinghauserstrasse,_Postbank_Hochhaus.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-postbank-hochhaus.glb",
+  "source": "generators/essen-postbank-hochhaus.ts"
+}

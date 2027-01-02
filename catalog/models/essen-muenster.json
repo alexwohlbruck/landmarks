@@ -1,0 +1,227 @@
+{
+  "id": "essen-muenster",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "church",
+    "cathedral",
+    "ottonian",
+    "gothic",
+    "romanesque"
+  ],
+  "description": "Cathedral of the Diocese of Essen, with an Ottonian westwork crowned by an octagonal belfry, a Gothic hall church, and an atrium and cloister attached to it.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-muenster.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 53212149",
+      "url": "https://www.openstreetmap.org/way/53212149",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap relation 533999",
+      "url": "https://www.openstreetmap.org/relation/533999",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 53211850",
+      "url": "https://www.openstreetmap.org/way/53211850",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 53211835",
+      "url": "https://www.openstreetmap.org/way/53211835",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Essener-Muenster-mit-St-Johann-Baptist-Kirche-Essen-2021",
+      "url": "https://commons.wikimedia.org/wiki/File:Essener-Muenster-mit-St-Johann-Baptist-Kirche-Essen-2021.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Münster ex 11 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_M%C3%BCnster_ex_11_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Münster ex 12 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_M%C3%BCnster_ex_12_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Münster ex 13 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_M%C3%BCnster_ex_13_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Münster ex 14 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_M%C3%BCnster_ex_14_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Münster ex 15 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_M%C3%BCnster_ex_15_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Münster ex 01 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_M%C3%BCnster_ex_01_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen 2011 26 stitched-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_26_stitched-2.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen 2011 22 stitched-2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_22_stitched-2.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "20190322 043 essen",
+      "url": "https://commons.wikimedia.org/wiki/File:20190322_043_essen.jpg",
+      "author": "Jean Housen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen 2011 63",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_2011_63.jpg",
+      "author": "Gryffindor",
+      "license": "Public domain"
+    },
+    {
+      "title": "Luftaufnahme Innenstadt Essen Blickrichtung West 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:Luftaufnahme_Innenstadt_Essen_Blickrichtung_West_2014.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essener Dom Innenansicht 2022",
+      "url": "https://commons.wikimedia.org/wiki/File:Essener_Dom_Innenansicht_2022.jpg",
+      "author": "Ringtonatus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dom zu Essen, Inneres nach Nordosten",
+      "url": "https://commons.wikimedia.org/wiki/File:Dom_zu_Essen%2C_Inneres_nach_Nordosten.jpg",
+      "author": "Hoger",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Essener Münster neu",
+      "url": "https://commons.wikimedia.org/wiki/File:Essener_M%C3%BCnster_neu.jpg",
+      "author": "Abbatissa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Essen, Stadtkern - Essener Munster",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW%2C_Essen%2C_Stadtkern_-_Essener_Munster.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Essener Dom (49383320323)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Essener_Dom_%2849383320323%29.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Essener Dom (49383786551)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Essener_Dom_%2849383786551%29.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Domschatzkammer, Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Domschatzkammer%2C_Essen.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Münster ex 08 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_M%C3%BCnster_ex_08_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essener Münster Kreuzgang im Mai",
+      "url": "https://commons.wikimedia.org/wiki/File:Essener_M%C3%BCnster_Kreuzgang_im_Mai.jpg",
+      "author": "Feinbein",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Westwerk Essen von Westen 140908",
+      "url": "https://commons.wikimedia.org/wiki/File:Westwerk_Essen_von_Westen_140908.JPG",
+      "author": "Abbatissa",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kreuzgang Essen Münster 2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Kreuzgang_Essen_M%C3%BCnster_2013.JPG",
+      "author": "Palnatoke",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Kreuzgang 7",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Kreuzgang_7.jpg",
+      "author": "Andreas Praefcke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen Kreuzgang 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Kreuzgang_2.jpg",
+      "author": "Andreas Praefcke",
+      "license": "Public domain"
+    },
+    {
+      "title": "Essen - Münster - Kreuzgang 09 ies",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_M%C3%BCnster_-_Kreuzgang_09_ies.jpg",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essener Dom am Abend",
+      "url": "https://commons.wikimedia.org/wiki/File:Essener_Dom_am_Abend.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    }
+  ],
+  "file": "models/essen-muenster.glb",
+  "source": "generators/essen-muenster.ts"
+}

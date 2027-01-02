@@ -1,0 +1,93 @@
+{
+  "id": "essen-rwe-turm-vordach",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "landmark",
+  "tags": [
+    "modern",
+    "canopy",
+    "steel"
+  ],
+  "description": "Free-standing louvred steel canopy on six columns, 24 m high, that spans the entrance square in front of the former RWE tower in Essen.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-rwe-turm-vordach.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 183138917",
+      "url": "https://www.openstreetmap.org/way/183138917",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Westenergie-Turm-RWE-Tower-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Westenergie-Turm-RWE-Tower-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "RWE Tower only Tower 2014",
+      "url": "https://commons.wikimedia.org/wiki/File:RWE_Tower_only_Tower_2014.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen, RWE-Turm, 2017-04 CN-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_RWE-Turm,_2017-04_CN-01.jpg",
+      "author": "Steffen Schmitz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "NRW, Essen, Sudviertel - RWE-Turm",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen,_Sudviertel_-_RWE-Turm.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Essen - RWE-Turm 01",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen_-_RWE-Turm_01.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "NRW, Essen - RWE-Turm 02",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_Essen_-_RWE-Turm_02.jpg",
+      "author": "Островский Александр, Киев",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - RWE-Turm (49419548186)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_RWE-Turm_(49419548186).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Westenergie-Turm (Wikipedia)",
+      "url": "https://de.wikipedia.org/wiki/Westenergie-Turm",
+      "author": "Wikipedia contributors",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "source": "generators/essen-rwe-turm.ts",
+  "file": "models/essen-rwe-turm-vordach.glb"
+}

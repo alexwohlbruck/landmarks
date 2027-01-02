@@ -1,0 +1,33 @@
+{
+  "id": "essen-muenster",
+  "name": "Essener Münster",
+  "model": "essen-muenster",
+  "place": "essen",
+  "lng": 7.01388,
+  "lat": 51.45595,
+  "bearing": 351.25,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q135737",
+  "replaces": [
+    "way/53212149",
+    "way/836145019",
+    "way/836145020",
+    "way/836145021",
+    "way/836145022",
+    "way/836145023",
+    "way/836145024",
+    "way/836145025",
+    "way/836145026",
+    "way/836145027",
+    "way/836145028",
+    "way/836145029",
+    "way/836145038",
+    "way/836145039",
+    "way/836145040",
+    "way/836145041",
+    "way/53211850",
+    "way/53211835",
+    "relation/533999"
+  ]
+}

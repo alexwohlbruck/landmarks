@@ -1,0 +1,20 @@
+{
+  "id": "essen-zollverein-schacht-xii",
+  "name": "Zeche Zollverein, Schacht XII",
+  "model": "essen-zollverein-schacht-xii",
+  "place": "essen",
+  "lng": 7.04406,
+  "lat": 51.48655,
+  "bearing": 9.7,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/344127956",
+    "way/60098441",
+    "way/60099736",
+    "way/344127950",
+    "way/344127951",
+    "way/344127952",
+    "way/344127955"
+  ]
+}

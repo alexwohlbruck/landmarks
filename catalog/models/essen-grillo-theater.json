@@ -1,0 +1,148 @@
+{
+  "id": "essen-grillo-theater",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "theater",
+    "historic",
+    "neoclassical",
+    "postwar"
+  ],
+  "description": "City theatre opened in 1892 as a gift of the industrialist Friedrich Grillo, rebuilt after the war with a tall stone-pillared front and joined by a covered bridge to its scenery store.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-grillo-theater.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 46580979",
+      "url": "https://www.openstreetmap.org/way/46580979",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 46581036",
+      "url": "https://www.openstreetmap.org/way/46581036",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Hirschlandplatz-Brunnen-Theaterpassage-Essen-2026",
+      "url": "https://commons.wikimedia.org/wiki/File:Hirschlandplatz-Brunnen-Theaterpassage-Essen-2026.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Grillo-Theater-2012",
+      "url": "https://commons.wikimedia.org/wiki/File:Grillo-Theater-2012.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen - Grillo-Theater (49393953468)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Grillo-Theater_(49393953468).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Grillo-Theater (49394428801)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Grillo-Theater_(49394428801).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Grillo-Theater (49394428906)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Grillo-Theater_(49394428906).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen - Grillo-Theater (49394631127)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Grillo-Theater_(49394631127).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen Grillo Theater Front 1 2005",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Grillo_Theater_Front_1_2005.jpg",
+      "author": "Stahlkocher",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essen Grillo-Theater 2008",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Grillo-Theater_2008.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Grillo-Theater, Essen, Südseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Grillo-Theater,_Essen,_Südseite.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Grillo-Theater, Essen, Nordseite mit Brücke",
+      "url": "https://commons.wikimedia.org/wiki/File:Grillo-Theater,_Essen,_Nordseite_mit_Brücke.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Grillo-Theater, Essen, Nordseite",
+      "url": "https://commons.wikimedia.org/wiki/File:Grillo-Theater,_Essen,_Nordseite.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Kulissenhaus am Grillo, Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulissenhaus_am_Grillo,_Essen.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Kulissenhaus am Grillo, Essen1",
+      "url": "https://commons.wikimedia.org/wiki/File:Kulissenhaus_am_Grillo,_Essen1.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Neuser Plan-Skulptur Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Neuser_Plan-Skulptur_Essen.jpg",
+      "author": "Cfbolz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen, Grillo-Theater abends",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Grillo-Theater_abends.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Essener Lichtwochen 2017, Tree of Light",
+      "url": "https://commons.wikimedia.org/wiki/File:Essener_Lichtwochen_2017,_Tree_of_Light.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "file": "models/essen-grillo-theater.glb",
+  "source": "generators/essen-grillo-theater.ts"
+}

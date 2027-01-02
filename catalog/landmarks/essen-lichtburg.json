@@ -1,0 +1,17 @@
+{
+  "id": "essen-lichtburg",
+  "name": "Lichtburg",
+  "model": "essen-lichtburg",
+  "place": "essen",
+  "lng": 7.01351,
+  "lat": 51.45488,
+  "bearing": 359,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "relation/13388514",
+    "way/106287773",
+    "way/1046340381"
+  ],
+  "wikidata": "Q14515310"
+}

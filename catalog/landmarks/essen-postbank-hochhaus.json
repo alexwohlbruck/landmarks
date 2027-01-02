@@ -1,0 +1,20 @@
+{
+  "id": "essen-postbank-hochhaus",
+  "name": "Postbank-Hochhaus",
+  "model": "essen-postbank-hochhaus",
+  "place": "essen",
+  "lng": 7.01181,
+  "lat": 51.45059,
+  "bearing": 356.1,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "relation/7703509",
+    "way/537748115",
+    "relation/19479596",
+    "way/41391517",
+    "way/537748109",
+    "way/537748103"
+  ],
+  "wikidata": "Q2105997"
+}

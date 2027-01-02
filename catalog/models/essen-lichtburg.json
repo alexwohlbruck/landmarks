@@ -1,0 +1,112 @@
+{
+  "id": "essen-lichtburg",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cinema",
+    "travertine",
+    "postwar",
+    "neon"
+  ],
+  "description": "Premiere cinema opened in 1928 and rebuilt in 1950 behind a travertine office front, with an upright illuminated sign and a neon-framed entrance, in one block with the city's adult education centre and its glass hall.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-lichtburg.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap relation 13388514",
+      "url": "https://www.openstreetmap.org/relation/13388514",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 106287773",
+      "url": "https://www.openstreetmap.org/way/106287773",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap way 1046340381",
+      "url": "https://www.openstreetmap.org/way/1046340381",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Essen - Lichtburg (49393953588)",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_-_Lichtburg_(49393953588).jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Essen, Lichtburg",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen,_Lichtburg.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Lichtburg Night of Light",
+      "url": "https://commons.wikimedia.org/wiki/File:Lichtburg_Night_of_Light.jpg",
+      "author": "SimpleMinder",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Light Festival 2019, Gaia",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Light_Festival_2019,_Gaia.jpg",
+      "author": "Wiki05",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Essen Lichtburg 1",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Lichtburg_1.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Essen Lichtburg 2",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Lichtburg_2.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Essen Lichtburg night",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen_Lichtburg_night.jpg",
+      "author": "Andreas Praefcke",
+      "license": "CC BY 3.0"
+    },
+    {
+      "title": "Lichtburg Essen",
+      "url": "https://commons.wikimedia.org/wiki/File:Lichtburg_Essen.jpg",
+      "author": "Baikonur",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Burgplatz Essen mit VHS 2011",
+      "url": "https://commons.wikimedia.org/wiki/File:Burgplatz_Essen_mit_VHS_2011.jpg",
+      "author": "Wiki05",
+      "license": "CC0-1.0"
+    }
+  ],
+  "file": "models/essen-lichtburg.glb",
+  "source": "generators/essen-lichtburg.ts"
+}

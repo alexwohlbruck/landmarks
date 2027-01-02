@@ -1,0 +1,19 @@
+{
+  "id": "essen-rwe-turm",
+  "name": "Evonik-Tower (RWE-Turm)",
+  "model": "essen-rwe-turm",
+  "place": "essen",
+  "lng": 7.0143632,
+  "lat": 51.447743,
+  "bearing": 31,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/183138917",
+    "way/32491538",
+    "way/121220834",
+    "way/183138918",
+    "way/183138916"
+  ],
+  "wikidata": "Q104871107"
+}

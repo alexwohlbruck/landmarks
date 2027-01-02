@@ -1,0 +1,76 @@
+{
+  "id": "essen-zollverein-kamin-98",
+  "description": "One of the brick chimneys of the Zollverein coking plant, 98 metres tall, smooth red brick with iron bands at the top.",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "chimney",
+    "coking-plant",
+    "industrial-heritage",
+    "zollverein"
+  ],
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-zollverein-kamin-98.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/37208300",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "DOM/DGM/DOP/LoD2 Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "Kokerei Zollverein - Weisse Seite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_-_Weisse_Seite.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Kokerei Zollverein - Maschinenseite.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_-_Maschinenseite.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Kokerei Zollverein - Schornstein.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_-_Schornstein.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "Kokerei Zollverein - Blick zur Essener City2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokerei_Zollverein_-_Blick_zur_Essener_City2.jpg",
+      "author": "Rainer Halama",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "title": "20180114 An den Koksöfen der Kokerei Zollverein, Essen (02050).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20180114_An_den_Koks%C3%B6fen_der_Kokerei_Zollverein,_Essen_(02050).jpg",
+      "author": "Günter Seggebäing",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "source": "generators/essen-zollverein-kokerei.ts",
+  "file": "models/essen-zollverein-kamin-98.glb"
+}

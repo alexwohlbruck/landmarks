@@ -1,0 +1,21 @@
+{
+  "id": "essen-philharmonie",
+  "name": "Philharmonie Essen",
+  "model": "essen-philharmonie",
+  "place": "essen",
+  "lng": 7.0106187,
+  "lat": 51.4459563,
+  "bearing": 26.64,
+  "elevation": 0,
+  "minzoom": 14,
+  "replaces": [
+    "way/25716223",
+    "way/1214067107",
+    "way/1214067099",
+    "way/1214067105",
+    "way/1214067106",
+    "way/165491033",
+    "way/165491034"
+  ],
+  "wikidata": "Q884191"
+}

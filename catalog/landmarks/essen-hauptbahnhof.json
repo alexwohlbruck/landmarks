@@ -1,0 +1,23 @@
+{
+  "id": "essen-hauptbahnhof",
+  "name": "Essen Hauptbahnhof",
+  "model": "essen-hauptbahnhof",
+  "place": "essen",
+  "lng": 7.013747,
+  "lat": 51.451862,
+  "bearing": 352.18,
+  "elevation": 0,
+  "minzoom": 13,
+  "replaces": [
+    "way/25019213",
+    "relation/7562830",
+    "way/523344014",
+    "way/523344015",
+    "way/523344016",
+    "way/439020936",
+    "way/455391173",
+    "way/226064745",
+    "way/226064750"
+  ],
+  "wikidata": "Q135607"
+}

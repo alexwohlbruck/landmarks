@@ -1,0 +1,15 @@
+{
+  "id": "essen-sanaa-gebaeude",
+  "name": "SANAA-Gebäude",
+  "model": "essen-sanaa-gebaeude",
+  "place": "essen",
+  "lng": 7.0476214,
+  "lat": 51.4882207,
+  "bearing": 36,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/35573631"
+  ],
+  "wikidata": "Q218795"
+}

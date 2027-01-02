@@ -1,0 +1,70 @@
+{
+  "id": "essen-hauptbahnhof-bahnsteig-11-12",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "platform",
+    "railway",
+    "roof",
+    "station"
+  ],
+  "description": "Steel roof over tracks 11 and 12 of Essen's main railway station, carried on two rows of columns and folded down toward its gutters.",
+  "reviewStatus": "unreviewed",
+  "detail": "models/essen-hauptbahnhof-bahnsteig-11-12.detail.glb",
+  "detailZoom": 16,
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "role": "creator",
+      "github": "malte9799"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "role": "procedural modeling",
+      "model": "Claude Opus 5.6"
+    }
+  ],
+  "references": [
+    {
+      "title": "DOM/DOP Nordrhein-Westfalen",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/",
+      "author": "Geobasis NRW",
+      "license": "dl-de/zero-2-0"
+    },
+    {
+      "title": "OpenStreetMap way 259200344",
+      "url": "https://www.openstreetmap.org/way/259200344",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "OpenStreetMap relation 3488781",
+      "url": "https://www.openstreetmap.org/relation/3488781",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Essen-Hauptbahnhof-Bahnsteig-2013",
+      "url": "https://commons.wikimedia.org/wiki/File:Essen-Hauptbahnhof-Bahnsteig-2013.jpg",
+      "author": "Tuxyso",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Peron Essen Hbf",
+      "url": "https://commons.wikimedia.org/wiki/File:Peron_Essen_Hbf.jpg",
+      "author": "MOs810",
+      "license": "CC BY 4.0"
+    },
+    {
+      "title": "Panoramax picture, platform 11/12 of Essen Hauptbahnhof, 2026-11-14",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=421a6810-6d38-4dc8-9bb1-524cf61d3cfc",
+      "author": "VeeBack02",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "source": "generators/essen-hauptbahnhof-bahnsteige.ts",
+  "file": "models/essen-hauptbahnhof-bahnsteig-11-12.glb"
+}

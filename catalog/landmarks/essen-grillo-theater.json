@@ -1,0 +1,23 @@
+{
+  "id": "essen-grillo-theater",
+  "name": "Grillo-Theater",
+  "model": "essen-grillo-theater",
+  "place": "essen",
+  "lng": 7.0114969,
+  "lat": 51.454648,
+  "bearing": 6.8,
+  "elevation": 0,
+  "minzoom": 15,
+  "replaces": [
+    "way/46580979",
+    "way/46581036",
+    "way/1307984276",
+    "way/1307984277",
+    "way/1307984278",
+    "way/1307984279",
+    "way/1307984280",
+    "way/1307984281",
+    "way/1307984282"
+  ],
+  "wikidata": "Q71803"
+}
