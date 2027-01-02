@@ -196,6 +196,9 @@ complete `asset`. `/api/v1/history.json` summarizes commit, version, and missing
 snapshot counts. Current working-tree changes are shown as the current version;
 only committed revisions can become historical snapshots.
 
+The scan must follow what each commit changed, never every landmark at every
+commit: with thousands of both, that once took 80 of a deployment's 90 minutes.
+
 ### Combining sources
 
 `bun run sync:sources` reads OpenLandmarks' preview pointer and pins its metadata

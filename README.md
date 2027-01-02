@@ -108,7 +108,7 @@ including GitHub Pages project subdirectories.
 
 Deploy `dist/` to any static site host; no server runtime, API keys, database,
 or route rewrites are required. The existing
-[Release workflow](.github/workflows/release.yml) runs types and tests, builds
+[Release workflow](.github/workflows/release.yml) runs types, tests and build side by side, covering
 both the dataset and demo, and deploys to GitHub Pages on pushes to `main`.
 The build reads full Git history to publish past model versions. A shallow
 checkout or source archive can still build the current collection, but the

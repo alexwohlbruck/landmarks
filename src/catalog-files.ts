@@ -8,8 +8,8 @@
  *
  * Each file holds one record, two-space indented with a trailing newline,
  * and is named after its `id`. Before this layout the whole catalog lived
- * in one sorted `catalog.json`; `catalogAt` still reads that from old
- * commits, for history. */
+ * in one sorted `catalog.json`; `catalogAt` and src/history.ts still
+ * read that from old commits. */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -85,7 +85,7 @@ export function treeAt(root: string, commit: string): Map<string, string> {
 }
 
 /** Read many blobs in one `git cat-file --batch`, into `cache` by blob id. */
-function readBlobs(root: string, oids: string[], cache: Map<string, string>) {
+export function readBlobs<T = string>(root: string, oids: string[], cache: Map<string, T>, as: (bytes: Buffer) => T = bytes => bytes.toString() as T) {
   const missing = [...new Set(oids)].filter(oid => !cache.has(oid))
   if (!missing.length) return
   const out = execFileSync('git', ['-C', root, 'cat-file', '--batch'], { input: missing.join('\n') + '\n', maxBuffer: 1024 * 1024 * 1024 })
@@ -94,7 +94,7 @@ function readBlobs(root: string, oids: string[], cache: Map<string, string>) {
     const eol = out.indexOf(10, at)
     const [oid, , size] = out.subarray(at, eol).toString().split(' ')
     const start = eol + 1
-    cache.set(oid, out.subarray(start, start + Number(size)).toString())
+    cache.set(oid, as(out.subarray(start, start + Number(size))))
     at = start + Number(size) + 1
   }
 }
