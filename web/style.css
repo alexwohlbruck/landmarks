@@ -87,7 +87,7 @@ dl, dd { margin: 0 }
   right: var(--gutter); width: var(--inspector-width); overflow-y: auto; overscroll-behavior: contain;
   scrollbar-width: thin; transition: transform .26s var(--ease), opacity .2s;
 }
-body.inspector-closed .inspector { transform: translateX(calc(100% + var(--gutter) * 2)); opacity: 0; pointer-events: none }
+body.inspector-closed .inspector { transform: translateX(calc(100% + var(--gutter) * 2)); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .26s var(--ease), opacity .2s, visibility 0s .26s }
 .results { scrollbar-width: thin }
 
 /* Brand */
@@ -438,6 +438,8 @@ body.dropping .model-page .viewer-wrap { border-color: var(--primary); box-shado
   .panel[data-snap=hidden] { transform: translateY(105%); box-shadow: none; pointer-events: none }
   .panel { --peek: 150px }
   .inspector { display: flex; flex-direction: column; overscroll-behavior: contain }
+  /* Before the page is ready: below the screen, where the sheet comes from. */
+  body.inspector-closed .inspector { transform: translateY(105%) }
   .inspector > * { flex-shrink: 0 }
 
   .sheet-grip { display: block; position: relative; height: 22px; flex-shrink: 0; cursor: grab }

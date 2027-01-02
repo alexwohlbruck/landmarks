@@ -123,6 +123,9 @@ metadata, and downloads together. A banner identifies the selected historical
 commit, links to it, and has a **Current version** button. The map keeps the current placement. **Current version** restores the
 latest model. OpenLandmarks entries link to the upstream collection for history.
 
+The page opens where the map was last time in this browser, or on the whole world
+on a first visit, with nothing selected. A link to a landmark opens that landmark instead.
+
 **Copy link** (or the address bar) shares a selection:
 
 ```text
