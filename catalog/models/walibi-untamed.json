@@ -12,6 +12,14 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "Hybrid IBox",
+    "height": 36.5,
+    "length": 1085,
+    "speed": 92,
+    "inversions": 4,
+    "cars": 6
+  },
   "credits": [
     {
       "name": "Anne van der Veen",

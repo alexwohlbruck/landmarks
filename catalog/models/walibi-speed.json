@@ -12,6 +12,14 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "Boomerang",
+    "height": 35.5,
+    "length": 285,
+    "speed": 75.6,
+    "inversions": 3,
+    "cars": 7
+  },
   "credits": [
     {
       "name": "Anne van der Veen",

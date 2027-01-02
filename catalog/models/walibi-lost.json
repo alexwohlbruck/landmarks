@@ -12,6 +12,14 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "BigDipper",
+    "height": 32,
+    "length": 680,
+    "speed": 87,
+    "inversions": 2,
+    "cars": 1
+  },
   "credits": [
     {
       "name": "Anne van der Veen",

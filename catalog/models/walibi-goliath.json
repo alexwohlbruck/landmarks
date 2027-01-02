@@ -12,6 +12,14 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "Mega coaster",
+    "height": 46.8,
+    "length": 1214,
+    "speed": 106,
+    "inversions": 0,
+    "cars": 8
+  },
   "credits": [
     {
       "name": "Anne van der Veen",

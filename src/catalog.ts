@@ -7,6 +7,8 @@
  * in Paris and, at half scale, in Las Vegas).
  */
 
+import { specProblems, type Specs } from './specs'
+
 export const DEFAULT_LICENSE = 'CC0-1.0'
 export const MODEL_TYPES = ['landmark', 'building', 'bridge', 'coaster', 'ride', 'monument', 'sculpture', 'tower', 'fountain', 'stadium', 'infrastructure', 'landscape', 'other'] as const
 export type ModelType = typeof MODEL_TYPES[number]
@@ -61,6 +63,8 @@ export type CatalogModel = {
   type?: ModelType
   tags?: string[]
   description?: string
+  /** Published figures of the real thing; the keys are in src/specs.ts. */
+  specs?: Specs
   references?: Reference[]
   reviewStatus?: 'unreviewed' | 'draft' | 'reviewed'
   /** Dataset provenance, distinct from the source-code path below. */
@@ -227,6 +231,7 @@ export function validateCatalog(catalog: Catalog): string[] {
       if (credit.url && !webUrl(credit.url)) problems.push(`model "${m.id}": credit URL must be http(s)`)
     }
     if (m.type && !MODEL_TYPES.includes(m.type)) problems.push(`model "${m.id}": unknown type "${m.type}"`)
+    if (m.specs !== undefined) for (const problem of specProblems(m.specs, m.type)) problems.push(`model "${m.id}": ${problem}`)
     if (m.tags && (m.tags.some(t => !SLUG_RE.test(t)) || new Set(m.tags).size !== m.tags.length)) problems.push(`model "${m.id}": tags must be unique lowercase slugs`)
     if (m.source && !safePath(m.source)) problems.push(`model "${m.id}": source must stay inside the repo`)
     if (m.sourcePage && !webUrl(m.sourcePage)) problems.push(`model "${m.id}": sourcePage must be http(s)`)

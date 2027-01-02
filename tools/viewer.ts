@@ -65,6 +65,9 @@ if (what) {
     query.set('landmark', landmark)
     const path = `catalog/landmarks/${landmark}.json`
     served.set(`/${path}`, join(ROOT, path))
+    const model = basename(low, '.glb')
+    // What the page's panel says about it.
+    for (const more of [`catalog/models/${model}.json`, `catalog/roadways/${landmark}.json`]) served.set(`/${more}`, join(ROOT, more))
   }
 }
 
@@ -76,7 +79,7 @@ const bundle = await Bun.build({
 })
 if (!bundle.success) fail(bundle.logs.join('\n'))
 const script = await bundle.outputs[0].text()
-for (const file of ['viewer.html', 'style.css', 'favicon.svg']) served.set(`/${file}`, join(ROOT, 'web', file))
+for (const file of ['viewer.html', 'style.css', 'favicon.svg', 'claude.ico']) served.set(`/${file}`, join(ROOT, 'web', file))
 for (const file of new Bun.Glob('**/*').scanSync({ cwd: ressel.dir })) served.set(`/ressel/${ressel.build}/${file}`, join(ressel.dir, file))
 
 async function respond(request: Request): Promise<Response> {

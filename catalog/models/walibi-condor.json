@@ -12,6 +12,14 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "Suspended looping coaster",
+    "height": 31,
+    "length": 662,
+    "speed": 80,
+    "inversions": 5,
+    "cars": 8
+  },
   "credits": [
     {
       "name": "Anne van der Veen",

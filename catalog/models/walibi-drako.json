@@ -12,6 +12,14 @@
     "theme-park"
   ],
   "reviewStatus": "unreviewed",
+  "specs": {
+    "design": "Tivoli",
+    "height": 6,
+    "length": 199,
+    "speed": 32,
+    "inversions": 0,
+    "cars": 13
+  },
   "credits": [
     {
       "name": "Anne van der Veen",
