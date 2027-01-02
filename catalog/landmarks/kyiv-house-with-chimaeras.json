@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-house-with-chimaeras",
+  "name": "House with Chimaeras",
+  "model": "kyiv-house-with-chimaeras",
+  "place": "kyiv",
+  "lng": 30.528586,
+  "lat": 50.445057,
+  "bearing": 306.5,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q1440653",
+  "replaces": [
+    "way/23708614"
+  ]
+}

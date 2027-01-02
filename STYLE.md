@@ -711,7 +711,14 @@ almost all data.
   - **Build them with `generators/lettering.ts`.** Draw each letter's
     centre-lines with `Pen` (lines, Bézier curves, arcs) and extrude them
     with `strokes` at the real stroke weight. Bend `place` to follow a
-    curved canopy or drum.
+    curved canopy or drum. End stems and bars at the same cap line and
+    baseline and draw a word in one call: `strokes` then makes every
+    letter equally tall and trims the points. For letters drawn one call
+    each with stems already drawn to their full height, pass the bars'
+    heights as `lines`; do the same when thick stems and thin serifs are
+    separate calls, so no stem stands out past its serif. Stars, arrows,
+    braces and drawings are not letters: pass `figure: true`, which keeps
+    their square ends and tips.
   - **Bold enough for a phone.** If the word vanishes at 200 px, thicken
     the strokes and the depth a little rather than adding detail. Compare
     the letters with the photo side by side, as for the rest of the model.

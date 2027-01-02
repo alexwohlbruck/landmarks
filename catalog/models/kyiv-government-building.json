@@ -1,0 +1,101 @@
+{
+  "id": "kyiv-government-building",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "government",
+    "stalinist-architecture",
+    "offices",
+    "landmark"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Ivan Fomin",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%A4%D0%BE%D0%BC%D1%96%D0%BD_%D0%86%D0%B2%D0%B0%D0%BD_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Pavlo Abrosimov",
+      "kind": "person",
+      "role": "architect",
+      "url": "https://uk.wikipedia.org/wiki/%D0%90%D0%B1%D1%80%D0%BE%D1%81%D0%B8%D0%BC%D0%BE%D0%B2_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q122728614",
+  "description": "The Government Building in Kyiv, seat of the Cabinet of Ministers of Ukraine: Ivan Fomin and Pavlo Abrosimov's concave block of 1936-1938 with fourteen giant columns, cast-metal capitals, a dark granite base and two obelisks on the roof.",
+  "references": [
+    {
+      "title": "OpenStreetMap ways 963009179, 963009177, 963009178, 62805184, 62805187, 161051076 and 161050543",
+      "url": "https://www.openstreetmap.org/way/963009179",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Кабінет Міністрів України 01",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B1%D1%96%D0%BD%D0%B5%D1%82_%D0%9C%D1%96%D0%BD%D1%96%D1%81%D1%82%D1%80%D1%96%D0%B2_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8_01.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кабінет Міністрів України 02",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B1%D1%96%D0%BD%D0%B5%D1%82_%D0%9C%D1%96%D0%BD%D1%96%D1%81%D1%82%D1%80%D1%96%D0%B2_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8_02.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Національний Банк України",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D0%91%D0%B0%D0%BD%D0%BA_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B8.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 151",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_151.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 153",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_153.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Pechersk 28 09 13 306",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_28_09_13_306.JPG",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Грушевського Михайла 12-2",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D1%83%D1%88%D0%B5%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%9C%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%B0_12-2.jpg",
+      "author": "Сарапулов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Кабмін центр фото",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B1%D0%BC%D1%96%D0%BD_%D1%86%D0%B5%D0%BD%D1%82%D1%80_%D1%84%D0%BE%D1%82%D0%BE.jpg",
+      "author": "Ольжич Мушинський",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-government-building.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-government-building.glb",
+  "source": "generators/kyiv-government-building.ts"
+}

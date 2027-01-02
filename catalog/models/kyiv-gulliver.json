@@ -1,0 +1,104 @@
+{
+  "id": "kyiv-gulliver",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "skyscraper",
+    "office-tower",
+    "shopping-centre",
+    "glass-facade",
+    "contemporary"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Serhii Babushkin",
+      "kind": "person",
+      "role": "architect of the building, with Tetiana Hryhorova",
+      "url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B0%D0%B1%D1%83%D1%88%D0%BA%D1%96%D0%BD_%D0%A1%D0%B5%D1%80%D0%B3%D1%96%D0%B9_%D0%92'%D1%8F%D1%87%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q2333736",
+  "detail": "models/kyiv-gulliver.detail.glb",
+  "detailZoom": 16,
+  "description": "Shopping and office centre on Sportyvna Square, opened in 2013: a 35-storey glass tower with two long curved faces and rounded ends, beside a white and grey mall with a slanting oval glass block and a large media screen.",
+  "references": [
+    {
+      "title": "Спортивная площадь (Киев).JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C_(%D0%9A%D0%B8%D0%B5%D0%B2).JPG",
+      "author": "Artemka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "«Гулливер» и «Парус».JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%C2%AB%D0%93%D1%83%D0%BB%D0%BB%D0%B8%D0%B2%D0%B5%D1%80%C2%BB_%D0%B8_%C2%AB%D0%9F%D0%B0%D1%80%D1%83%D1%81%C2%BB.JPG",
+      "author": "Artemka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Kiev street Baseina.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiev_street_Baseina.jpg",
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Kiev - yellow building2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiev_-_yellow_building2.jpg",
+      "author": "Tiia Monto",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Вид на Gulliver - panoramio.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_Gulliver_-_panoramio.jpg",
+      "author": "geka_b",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Aerial view of NSC Olimpiyskiy (1).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_NSC_Olimpiyskiy_(1).jpg",
+      "author": "Vasyatka1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Shiny Black and White, Kiev, Ukraine (30565644338).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Shiny_Black_and_White,_Kiev,_Ukraine_(30565644338).jpg",
+      "author": "Andrew Milligan sumo",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Бульвар Лесі Українки, Київ.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80_%D0%9B%D0%B5%D1%81%D1%96_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%BA%D0%B8,_%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+      "author": "V_Sykov",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Киев, 2020 (116).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D0%B5%D0%B2,_2020_(116).jpg",
+      "author": "V_Sykov",
+      "license": "CC BY 2.0"
+    },
+    {
+      "title": "Гулівер (хмарочос), Wikipedia",
+      "url": "https://uk.wikipedia.org/wiki/%D0%93%D1%83%D0%BB%D1%96%D0%B2%D0%B5%D1%80_%28%D1%85%D0%BC%D0%B0%D1%80%D0%BE%D1%87%D0%BE%D1%81%29"
+    },
+    {
+      "title": "Gulliver (building), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gulliver_(building)"
+    }
+  ],
+  "file": "models/kyiv-gulliver.glb",
+  "source": "generators/kyiv-gulliver.ts"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "kyiv-river-port",
+  "name": "Kyiv River Port",
+  "model": "kyiv-river-port",
+  "place": "kyiv",
+  "lng": 30.527028,
+  "lat": 50.459065,
+  "bearing": 342.1,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2657970",
+  "replaces": [
+    "way/27818316",
+    "way/606401066",
+    "way/606401067"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "kyiv-tv-tower",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "tower",
+  "tags": [
+    "tv-tower",
+    "lattice-tower",
+    "steel",
+    "soviet-modernism",
+    "broadcasting"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Vitalii Shymanovskyi",
+      "kind": "person",
+      "role": "architect of the tower",
+      "url": "https://uk.wikipedia.org/wiki/%D0%A8%D0%B8%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%92%D1%96%D1%82%D0%B0%D0%BB%D1%96%D0%B9_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "detail": "models/kyiv-tv-tower.detail.glb",
+  "detailZoom": 16,
+  "description": "All-welded lattice tower of steel tubes, 385 m tall, built from 1968 to 1973. Four splayed legs carry an eight-sided lattice around the lift shaft, with equipment storeys at about 80 and 200 m. Shown as it stood in 2025, without the damage of the missile strike of 1 March 2022.",
+  "references": [
+    {
+      "title": "Kyiv TV tower.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Kyiv_TV_tower.jpg",
+      "author": "Xsandriel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "The architecture of Kyiv. Ukraine: TV tower. Aerial view",
+      "url": "https://www.flickr.com/photos/149400054@N04/54548669790",
+      "author": "EU-Ukraine cooperation",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Київська телевежа 14.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%B5%D0%B6%D0%B0_14.jpg",
+      "author": "Сарапулов",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Київська телевежа 05.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%B5%D0%B6%D0%B0_05.JPG",
+      "author": "Сарапулов",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Київська телевежа 0001.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%B5%D0%B6%D0%B0_0001.JPG",
+      "author": "Kiyanka",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Київська телевежа, Дорогожицька вул..jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%B5%D0%B6%D0%B0%2C_%D0%94%D0%BE%D1%80%D0%BE%D0%B3%D0%BE%D0%B6%D0%B8%D1%86%D1%8C%D0%BA%D0%B0_%D0%B2%D1%83%D0%BB..jpg",
+      "author": "Kiyanka",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "title": "Київська телевежа на Сирці. Знято знизу, зблизька.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%B5%D0%B6%D0%B0_%D0%BD%D0%B0_%D0%A1%D0%B8%D1%80%D1%86%D1%96._%D0%97%D0%BD%D1%8F%D1%82%D0%BE_%D0%B7%D0%BD%D0%B8%D0%B7%D1%83%2C_%D0%B7%D0%B1%D0%BB%D0%B8%D0%B7%D1%8C%D0%BA%D0%B0.jpg",
+      "author": "JuneHut",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "2. Київська телевежа.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:2._%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D1%82%D0%B5%D0%BB%D0%B5%D0%B2%D0%B5%D0%B6%D0%B0.JPG",
+      "author": "Folkerman",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Башня / Tower",
+      "url": "https://www.flickr.com/photos/96301483@N05/51664363751",
+      "author": "spoilt.exile",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "title": "Kyiv tv tower night, Ukraine",
+      "url": "https://www.rawpixel.com/image/6918386",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Kyiv TV Tower, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kyiv_TV_Tower"
+    },
+    {
+      "title": "Repair of Kyiv TV tower damaged in Russian attack, Ukrainska Pravda",
+      "url": "https://www.pravda.com.ua/eng/news/2025/06/03/7515367/"
+    }
+  ],
+  "wikidata": "Q1369185",
+  "file": "models/kyiv-tv-tower.glb",
+  "source": "generators/kyiv-tv-tower.ts"
+}

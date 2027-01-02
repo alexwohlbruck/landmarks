@@ -1,0 +1,126 @@
+{
+  "id": "kyiv-st-volodymyrs-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "byzantine-revival",
+    "orthodox",
+    "domes"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Ivan Shtrom",
+      "kind": "person",
+      "role": "architect (first design)",
+      "url": "https://uk.wikipedia.org/wiki/%D0%A8%D1%82%D1%80%D0%BE%D0%BC_%D0%86%D0%B2%D0%B0%D0%BD_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Pavlo Sparro",
+      "kind": "person",
+      "role": "architect (reduced design)",
+      "url": "https://uk.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B0%D1%80%D1%80%D0%BE_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE_%D0%86%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Oleksandr Beretti",
+      "kind": "person",
+      "role": "architect (revised design and construction)",
+      "url": "https://uk.wikipedia.org/wiki/%D0%91%D0%B5%D1%80%D0%B5%D1%82%D1%82%D1%96_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%92%D1%96%D0%BA%D0%B5%D0%BD%D1%82%D1%96%D0%B9%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q1417441",
+  "description": "The yellow neo-Byzantine cathedral of 1862 to 1882 with white stucco, six blue domes strewn with gold stars and a gilded main dome, 49 metres to the tip of its cross.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 43383147",
+      "url": "https://www.openstreetmap.org/way/43383147",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Володимирський собор, вид зі сторони входу",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80%2C_%D0%B2%D0%B8%D0%B4_%D0%B7%D1%96_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B8_%D0%B2%D1%85%D0%BE%D0%B4%D1%83.jpg",
+      "author": "Роман Наумов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Володимирський собор, вид збоку",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80%2C_%D0%B2%D0%B8%D0%B4_%D0%B7%D0%B1%D0%BE%D0%BA%D1%83.jpg",
+      "author": "Роман Наумов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Володимирський собор, вид в перспективі",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80%2C_%D0%B2%D0%B8%D0%B4_%D0%B2_%D0%BF%D0%B5%D1%80%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D1%96.jpg",
+      "author": "Роман Наумов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Володимирський Собор з висоти",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%B7_%D0%B2%D0%B8%D1%81%D0%BE%D1%82%D0%B8.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Володимирський кафедральний собор восени вид зверху на дах собору",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%B2%D0%BE%D1%81%D0%B5%D0%BD%D0%B8_%D0%B2%D0%B8%D0%B4_%D0%B7%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%BD%D0%B0_%D0%B4%D0%B0%D1%85_%D1%81%D0%BE%D0%B1%D0%BE%D1%80%D1%83.jpg",
+      "author": "Wavemeart",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Володимирський собор м.Київ",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%BC.%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+      "author": "Valchuk Taisiia",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Володимирський собор 21.12.2024",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_21.12.2024.jpg",
+      "author": "Maryokhrimenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Володимирський собор, вид з пташиного польту",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80%2C_%D0%B2%D0%B8%D0%B4_%D0%B7_%D0%BF%D1%82%D0%B0%D1%88%D0%B8%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BF%D0%BE%D0%BB%D1%8C%D1%82%D1%83.jpg",
+      "author": "Ivan Sedlovskyi",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Украина, Киев - Владимирский собор 07",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0%2C_%D0%9A%D0%B8%D0%B5%D0%B2_-_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_07.jpg",
+      "author": "Alexostrov",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Володимирський собор з архітектурною підсвіткою, вид в перспективі",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%B7_%D0%B0%D1%80%D1%85%D1%96%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%BD%D0%BE%D1%8E_%D0%BF%D1%96%D0%B4%D1%81%D0%B2%D1%96%D1%82%D0%BA%D0%BE%D1%8E%2C_%D0%B2%D0%B8%D0%B4_%D0%B2_%D0%BF%D0%B5%D1%80%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B8%D0%B2%D1%96.jpg",
+      "author": "Роман Наумов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Володимирський собор вночі",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%B2%D0%BD%D0%BE%D1%87%D1%96.jpg",
+      "author": "Олексій Карпенко",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-st-volodymyrs-cathedral.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-st-volodymyrs-cathedral.glb",
+  "source": "generators/kyiv-st-volodymyrs-cathedral.ts"
+}

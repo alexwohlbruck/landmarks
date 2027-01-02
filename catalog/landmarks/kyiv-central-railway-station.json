@@ -1,0 +1,17 @@
+{
+  "id": "kyiv-central-railway-station",
+  "name": "Kyiv-Pasazhyrskyi Central Station",
+  "model": "kyiv-central-railway-station",
+  "place": "kyiv",
+  "lng": 30.489395,
+  "lat": 50.440425,
+  "bearing": 228.9,
+  "elevation": 0,
+  "minzoom": 14,
+  "wikidata": "Q2105249",
+  "replaces": [
+    "way/182584465",
+    "way/691716422",
+    "way/1415646363"
+  ]
+}

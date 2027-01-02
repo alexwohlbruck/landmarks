@@ -1,0 +1,144 @@
+{
+  "id": "kyiv-st-nicholas-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "gothic-revival",
+    "catholic",
+    "spires"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Władysław Horodecki",
+      "kind": "person",
+      "role": "architect (construction and revised design)",
+      "url": "https://en.wikipedia.org/wiki/W%C5%82adys%C5%82aw_Horodecki"
+    },
+    {
+      "name": "Emilio Sala",
+      "kind": "person",
+      "role": "sculptor (decoration)",
+      "url": "https://en.wikipedia.org/wiki/Emilio_Sala_(sculptor)"
+    }
+  ],
+  "wikidata": "Q1907145",
+  "description": "The neo-Gothic Catholic cathedral of 1899 to 1909 with two pierced spires about 60 metres high, a rose window, terracotta portals, red brick panels and a tiled roof with a dark zigzag.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 52572573",
+      "url": "https://www.openstreetmap.org/way/52572573",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Church of St.Nicholas 01",
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St.Nicholas_01.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Church of St.Nicholas 02",
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St.Nicholas_02.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "1.Київ Костьол св. Миколая",
+      "url": "https://commons.wikimedia.org/wiki/File:1.%D0%9A%D0%B8%D1%97%D0%B2_%D0%9A%D0%BE%D1%81%D1%82%D1%8C%D0%BE%D0%BB_%D1%81%D0%B2._%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%8F.JPG",
+      "author": "Neovitaha777",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "1.Київ (44)",
+      "url": "https://commons.wikimedia.org/wiki/File:1.%D0%9A%D0%B8%D1%97%D0%B2_%2844%29.JPG",
+      "author": "Neovitaha777",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "1.Київ (Комплекс костьолу Св. Миколая",
+      "url": "https://commons.wikimedia.org/wiki/File:1.%D0%9A%D0%B8%D1%97%D0%B2_%28%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BA%D0%BE%D1%81%D1%82%D1%8C%D0%BE%D0%BB%D1%83_%D0%A1%D0%B2._%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%8F.jpg",
+      "author": "Neovitaha777",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Вид на Миколаївський костел зі сторони готелю",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%BB_%D0%B7%D1%96_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B8_%D0%B3%D0%BE%D1%82%D0%B5%D0%BB%D1%8E.jpg",
+      "author": "Марися Лебідь",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Центральний фасад Миколаївського костелу в Києві 14.06.2021",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%84%D0%B0%D1%81%D0%B0%D0%B4_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%BB%D1%83_%D0%B2_%D0%9A%D0%B8%D1%94%D0%B2%D1%96_14.06.2021.jpg",
+      "author": "Марися Лебідь",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Напівбічна сторона фвчаду Миколаївського костелу в Києві 14.06.21",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D0%BF%D1%96%D0%B2%D0%B1%D1%96%D1%87%D0%BD%D0%B0_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0_%D1%84%D0%B2%D1%87%D0%B0%D0%B4%D1%83_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%BB%D1%83_%D0%B2_%D0%9A%D0%B8%D1%94%D0%B2%D1%96_14.06.21.jpg",
+      "author": "Марися Лебідь",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Большая Васильковская, 75. Комплекс костёла",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2C_75._%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BA%D0%BE%D1%81%D1%82%D1%91%D0%BB%D0%B0.jpg",
+      "author": "Константинъ",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Костел св. Николая, вид сбоку",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D1%82%D0%B5%D0%BB_%D1%81%D0%B2._%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%8F%2C_%D0%B2%D0%B8%D0%B4_%D1%81%D0%B1%D0%BE%D0%BA%D1%83.jpg",
+      "author": "Tillottama",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Київ Костьол св Миколая 4",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2_%D0%9A%D0%BE%D1%81%D1%82%D1%8C%D0%BE%D0%BB_%D1%81%D0%B2_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%8F_4.jpg",
+      "author": "SnizhokAM",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Бокова частика костелу",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BA%D0%BE%D0%B2%D0%B0_%D1%87%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0_%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%BB%D1%83.jpg",
+      "author": "Ksu Shmalko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "St. Nicholas Cathedral, Kyiv DSC 4774",
+      "url": "https://commons.wikimedia.org/wiki/File:St._Nicholas_Cathedral%2C_Kyiv_DSC_4774.jpg",
+      "author": "Posterrr",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Костьол св. Миколая DJI 0049",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D1%82%D1%8C%D0%BE%D0%BB_%D1%81%D0%B2._%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%8F_DJI_0049.jpg",
+      "author": "Brizhnichenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Костел святого Миколая 24.06.2026",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D1%82%D0%B5%D0%BB_%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%8F_24.06.2026.jpg",
+      "author": "Serova HDNB",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-st-nicholas-cathedral.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-st-nicholas-cathedral.glb",
+  "source": "generators/kyiv-st-nicholas-cathedral.ts"
+}

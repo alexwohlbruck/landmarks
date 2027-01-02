@@ -1,0 +1,114 @@
+{
+  "id": "kyiv-lavra-dormition-cathedral",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "building",
+  "tags": [
+    "cathedral",
+    "church",
+    "baroque",
+    "monastery",
+    "world-heritage"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Oleh Hrauzhys",
+      "kind": "person",
+      "role": "architect of the reconstruction",
+      "url": "https://esu.com.ua/article-26849"
+    },
+    {
+      "name": "Yosyf Bilynskyi",
+      "kind": "person",
+      "role": "18th-century stucco ornament",
+      "url": "https://uk.wikipedia.org/wiki/%D0%91%D1%96%D0%BB%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%99%D0%BE%D1%81%D0%B8%D1%84"
+    }
+  ],
+  "wikidata": "Q835932",
+  "description": "The main church of the Kyiv Pechersk Lavra: seven gilded pear domes over white walls with gilt stucco and painted gables. Built in 1073-1078, destroyed in 1941 and rebuilt in its Baroque form in 1998-2000.",
+  "references": [
+    {
+      "title": "OpenStreetMap relation 9395269",
+      "url": "https://www.openstreetmap.org/relation/9395269",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "2017-05-22 Успенський собор, Київ",
+      "url": "https://commons.wikimedia.org/wiki/File:2017-05-22_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80,_%D0%9A%D0%B8%D1%97%D0%B2.jpg",
+      "author": "Maksym Kozlenko",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Успенський Собор Лаври",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%9B%D0%B0%D0%B2%D1%80%D0%B8.jpg",
+      "author": "KyivMax",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Dormition Cathedral 2018 G1",
+      "url": "https://commons.wikimedia.org/wiki/File:Dormition_Cathedral_2018_G1.jpg",
+      "author": "George Chernilevsky",
+      "license": "Public domain"
+    },
+    {
+      "title": "Dormition and Refectory Churches Lavra",
+      "url": "https://commons.wikimedia.org/wiki/File:Dormition_and_Refectory_Churches_Lavra.jpg",
+      "author": "Daniel Kraft",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Kiev Lavra DC&GB",
+      "url": "https://commons.wikimedia.org/wiki/File:Kiev_Lavra_DC%26GB.JPG",
+      "author": "Аимаина хикари",
+      "license": "CC0-1.0"
+    },
+    {
+      "title": "Pechersk 420",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_420.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Pechersk 441",
+      "url": "https://commons.wikimedia.org/wiki/File:Pechersk_441.jpg",
+      "author": "Wadco2",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Успенський собор (Київ) 18 травня 2026",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%9A%D0%B8%D1%97%D0%B2)_18_%D1%82%D1%80%D0%B0%D0%B2%D0%BD%D1%8F_2026.jpg",
+      "author": "Liliia2022",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Лавра вночі 2",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%B2%D1%80%D0%B0_%D0%B2%D0%BD%D0%BE%D1%87%D1%96_2.jpg",
+      "author": "HoranZ",
+      "license": "CC-BY-SA-3.0"
+    },
+    {
+      "title": "Велика лаврська дзвіниця DSC 0305",
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0_%D0%BB%D0%B0%D0%B2%D1%80%D1%81%D1%8C%D0%BA%D0%B0_%D0%B4%D0%B7%D0%B2%D1%96%D0%BD%D0%B8%D1%86%D1%8F_DSC_0305.jpg",
+      "author": "SergKh78",
+      "license": "CC-BY-SA-4.0"
+    }
+  ],
+  "detail": "models/kyiv-lavra-dormition-cathedral.detail.glb",
+  "detailZoom": 16,
+  "file": "models/kyiv-lavra-dormition-cathedral.glb",
+  "source": "generators/kyiv-lavra-dormition-cathedral.ts"
+}

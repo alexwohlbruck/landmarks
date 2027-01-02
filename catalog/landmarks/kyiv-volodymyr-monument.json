@@ -1,0 +1,15 @@
+{
+  "id": "kyiv-volodymyr-monument",
+  "name": "Monument to Prince Volodymyr",
+  "model": "kyiv-volodymyr-monument",
+  "place": "kyiv",
+  "lng": 30.527047,
+  "lat": 50.456147,
+  "bearing": 71,
+  "elevation": 0,
+  "minzoom": 15,
+  "wikidata": "Q4343109",
+  "replaces": [
+    "way/815972472"
+  ]
+}

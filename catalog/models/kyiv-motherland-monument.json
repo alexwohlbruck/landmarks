@@ -1,0 +1,114 @@
+{
+  "id": "kyiv-motherland-monument",
+  "license": "CC0-1.0",
+  "collection": "landmarks",
+  "type": "monument",
+  "tags": [
+    "statue",
+    "sculpture",
+    "museum",
+    "memorial",
+    "stainless-steel"
+  ],
+  "reviewStatus": "unreviewed",
+  "credits": [
+    {
+      "name": "Malte Hilpert",
+      "kind": "person",
+      "github": "malte9799",
+      "role": "creator"
+    },
+    {
+      "name": "Claude",
+      "kind": "ai",
+      "model": "Claude Opus 5.6",
+      "role": "procedural modeling"
+    },
+    {
+      "name": "Vasyl Borodai",
+      "kind": "person",
+      "role": "sculptor of the statue",
+      "url": "https://uk.wikipedia.org/wiki/%D0%91%D0%BE%D1%80%D0%BE%D0%B4%D0%B0%D0%B9_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%97%D0%B0%D1%85%D0%B0%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Yevgeny Vuchetich",
+      "kind": "person",
+      "role": "sculptor of the original design",
+      "url": "https://uk.wikipedia.org/wiki/%D0%92%D1%83%D1%87%D0%B5%D1%82%D0%B8%D1%87_%D0%84%D0%B2%D0%B3%D0%B5%D0%BD_%D0%92%D1%96%D0%BA%D1%82%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Fridrikh Sohoyan",
+      "kind": "person",
+      "role": "sculptor of the statue",
+      "url": "https://uk.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B3%D0%BE%D1%8F%D0%BD_%D0%A4%D1%80%D1%96%D0%B4%D1%80%D1%96%D1%85_%D0%9C%D0%BA%D1%80%D1%82%D0%B8%D1%87%D0%B5%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Vasyl Vinaikin",
+      "kind": "person",
+      "role": "sculptor of the statue",
+      "url": "https://uk.wikipedia.org/wiki/%D0%92%D1%96%D0%BD%D0%B0%D0%B9%D0%BA%D1%96%D0%BD_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D1%8C_%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Viktor Yelizarov",
+      "kind": "person",
+      "role": "architect of the monument and museum",
+      "url": "https://uk.wikipedia.org/wiki/%D0%84%D0%BB%D1%96%D0%B7%D0%B0%D1%80%D0%BE%D0%B2_%D0%92%D1%96%D0%BA%D1%82%D0%BE%D1%80_%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Heorhii Kyslyi",
+      "kind": "person",
+      "role": "architect of the monument and museum",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9A%D0%B8%D1%81%D0%BB%D0%B8%D0%B9_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D1%96%D0%B9_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9%D0%BE%D0%B2%D0%B8%D1%87"
+    },
+    {
+      "name": "Oleksii Perhamenshchyk",
+      "kind": "person",
+      "role": "sculptor of the trident on the shield (2023)",
+      "url": "https://uk.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D0%B3%D0%B0%D0%BC%D0%B5%D0%BD%D1%89%D0%B8%D0%BA_%D0%9E%D0%BB%D0%B5%D0%BA%D1%81%D1%96%D0%B9_%D0%92%D1%96%D0%BA%D1%82%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%87"
+    }
+  ],
+  "wikidata": "Q142917",
+  "detail": "models/kyiv-motherland-monument.detail.glb",
+  "detailZoom": 16,
+  "description": "The Motherland Monument (Mother Ukraine) in Kyiv: a 62 m stainless steel woman with a raised sword and a shield that has carried the Ukrainian trident since 2023, on the round hall and grass mound of the war museum.",
+  "references": [
+    {
+      "title": "OpenStreetMap way 1421908687 and its building parts",
+      "url": "https://www.openstreetmap.org/way/1421908687",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL-1.0"
+    },
+    {
+      "title": "Mother Ukraine 2023",
+      "url": "https://en.wikipedia.org/wiki/File:Mother_Ukraine_2023.jpg",
+      "author": "Гусєв Олександр",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "«Батьківщина-Мати на фоні похмурого неба»",
+      "url": "https://en.wikipedia.org/wiki/File:%C2%AB%D0%91%D0%B0%D1%82%D1%8C%D0%BA%D1%96%D0%B2%D1%89%D0%B8%D0%BD%D0%B0-%D0%9C%D0%B0%D1%82%D0%B8_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D1%96_%D0%BF%D0%BE%D1%85%D0%BC%D1%83%D1%80%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B5%D0%B1%D0%B0%C2%BB.jpg",
+      "author": "Арманов",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Motherland Monument proposal (Kyiv)",
+      "url": "https://commons.wikimedia.org/wiki/File:Motherland_Monument_proposal_(Kyiv).png",
+      "author": "DIAM – State Inspection of Architecture",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Monument to the Motherland and Kyiv Pechersk Lavra",
+      "url": "https://commons.wikimedia.org/wiki/File:Monument_to_the_Motherland_and_Kyiv_Pechersk_Lavra.jpg",
+      "author": "Visem",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "title": "Rodina Mat, left side",
+      "url": "https://www.flickr.com/photos/26732223@N05/47938641981",
+      "author": "1ivia",
+      "license": "CC0-1.0"
+    }
+  ],
+  "file": "models/kyiv-motherland-monument.glb",
+  "source": "generators/kyiv-motherland-monument.ts"
+}
