@@ -30,6 +30,7 @@
     "@google/model-viewer": "^4.4.0",
     "@mapbox/vector-tile": "^3.0.0",
     "@maplibre/vt-pbf": "^4.3.3",
+    "earcut": "3.2.4",
     "lucide-static": "^1.67.0",
     "pbf": "^5.1.2",
     "polygon-clipping": "^0.15.7",
